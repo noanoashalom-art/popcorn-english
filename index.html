@@ -595,6 +595,7 @@ i.lg.ac{background:var(--pink)}
 .ppar.focus{background:var(--lav);box-shadow:inset 0 0 0 2px var(--lav-2)}
 .tok.kw{background:#FCE7A6;color:#5A3E00;border-radius:4px;box-shadow:0 0 0 2px #F2C94C}
 .tok.fw{border-bottom:2px dotted var(--lav-2)}
+.rv-chip{display:block;width:max-content;margin:0 auto 6px;padding:2px 10px;border-radius:99px;background:var(--mint-1,#DDF3EA);color:var(--mint-ink,#1E6B4F);font-size:.75rem;font-weight:600}
 .clz-s .ctok{border-bottom:2px dotted var(--lav-2);border-radius:3px;cursor:pointer}
 .clz-s .ctok:hover,.clz-s .ctok:focus-visible{background:var(--lav-1,#EFE9FA)}
 .clz-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
@@ -5856,7 +5857,7 @@ function bandSetQs(bid, si) {
   out.splice(0, 0, bandMatch(mw.slice(0, half)));
   if (mw.length - half >= 3) out.splice(Math.floor(out.length / 2), 0, bandMatch(mw.slice(half)));
   out.push(...sample(ws, 3).map(w => qBand(w, rnd(['reverse', 'listen']), ws)));
-  return out;
+  return withReview(out, ws.map(w => w.k));
 }
 function startBandSet(bid, si) { P.bandAt = bid; P.bandDay = today(); V = { name: 'bcards', bid, si, i: 0, flip: false, again: [] }; render(true); }
 function startBandQuiz(bid, si) {
@@ -6742,6 +6743,16 @@ function setExtras(items, nCloze = 3) {
   shuf(items.filter(x => CLZ[x.en.toLowerCase()])).slice(0, nCloze).forEach(x => { const q = qClz(x.en, x.he, x.k); if (q) out.push(q); });
   return out;
 }
+/* every word practice also brings back a few words learned earlier (due ones first), spread through the quiz; they don't count toward the set's score */
+function reviewQs(curKeys, n = 3) {
+  const cur = new Set(curKeys), t = now(), ok = k => /^(s|a|b|m):/.test(k) && !cur.has(k) && P.items[k] && P.items[k].b >= 1;
+  const pool = Object.keys(P.items || {}).filter(ok); if (!pool.length) return [];
+  const due = pool.filter(k => P.items[k].d <= t).sort((a, b) => P.items[a].b - P.items[b].b), weak = shuf(pool.filter(k => !due.includes(k) && !known(k))), rest = shuf(pool.filter(k => !due.includes(k) && known(k)));
+  const out = [];
+  for (const k of [...due.slice(0, 2), ...weak, ...rest]) { if (out.length >= n) break; let q = null; try { q = qFromKey(k); } catch (e) { } if (!q || q.t === 'match') continue; q.rv = true; q.variant = null; out.push(q); }
+  return out;
+}
+const withReview = (qs, curKeys, n) => { const r = reviewQs(curKeys, n); if (!r.length) return qs; const a = [...qs], step = Math.max(2, Math.floor(a.length / (r.length + 1))); r.forEach((q, i) => a.splice(Math.min(a.length, step * (i + 1) + i), 0, q)); return a; };
 const mixIn = (qs, extra) => { const a = [...qs]; extra.forEach(q => a.splice(1 + Math.floor(Math.random() * a.length), 0, q)); return a; };
 
 /* ===================== QUIZ RUNNER ===================== */
@@ -6758,7 +6769,7 @@ function startQuiz(src, o) { Q = { src, o, q: null, n: 0, ok: 0, times: [], newM
 function nextQ() {
   const q = Q.src.next();
   if (!q) return finishQuiz();
-  clearTimeout(AUTO); Q.q = q; q.answered = false; q._auto = false; q._hold = false; q.sel = (q.t === 'multi' || q.t === 'pick') ? [] : null; Q.t0 = now(); if (q.t !== 'info') Q.n++;
+  clearTimeout(AUTO); Q.q = q; q.answered = false; q._auto = false; q._hold = false; q.sel = (q.t === 'multi' || q.t === 'pick') ? [] : null; Q.t0 = now(); if (q.t !== 'info' && !q.rv) Q.n++;
   render(true);
   if (q.audio && q.autoplay !== false) setTimeout(() => { if (Q && Q.q === q) TTS.say(q.audio); }, 350);
   if (q.flash) setTimeout(() => { const el = document.getElementById('flashw'); if (el && Q && Q.q === q && !q.answered) el.classList.add('gone'); }, 1400);
@@ -6767,7 +6778,7 @@ function answerQ(i) {
   const q = Q && Q.q; if (!q || q.answered) return;
   const dk = i === -1, ok = !dk && i === q.ans;
   q.answered = true; q.sel = i; q.ok = ok;
-  if (ok) { Q.ok++; Q.times.push(now() - Q.t0); }
+  if (ok) { if (!q.rv) Q.ok++; Q.times.push(now() - Q.t0); }
   if (dk) dkAdd(dkKey(q));
   if (!Q.o.diag) { if (ok) { Q.combo = (Q.combo || 0) + 1; Q.gain = Q.combo >= 3 ? 2 : 1; P.stars = (P.stars || 0) + Q.gain; } else { Q.combo = 0; Q.gain = 0; } q.combo = Q.combo; }
   if (ok && q.sayOk && !Q.o.diag && !(P.units[q.sayU] && P.units[q.sayU].st === 'mast')) setTimeout(() => { if (Q && Q.q === q) TTS.say(q.sayOk); }, 200);
@@ -7059,7 +7070,7 @@ function sightQuiz(gi, words) {
   const ws = words.map(w => SMAP[w]); const types = shuf(SIGHT_TYPES); const qs = [];
   const n = Math.min(10, Math.max(6, ws.length));
   for (let i = 0; i < n; i++) qs.push(qSight(ws[i % ws.length], types[i % types.length]));
-  startQuiz(arraySrc(mixIn(shuf(qs), setExtras(ws.map(w => ({ en: w.w, he: w.he, k: 's:' + w.w })), 3))), { kind: 'sight', area: 'sight', title: 'מילים קטנות וחשובות: ' + SG[gi].name, tag: 'sight:' + gi, back: { name: 'sight' }, again: () => startSightGroup(gi) });
+  startQuiz(arraySrc(withReview(mixIn(shuf(qs), setExtras(ws.map(w => ({ en: w.w, he: w.he, k: 's:' + w.w })), 3)), ws.map(w => 's:' + w.w), 2)), { kind: 'sight', area: 'sight', title: 'מילים קטנות וחשובות: ' + SG[gi].name, tag: 'sight:' + gi, back: { name: 'sight' }, again: () => startSightGroup(gi) });
 }
 function startAcad(ci) {
   const c = AC[ci]; let list = c.items.filter(a => !known('a:' + a.id));
@@ -7071,7 +7082,7 @@ function acadQuiz(ci, ids) {
   const its = ids.map(id => AMAP[id]); const types = shuf(ACAD_TYPES); const qs = [];
   const n = Math.min(10, Math.max(6, its.length));
   for (let i = 0; i < n; i++) qs.push(qAcad(its[i % its.length], types[i % types.length]));
-  startQuiz(arraySrc(mixIn(shuf(qs), setExtras(its.map(a => ({ en: a.en, he: a.he, k: 'a:' + a.id })), 3))), { kind: 'acad', area: 'acad', title: 'אוצר מילים: ' + AC[ci].name, tag: 'acad:' + ci, back: { name: 'acad' }, again: () => startAcad(ci) });
+  startQuiz(arraySrc(withReview(mixIn(shuf(qs), setExtras(its.map(a => ({ en: a.en, he: a.he, k: 'a:' + a.id })), 3)), its.map(a => 'a:' + a.id), 2)), { kind: 'acad', area: 'acad', title: 'אוצר מילים: ' + AC[ci].name, tag: 'acad:' + ci, back: { name: 'acad' }, again: () => startAcad(ci) });
 }
 function startLesson(id) { V = { name: 'lesson', u: id, step: 1, i: 0, rev: false, tr: {} }; render(true); }
 function lessonPractice(id) {
@@ -7535,7 +7546,7 @@ function tapSent(html) {
 }
 function qView(q, o) {
   const tq = q.t !== 'aud' && !q.big && !q.bigHe && !q.listen && !q.audio && !q.speed;
-  let h = `<div class="card qcard ${tq ? 'tq' : ''}">${tq ? '<span class="tq-badge" aria-hidden="true">?</span>' : ''}<p class="prompt">${q.prompt}</p>`;
+  let h = `<div class="card qcard ${tq ? 'tq' : ''}">${tq ? '<span class="tq-badge" aria-hidden="true">?</span>' : ''}${q.rv ? '<span class="rv-chip">חזרה</span>' : ''}<p class="prompt">${q.prompt}</p>`;
   if (q.listen) h += `<div class="listen-pad"><button class="spk xl" data-act="say" data-t="${esc(q.audio)}" aria-label="השמעה">${I.spk}</button>${spkSlow(q.audio)}</div>`;
   if (q.big) h += `<div class="${bigCls('x'.repeat(q.bigLen || 6))} ${q.flash ? 'flash' : ''}" ${q.flash ? 'id="flashw"' : ''}>${q.big}</div>`;
   if (q.flash && !q.answered) h += `<button class="link small" data-act="reflash">הראי שוב</button>`;
@@ -8531,7 +8542,7 @@ function startPasComp(id) {
 function answerCustom(ok) {
   const q = Q && Q.q; if (!q || q.answered) return;
   q.answered = true; q.ok = ok;
-  if (ok) { Q.ok++; Q.times.push(now() - Q.t0); Q.combo = (Q.combo || 0) + 1; Q.gain = Q.combo >= 3 ? 2 : 1; P.stars = (P.stars || 0) + Q.gain; } else { Q.combo = 0; Q.gain = 0; }
+  if (ok) { if (!q.rv) Q.ok++; Q.times.push(now() - Q.t0); Q.combo = (Q.combo || 0) + 1; Q.gain = Q.combo >= 3 ? 2 : 1; P.stars = (P.stars || 0) + Q.gain; } else { Q.combo = 0; Q.gain = 0; }
   q.combo = Q.combo;
   applyRec(q, ok); if (Q.o.area && V_AREAS.includes(Q.o.area) && !Q.o.diag) vocabTick(q.t === 'match' ? q.pairs.length : 1); if (q.onAns) q.onAns(ok); if (Q.src.onAnswer) Q.src.onAnswer(q, ok); save();
   render(); celebrate(ok, q);
