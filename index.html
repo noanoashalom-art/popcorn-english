@@ -981,6 +981,8 @@ button.dk.chosen{background:var(--plum);color:var(--on-plum);border-style:solid;
 .vg-t{flex:1;min-width:0}.vg-t p svg{width:16px;height:16px;vertical-align:-3px;color:#E8833A}.vg-t p{margin:2px 0 8px}.vgoal .btn svg{width:18px;height:18px}
 .remindbox{margin-top:10px;display:grid;gap:8px}.remindbox input[type=time]{font:inherit;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.vgoal.todo{animation:none}}
+.gcard{display:grid;gap:10px;text-align:center;border:2px solid var(--lav-2)}.gcard .btns{gap:12px}.gcard .btn{min-width:130px}
+.ps-g{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.95rem}.ps-g .seg button{padding:6px 14px}
 .tsel{width:100%;padding:10px;border-radius:12px;border:2px solid var(--line);font:inherit;background:var(--surface);color:var(--ink)}
 .asgform{display:grid;gap:8px;margin-bottom:12px}.asgform input[type=date]{padding:10px;border-radius:12px;border:2px solid var(--line);font:inherit;background:var(--surface);color:var(--ink)}
 .tbadge{display:inline-block;font-size:.75rem;background:#FBE2EB;color:#B23F6A;border-radius:999px;padding:1px 8px}
@@ -7296,7 +7298,7 @@ VIEWS.profiles = () => {
   </section>`;
 };
 
-VIEWS.diagintro = () => `<section class="block card intro diagstart">
+VIEWS.diagintro = () => `${genderCard()}<section class="block card intro diagstart">
   ${OWL('cheer')}<h1 class="h1">בוחן פתיחה</h1>
   <button class="btn big-btn" data-act="diag">${I.play}<span>${P.diag.state ? 'המשך הבוחן' : 'התחילי'}</span></button>
   ${P.diag.done ? '<button class="btn ghost" data-act="go" data-v="home">ביטול</button>' : `<button class="btn ghost" data-act="diagskip">דילוג על הבוחן: להתחיל את המסלול</button>`}
@@ -7399,7 +7401,7 @@ VIEWS.home = () => {
   const skills = Object.keys(SK_NAMES).map(k => [k, skillPct(k)]);
   const st = streak();
   return `<section class="block greet"><div class="greet-row"><div class="greet-txt"><h1 class="h1">היי ${esc(P.name)}</h1><p class="muted">${st > 1 ? `${I.flame}${st} ימים ברצף · ` : ''}${Math.round(pr.all * 100)}%</p></div><div class="starbank">${I.star}<b>${P.stars || 0}</b><small>כוכבים</small></div></div>${bar(pr.all, 'thick')}</section>
-  ${vocabCard()}
+  ${genderCard()}${vocabCard()}
   ${vocabNudge()}
   <section class="block path-wrap"><div class="path-top"><h2 class="h2">${PIC.route}<span>המסלול שלי</span></h2><span class="ptb">${dkKeys().length ? `<button class="btn sm soft" data-act="dkall">חזרה: לא ידעתי · ${dkKeys().length}</button>` : ''}${due ? `<button class="btn sm soft" data-act="mixed">חזרה יומית</button>` : ''}</span></div>${pathHtml()}</section>
   ${asgCard()}<section class="block">${lbMini()}</section>
@@ -7422,6 +7424,7 @@ VIEWS.home = () => {
 const BGS = [['cream','קרם','var(--bg)'],['lav','לילך','linear-gradient(135deg,#D9CCF7,#F4D6EC)'],['mint','מנטה','linear-gradient(135deg,#C7EEDB,#DDF0F7)'],['peach','אפרסק','linear-gradient(135deg,#FFD8C4,#FFEFC2)'],['sky','שמיים','linear-gradient(135deg,#CFE3FB,#E2DAF8)'],['pink','ורוד','linear-gradient(135deg,#FAD2E1,#FDE6D8)'],['rainbow','קשת','conic-gradient(#F7C9DD,#FFE6A8,#CDEFD9,#C9E6FA,#D9CCF7,#F7C9DD)']];
 function profSheet() {
   return `<div class="sheet-bg" data-act="sheet-close"></div><div class="sheet psheet" role="dialog" aria-label="הפרופיל שלי"><div class="ps-head"><span class="avatar lg" aria-hidden="true">${esc(P.name.trim()[0] || '?')}</span><div><h2 class="ns-t">${esc(P.name)}</h2><p class="muted">${I.star} ${P.stars || 0} כוכבים</p></div><button class="icon-btn ps-x" data-act="sheet-close" aria-label="סגירה">${I.close}</button></div>
+  <div class="ps-g"><span>פנייה אלייך</span><div class="seg g-keep" role="tablist">${[['f', 'סטודנטית'], ['m', 'סטודנט']].map(([k, l]) => `<button role="tab" aria-selected="${(P.gender || 'f') === k}" class="${(P.gender || 'f') === k ? 'on' : ''}" data-act="gset" data-g="${k}">${l}</button>`).join('')}</div></div>
   <label class="ps-tog"><input type="checkbox" data-act="nophon" ${P.noPhon ? 'checked' : ''}><span>לדלג על תרגולי הקריאה (צלילים ודפוסים)</span></label>
   <label class="ps-tog"><input type="checkbox" data-act="nodict" ${P.noDict ? 'checked' : ''}><span>להסתיר את אסטרטגיות המילונית</span></label>
   <div class="bgpick"><b>רקע</b><div class="bgsw">${BGS.map(([k, n, c]) => `<button data-act="bgset" data-k="${k}" title="${n}" aria-label="רקע ${n}" aria-pressed="${(P.bg || 'cream') === k}" style="background:${c}"></button>`).join('')}</div></div>
@@ -8769,6 +8772,25 @@ async function wcGo(id) {
 let SHEET = null, timerH = null; const OPEN = new Set(); let PANEL = null;
 const NAV = [['home', 'מסלול', PIC.route], ['phon', 'דפוסים', I.abc], ['sight', 'מילים', I.cards], ['acad', 'אקדמי', I.cap], ['dict', 'מילון', DICT_ICON], ['read', 'ספרייה', I.book], ['write', 'כתיבה', PEN_IC], ['games', 'משחקים', I.play]];
 const FOCUS = ['bcards', 'teacher', 'stageres', 'quiz', 'lesson', 'cards', 'aclearn', 'diagintro', 'results', 'profiles', 'qdone'];
+/* ---- grammatical gender of the learner: UI text is written for a woman; for a man it is converted on screen ---- */
+const G_MAP = {"נסי": "נסה", "ונסי": "ונסה", "בחרי": "בחר", "ובחרי": "ובחר", "השלימי": "השלם", "תני": "תן", "קראי": "קרא", "הקשיבי": "הקשב", "חפשי": "חפש", "וחפשי": "וחפש", "לחצי": "לחץ", "סמני": "סמן", "התחילי": "התחל", "שימי": "שים", "הסתירי": "הסתר", "כתבי": "כתוב", "חזרי": "חזור", "בדקי": "בדוק", "שאלי": "שאל", "הפכי": "הפוך", "מצאי": "מצא", "ומצאי": "ומצא", "תרגמי": "תרגם", "זכרי": "זכור", "בואי": "בוא", "השמיעי": "השמע", "הראי": "הראה", "התאימי": "התאם", "שחקי": "שחק", "פתחי": "פתח", "הקלידי": "הקלד", "הסבירי": "הסבר", "הדגישי": "הדגש", "הדפיסי": "הדפס", "ופתרי": "ופתור", "צלמי": "צלם", "העלי": "העלה", "קבלי": "קבל", "הוסיפי": "הוסף", "הסתכלי": "הסתכל", "הקיפי": "הקף", "תארי": "תאר", "ותארי": "ותאר", "סדרי": "סדר", "גררי": "גרור", "הזיני": "הזן", "שמרי": "שמור", "חשבי": "חשוב", "דלגי": "דלג", "המשיכי": "המשך", "עברי": "עבור", "חכי": "חכה", "היכנסי": "היכנס", "הירשמי": "הירשם", "צאי": "צא", "למדי": "למד", "תרגלי": "תרגל", "כתבו": "כתבו", "תחפשי": "תחפש", "שתרצי": "שתרצה", "תרצי": "תרצה", "שתכירי": "שתכיר", "שתלמדי": "שתלמד", "ותתרגלי": "ותתרגל", "תסבירי": "תסביר", "תצליחי": "תצליח", "שתעברי": "שתעבור", "תוכלי": "תוכל", "תראי": "תראה", "תקבלי": "תקבל", "תלמדי": "תלמד", "תתרגלי": "תתרגל", "תכתבי": "תכתוב", "תבחרי": "תבחר", "תעברי": "תעבור", "יודעת": "יודע", "שולטת": "שולט", "שלטת": "שולט", "סטודנטית": "סטודנט", "מוכנה": "מוכן", "שומעת": "שומע", "ומוצאת": "ומוצא", "מוצאת": "מוצא", "בלשית": "בלש", "בוחרת": "בוחר", "אלייך": "אליך", "בעצמך": "בעצמך"};
+const G_PH = [["האם את יודעת", "האם אתה יודע"], ["אם את כבר מכירה", "אם אתה כבר מכיר"], ["את כבר מכירה", "אתה כבר מכיר"], ["את מכירה", "אתה מכיר"], ["את קרובה", "אתה קרוב"], ["את בדרך", "אתה בדרך"], ["את תותחית", "אתה תותח"], ["את יכולה", "אתה יכול"], ["את צריכה", "אתה צריך"], ["את רוצה", "אתה רוצה"], ["לא בטוחה?", "לא בטוח?"], ["זוכרת?", "זוכר?"], ["את יודעת", "אתה יודע"], ["את שולטת", "אתה שולט"], ["כל סטודנטית במכשיר בוחרת את השם שלה", "כל סטודנט במכשיר בוחר את השם שלו"], ["כל סטודנטית", "כל סטודנט"], ["לסטודנטית", "לסטודנט"], ["הסטודנטית", "הסטודנט"]];
+const G_SKIP = '.g-keep,.en,[lang=en],.reading,.r-he,.opt,.opts,.aopts,.big-he,.he-mean,.bc-mean,.bc-ex,.he-tr,.wl-he,.mt,.dexc,.sent,.sent-q,.gtable,.ptable,.ends,.ppar,.dcard,.model-box,.wmodel,.wbk,.dw,.u-ex,.tlist,.lbmini,.lb,.pname-x';
+const isM = () => !!(P && P.gender === 'm') && !(V && V.name === 'teacher');
+function gText(s) {
+  if (!s || !/[\u05d0-\u05ea]/.test(s)) return s;
+  for (const [a, b] of G_PH) if (s.includes(a)) s = s.split(a).join(b);
+  return s.replace(/[\u05d0-\u05ea]+/g, w => G_MAP[w] || w);
+}
+function gApply(root) {
+  if (!root || !isM()) return;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentElement && n.parentElement.closest(G_SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const ns = []; while (tw.nextNode()) ns.push(tw.currentNode);
+  ns.forEach(n => { const v = gText(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; });
+  root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e => { if (e.closest(G_SKIP)) return; ['placeholder', 'aria-label', 'title'].forEach(a => { const v = e.getAttribute(a); if (v) { const g = gText(v); if (g !== v) e.setAttribute(a, g); } }); });
+}
+const gT = s => isM() ? gText(s) : s;
+const genderCard = () => P && !P.gender ? `<section class="block"><div class="card gcard"><b>איך לפנות אלייך?</b><div class="btns center"><button class="btn" data-act="gset" data-g="f">סטודנטית</button><button class="btn" data-act="gset" data-g="m">סטודנט</button></div><p class="muted small">אפשר לשנות בכל רגע בהגדרות הפרופיל.</p></div></section>` : '';
 function render(top) {
   const app = document.getElementById('app'), nav = document.getElementById('nav');
   const head = `<header class="top"><div class="brand">${V.name === 'diagintro' || V.name === 'profiles' || !P ? '' : `<span class="logo">${POPLOGO}</span>`}<span class="brand-t"><b class="en">Popcorn English</b><small>קריאה אקדמית</small></span></div><div class="top-r">${P ? `${V.name === 'quiz' ? `<span class="starchip" title="הכוכבים שלך">${I.star}<b>${P.stars || 0}</b></span>` : `<button class="starchip" data-act="go" data-v="lb" title="לוח המובילות">${I.star}<b>${P.stars || 0}</b></button>`}<button class="slowt ${SLOW ? 'on' : ''}" data-act="slow" aria-pressed="${SLOW}">${SLOW ? I.check : TURTLE}<span>שמיעה איטית</span></button><button class="who" data-act="prof" title="הפרופיל שלי" aria-label="הפרופיל שלי"><span class="avatar sm" aria-hidden="true">${esc(P.name.trim()[0] || '?')}</span><span class="who-n">${esc(P.name)}</span></button>` : ''}${cloudBadge()}<button class="helpbtn" data-act="help" aria-label="עזרה">?</button></div></header>`;
@@ -8780,6 +8802,7 @@ function render(top) {
   if (P && P.bg) document.body.dataset.bg = P.bg; else delete document.body.dataset.bg;
   nav.hidden = !showNav; document.body.classList.toggle('has-nav', !!showNav);
   if (showNav) nav.innerHTML = NAV.filter(([v]) => !(v === 'dict' && P.noDict)).map(([v, l, ic]) => `<button data-act="go" data-v="${v}" class="${V.name === v || (v === 'phon' && V.name === 'unit') || (v === 'read' && (V.name === 'text' || V.name === 'passage' || V.name === 'strat')) || (v === 'dict' && (V.name === 'dlesson' || V.name === 'dtech')) || (v === 'write' && (V.name === 'wrule' || V.name === 'wtask')) ? 'on' : ''}">${ic}<span>${l}</span></button>`).join('');
+  gApply(app); if (showNav) gApply(nav);
   if (top) window.scrollTo(0, 0);
   if (V.name === 'quiz' && Q && Q.q && Q.q.p) { const box = document.querySelector('.ctx .reading'), el = document.getElementById('pp' + Q.q.p); if (box && el) box.scrollTop = el.offsetTop - 8; }
   if (V.name === 'home' && V.scrollPath) { V.scrollPath = false; const c = document.querySelector('.pnode.cur'); if (c) c.scrollIntoView({ block: 'center' }); }
@@ -8914,6 +8937,7 @@ function tourShow() {
   box.innerHTML = `<div class="t-spot" style="left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px"></div>
     <div class="t-hand" style="left:${Math.min(innerWidth - 46, r.left + r.width / 2 - 8)}px;top:${below ? r.bottom + 6 : r.top - 46}px">${PIC.tap}</div>
     <div class="t-bub" style="top:${bt}px"><b>${esc(txt)}</b><span class="t-dots">${TOUR.steps.map((_, j) => `<i class="${j === TOUR.i ? 'on' : ''}"></i>`).join('')}</span></div>`;
+  gApply(box);
   SFX.play('tap');
 }
 function tourNext() { if (!TOUR) return; TOUR.i++; if (TOUR.i >= TOUR.steps.length) { tourEnd(); return; } tourShow(); }
@@ -9154,7 +9178,7 @@ function sheetView() {
   return `<div class="sheet-bg" data-act="sheet-close"></div><div class="sheet" role="dialog" aria-label="מילה"><div class="sheet-w">${en(SHEET.w)}</div><div class="audrow center">${spk(SHEET.w, 'השמעה', 'lg')}${spkSlow(SHEET.w)}</div>
     <p class="he-mean">${SHEET.he ? esc(SHEET.he) : '<span class="muted">אין תרגום שמור למילה הזאת. נסי לנחש מההקשר.</span>'}</p><button class="btn ghost" data-act="sheet-close">סגירה</button></div>`;
 }
-function toast(m) { const t = document.getElementById('toast'); if (!t) return; t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
+function toast(m) { const t = document.getElementById('toast'); if (!t) return; t.textContent = gT(m); t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
 function go(v, extra = {}) { if (TTS.long) TTS.stop(); V = { name: v, ...extra }; render(true); }
 
 const ACT = {
@@ -9383,6 +9407,7 @@ const ACT = {
   diagskip: () => { P.diag.done = true; P.diag.skipped = true; P.diag.state = null; P.rlvl = P.rlvl || 1; save(); toast('מתחילות מהשלב הראשון'); go('home'); },
   nodict: el => { P.noDict = !!el.checked; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); save(); toast(P.noDict ? 'אסטרטגיות המילונית הוסרו' : 'אסטרטגיות המילונית חזרו'); render(); },
   nophon: el => { P.noPhon = !!el.checked; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); save(); toast(P.noPhon ? 'תרגולי הקריאה הוסרו מהמסלול' : 'תרגולי הקריאה חזרו למסלול'); render(); },
+  gset: el => { P.gender = el.dataset.g === 'm' ? 'm' : 'f'; save(); render(); toast(P.gender === 'm' ? 'מעכשיו נפנה אליך בלשון זכר' : 'מעכשיו נפנה אלייך בלשון נקבה'); },
   remind: () => { V.remind = !V.remind; render(); },
   remindsave: () => {
     const t = (document.getElementById('rmtime') || {}).value || '20:00', g = +((document.getElementById('rmgoal') || {}).value || 20);
