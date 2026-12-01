@@ -595,6 +595,19 @@ i.lg.ac{background:var(--pink)}
 .ppar.focus{background:var(--lav);box-shadow:inset 0 0 0 2px var(--lav-2)}
 .tok.kw{background:#FCE7A6;color:#5A3E00;border-radius:4px;box-shadow:0 0 0 2px #F2C94C}
 .tok.fw{border-bottom:2px dotted var(--lav-2)}
+.seg.bmods{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:10px}.bm-row .btn{flex:none}.bmods button{padding:8px 14px}
+.bm-head{display:flex;flex-direction:column;gap:12px}.bm-facts{display:flex;flex-wrap:wrap;gap:8px}.bm-facts span{display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border-radius:99px;background:var(--lav-1,#EFE9FA);font-size:.9rem}.bm-facts .no{background:#FDE3E3;color:#9B2C2C}.bm-facts .ok{background:#DDF3EA;color:#1E6B4F}
+.bm-parts{display:flex;gap:10px}.bm-parts div{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:14px;border:1px solid var(--line)}.bm-parts b{font-size:1.4rem;color:var(--plum)}
+.bm-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}.bm-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}.bm-row>div{flex:1;min-width:0;display:flex;flex-direction:column}.bm-row small{color:var(--muted);font-size:.8rem}
+.bm-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--lav-1,#EFE9FA);color:var(--plum);font-weight:700;font-size:.85rem}.bm-ic svg{width:22px;height:22px}
+.bhome{display:flex;align-items:center;gap:12px;width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer}.bhome>span:nth-child(2){flex:1;display:flex;flex-direction:column}.bhome small{color:var(--muted)}.bhome>svg{width:18px;transform:scaleX(-1)}
+.opbox{display:flex;flex-wrap:wrap;align-items:center;gap:6px;direction:ltr}.opbox input{flex:1;min-width:180px}.op-stem{font-weight:600}
+.bgloss{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 12px;margin-bottom:8px;border-radius:12px;background:var(--lav-1,#EFE9FA);font-size:.85rem}.bgloss b{width:100%;font-size:.75rem;letter-spacing:.06em}
+.bv-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:12px}@media (max-width:560px){.bv-wrap{grid-template-columns:1fr}}
+.bv-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.bv-it{width:100%;text-align:start;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font:inherit;cursor:pointer}.bv-it.used{opacity:.45}
+.bv-defs{display:flex;flex-direction:column;gap:8px}.bv-def{display:flex;gap:10px;align-items:center;text-align:start;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font:inherit;cursor:pointer}.bv-def.cur{border:2px solid var(--plum)}.bv-def.right{border-color:#2F9E6E;background:#E6F6EE}.bv-def.wrong{border-color:#D14343;background:#FDECEC}
+.bv-box{flex:none;width:32px;height:32px;border-radius:9px;border:2px dashed var(--lav-2);display:grid;place-items:center;font-weight:700}
+#bwin{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--line);padding:12px;font-size:1rem;line-height:1.6}.wcount{font-weight:600;color:var(--muted)}.wcount.ok{color:#1E6B4F}.wprompt{font-weight:600;font-size:1.05rem}
 .rv-chip{display:block;width:max-content;margin:0 auto 6px;padding:2px 10px;border-radius:99px;background:var(--mint-1,#DDF3EA);color:var(--mint-ink,#1E6B4F);font-size:.75rem;font-weight:600}
 .clz-s .ctok{border-bottom:2px dotted var(--lav-2);border-radius:3px;cursor:pointer}
 .clz-s .ctok:hover,.clz-s .ctok:focus-visible{background:var(--lav-1,#EFE9FA)}
@@ -5931,6 +5944,7 @@ function bandLevel() {
     const B = BANDS[rec - 1], r = bandRec()[rec] || {}, done = B.sets.filter((_, i) => (r[i] || 0) >= 0.8).length, kn = B.words.filter(bKnown).length / B.words.length;
     if (done / B.sets.length >= 0.7 || kn >= 0.8) { rec++; why = `כבר שולטת ברוב המילים של Band ${rec - 1}. כל הכבוד!`; } else break;
   }
+  if (isHS() && P.yl !== 5 && rec > 2) { rec = 2; why = 'לרמת ' + (P.yl || 3) + ' יח״ל מספיקים Band I ו־Band II'; }
   return { b: rec, why };
 }
 function bandTile(B) {
@@ -6769,7 +6783,7 @@ function startQuiz(src, o) { Q = { src, o, q: null, n: 0, ok: 0, times: [], newM
 function nextQ() {
   const q = Q.src.next();
   if (!q) return finishQuiz();
-  clearTimeout(AUTO); Q.q = q; q.answered = false; q._auto = false; q._hold = false; q.sel = (q.t === 'multi' || q.t === 'pick') ? [] : null; Q.t0 = now(); if (q.t !== 'info' && !q.rv) Q.n++;
+  clearTimeout(AUTO); Q.q = q; q.answered = false; q._auto = false; q._hold = false; q.sel = (q.t === 'multi' || q.t === 'pick') ? [] : q.t === 'bvoc' ? [null, null, null] : null; if (q.t === 'bvoc') q.cur = 0; Q.t0 = now(); if (q.t !== 'info' && !q.rv) Q.n++;
   render(true);
   if (q.audio && q.autoplay !== false) setTimeout(() => { if (Q && Q.q === q) TTS.say(q.audio); }, 350);
   if (q.flash) setTimeout(() => { const el = document.getElementById('flashw'); if (el && Q && Q.q === q && !q.answered) el.classList.add('gone'); }, 1400);
@@ -6954,7 +6968,11 @@ function diagSrc(st) {
         if (st.part === 7) {
           /* adaptive: start at Band 2 (3 words). 3/3 → Band 3 and skip Band 1 · 2/3 → a little of Band 1 and Band 3 · 0–1 → Band 1 and skip Band 3 */
           const pick = (b, n) => sample(BANDS[b - 1].words.filter(w => !/\s/.test(w.en) && w.he), n).map(w => [w.b, w.i]);
-          if (!st.bplan) { st.bplan = [2]; st.bl = pick(2, 3); st.bi = 0; st.res.band = { 1: [], 2: [], 3: [] }; }
+          if (!st.bplan) { const b0 = isHS() && P.yl === 3 ? 1 : 2; st.bplan = [b0]; st.bl = pick(b0, 3); st.bi = 0; st.res.band = { 1: [], 2: [], 3: [] }; }
+          if (st.bi >= st.bl.length && st.bplan.length === 1 && st.bplan[0] === 1) {
+            const c1 = (st.res.band[1] || []).filter(Boolean).length;
+            st.bplan.push(2); if (c1 >= 3) st.bl = st.bl.concat(pick(2, 3)); else { st.bplan.push(0); st.res.band.skip3 = true; }
+          }
           if (st.bi >= st.bl.length && st.bplan.length === 1) {
             const c2 = (st.res.band[2] || []).filter(Boolean).length;
             if (c2 >= 3) { st.bplan.push(3); st.bl = st.bl.concat(pick(3, 3)); st.res.band.skip1 = true; }
@@ -7429,7 +7447,7 @@ VIEWS.home = () => {
   const skills = Object.keys(SK_NAMES).map(k => [k, skillPct(k)]);
   const st = streak();
   return `<section class="block greet"><div class="greet-row"><div class="greet-txt"><h1 class="h1">היי ${esc(P.name)}</h1><p class="muted">${st > 1 ? `${I.flame}${st} ימים ברצף · ` : ''}${Math.round(pr.all * 100)}%</p></div><div class="starbank">${I.star}<b>${P.stars || 0}</b><small>כוכבים</small></div></div>${bar(pr.all, 'thick')}</section>
-  ${genderCard()}${vocabCard()}
+  ${genderCard()}${isHS() ? bagHome() : ''}${vocabCard()}
   ${vocabNudge()}
   <section class="block path-wrap"><div class="path-top"><h2 class="h2">${PIC.route}<span>המסלול שלי</span></h2><span class="ptb"><button class="btn sm ghost" data-act="nodictb" aria-pressed="${P.noDict ? 'true' : 'false'}">${P.noDict ? 'עם אסטרטגיות מילון' : 'ללא אסטרטגיות מילון'}</button>${dkKeys().length ? `<button class="btn sm soft" data-act="dkall">חזרה: לא ידעתי · ${dkKeys().length}</button>` : ''}${due ? `<button class="btn sm soft" data-act="mixed">חזרה יומית</button>` : ''}</span></div>${pathHtml()}</section>
   ${asgCard()}<section class="block">${lbMini()}</section>
@@ -7453,6 +7471,7 @@ const BGS = [['cream','קרם','var(--bg)'],['lav','לילך','linear-gradient(1
 function profSheet() {
   return `<div class="sheet-bg" data-act="sheet-close"></div><div class="sheet psheet" role="dialog" aria-label="הפרופיל שלי"><div class="ps-head"><span class="avatar lg" aria-hidden="true">${esc(P.name.trim()[0] || '?')}</span><div><h2 class="ns-t">${esc(P.name)}</h2><p class="muted">${I.star} ${P.stars || 0} כוכבים</p></div><button class="icon-btn ps-x" data-act="sheet-close" aria-label="סגירה">${I.close}</button></div>
   <div class="ps-g"><span>מסגרת</span><div class="seg g-keep" role="tablist">${[['col', 'מכללה'], ['hs', 'תיכון']].map(([k, l]) => `<button role="tab" aria-selected="${(P.track || 'col') === k}" class="${(P.track || 'col') === k ? 'on' : ''}" data-act="trset" data-t="${k}">${l}</button>`).join('')}</div></div>
+  ${P.track === 'hs' ? `<div class="ps-g"><span>כיתה</span><div class="seg g-keep" role="tablist">${[['9', "ט'"], ['10', "י'"], ['11', 'י״א'], ['12', 'י״ב']].map(([k, l]) => `<button role="tab" aria-selected="${P.grade === k}" class="${P.grade === k ? 'on' : ''}" data-act="grset" data-g="${k}">${l}</button>`).join('')}</div></div>` : ''}
   ${P.track === 'hs' ? `<div class="ps-g"><span>רמה</span><div class="seg g-keep" role="tablist">${[3, 4, 5].map(n => `<button role="tab" aria-selected="${(P.yl || 3) === n}" class="${(P.yl || 3) === n ? 'on' : ''}" data-act="ylset" data-n="${n}">${n} יח״ל</button>`).join('')}</div></div>` : ''}
   <div class="ps-g"><span>פנייה אלייך</span><div class="seg g-keep" role="tablist">${[['f', gLbl()[0]], ['m', gLbl()[1]]].map(([k, l]) => `<button role="tab" aria-selected="${(P.gender || 'f') === k}" class="${(P.gender || 'f') === k ? 'on' : ''}" data-act="gset" data-g="${k}">${l}</button>`).join('')}</div></div>
   <label class="ps-tog"><input type="checkbox" data-act="nophon" ${P.noPhon ? 'checked' : ''}><span>לדלג על תרגולי הקריאה (צלילים ודפוסים)</span></label>
@@ -7529,6 +7548,8 @@ VIEWS.quiz = () => {
   else if (q.t === 'find') body = findView(q);
   else if (q.t === 'pick') body = pickView(q);
   else if (q.t === 'type') body = typeView(q);
+  else if (q.t === 'open') body = openView(q);
+  else if (q.t === 'bvoc') body = bvocView(q);
   else body = qView(q, o);
   return top + (q.ctxFn ? `<section class="block ctx">${q.ctxFn()}</section>` : q.ctx ? `<section class="block ctx">${q.ctx}</section>` : '') + `<section class="block ${q.ctxFn || q.ctx ? 'withctx' : ''}">${body}</section>`;
 };
@@ -8086,11 +8107,11 @@ const LV = [
 ];
 let PN = null, NS = null;
 const lvName = k => P && P.noPhon ? LV[k].nn : LV[k].name;
-const STEP_SECTIONS = ['sight', 'acad', 'dict', 'phon', 'unit', 'read', 'games', 'band', 'library', 'lib'];
+const STEP_SECTIONS = ['bagrut', 'sight', 'acad', 'dict', 'phon', 'unit', 'read', 'games', 'band', 'library', 'lib'];
 const PCACHE = {};
 function ensurePath() { ensurePas(); if (P && !P.path) P.path = { done: {}, lv: {} }; if (P && !P.path.lv) P.path.lv = {}; }
 function levelNodes(k) {
-  const ck = k + (P && P.noPhon ? 'n' : '') + (P && P.noDict ? 'd' : '') + (isHS() ? 'h' + (P.yl || 3) : '');
+  const ck = k + (P && P.noPhon ? 'n' : '') + (P && P.noDict ? 'd' : '') + (isHS() ? 'h' + (P.yl || 3) + bagMod() : '');
   if (PCACHE[ck]) return PCACHE[ck];
   const L = LV[k], ph = P && P.noPhon ? [] : STAGES[k].map(id => ({ t: 'pl', id })), oth = [];
   for (let i = 0; i < 3; i++) { if (L.sight[i] != null) oth.push({ t: 'sg', id: L.sight[i] }); if (L.dict[i] != null && !(P && P.noDict)) oth.push({ t: 'dc', id: L.dict[i] }); if (L.acad[i] != null && hsAcad()) oth.push({ t: 'ac', id: L.acad[i] }); if (L.wr[i] != null) oth.push({ t: 'wr', id: L.wr[i] }); }
@@ -8103,6 +8124,7 @@ function levelNodes(k) {
   if (L.strat) out.push({ t: 'st', id: 0 });
   if (hsAcad()) (L.pas || []).forEach(id => out.push({ t: 'ps', id }));
   (L.wt || []).forEach(id => out.push({ t: 'wt', id }));
+  if (isHS() && k >= 2) bagFlow()[k - 2].forEach(id => out.push({ t: 'bg', id }));
   out.push({ t: 'mix', id: m++ }); out.push({ t: 'boss', id: 0 });
   return (PCACHE[ck] = out.map((n, i) => ({ ...n, k, i, key: `${k}:${n.t}:${n.id}` })));
 }
@@ -8120,6 +8142,7 @@ function hsWords(k) { const per = hsAcad() ? 3 : 4, sq = hsSeq().slice(0, (k + 1
 function nodeDone(n) {
   if (P.path.done[n.key]) return true;
   if (n.t === 'bd') return hsMast() > n.id;
+  if (n.t === 'bg') return bagNodeDone(n.id);
   if (n.t === 'pl') return !!P.units[n.id].lesson;
   if (n.t === 'rd') return (P.reads[n.id] || 0) >= 0.5 || paperDone(n.id);
   if (n.t === 'st') return !!P.stratSeen;
@@ -8157,10 +8180,10 @@ function pathInfo() {
 const pathCurrent = () => pathInfo().cur;
 const findNode = key => { const [k] = key.split(':'); return levelNodes(+k).find(n => n.key === key); };
 function nodeTitle(n) {
-  return n.t === 'bd' ? (() => { const c = hsCur(), per = hsAcad() ? 3 : 4, first = !nodeDone(n) && [...Array(n.id).keys()].every(j => nodeDone({ t: 'bd', id: j, key: Math.floor(j / per) + ':bd:' + j })); return first && c ? BANDS[c[0] - 1].name + ' · ' + bSetName(BANDS[c[0] - 1], c[1]) : 'סט מילים ' + (n.id + 1); })() : n.t === 'st' ? 'אסטרטגיות קריאה' : n.t === 'ps' ? PASM[n.id].he : n.t === 'stage' ? 'בוחן צלילים' : n.t === 'pl' ? 'הצליל ' + uLabel(UM[n.id]) : n.t === 'sg' ? SG[n.id].name : n.t === 'ac' ? AC[n.id].name
+  return n.t === 'bg' ? bagNodeTitle(n.id) : n.t === 'bd' ? (() => { const c = hsCur(), per = hsAcad() ? 3 : 4, first = !nodeDone(n) && [...Array(n.id).keys()].every(j => nodeDone({ t: 'bd', id: j, key: Math.floor(j / per) + ':bd:' + j })); return first && c ? BANDS[c[0] - 1].name + ' · ' + bSetName(BANDS[c[0] - 1], c[1]) : 'סט מילים ' + (n.id + 1); })() : n.t === 'st' ? 'אסטרטגיות קריאה' : n.t === 'ps' ? PASM[n.id].he : n.t === 'stage' ? 'בוחן צלילים' : n.t === 'pl' ? 'הצליל ' + uLabel(UM[n.id]) : n.t === 'sg' ? SG[n.id].name : n.t === 'ac' ? AC[n.id].name
     : n.t === 'wr' ? 'כתיבה: ' + WRM[n.id].t : n.t === 'wt' ? 'משימת כתיבה: ' + WTM[n.id].he : n.t === 'dc' ? (n.id === 'tech' ? 'מדריך המילון' : DLM[n.id].short) : n.t === 'rd' ? TEXTS.find(t => t.id === n.id).he : n.t === 'mix' ? 'תרגול משולב' : n.t === 'rv' ? 'חזרה: צלילים ומילים' : 'בוחן סוף שלב';
 }
-const NKIND = { bd: 'אוצר מילים', st: 'אסטרטגיות קריאה', ps: 'קטע אקדמי', stage: 'בדיקת צלילים', pl: 'צלילים', sg: 'מילים קטנות וחשובות', ac: 'אוצר מילים אקדמי', dc: 'מילון', rd: 'קריאה', mix: 'שילוב מיומנויות', rv: 'חזרה', boss: 'בוחן', wr: 'כתיבה', wt: 'משימת כתיבה' };
+const NKIND = { bg: 'בגרות', bd: 'אוצר מילים', st: 'אסטרטגיות קריאה', ps: 'קטע אקדמי', stage: 'בדיקת צלילים', pl: 'צלילים', sg: 'מילים קטנות וחשובות', ac: 'אוצר מילים אקדמי', dc: 'מילון', rd: 'קריאה', mix: 'שילוב מיומנויות', rv: 'חזרה', boss: 'בוחן', wr: 'כתיבה', wt: 'משימת כתיבה' };
 const PIC = {
   rv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   flag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4m0 1h10l-2 3.5L16 12H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -8176,7 +8199,7 @@ const PIC = {
 const PL_SHORT = { e: 'a_e', ck: 'k', sc: 'ce', ool: 'oo', oos: 'oo', oi: 'oi' };
 function nodeIcon(n) {
   if (n.t === 'pl') { const t = PL_SHORT[n.id] || UM[n.id].name.toLowerCase(); return `<span class="pn-txt en ${t.length > 3 ? 'sm' : ''}">${esc(t)}</span>`; }
-  return { bd: I.cards, st: PIC.bulb, ps: PIC.doc, stage: PIC.flag, sg: I.cards, ac: I.cap, dc: DICT_ICON, rd: I.book, mix: PIC.mix, rv: PIC.rv, boss: PIC.crown, wr: PEN_IC, wt: PEN_IC }[n.t];
+  return { bg: PIC.trophy, bd: I.cards, st: PIC.bulb, ps: PIC.doc, stage: PIC.flag, sg: I.cards, ac: I.cap, dc: DICT_ICON, rd: I.book, mix: PIC.mix, rv: PIC.rv, boss: PIC.crown, wr: PEN_IC, wt: PEN_IC }[n.t];
 }
 function nodeDesc(n) {
   if (n.t === 'stage') return `כמה שאלות על הצלילים ${STAGES[n.id].map(id => uLabel(UM[id])).join(', ')}. מה שכבר יודעת, מדלגים.`;
@@ -8185,6 +8208,7 @@ function nodeDesc(n) {
   if (n.t === 'wt') return 'משימת כתיבה כמו במבחן, צעד אחר צעד: מבינים את המשימה, בונים משפטים, בודקים ומשווים לדוגמה.';
   if (n.t === 'rv') return 'חזרה קצרה על הצלילים והמילים מהשלבים הקודמים, כדי שלא יישכחו.';
   if (n.t === 'sg') return 'כרטיסיות ותרגול קצר: ' + SG[n.id].words.slice(0, 6).map(w => w.w).join(', ') + '…';
+  if (n.t === 'bg') return bagNodeDesc(n.id);
   if (n.t === 'bd') return 'כרטיסיות ותרגול של 10 מילים מרשימות משרד החינוך. 80% ומעלה, והסט בשליטה.';
   if (n.t === 'ac') return 'מילים וביטויים מתוך שאלות ומבחנים: ' + AC[n.id].items.slice(0, 4).map(a => a.en).join(', ') + '…';
   if (n.t === 'dc') return n.id === 'tech' ? 'איך מחפשים מילה במילון אלקטרוני, קוראים ערך ומוצאים הגייה.' : DLM[n.id].rule;
@@ -8254,12 +8278,13 @@ function acadQuick(ci) {
 /* starting a step */
 function startNode(n, quick) {
   if (!n) return;
-  const thr = n.t === 'boss' || n.t === 'wr' || n.t === 'bd' ? 0.8 : n.t === 'rd' ? 0.5 : quick ? 0.85 : n.t === 'dc' && n.id === 'tech' ? 0.83 : 0.6;
+  const thr = n.t === 'bg' ? 0.6 : n.t === 'boss' || n.t === 'wr' || n.t === 'bd' ? 0.8 : n.t === 'rd' ? 0.5 : quick ? 0.85 : n.t === 'dc' && n.id === 'tech' ? 0.83 : 0.6;
   const hc = n.t === 'bd' ? hsCur() : null; if (n.t === 'bd' && !hc) { toast('כל הסטים בשליטה!'); return; }
-  const tag = { bd: hc ? 'band:' + hc.join(':') : '', stage: 'stage:' + n.id, pl: (quick || P.units[n.id] && P.units[n.id].st === 'nt' ? 'ucheck:' : 'pl:') + n.id, sg: 'sight:' + n.id, ac: 'acad:' + n.id, dc: 'dict:' + n.id, rd: 'read:' + n.id, st: 'strat', ps: 'pas:' + n.id, mix: 'mix:' + n.key, rv: 'rv:' + n.key, boss: 'boss:' + n.k, wr: 'wr:' + n.id, wt: 'wt:' + n.id }[n.t];
+  const tag = { bg: bagTag(n.id), bd: hc ? 'band:' + hc.join(':') : '', stage: 'stage:' + n.id, pl: (quick || P.units[n.id] && P.units[n.id].st === 'nt' ? 'ucheck:' : 'pl:') + n.id, sg: 'sight:' + n.id, ac: 'acad:' + n.id, dc: 'dict:' + n.id, rd: 'read:' + n.id, st: 'strat', ps: 'pas:' + n.id, mix: 'mix:' + n.key, rv: 'rv:' + n.key, boss: 'boss:' + n.k, wr: 'wr:' + n.id, wt: 'wt:' + n.id }[n.t];
   PN = { key: n.key, tag, thr, again: nodeState(n) !== 'todo' }; ensurePath(); P.path.at = n.key; save();
   const o = (title, extra = {}) => ({ kind: 'mixed', title, tag, back: { name: 'home', scrollPath: true }, again: () => startNode(n, quick), ...extra });
-  if (n.t === 'bd') startBandSet(hc[0], hc[1]);
+  if (n.t === 'bg') bagStart(n.id);
+  else if (n.t === 'bd') startBandSet(hc[0], hc[1]);
   else if (n.t === 'stage') startStageCheck(n.id);
   else if (n.t === 'pl') { if (tag.startsWith('ucheck:')) startStageCheck(STAGES.findIndex(s => s.includes(n.id)), [n.id]); else startLesson(n.id); }
   else if (n.t === 'sg') quick ? startQuiz(arraySrc(sightQuick(n.id)), o('בוחן קצר: ' + SG[n.id].name)) : startSightGroup(n.id);
@@ -8603,6 +8628,222 @@ VIEWS.passage = () => {
   ${paperCard(Pa.id)}`;
 };
 
+/* ===================== BAGRUT (high-school track) =====================
+   Questionnaires per Ministry of Education rules (summer 2026 format):
+   3 יח״ל: A 16381 + C 16382 · 4 יח״ל: C 16382 + E 16471 · 5 יח״ל: E 16471 + G 16582
+   (plus internal parts: oral exam / literature / project — not practised here) */
+const BQT = {
+  mc: { n: 'שאלת בחירה', en: 'Multiple choice', ic: 'i–iv', tips: ['קראי את השאלה ואת כל התשובות לפני שחוזרים לטקסט.', 'לכי לפסקה שהשאלה מציינת.', 'פסלי תשובות שלא כתובות בטקסט, גם אם הן נשמעות הגיוניות.', 'זהירות: תשובה שמעתיקה מילים מהטקסט היא לא תמיד הנכונה.'] },
+  open: { n: 'שאלה פתוחה קצרה', en: 'ANSWER: ___', ic: '?', tips: ['מילת השאלה אומרת מה מחפשים: Who אדם · When זמן · Where מקום · Why סיבה (because) · How many מספר.', 'מוצאים בטקסט את מילות המפתח של השאלה.', 'כותבים תשובה קצרה, רק מה שנשאל. מותר להעתיק מילים מהטקסט.', 'Give ONE answer? כותבים רק תשובה אחת.'] },
+  complete: { n: 'השלמת משפט', en: 'COMPLETE THE SENTENCE', ic: '___', tips: ['קראי את תחילת המשפט שכבר כתוב.', 'מצאי בטקסט את המקום שמדבר על זה.', 'המשיכי בדקדוק שמתאים להתחלה: By + ing · To + פועל · Because + משפט.', 'אל תחזרי על המילים שכבר כתובות.'] },
+  two: { n: 'שתי תשובות נכונות', en: 'PUT A √ BY THE TWO CORRECT ANSWERS', ic: '√√', tips: ['מסמנים בדיוק שתיים. לא שלוש.', 'בודקים כל משפט לבד מול הפסקה: כתוב או לא כתוב?', 'משפט שנכון רק בחלקו הוא לא נכון.'] },
+  voc: { n: 'התאמת מילה להגדרה', en: 'Lexical knowledge', ic: 'Aa', tips: ['בכל שאלה 6 מילים ו־3 הגדרות: 3 מילים מיותרות.', 'קראי הגדרה וחשבי איזו מילה מתאימה: a person… = אדם · to… = פועל · very… = תואר.', 'התחילי מההגדרה שאת הכי בטוחה בה, ואז פסלי.', 'אין מילון בשאלון הזה. לומדים את רשימות ה־Band מראש.'] }
+};
+const BMOD = {
+  A: { code: '016381', he: "שאלון א'", time: 'שעה ורבע', dict: true, parts: [['הבנת הנקרא', 100]], read: 'שני טקסטים קצרים, 4 פסקאות כל אחד: כתבה, פרסומת או אימייל', qt: ['mc', 'open'], bands: [1], texts: ['a1', 'a2'] },
+  C: { code: '016382', he: "שאלון ג'", time: 'שעה וחצי', dict: true, parts: [['הבנת הנקרא', 70], ['כתיבה', 30]], read: 'כתבה אחת, 4 פסקאות', qt: ['mc', 'open', 'complete', 'two'], bands: [1, 2], texts: ['c1'], wr: { words: '70–90', task: 'c1' } },
+  E: { code: '016471', he: "שאלון ה'", time: 'שעה ורבע', dict: false, parts: [['הבנת הנקרא', 70], ['אוצר מילים', 30]], read: 'כתבה אחת, 5 פסקאות, עם מילון מילים קטן (Glossary)', qt: ['mc', 'complete', 'open', 'voc'], bands: [1, 2, 3], texts: ['e1'] },
+  G: { code: '016582', he: "שאלון ז'", time: 'שעה ו־45 דקות', dict: true, parts: [['הבנת הנקרא', 60], ['כתיבה', 40]], read: 'כתבה אחת, 6 פסקאות', qt: ['mc', 'complete', 'two', 'open'], bands: [2, 3], texts: ['g1'], wr: { words: '120–140', task: 'g1' } }
+};
+const YL_MODS = { 3: ['A', 'C'], 4: ['C', 'E'], 5: ['E', 'G'] };
+const BWR = {
+  c1: { prompt: 'Should high school students volunteer with older people as part of their studies? Write 70–90 words explaining your opinion.', min: 70, max: 90,
+    model: 'In my opinion, high school students should volunteer with older people as part of their studies. First, many older people feel lonely, and a visit from a teenager can make their day happier. Second, students can learn a lot from them, for example about history and about life. In addition, helping others teaches us to be patient and responsible. To sum up, I believe that this kind of volunteering is good for both the students and the older people.' },
+  g1: { prompt: 'Should cities close their centers to private cars? Write a composition of 120–140 words explaining your opinion.', min: 120, max: 140,
+    model: 'Many cities around the world are closing their centers to private cars. In my opinion, this is a good idea, but only if it is planned carefully. First of all, fewer cars mean cleaner air. Pollution causes serious health problems, so reducing traffic can improve the lives of everyone who lives in the city. Moreover, streets without cars become safer and friendlier. Children can play outside, and people can walk or ride a bike without fear. On the other hand, some people depend on their cars, for example elderly people and workers who live far away. Therefore, cities must first build good public transport and allow special vehicles to enter. To conclude, I believe that car-free centers can make cities better places to live, as long as nobody is left behind.' }
+};
+const BTX = [
+ { id: 'a1', m: 'A', title: 'A Garden on the Roof', he: 'גינה על הגג', paras: [
+   'Students at a high school in Ashdod had a problem. Their school had no space for a garden. Then their teacher, Mr. Levi, had an idea. "Why not use the roof?" he asked.',
+   'The students worked hard for two months. They carried boxes of earth up the stairs. They planted tomatoes, cucumbers and flowers. They also put a big water tank on the roof.',
+   'Now the students go up to the roof every Monday and Thursday. They water the plants and take out the weeds. In the summer, they sell their vegetables to parents after school.',
+   'The students use the money for a class trip. "The garden is fun," says Noam, 16. "But the best part is that we do it together."'],
+   g: { roof: 'גג', earth: 'אדמה', planted: 'שתלו', tank: 'מכל', weeds: 'עשבים שוטים', stairs: 'מדרגות' },
+   qs: [
+    { p: 1, k: 'mc', q: 'What problem did the students have?', o: ['There was no space for a garden.', 'The roof of the school was broken.', 'Their teacher did not like gardens.'], why: 'פסקה 1: Their school had no space for a garden.' },
+    { p: 1, k: 'open', q: 'Who had the idea to use the roof?', ans: 'Mr. Levi (their teacher).', acc: [['levi'], ['teacher']], why: 'Then their teacher, Mr. Levi, had an idea.' },
+    { p: 2, k: 'mc', q: 'What did the students do in paragraph II?', o: ['They carried earth up the stairs.', 'They built a new school.', 'They sold flowers in the street.'], why: 'They carried boxes of earth up the stairs.' },
+    { p: 2, k: 'open', q: 'How long did the students work on the garden?', ans: 'Two months.', acc: [['two', 'month'], ['2', 'month']], why: 'The students worked hard for two months.' },
+    { p: 3, k: 'open', q: 'On which days do the students go up to the roof?', ans: 'On Monday and Thursday.', acc: [['monday', 'thursday']], why: 'every Monday and Thursday' },
+    { p: 3, k: 'mc', q: 'What happens in the summer?', o: ['The students sell vegetables to parents.', 'The garden is closed.', 'The students go on a trip to Ashdod.'], why: 'In the summer, they sell their vegetables to parents.' },
+    { p: 4, k: 'open', q: 'What do the students do with the money?', ans: 'They use it for a class trip.', acc: [['trip']], why: 'The students use the money for a class trip.' }] },
+ { id: 'a2', m: 'A', title: 'Subject: My new job', he: 'אימייל: העבודה החדשה שלי', paras: [
+   'Hi Maya, How are you? I\'m sorry that I didn\'t write for a long time. I was very busy because I started a new job last month.',
+   'I work at an animal shelter near my home. A shelter is a place for dogs and cats that have no home. I work there three afternoons a week, after school.',
+   'My job is to feed the animals and clean their rooms. I also take the dogs for walks. My favorite is a small brown dog called Lucky. It is very friendly, and it always runs to me when I arrive.',
+   'Next week, a family is coming to take Lucky home. I\'m happy for it, but I will miss it a lot! Can you come with me to the shelter on Friday? Love, Dana'],
+   g: { shelter: 'מקלט (לבעלי חיים)', feed: 'להאכיל', friendly: 'ידידותי', miss: 'להתגעגע' },
+   qs: [
+    { p: 1, k: 'mc', q: 'Why didn\'t Dana write to Maya?', o: ['She was busy with a new job.', 'She was sick.', 'She lost her phone.'], why: 'I was very busy because I started a new job.' },
+    { p: 1, k: 'open', q: 'When did Dana start her new job?', ans: 'Last month.', acc: [['last', 'month']], why: 'I started a new job last month.' },
+    { p: 2, k: 'mc', q: 'What is a shelter?', o: ['A place for animals with no home.', 'A shop that sells animals.', 'A hospital for people.'], why: 'A shelter is a place for dogs and cats that have no home.' },
+    { p: 2, k: 'open', q: 'When does Dana work at the shelter? Give ONE answer.', ans: 'Three afternoons a week / after school.', acc: [['afternoon'], ['after', 'school']], why: 'three afternoons a week, after school' },
+    { p: 3, k: 'open', q: 'What is ONE thing Dana does at the shelter?', ans: 'She feeds the animals / cleans their rooms / takes the dogs for walks.', acc: [['feed'], ['clean'], ['walk']], why: 'My job is to feed the animals and clean their rooms. I also take the dogs for walks.' },
+    { p: 3, k: 'mc', q: 'What do we learn about Lucky?', o: ['It is friendly.', 'It is very big.', 'It is afraid of Dana.'], why: 'It is very friendly.' },
+    { p: 4, k: 'open', q: 'What will happen next week?', ans: 'A family is coming to take Lucky home.', acc: [['family'], ['take', 'home']], why: 'Next week, a family is coming to take Lucky home.' },
+    { p: 4, k: 'mc', q: 'What does Dana ask Maya?', o: ['To come with her to the shelter on Friday.', 'To take Lucky home.', 'To write her an e-mail.'], why: 'Can you come with me to the shelter on Friday?' }] },
+ { id: 'c1', m: 'C', title: 'Teens Who Teach Their Grandparents', he: 'בני נוער מלמדים את סבא וסבתא', paras: [
+   'In many families, grandparents and grandchildren do not spend much time together. Teenagers are busy with school and friends, and older people often live far away. However, a new program in Canada is bringing the two generations together in an unusual way: teenagers are teaching older people how to use technology.',
+   'The program, called "Tech Buddies," started in 2022 in a small library in Toronto. Every Sunday, high school students meet older people from the neighborhood. Each student works with one older person for an hour. They teach them how to send messages, make video calls and shop online. According to Sarah Kim, the librarian who started the program, "Many older people feel left out because they can\'t use their phones. They are afraid to ask their own families for help."',
+   'The program helps the older people in many ways. They learn to talk with their families on video, so they feel less lonely. Some of them have also learned to order food and medicine online, which is very important for people who cannot walk far. "Last week I saw my granddaughter in Australia on the screen for the first time," says Robert, 81. "I cried."',
+   'The teenagers also gain from the program. They learn to be patient and to explain things clearly. Many of them say that they have heard interesting stories about the past. Today, Tech Buddies works in more than forty libraries across Canada, and Sarah Kim hopes that it will soon reach other countries too.'],
+   g: { generations: 'דורות', unusual: 'יוצא דופן', 'left out': 'מחוץ לעניינים', lonely: 'בודדים', gain: 'מרוויחים', patient: 'סבלני' },
+   qs: [
+    { p: 1, k: 'mc', q: 'What do we learn from paragraph I?', o: ['Many teenagers and grandparents do not spend much time together.', 'Older people do not want to learn about technology.', 'Teenagers in Canada live with their grandparents.', 'The program teaches teenagers about history.'], why: 'grandparents and grandchildren do not spend much time together' },
+    { p: 2, k: 'open', q: 'According to paragraph II, why do many older people feel left out?', ans: 'Because they can\'t use their phones.', acc: [['phone']], why: 'Many older people feel left out because they can\'t use their phones.' },
+    { p: 2, k: 'open', q: 'Where did the program start?', ans: 'In a small library in Toronto.', acc: [['library'], ['toronto']], why: 'started in 2022 in a small library in Toronto' },
+    { p: 3, k: 'two', q: 'How does the program help the older people?', valid: ['They feel less lonely.', 'They can order food and medicine online.'], wrong: ['They learn to walk far.', 'They travel to Australia.', 'They teach at the library.', 'They get free phones.'], why: 'so they feel less lonely · learned to order food and medicine online' },
+    { p: 3, k: 'complete', q: 'Why was last week special for Robert?', stem: 'He ___ .', ans: 'saw his granddaughter in Australia on the screen for the first time.', acc: [['granddaughter']], why: 'Last week I saw my granddaughter in Australia on the screen for the first time.' },
+    { p: 4, k: 'mc', q: 'What do we learn from paragraph IV?', o: ['The teenagers also learn from the program.', 'The program is going to close soon.', 'The teenagers get paid for their work.', 'Only one library has the program.'], why: 'The teenagers also gain from the program.' },
+    { p: 4, k: 'complete', q: 'What do the teenagers learn? Give ONE answer.', stem: 'They learn ___ .', ans: 'to be patient / to explain things clearly.', acc: [['patient'], ['explain']], why: 'They learn to be patient and to explain things clearly.' }] },
+ { id: 'e1', m: 'E', title: 'The Library of Seeds', he: 'ספריית הזרעים', gloss: [['seed', 'זרע'], ['vault', 'כספת; מחסן מוגן'], ['crops', 'יבולים'], ['insurance policy', 'פוליסת ביטוח']], paras: [
+   'In a cold mountain on the island of Svalbard, far in the north of Norway, there is a building that looks like a door into the ice. Behind the door is one of the most important storage rooms in the world. It does not hold gold or money. Instead, it holds seeds: more than a million packets of them, from almost every country on Earth.',
+   'The Svalbard Global Seed Vault opened in 2008. Its goal is simple: to protect the world\'s food plants. If a war, a flood or a disease destroys crops in one part of the world, farmers and scientists can use the seeds kept here to grow them again. "Think of it as an insurance policy for the planet\'s food," explains Dr. Åsa Berg, who has worked with the vault since it opened.',
+   'The location was chosen carefully. The vault is built 130 meters deep inside a mountain, high above the sea, so it will stay dry even if the ice melts and sea levels rise. The temperature inside is kept at minus 18 degrees. Even if the electricity stops, the frozen rock around the rooms will keep the seeds cold for many years.',
+   'Countries do not give their seeds to the vault; they only lend them. Each box belongs to the country or organization that sent it, and only they can open it. In 2015, the vault was used for the first time, when scientists from Syria asked for their seeds back. Their own seed bank had been damaged in the war, and they needed the seeds to continue their research.',
+   'Not everyone thinks the vault is enough. Some experts say that seeds should also be protected in the fields where farmers grow them, because plants need to keep adapting to new weather and new diseases. Dr. Berg agrees. "The vault is a backup, not a solution," she says. "But when everything else fails, it is good to know that it is there."'],
+   g: { storage: 'אחסון', packets: 'חבילות', destroys: 'הורס', location: 'מיקום', melts: 'נמס', lend: 'להשאיל', damaged: 'נפגע', adapting: 'הסתגלות', backup: 'גיבוי' },
+   qs: [
+    { p: 1, k: 'mc', q: 'What are we told about the building in paragraph I?', o: ['It keeps seeds from almost every country.', 'It holds gold and money.', 'It is in the center of Norway.', 'It is made of ice.'], why: 'it holds seeds … from almost every country on Earth' },
+    { p: 2, k: 'complete', q: 'What is the goal of the vault?', stem: 'To ___ .', ans: 'protect the world\'s food plants.', acc: [['protect']], why: 'Its goal is simple: to protect the world\'s food plants.' },
+    { p: 2, k: 'mc', q: 'What does Dr. Berg mean by "an insurance policy for the planet\'s food"?', o: ['The seeds can be used if crops are destroyed.', 'Farmers must pay to keep their seeds there.', 'The vault sells food to other countries.', 'The planet already has enough food.'], why: 'If … destroys crops … can use the seeds kept here to grow them again.' },
+    { p: 3, k: 'complete', q: 'Why was the vault built high above the sea?', stem: 'So that it ___ .', ans: 'will stay dry even if the ice melts.', acc: [['dry']], why: 'so it will stay dry even if the ice melts' },
+    { p: 3, k: 'open', q: 'What will keep the seeds cold if the electricity stops?', ans: 'The frozen rock around the rooms.', acc: [['rock']], why: 'the frozen rock around the rooms will keep the seeds cold' },
+    { p: 4, k: 'complete', q: 'Why did scientists from Syria ask for their seeds back?', stem: 'Because their ___ .', ans: 'own seed bank had been damaged in the war.', acc: [['damage'], ['war']], why: 'Their own seed bank had been damaged in the war.' },
+    { p: 5, k: 'mc', q: 'What do some experts say in paragraph V?', o: ['Seeds should also be protected in farmers\' fields.', 'The vault should be closed.', 'Plants cannot adapt to new weather.', 'Dr. Berg does not agree with them.'], why: 'seeds should also be protected in the fields where farmers grow them' }] },
+ { id: 'g1', m: 'G', title: 'Cities Without Cars?', he: 'ערים בלי מכוניות?', paras: [
+   'For most of the last century, cities were built around the car. Wide roads, huge parking lots and highways that cut through neighborhoods were seen as signs of progress. Today, however, a growing number of cities are asking a different question: what would happen if we gave the streets back to people?',
+   'One of the best-known examples is Pontevedra, a small city in northern Spain. In 1999, the new mayor closed the old city center to private cars. At first, many shop owners were furious; they were sure that their customers would disappear. Instead, the opposite happened. Within a few years, the population of the center grew, new businesses opened, and the number of traffic accidents dropped sharply.',
+   'Larger cities have followed with their own versions of the idea. Paris has turned hundreds of streets near schools into "school streets," where cars are not allowed during the hours when children arrive and leave. Oslo removed most of the parking spaces in its center and replaced them with benches, bicycle lanes and small parks. In both cities, air pollution has fallen noticeably.',
+   'Supporters argue that the benefits go beyond clean air. When there are fewer cars, people walk more, and walking is one of the simplest ways to stay healthy. Streets also become social places again. "Children play outside, and neighbors actually stop to talk," says urban planner Lena Duarte. "You can\'t do that next to a busy road."',
+   'Not everyone is convinced. Critics point out that car-free centers can be difficult for elderly people and people with disabilities, who may depend on a car to get around. Others worry about workers who live far from the city and have no good public transport. Some small businesses have also complained that deliveries have become slower and more expensive.',
+   'Duarte believes these problems can be solved with careful planning. She suggests keeping some streets open for taxis, emergency vehicles and special permits, and investing heavily in buses and trains before closing roads. "The goal is not to punish drivers," she explains. "It\'s to give people a real choice about how they move through their city."'],
+   g: { progress: 'קידמה', mayor: 'ראש עיר', furious: 'זועמים', sharply: 'בחדות', noticeably: 'באופן ניכר', convinced: 'משוכנע', deliveries: 'משלוחים', permits: 'היתרים', punish: 'להעניש' },
+   qs: [
+    { p: 1, k: 'mc', q: 'What are we told in paragraph I?', o: ['Many cities are now rethinking the role of the car.', 'Cities have always been built for walking.', 'Highways helped neighborhoods grow.', 'People prefer big parking lots.'], why: 'a growing number of cities are asking a different question' },
+    { p: 2, k: 'complete', q: 'How did shop owners feel at first?', stem: 'They were sure that ___ .', ans: 'their customers would disappear.', acc: [['customer']], why: 'they were sure that their customers would disappear' },
+    { p: 2, k: 'two', q: 'What happened in Pontevedra after the center was closed to cars?', valid: ['More people came to live in the center.', 'There were fewer traffic accidents.'], wrong: ['Many shops closed.', 'The mayor lost his job.', 'More private cars entered the center.', 'The customers disappeared.'], why: 'the population of the center grew · the number of traffic accidents dropped' },
+    { p: 3, k: 'complete', q: 'What is a "school street" in Paris?', stem: 'It is a street where ___ .', ans: 'cars are not allowed when children arrive and leave.', acc: [['car', 'not|no|cant|cannot']], why: 'where cars are not allowed during the hours when children arrive and leave' },
+    { p: 4, k: 'mc', q: 'According to Lena Duarte, what happens when there are fewer cars?', o: ['Streets become places where people meet.', 'Children stay inside more.', 'People drive more slowly.', 'Neighbors move away.'], why: 'Streets also become social places again.' },
+    { p: 5, k: 'complete', q: 'Why might car-free centers be difficult for elderly people?', stem: 'Because they ___ .', ans: 'may depend on a car to get around.', acc: [['depend'], ['need', 'car']], why: 'who may depend on a car to get around' },
+    { p: 5, k: 'open', q: 'What have some small businesses complained about? Give ONE answer.', ans: 'Deliveries have become slower / more expensive.', acc: [['deliver']], why: 'deliveries have become slower and more expensive' },
+    { p: 6, k: 'complete', q: 'According to Duarte, what is the goal?', stem: 'To give people ___ .', ans: 'a real choice about how they move through their city.', acc: [['choice']], why: 'It\'s to give people a real choice…' }] }
+];
+const BTXM = Object.fromEntries(BTX.map(t => [t.id, t]));
+/* Module E, Part II: six items, three definitions (three items are extra) */
+const BVOC = [
+  [['a neighbor', 'a passenger', 'a customer', 'a guest', 'a coach', 'a judge'], [[3, 'a person who buys things in a shop'], [2, 'a person who travels in a car, bus or plane but does not drive it'], [5, 'a person who trains a sports team']]],
+  [['to borrow', 'to wander', 'to whisper', 'to repair', 'to deny', 'to admire'], [[4, 'to fix something that is broken'], [3, 'to speak very quietly'], [5, 'to say that something is not true']]],
+  [['ancient', 'rare', 'crowded', 'brave', 'fragile', 'ashamed'], [[1, 'very old; from a time long ago'], [5, 'easy to break'], [3, 'full of people']]],
+  [['a refund', 'a shortage', 'a reward', 'a deadline', 'a receipt', 'a fee'], [[4, 'the last day or time to finish something'], [2, 'a situation in which there is not enough of something'], [1, 'money you get back when you return something you bought']]],
+  [['to postpone', 'to estimate', 'to recover', 'to obey', 'to emphasize', 'to accuse'], [[3, 'to become healthy again after an illness'], [4, 'to do what a rule or a person tells you to do'], [1, 'to move an event to a later time']]],
+  [['a ladder', 'a bridge', 'a fence', 'a tunnel', 'a roof', 'a path'], [[3, 'a wall of wood or metal around a field or garden'], [4, 'a long way under the ground or through a mountain'], [2, 'something built over a river so people can cross it']]],
+  [['to hire', 'to resign', 'to apply', 'to earn', 'to retire', 'to fire'], [[5, 'to stop working because you are old'], [3, 'to ask officially for a job or a place at a school'], [4, 'to get money for the work you do']]],
+  [['harmful', 'temporary', 'accurate', 'obvious', 'reliable', 'urgent'], [[2, 'lasting for a short time only'], [6, 'needing to be done immediately'], [3, 'correct and exact']]],
+  [['a habit', 'a goal', 'a doubt', 'a hint', 'a rumor', 'a fact'], [[1, 'something you do often, almost without thinking'], [4, 'a small piece of help to find an answer'], [6, 'something that is true and can be proven']]],
+  [['to shrink', 'to spread', 'to float', 'to melt', 'to sink', 'to freeze'], [[5, 'to go down under the water'], [1, 'to become smaller'], [4, 'to turn from ice into water']]],
+  [['a crowd', 'a staff', 'an audience', 'a team', 'a jury', 'a crew'], [[3, 'the people who watch a show or listen to a concert'], [1, 'a large group of people in one place'], [6, 'the people who work on a ship or a plane']]],
+  [['in advance', 'on purpose', 'by mistake', 'at once', 'in charge of', 'for good'], [[1, 'before the time that something happens'], [2, 'because you wanted to; not by accident'], [5, 'responsible for something or someone']]]
+];
+const bagRec = () => P.bag || (P.bag = { t: {}, qt: {}, voc: null, wr: {} });
+const bagMods = () => YL_MODS[P.yl || 3] || YL_MODS[3];
+function bagDefMod() { const ms = bagMods(), g = +P.grade || 11; return P.yl === 3 ? (g <= 10 ? 'A' : 'C') : P.yl === 4 ? (g <= 11 ? 'C' : 'E') : (g <= 11 ? 'E' : 'G'); }
+const bagMod = () => { const m = P.bmod && bagMods().includes(P.bmod) ? P.bmod : bagDefMod(); return bagMods().includes(m) ? m : bagMods()[0]; };
+/* open-answer check: any group of key words (word stems; a|b = either) found in the answer */
+function openOk(acc, v) {
+  const ws = String(v || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
+  const has = alt => alt.split('|').some(a => ws.some(w => w.startsWith(a) || (a.length > 4 && lev(w.slice(0, a.length + 1), a) <= 1)));
+  return acc.some(g => g.every(has));
+}
+const roman = n => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][n - 1] || n;
+const bagPas = T => ({ id: 'bag-' + T.id, title: T.title, paras: T.paras, g: T.g || {} });
+function bagQ(T, it, i) {
+  const head = `<span class="qhead"><span class="parchip en">Paragraph ${roman(it.p)}</span><span class="tpchip">${BQT[it.k].n}</span></span>`, qen = `<span class="qen en">${esc(it.q)}</span>`;
+  let q;
+  if (it.k === 'two') q = { t: 'pick', prompt: `${head}${qen}<span class="qrow en" dir="ltr">PUT A √ BY THE TWO CORRECT ANSWERS.</span>`, opts: shuf([...it.valid, ...it.wrong]), valid: it.valid, need: 2, sel: [], ansText: it.valid.join(' · ') };
+  else if (it.k === 'open' || it.k === 'complete') q = { t: 'open', prompt: `${head}${qen}`, stem: it.k === 'complete' ? it.stem : 'ANSWER: ___', acc: it.acc, ansText: it.k === 'complete' ? it.stem.replace(' ___ .', '').replace('___', '').trim() + ' ' + it.ans : it.ans };
+  else { q = mcq({ prompt: `${head}${qen}`, opts: it.o.map(enOpt), correct: it.o[0] }); q.ansText = it.o[0]; }
+  const Pa = bagPas(T);
+  Object.assign(q, { p: it.p, why: it.why ? '“' + it.why + '”' : null, optAudio: false, rec: [{ s: 'ctx' }], bk: it.k,
+    onAns: ok => { const r = bagRec(); (r.k = r.k || {})[it.k] = r.k[it.k] || []; r.k[it.k].push(ok ? 1 : 0); if (r.k[it.k].length > 12) r.k[it.k].shift(); } });
+  q.ctxFn = () => (T.gloss ? `<div class="bgloss" dir="ltr"><b>GLOSSARY</b>${T.gloss.map(([e, h]) => `<span><i class="en">${esc(e)}</i> = ${esc(h)}</span>`).join('')}</div>` : '') + passageHtml(Pa, { focus: it.p });
+  return q;
+}
+function vocQ(vi) {
+  const [items, defs] = BVOC[vi];
+  return { t: 'bvoc', prompt: 'התאימי לכל הגדרה את המספר של המילה המתאימה. 3 מילים מיותרות.', items, defs, sel: [null, null, null], cur: 0, ansText: defs.map(([n, d]) => `${n}. ${items[n - 1]}`).join(' · ') };
+}
+function startBagText(id) {
+  const T = BTXM[id];
+  PN = PN && PN.tag === 'bagt:' + id ? PN : PN;
+  startQuiz(arraySrc(T.qs.map((it, i) => bagQ(T, it, i))), { kind: 'read', area: 'read', title: BMOD[T.m].he + ' · ' + T.title, tag: 'bagt:' + id, back: { name: 'bagrut' }, again: () => startBagText(id),
+    onFinish: s => { const r = bagRec(); r.t[id] = Math.max(r.t[id] || 0, s.n ? s.ok / s.n : 0); } });
+}
+function startBagType(k) {
+  if (k === 'voc') { const vs = shuf(BVOC.map((_, i) => i)).slice(0, 5); startQuiz(arraySrc(vs.map(vocQ)), { kind: 'read', area: 'band', title: 'Part II · Lexical knowledge', tag: 'bagq:voc', back: { name: 'bagrut' }, again: () => startBagType('voc'), onFinish: s => { const r = bagRec(); r.qt.voc = Math.max(r.qt.voc || 0, s.n ? s.ok / s.n : 0); } }); return; }
+  const mods = bagMods(), out = [];
+  BTX.filter(T => mods.includes(T.m)).forEach(T => T.qs.forEach((it, i) => { if (it.k === k) out.push(bagQ(T, it, i)); }));
+  startQuiz(arraySrc(shuf(out).slice(0, 8)), { kind: 'read', area: 'read', title: BQT[k].n, tag: 'bagq:' + k, back: { name: 'bagrut' }, again: () => startBagType(k), onFinish: s => { const r = bagRec(); r.qt[k] = Math.max(r.qt[k] || 0, s.n ? s.ok / s.n : 0); } });
+}
+const pctChip = v => v == null ? '' : `<span class="chip ${v >= 0.6 ? 'ok' : 'lr'}">${Math.round(v * 100)}%</span>`;
+VIEWS.bagrut = () => {
+  const ms = bagMods(), m = bagMod(), M = BMOD[m], r = bagRec();
+  const bandsL = M.bands.map(b => 'Band ' + ['I', 'II', 'III'][b - 1]).join(' · ');
+  return `<section class="block"><span class="eyebrow">הבגרות שלי · ${P.yl || 3} יח״ל</span><h1 class="h1">מה יש בשאלון ואיך מתכוננים</h1>
+    <div class="seg g-keep bmods" role="tablist">${ms.map(k => `<button role="tab" aria-selected="${k === m}" class="${k === m ? 'on' : ''}" data-act="bmod" data-m="${k}">${BMOD[k].he} <span class="en">Module ${k}</span></button>`).join('')}</div></section>
+  <section class="block card bm-head"><div class="bm-facts"><span><b>⏱</b>${M.time}</span><span class="${M.dict ? 'ok' : 'no'}"><b>${M.dict ? '📖' : '🚫'}</b>${M.dict ? 'מילון מותר' : 'בלי מילון'}</span><span class="en">${M.code}</span></div>
+    <div class="bm-parts">${M.parts.map(([n, pts]) => `<div><b>${pts}</b><small>${n}</small></div>`).join('')}</div>
+    <p class="muted small">${M.read}${M.wr ? ` · חיבור דעה של <bdi dir="ltr">${M.wr.words}</bdi> מילים` : ''}${m === 'E' ? ' · חלק ב׳: התאמת מילים להגדרות' : ''}</p></section>
+  <section class="block"><h2 class="h2">מה צריך לדעת</h2><div class="bm-list">
+    <div class="bm-row"><span class="bm-ic">${I.cards}</span><div><b>אוצר מילים: ${bandsL}</b><small>${m === 'E' ? 'חלק ב׳ של השאלון בודק את המילים האלה, בלי מילון' : 'מילה שמכירים = מילה שלא צריך לחפש'}</small></div><button class="btn sm" data-act="go" data-v="band">לתרגול</button></div>
+    ${M.qt.map(k => `<div class="bm-row"><span class="bm-ic en">${BQT[k].ic}</span><div><b>${BQT[k].n}</b><small class="en" dir="ltr">${BQT[k].en}</small></div>${pctChip(r.qt[k])}<button class="btn sm soft" data-act="bqt" data-k="${k}">לתרגול</button></div>`).join('')}
+    ${M.dict ? `<div class="bm-row"><span class="bm-ic">${DICT_ICON}</span><div><b>עבודה עם מילון</b><small>מותר מילון אחד מהרשימה המאושרת</small></div><button class="btn sm soft" data-act="go" data-v="dict">לתרגול</button></div>`
+      : `<div class="bm-row"><span class="bm-ic">🚫</span><div><b>אין מילון בשאלון הזה</b><small>מנחשים מילים מההקשר, ונעזרים ב־Glossary שבשאלון</small></div></div>`}
+    ${M.wr ? `<div class="bm-row"><span class="bm-ic">${PEN_IC}</span><div><b>חיבור דעה · <bdi dir="ltr">${M.wr.words}</bdi> מילים</b><small>עמדה, שתי סיבות, דוגמה וסיכום</small></div>${r.wr[M.wr.task] ? '<span class="chip ok">✓</span>' : ''}<button class="btn sm soft" data-act="bwr" data-id="${M.wr.task}">לכתיבה</button></div>` : ''}
+  </div></section>
+  <section class="block"><h2 class="h2">שאלון לדוגמה</h2><div class="bm-list">${M.texts.map(id => { const T = BTXM[id]; return `<div class="bm-row"><span class="bm-ic">${I.book}</span><div><b class="en">${esc(T.title)}</b><small>${esc(T.he)} · ${T.paras.length} פסקאות · ${T.qs.length} שאלות</small></div>${pctChip(r.t[id])}<button class="btn sm" data-act="btext" data-id="${id}">התחילי</button></div>`; }).join('')}
+    ${m === 'E' ? `<div class="bm-row"><span class="bm-ic en">Aa</span><div><b>חלק ב׳: אוצר מילים</b><small>5 שאלות · 3 מתוך 6 בכל שאלה</small></div>${pctChip(r.qt.voc)}<button class="btn sm" data-act="bqt" data-k="voc">התחילי</button></div>` : ''}</div>
+    <p class="muted small">בנוסף לשאלון: בחינה בעל פה וציון שנתי, לפי בית הספר.</p></section>`;
+};
+VIEWS.bqt = () => {
+  const k = V.k, B = BQT[k];
+  return `<button class="back" data-act="go" data-v="bagrut">${I.arrow}<span>הבגרות שלי</span></button>
+  <section class="block card strat"><span class="eyebrow en" dir="ltr">${B.en}</span><h1 class="h1">${B.n}</h1>
+    <ol class="check5">${B.tips.map(t => `<li>${t}</li>`).join('')}</ol>
+    <div class="btns"><button class="btn big-btn" data-act="bqgo" data-k="${k}">${I.play}<span>לתרגול</span></button></div></section>`;
+};
+const wcount = s => (String(s || '').trim().match(/[A-Za-z0-9’']+/g) || []).length;
+VIEWS.bwrite = () => {
+  const W = BWR[V.id], r = bagRec(), txt = (r.wr[V.id] && r.wr[V.id].txt) || '', n = wcount(txt);
+  return `<button class="back" data-act="go" data-v="bagrut">${I.arrow}<span>הבגרות שלי</span></button>
+  <section class="block card"><span class="eyebrow">חיבור דעה · ${W.min}–${W.max} מילים</span><p class="en wprompt" dir="ltr">${esc(W.prompt)}</p>
+    <ol class="check5 bwplan"><li>פתיחה: העמדה שלך <span class="en">In my opinion…</span></li><li>סיבה 1 <span class="en">First, … because …</span></li><li>סיבה 2 + דוגמה <span class="en">Second, … For example, …</span></li><li>סיכום <span class="en">To sum up, …</span></li></ol>
+    <textarea id="bwin" class="en" dir="ltr" lang="en" rows="9" spellcheck="true" placeholder="Write here…">${esc(txt)}</textarea>
+    <p class="wcount ${n >= W.min && n <= W.max ? 'ok' : ''}" id="bwc">${n} מילים · היעד ${W.min}–${W.max}</p>
+    <div class="btns"><button class="btn" data-act="bwsave">שמירה</button><button class="btn ghost" data-act="bwmodel">${V.model ? 'הסתרת הדוגמה' : 'חיבור לדוגמה'}</button></div>
+    ${V.model ? `<div class="model-box en" dir="ltr">${esc(W.model)}<small class="muted"> (${wcount(W.model)} words)</small></div>` : ''}</section>`;
+};
+function bvocView(q) {
+  const done = q.answered;
+  return `<div class="card qcard"><span class="qhead"><span class="tpchip en">Part II · Lexical knowledge</span></span><p class="prompt">${q.prompt}</p></div>
+  <div class="bv-wrap" dir="ltr"><ol class="bv-items en">${q.items.map((w, i) => `<li><button class="bv-it ${q.sel.includes(i + 1) ? 'used' : ''}" data-act="bvpick" data-n="${i + 1}" ${done ? 'disabled' : ''}><b>${i + 1}</b> ${esc(w)}</button></li>`).join('')}</ol>
+  <div class="bv-defs">${q.defs.map(([n, d], j) => { const s = q.sel[j], c = done ? (s === n ? 'right' : 'wrong') : j === q.cur ? 'cur' : ''; return `<button class="bv-def ${c}" data-act="bvdef" data-j="${j}" ${done ? 'disabled' : ''}><span class="bv-box">${s || ''}</span><span class="en">${esc(d)}</span>${done && s !== n ? `<small class="good">${n}</small>` : ''}</button>`; }).join('')}</div></div>
+  ${done ? feedback(q) : `<div class="btns end"><button class="btn" data-act="bvcheck" ${q.sel.every(x => x) ? '' : 'disabled'}>בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
+}
+/* the path walks the current questionnaire: question types (levels 3–4), then the writing task and sample papers (level 5) */
+function bagFlow() { const M = BMOD[bagMod()], q = M.qt.map(k => 'q:' + k), h = Math.ceil(q.length / 2); return [q.slice(0, h), q.slice(h), [...(M.wr ? ['w:' + M.wr.task] : []), ...M.texts.map(id => 't:' + id)]]; }
+function bagNodeDone(id) { const [a, b] = id.split(':'), r = bagRec(); return a === 'q' ? (r.qt[b] || 0) >= 0.6 : a === 't' ? (r.t[b] || 0) >= 0.6 : !!(r.wr[b] && r.wr[b].n >= BWR[b].min * 0.8); }
+function bagNodeTitle(id) { const [a, b] = id.split(':'); return a === 'q' ? BQT[b].n : a === 't' ? 'שאלון לדוגמה: ' + BTXM[b].title : 'חיבור דעה · ' + BWR[b].max + '–' + BWR[b].min + ' מילים'; }
+function bagNodeDesc(id) { const [a, b] = id.split(':'); return a === 'q' ? 'איך עונים על סוג השאלה הזה בבגרות, ותרגול קצר. 60% ומעלה, והצעד הושלם.' : a === 't' ? `קטע ושאלות בדיוק כמו ב${BMOD[BTXM[b].m].he}. 60% ומעלה, והצעד הושלם.` : 'כותבים חיבור באורך של הבגרות, עם תבנית ודוגמה.'; }
+const bagTag = id => { const [a, b] = id.split(':'); return a === 'q' ? 'bagq:' + b : a === 't' ? 'bagt:' + b : 'bagw:' + b; };
+function bagStart(id) { const [a, b] = id.split(':'); if (a === 'q') go('bqt', { k: b }); else if (a === 't') startBagText(b); else go('bwrite', { id: b }); }
+const bagHome = () => { const m = bagMod(), M = BMOD[m]; return `<section class="block"><button class="card bhome" data-act="go" data-v="bagrut"><span class="bm-ic">${PIC.trophy}</span><span><b>הבגרות שלי: ${M.he}</b><small>${M.time} · ${M.dict ? 'מילון מותר' : 'בלי מילון'} · ${M.parts.map(p => p[0]).join(' + ')}</small></span>${I.arrow}</button></section>`; };
+function openView(q) {
+  return `<div class="card qcard"><p class="prompt">${q.prompt}</p></div>
+    <div class="trbox opbox"><label class="en op-stem" dir="ltr" for="opin">${esc(q.stem.split('___')[0])}</label><input id="opin" class="en" dir="ltr" lang="en" autocomplete="off" spellcheck="false" value="${esc(q.typed || '')}" ${q.answered ? 'disabled' : ''}><span class="en op-stem" dir="ltr">${esc((q.stem.split('___')[1] || '').trim())}</span></div>
+    ${q.answered ? feedback(q) + (q.ok ? '' : `<div class="btns end"><button class="link small" data-act="opfix">התשובה שלי אומרת את אותו הדבר</button></div>`) : `<div class="btns end"><button class="btn" data-act="opcheck">בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
+}
+
 /* ===================== Writing section ===================== */
 const PEN_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.5 7l3 3M4 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const WRULES = [
@@ -8860,6 +9101,7 @@ const gLbl = () => isHS() ? ['תלמידה', 'תלמיד'] : ['סטודנטית'
 const trackCard = () => {
   if (!P || P.diag.done) return '';
   if (!P.track) return `<section class="block"><div class="card gcard g-keep"><b>איפה לומדים?</b><div class="btns center"><button class="btn" data-act="trset" data-t="col">מכללה</button><button class="btn" data-act="trset" data-t="hs">תיכון</button></div></div></section>`;
+  if (P.track === 'hs' && !P.grade) return `<section class="block"><div class="card gcard g-keep"><b>באיזו כיתה?</b><div class="btns center">${[['9', "ט'"], ['10', "י'"], ['11', 'י״א'], ['12', 'י״ב']].map(([k, l]) => `<button class="btn" data-act="grset" data-g="${k}">${l}</button>`).join('')}</div></div></section>`;
   if (P.track === 'hs' && !P.yl) return `<section class="block"><div class="card gcard g-keep"><b>באיזו רמה?</b><div class="btns center">${[3, 4, 5].map(n => `<button class="btn" data-act="ylset" data-n="${n}">${n} יח״ל</button>`).join('')}</div></div></section>`;
   return '';
 };
@@ -8874,7 +9116,7 @@ function render(top) {
   const showNav = P && P.diag.done && !FOCUS.includes(V.name);
   if (P && P.bg) document.body.dataset.bg = P.bg; else delete document.body.dataset.bg;
   nav.hidden = !showNav; document.body.classList.toggle('has-nav', !!showNav);
-  if (showNav) nav.innerHTML = NAV.filter(([v]) => !(v === 'dict' && P.noDict)).map(x => x[0] === 'acad' && !hsAcad() ? ['band', 'אוצר מילים', I.cap] : x).map(([v, l, ic]) => `<button data-act="go" data-v="${v}" class="${V.name === v || (v === 'phon' && V.name === 'unit') || (v === 'band' && V.name === 'bcards') || (v === 'read' && (V.name === 'text' || V.name === 'passage' || V.name === 'strat')) || (v === 'dict' && (V.name === 'dlesson' || V.name === 'dtech')) || (v === 'write' && (V.name === 'wrule' || V.name === 'wtask')) ? 'on' : ''}">${ic}<span>${l}</span></button>`).join('');
+  if (showNav) nav.innerHTML = NAV.filter(([v]) => !(v === 'dict' && P.noDict)).map(x => x[0] === 'acad' && !hsAcad() ? ['band', 'אוצר מילים', I.cap] : x[0] === 'sight' && isHS() ? ['bagrut', 'בגרות', PIC.trophy] : x).map(([v, l, ic]) => `<button data-act="go" data-v="${v}" class="${V.name === v || (v === 'phon' && V.name === 'unit') || (v === 'band' && V.name === 'bcards') || (v === 'bagrut' && ['bqt', 'bwrite'].includes(V.name)) || (v === 'read' && (V.name === 'text' || V.name === 'passage' || V.name === 'strat')) || (v === 'dict' && (V.name === 'dlesson' || V.name === 'dtech')) || (v === 'write' && (V.name === 'wrule' || V.name === 'wtask')) ? 'on' : ''}">${ic}<span>${l}</span></button>`).join('');
   gApply(app); if (showNav) gApply(nav);
   if (top) window.scrollTo(0, 0);
   if (V.name === 'quiz' && Q && Q.q && Q.q.p) { const box = document.querySelector('.ctx .reading'), el = document.getElementById('pp' + Q.q.p); if (box && el) box.scrollTop = el.offsetTop - 8; }
@@ -9483,6 +9725,7 @@ const ACT = {
   nodict: el => { P.noDict = !!el.checked; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); save(); toast(P.noDict ? 'אסטרטגיות המילונית הוסרו' : 'אסטרטגיות המילונית חזרו'); render(); },
   nophon: el => { P.noPhon = !!el.checked; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); save(); toast(P.noPhon ? 'תרגולי הקריאה הוסרו מהמסלול' : 'תרגולי הקריאה חזרו למסלול'); render(); },
   trset: el => { const t = el.dataset.t === 'hs' ? 'hs' : 'col'; P.track = t; if (t === 'hs' && !P.yl && P.diag.done) P.yl = 3; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); save(); render(); },
+  grset: el => { P.grade = el.dataset.g; save(); render(); },
   ylset: el => { P.yl = [3, 4, 5].includes(+el.dataset.n) ? +el.dataset.n : 3; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); save(); render(); },
   gset: el => { P.gender = el.dataset.g === 'm' ? 'm' : 'f'; save(); render(); toast(P.gender === 'm' ? 'מעכשיו נפנה אליך בלשון זכר' : 'מעכשיו נפנה אלייך בלשון נקבה'); },
   remind: () => { V.remind = !V.remind; render(); },
@@ -9552,6 +9795,18 @@ const ACT = {
   trdk: () => { const q = Q && Q.q; if (!q || q.t !== 'type' || q.answered) return; q.typed = ''; answerQ(-1); },
   fcheck: () => { const q = Q.q; if (q.t === 'find' && q.sel) answerCustom(q.find.includes(q.sel)); },
   fdk: () => { const q = Q.q; dkAdd(dkKey(q)); if (q.t === 'find') q.sel = null; answerCustom(false); },
+  bmod: el => { P.bmod = el.dataset.m; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); save(); render(); },
+  bqt: el => go('bqt', { k: el.dataset.k }),
+  bqgo: el => { if (PN && PN.tag !== 'bagq:' + el.dataset.k) PN = null; startBagType(el.dataset.k); },
+  btext: el => { PN = null; startBagText(el.dataset.id); },
+  bwr: el => go('bwrite', { id: el.dataset.id }),
+  bwsave: () => { const el = document.getElementById('bwin'), t = el ? el.value : ''; const r = bagRec(); r.wr[V.id] = { txt: t, n: wcount(t), t: now() }; if (PN && PN.tag === 'bagw:' + V.id && wcount(t) >= BWR[V.id].min * 0.8) { markNode(PN.key); PN = null; } save(); toast('נשמר'); render(); },
+  bwmodel: () => { const el = document.getElementById('bwin'); if (el) { bagRec().wr[V.id] = { txt: el.value, n: wcount(el.value), t: now() }; save(); } V.model = !V.model; render(); },
+  opcheck: () => { const q = Q && Q.q; if (!q || q.t !== 'open' || q.answered) return; const el = document.getElementById('opin'), v = (el && el.value || '').trim(); if (!v) { if (el) el.focus(); return; } q.typed = v; answerCustom(openOk(q.acc, v)); },
+  opfix: () => { const q = Q && Q.q; if (!q || q.ok) return; q.ok = true; Q.ok++; save(); render(); },
+  bvpick: el => { const q = Q.q; if (q.answered) return; const n = +el.dataset.n, j = q.sel.indexOf(n); if (j >= 0) q.sel[j] = null; else { q.sel[q.cur] = n; const nx = q.sel.findIndex(x => !x); q.cur = nx < 0 ? q.cur : nx; } render(); },
+  bvdef: el => { const q = Q.q; if (q.answered) return; q.cur = +el.dataset.j; render(); },
+  bvcheck: () => { const q = Q.q; if (q.sel.every(x => x)) answerCustom(q.defs.every(([n], j) => q.sel[j] === n)); },
   ppick: el => { const q = Q.q, i = +el.dataset.i; if (q.answered) return; if (q.sel.includes(i)) q.sel = q.sel.filter(x => x !== i); else { q.sel.push(i); if (q.sel.length > q.need) q.sel.shift(); } render(); },
   pcheck: () => { const q = Q.q; if (q.sel.length === q.need) answerCustom(q.sel.every(i => q.valid.includes(q.opts[i]))); },
   kw: () => { Q.q.showKw = true; render(); },
@@ -9640,6 +9895,7 @@ function boot() {
       clearTimeout(window.__wsv); window.__wsv = setTimeout(save, 800);
     }
     if (e.target && e.target.dataset && e.target.dataset.wcin) { const [id, i] = e.target.dataset.wcin.split(':'); wcState(id).self[i] = e.target.value; }
+    if (e.target && e.target.id === 'bwin') { const W = BWR[V.id], n = wcount(e.target.value), c = document.getElementById('bwc'); if (c) { c.textContent = n + ' מילים · היעד ' + W.min + '–' + W.max; c.classList.toggle('ok', n >= W.min && n <= W.max); } }
     if (e.target && e.target.id === 'dsearch') { const box = document.getElementById('dsug'); if (box) box.innerHTML = dsug(e.target.value).map(k => `<button class="chipbtn en" data-act="dpickw" data-w="${k}">${k}</button>`).join(''); }
   });
   document.addEventListener('change', async e => {
@@ -9655,6 +9911,7 @@ function boot() {
     if (e.key === 'Enter' && e.target && e.target.id === 'pname') { e.preventDefault(); ACT.newp(); }
     if (e.key === 'Enter' && e.target && e.target.id === 'dsearch') { e.preventDefault(); ACT.dsearch(); }
     if (e.key === 'Enter' && e.target && e.target.id === 'trin') { e.preventDefault(); ACT.trcheck(); }
+    if (e.key === 'Enter' && e.target && e.target.id === 'opin') { e.preventDefault(); ACT.opcheck(); }
     if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('flip')) { e.preventDefault(); ACT.flip(); }
     if (e.key === 'Escape' && TOUR) { tourEnd(); return; }
     if (e.key === 'Escape' && (SHEET || NS || GS || HELP || PROF)) { SHEET = null; NS = null; GS = null; HELP = false; PROF = false; render(); }
