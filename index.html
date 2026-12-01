@@ -431,7 +431,7 @@ i.lg.ac{background:var(--pink)}
 .dw.sel .dw-pick{background:var(--plum);color:var(--on-plum)}
 .dw .dw-pick[disabled]{opacity:.7;cursor:default}
 .mt{display:flex;align-items:center;justify-content:center;gap:8px}
-.mt-spk{display:inline-grid;color:var(--plum);opacity:.7}.mt-spk svg{width:16px;height:16px}
+.mt-spk{display:inline-grid;place-items:center;color:var(--plum);opacity:.8;width:30px;height:30px;margin:-6px;border-radius:50%;cursor:pointer}.mt-spk:hover{background:var(--lav-1,#EFE9FA);opacity:1}.mt-spk svg{width:16px;height:16px}
 .ex-w{border:0;cursor:pointer}
 .ex-w .spk{width:34px;height:34px}
 .wl-en{font-size:1.15rem;min-width:6.5rem;text-align:left}
@@ -7641,7 +7641,7 @@ function feedback(q) {
   return `<div class="feedback ${q._hold ? 'held' : ''}">${f}${extra}${holdBar(q)}</div>`;
 }
 function matchView(q) {
-  const L = q.L.map(i => { const p = q.pairs[i], d = q.done.includes(i); return `<button class="mt ${d ? 'done' : ''} ${q.selL === i ? 'sel' : ''} ${q.shakeL === i ? 'shake' : ''}" data-act="mpick" data-side="L" data-i="${i}" ${d ? 'disabled' : ''}><span class="mt-spk">${I.spk}</span>${en(p.en)}</button>`; }).join('');
+  const L = q.L.map(i => { const p = q.pairs[i], d = q.done.includes(i); return `<button class="mt ${d ? 'done' : ''} ${q.selL === i ? 'sel' : ''} ${q.shakeL === i ? 'shake' : ''}" data-act="mpick" data-side="L" data-i="${i}" ${d ? 'disabled' : ''}><span class="mt-spk" role="button" tabindex="0" data-act="say" data-t="${esc(p.en)}" aria-label="השמעת ${esc(p.en)}">${I.spk}</span>${en(p.en)}</button>`; }).join('');
   const R = q.R.map(i => { const p = q.pairs[i], d = q.done.includes(i); return `<button class="mt he ${d ? 'done' : ''} ${q.selR === i ? 'sel' : ''} ${q.shake === i ? 'shake' : ''}" data-act="mpick" data-side="R" data-i="${i}" ${d ? 'disabled' : ''}>${esc(p.he)}</button>`; }).join('');
   return `<div class="card qcard"><p class="prompt">התאימי כל מילה לפירוש שלה</p></div>
     <div class="match"><div class="mcol">${L}</div><div class="mcol">${R}</div></div>
