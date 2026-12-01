@@ -8280,7 +8280,7 @@ function startNode(n, quick) {
   if (!n) return;
   const thr = n.t === 'bg' ? 0.6 : n.t === 'boss' || n.t === 'wr' || n.t === 'bd' ? 0.8 : n.t === 'rd' ? 0.5 : quick ? 0.85 : n.t === 'dc' && n.id === 'tech' ? 0.83 : 0.6;
   const hc = n.t === 'bd' ? hsCur() : null; if (n.t === 'bd' && !hc) { toast('כל הסטים בשליטה!'); return; }
-  const tag = { bg: bagTag(n.id), bd: hc ? 'band:' + hc.join(':') : '', stage: 'stage:' + n.id, pl: (quick || P.units[n.id] && P.units[n.id].st === 'nt' ? 'ucheck:' : 'pl:') + n.id, sg: 'sight:' + n.id, ac: 'acad:' + n.id, dc: 'dict:' + n.id, rd: 'read:' + n.id, st: 'strat', ps: 'pas:' + n.id, mix: 'mix:' + n.key, rv: 'rv:' + n.key, boss: 'boss:' + n.k, wr: 'wr:' + n.id, wt: 'wt:' + n.id }[n.t];
+  const tag = { bg: n.t === 'bg' ? bagTag(n.id) : '', bd: hc ? 'band:' + hc.join(':') : '', stage: 'stage:' + n.id, pl: (quick || P.units[n.id] && P.units[n.id].st === 'nt' ? 'ucheck:' : 'pl:') + n.id, sg: 'sight:' + n.id, ac: 'acad:' + n.id, dc: 'dict:' + n.id, rd: 'read:' + n.id, st: 'strat', ps: 'pas:' + n.id, mix: 'mix:' + n.key, rv: 'rv:' + n.key, boss: 'boss:' + n.k, wr: 'wr:' + n.id, wt: 'wt:' + n.id }[n.t];
   PN = { key: n.key, tag, thr, again: nodeState(n) !== 'todo' }; ensurePath(); P.path.at = n.key; save();
   const o = (title, extra = {}) => ({ kind: 'mixed', title, tag, back: { name: 'home', scrollPath: true }, again: () => startNode(n, quick), ...extra });
   if (n.t === 'bg') bagStart(n.id);
@@ -9341,7 +9341,7 @@ const TOURS = {
   find: [['.ppar.focus, .pas', 'מצאי בפסקה'], ['[data-act=fcheck]', 'בדיקה']],
   pick: [['.pk-box, [data-act=ppick]', 'בחרי שתיים'], ['[data-act=pcheck]', 'בדיקה']],
   v_band: [['.bset.cur, .bset', 'כל סט = 10 מילים'], ['.btabs', 'Band 1 או Band 2']],
-  v_bcards: [['.bc-top .spk', 'הקשיבי'], ['.bc-ex', 'המילה במשפט'], ['[data-act=bdk]', 'לא יודעת? נתרגל אותה']],
+  v_bcards: [['.popflip', 'לחיצה על הפופקורן הופכת אותו ומראה את התרגום'], ['.bc-top .spk', 'הקשיבי'], ['.bc-ex', 'המילה במשפט'], ['[data-act=bdk]', 'לא יודעת? נתרגל אותה']],
   bandgo: [['.btile.bt1', 'מתחילות כאן: Band 1. בכל סט 10 מילים, בערך 10 דקות'], ['.btile.bt2', 'אחר כך ממשיכות ל־Band 2'], ['.btile.bt1', 'מומלץ: סט אחד ביום. נתראה כאן מחר!']],
   pstar: [['.pnode.skip .pn-badge.sk', 'כוכב: הבוחן הראה שאת כבר יודעת. אפשר לדלג הלאה']],
   v_cards: [['.flip', 'הפכי'], ['[data-act=cknow]', 'יודעת'], ['[data-act=cagain]', 'לא יודעת']],
