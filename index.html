@@ -5843,8 +5843,36 @@ function bDist(w, n, field, setW) {
 const bLow = t => /^(I|I'm|I'll)\b/.test(t) ? t : t.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase());
 const bCap = t => t[0].toUpperCase() + t.slice(1);
 const B_TYPES = ['meaning', 'ctxmean', 'cloze', 'reverse', 'listen'];
+let WLV = null;
+const IRREG = { took: 'take', taken: 'take', went: 'go', gone: 'go', saw: 'see', seen: 'see', came: 'come', made: 'make', got: 'get', gave: 'give', given: 'give', ate: 'eat', eaten: 'eat', drank: 'drink', ran: 'run', sat: 'sit', said: 'say', told: 'tell', thought: 'think', bought: 'buy', brought: 'bring', found: 'find', felt: 'feel', left: 'leave', lost: 'lose', met: 'meet', paid: 'pay', put: 'put', read: 'read', sent: 'send', slept: 'sleep', spoke: 'speak', spent: 'spend', stood: 'stand', taught: 'teach', understood: 'understand', won: 'win', wrote: 'write', written: 'write', knew: 'know', known: 'know', heard: 'hear', held: 'hold', kept: 'keep', began: 'begin', broke: 'break', broken: 'break', chose: 'choose', drove: 'drive', fell: 'fall', flew: 'fly', forgot: 'forget', grew: 'grow', hid: 'hide', hurt: 'hurt', led: 'lead', meant: 'mean', rode: 'ride', rang: 'ring', rose: 'rise', sang: 'sing', sold: 'sell', shot: 'shoot', swam: 'swim', threw: 'throw', woke: 'wake', wore: 'wear', children: 'child', men: 'man', women: 'woman', people: 'person', feet: 'foot', teeth: 'tooth', better: 'good', best: 'good', worse: 'bad', worst: 'bad' };
+function wlvInit() {
+  WLV = {};
+  Object.keys(SMAP).forEach(k => { WLV[k.toLowerCase()] = 0; });
+  BANDS.forEach(B => B.words.forEach(w => { const k = w.en.toLowerCase().replace(/^(a|an|the|to) /, ''); if (!/ /.test(k) && !(k in WLV && WLV[k] <= B.id)) WLV[k] = B.id; }));
+  'a an the i you he she it we they me him her us them my your his its our their is am are was were be been do does did have has had not no yes and or but so if to of in on at for with from by up out this that these those there here what who where when why how which one two three four five six seven eight nine ten hundred thousand mr mrs ms dr ok hi hello bye shekel shekels dollar dollars tv phone pizza internet computer email app video coffee tea'.split(' ').forEach(k => { WLV[k] = 0; });
+}
+function wLv(t) {
+  if (!WLV) wlvInit();
+  let x = t.toLowerCase().replace(/’/g, "'");
+  if (/^(can't|won't|don't|doesn't|didn't|isn't|aren't|wasn't|weren't|haven't|hasn't|couldn't|shouldn't|wouldn't)$/.test(x)) return 0;
+  x = x.replace(/'s$|'(re|ll|ve|d|m)$/, '');
+  if (!x || /^\d/.test(x)) return 0;
+  if (IRREG[x] && IRREG[x] !== x) return wLv(IRREG[x]);
+  for (const c of [x, x.replace(/s$/, ''), x.replace(/es$/, ''), x.replace(/ies$/, 'y'), x.replace(/ed$/, ''), x.replace(/ed$/, 'e'), x.replace(/d$/, ''), x.replace(/ing$/, ''), x.replace(/ing$/, 'e'), x.replace(/([a-z])\1ing$/, '$1'), x.replace(/([a-z])\1ed$/, '$1'), x.replace(/ier$/, 'y'), x.replace(/er$/, ''), x.replace(/est$/, ''), x.replace(/ly$/, '')]) if (c in WLV) return WLV[c];
+  if (typeof XHE !== 'undefined' && XHE[x]) return 1;
+  return x.length <= 5 ? 1 : x.length <= 7 ? 2 : 3; /* not on the lists: guess by length */
+}
+/* hardest word in the example sentence, not counting the target word, names and numbers */
+function sentLv(w) {
+  if (w._sl != null) return w._sl;
+  const plain = (w.ex || '').replace(/\*[^*]+\*/g, ' ');
+  const toks = plain.match(/[A-Za-z][A-Za-z’']*/g) || [];
+  let mx = 0; toks.forEach((t, i) => { if (/^[A-Z]/.test(t) && !/^(I|I'm|I'll|I've|I'd)$/.test(t) && plain.trim().indexOf(t) !== 0 && i > 0) return; mx = Math.max(mx, wLv(t)); });
+  return (w._sl = mx);
+}
 function qBand(w, type, setW) {
   if (type === 'cloze' && !w.mark) type = 'ctxmean';
+  if ((type === 'cloze' || type === 'ctxmean') && P && ((P.dk && P.dk[w.k]) || bKnew(w) === false) && sentLv(w) > w.b) type = type === 'cloze' ? 'reverse' : 'meaning';
   const rec = [{ k: w.k, s: 'mean' }]; let q;
   if (type === 'meaning') q = mcq({ prompt: 'מה הפירוש?', big: en(w.en), bigLen: w.en.length, audio: w.say, autoplay: false, opts: [w.he, ...bDist(w, 3, 'he', setW).map(x => x.he)].map(heOpt), correct: w.he, rec });
   else if (type === 'reverse') q = mcq({ prompt: 'איך אומרים את זה באנגלית?', bigHe: w.he, opts: [w.en, ...bDist(w, 3, 'en', setW).map(x => x.en)].map(enOpt), correct: w.en, rec });
@@ -5854,7 +5882,8 @@ function qBand(w, type, setW) {
     q = mcq({ prompt: 'לחצי על הרמקול ובחרי את מה ששמעת', audio: w.say, autoplay: false, listen: true, opts: [w.en, ...ds].map(enOpt), correct: w.en, rec: [...rec, { s: 'listen' }] });
   } else if (type === 'cloze') {
     let ds;
-    if (w.cd) ds = w.cd;
+    const easy = t => String(t).split(/\s+/).every(x => wLv(x.replace(/[^A-Za-z'’]/g, '')) <= w.b);
+    if (w.cd) { ds = w.cd.filter(easy); if (ds.length < 3) { const pool = BANDS[w.b - 1].words.filter(x => x.mark && x.set !== w.set && x.mark.toLowerCase() !== w.mark.toLowerCase() && !w.cd.some(c => c.toLowerCase() === x.mark.toLowerCase()) && bWordsN(w, x) && easy(x.mark)); const seen = pool.filter(x => x.set < w.set), rest = pool.filter(x => x.set >= w.set); ds = uniq([...ds, ...shuf(seen).map(x => x.mark), ...shuf(rest).map(x => x.mark)]).slice(0, 3); if (ds.length < 3) ds = uniq([...ds, ...w.cd]).slice(0, 3); } }
     else { const other = BANDS[w.b - 1].words.filter(x => x.mark && x.set !== w.set && x.mark.toLowerCase() !== w.mark.toLowerCase() && bWordsN(w, x)); ds = uniq(shuf(other).map(x => x.mark)).slice(0, 3); if (ds.length < 3) { const near = BANDS[w.b - 1].words.filter(x => x.mark && x.set !== w.set && x.mark.toLowerCase() !== w.mark.toLowerCase() && Math.abs(x.mark.split(' ').length - w.mark.split(' ').length) <= 1); ds = uniq([...ds, ...shuf(near).map(x => x.mark)]).slice(0, 3); } }
     const PROPER = /^(January|February|March|April|May|June|July|August|September|October|November|December|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|English|Hebrew|French|Arabic|I|I'm|I'll|OK)$/, atStart = /^[A-Z]/.test(w.mark) && !PROPER.test(w.mark), fx = t => PROPER.test(t) ? t : atStart ? bCap(t) : bLow(t);
     q = mcq({ prompt: 'השלימי את המשפט', sent: bSent(w, 'gap'), opts: uniq([w.mark, ...ds].map(fx)).map(enOpt), correct: fx(w.mark), reveal: bSent(w), rec: [{ k: w.k, s: 'ctx' }] });
@@ -5863,9 +5892,15 @@ function qBand(w, type, setW) {
   return q;
 }
 function bandMatch(ws) { return { t: 'match', pairs: ws.map(w => ({ en: w.en, he: w.he, k: w.k })), L: shuf(ws.map((_, i) => i)), R: shuf(ws.map((_, i) => i)), done: [], miss: [], selL: null, rec: [] }; }
+const bKnew = w => { const it = P.items && P.items[w.k]; return it ? !(it.w > 0 && it.c === 0) : null; };
 function bandSetQs(bid, si) {
   const ws = BANDS[bid - 1].sets[si], qs = [];
-  ws.forEach(w => { qs.push(qBand(w, rnd(['meaning', 'ctxmean']), ws)); qs.push(qBand(w, w.mark ? 'cloze' : rnd(['reverse', 'listen']), ws)); });
+  /* a word the student marked "don't know": sentence practice only when the rest of the sentence is at the word's level or easier; otherwise simpler question types */
+  ws.forEach(w => {
+    const dk = !!(P.dk && P.dk[w.k]) || bKnew(w) === false, sl = sentLv(w), okSent = sl <= w.b || (!dk && sl <= w.b + 1);
+    qs.push(qBand(w, okSent ? rnd(['meaning', 'ctxmean']) : 'meaning', ws));
+    qs.push(qBand(w, w.mark && okSent ? 'cloze' : rnd(['reverse', 'listen']), ws));
+  });
   const out = shuf(qs), mw = shuf(ws.slice()), half = Math.ceil(mw.length / 2);
   out.splice(0, 0, bandMatch(mw.slice(0, half)));
   if (mw.length - half >= 3) out.splice(Math.floor(out.length / 2), 0, bandMatch(mw.slice(half)));
