@@ -10312,7 +10312,7 @@ function bandSetQs(bid, si, focus) {
   const r1 = shuf(ws).map(w => qBand(w, 'meaning', all));
   const r2 = shuf(ws).map(w => qBand(w, ctxOk(w) ? (Math.random() < 0.5 ? 'ctxmean' : 'cloze') : 'reverse', all));
   const r3 = pick(ws, 5).map(w => qBand(w, bid >= 2 && w.def ? 'def' : (ctxOk(w) ? 'cloze' : 'reverse'), all));
-  const r4 = (isReader() || bid >= 2) ? pick(ws, 3).map(qSpell) : [];
+  const r4 = [];
   const out = [...r1];
   if (ws.length >= 3) out.push(bandMatch(shuf(ws).slice(0, 6)));
   out.push(...r2);
