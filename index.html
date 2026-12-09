@@ -724,6 +724,10 @@ i.lg.ac{background:var(--pink)}
 .popflip:focus-visible{outline:3px solid var(--plum);outline-offset:4px}
 .pf-in{position:relative;display:block;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
 .popflip.on .pf-in{transform:rotateY(180deg)}
+.popflip{-webkit-perspective:900px}.pf-in{-webkit-transform-style:preserve-3d}
+/* only one face visible even where backface-visibility is unreliable (some iPhones) */
+.pf-in .pf-f{visibility:visible;transition:visibility 0s .27s}.pf-in .pf-b{visibility:hidden;transition:visibility 0s .27s}
+.popflip.on .pf-f{visibility:hidden}.popflip.on .pf-b{visibility:visible}
 .pf-in .popword{position:absolute;inset:0;width:100%;filter:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .pf-in .pf-b{transform:rotateY(180deg);flex-direction:column;gap:6px;animation:none}
 .pf-b .bc-emo{width:46px;height:46px;font-size:1.7rem;border-radius:15px}
