@@ -270,6 +270,8 @@ mark.hl{background:var(--pink);color:var(--rose);border-radius:.18em;padding:0 .
 .help{background:var(--sunk);border-radius:12px;padding:12px;text-align:start;font-size:.92rem;width:100%}
 .help ol{margin:6px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
 .opts{display:grid;grid-template-columns:1fr;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}.opts.two .optw .opt{padding-inline-start:44px}
+@media (max-height:780px){.qcard{padding:14px 14px;gap:8px}.opt{min-height:50px;padding:10px 12px}.sent-q{font-size:1.15rem}.opts{gap:8px}}
 .opts.en-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opts.en-opts:has(.opt:nth-child(3):last-child){grid-template-columns:1fr}
 .opt{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-height:58px;font-size:1.08rem;font-weight:500;text-align:center;transition:border-color .15s,background .15s,transform .1s;word-break:break-word}
@@ -7602,7 +7604,8 @@ function clzHe(t) {
   return '';
 }
 function tapSent(html) {
-  return html.split(/(<[^>]+>)/).map((p, i) => i % 2 ? p : p.replace(/&(?:quot|amp|lt|gt);|[A-Za-z]+(?:&#39;[A-Za-z]+)?/g, m => { if (m[0] === '&') return m; const t = m.replace(/&#39;/g, "'"); return `<button class="tok ctok" data-act="tok" data-w="${esc(t)}" data-he="${esc(clzHe(t))}">${m}</button>`; })).join('');
+  let inMark = false;
+  return html.split(/(<[^>]+>)/).map((p, i) => { if (i % 2) { if (/^<mark/i.test(p)) inMark = true; else if (/^<\/mark/i.test(p)) inMark = false; return p; } return inMark ? p : p.replace(/&(?:quot|amp|lt|gt);|[A-Za-z]+(?:&#39;[A-Za-z]+)?/g, m => { if (m[0] === '&') return m; const t = m.replace(/&#39;/g, "'"); return `<button class="tok ctok" data-act="tok" data-w="${esc(t)}" data-he="${esc(clzHe(t))}">${m}</button>`; }); }).join('');
 }
 function qView(q, o) {
   const tq = q.t !== 'aud' && !q.big && !q.bigHe && !q.listen && !q.audio && !q.speed;
@@ -7611,9 +7614,9 @@ function qView(q, o) {
   if (q.big) h += `<div class="${bigCls('x'.repeat(q.bigLen || 6))} ${q.flash ? 'flash' : ''}" ${q.flash ? 'id="flashw"' : ''}>${q.big}</div>`;
   if (q.flash && !q.answered) h += `<button class="link small" data-act="reflash">הראי שוב</button>`;
   if (q.bigHe) h += `<div class="big-he">${esc(q.bigHe)}</div>`;
-  const clz = q.prompt === 'השלימי את המשפט' && !o.diag;
-  if (q.sent) h += `<div class="sent-q ${clz ? 'clz-s' : ''}">${clz ? tapSent(q.sent) : q.sent}</div>`;
-  if (clz && !q.answered) h += `<div class="clz-tools"><span class="muted small">לחצי על מילה לתרגום</span>${(q.hid || []).length < q.opts.length - 2 ? `<button class="btn sm soft" data-act="clzhint">💡 רמז</button>` : ''}</div>`;
+  const clz = q.prompt === 'השלימי את המשפט' && !o.diag, tapS = q.sent && !o.diag && (clz || /במשפט/.test(q.prompt));
+  if (q.sent) h += `<div class="sent-q ${tapS ? 'clz-s' : ''}">${tapS ? tapSent(q.sent) : q.sent}</div>`;
+  if (tapS && !q.answered) h += `<div class="clz-tools"><span class="muted small">לחצי על מילה לתרגום</span>${clz && !(q.hid || []).length && q.opts.length > 2 ? `<button class="btn sm soft" data-act="clzhint">💡 רמז</button>` : ''}</div>`;
   if (q.audio && !q.listen) h += `<div class="audrow sm">${spk(q.audio)}${spkSlow(q.audio)}</div>`;
   if (q.speed && !q.answered) h += `<div class="timer" id="timer">0.0 שנ׳</div>`;
   if (q.help || (q.kw && q.kw.length && !q.showKw)) h += `<div class="qtools">${qTopBtns(q)}</div>`;
@@ -7623,7 +7626,7 @@ h += `<div class="aopts">${q.opts.map((w, j) => { const st = q.answered ? (j ===
   } else {
     const allEn = q.opts.every(x => x.html.includes('class="en'));
     const oa = allEn && q.optAudio !== false && !o.diag && !q.listen && !q.speed && !q.ctx && !q.ctxFn;
-    h += `${tq ? '<p class="tq-hint">בחרי תשובה אחת:</p>' : ''}<div class="opts ${allEn ? 'en-opts' : ''} ${tq ? 'tq-opts' : ''}">${q.opts.map((op, j) => { let c = 'opt'; if (q.answered) c += j === q.ans ? ' right' : j === q.sel ? ' wrong' : ' dim'; else if (q.hid && q.hid.includes(j)) return `<div class="optw"><button class="opt gone" disabled aria-label="תשובה שהוסרה"><span class="tq-t">${op.html}</span></button></div>`; const b = `<button class="${c}" data-act="opt" data-i="${j}" ${q.answered ? 'aria-disabled="true"' : ''}>${tq ? `<span class="tq-l" aria-hidden="true">${'אבגדהו'[j]}</span>` : ''}<span class="tq-t">${op.html}</span></button>`; return oa ? `<div class="optw" data-hl>${b}<button class="ospk" data-act="say" data-t="${esc(op.v)}" aria-label="השמעת ${esc(op.v)}">${I.spk}</button></div>` : b; }).join('')}</div>`;
+    h += `${tq ? '<p class="tq-hint">בחרי תשובה אחת:</p>' : ''}<div class="opts ${allEn ? 'en-opts' : ''} ${tq ? 'tq-opts' : ''} ${!tq && q.opts.length === 4 && q.opts.every(x => String(x.v != null ? x.v : x.html.replace(/<[^>]+>/g, '')).length <= (oa ? 11 : 16)) ? 'two' : ''}">${q.opts.map((op, j) => { let c = 'opt'; if (q.answered) c += j === q.ans ? ' right' : j === q.sel ? ' wrong' : ' dim'; else if (q.hid && q.hid.includes(j)) return `<div class="optw"><button class="opt gone" disabled aria-label="תשובה שהוסרה"><span class="tq-t">${op.html}</span></button></div>`; const b = `<button class="${c}" data-act="opt" data-i="${j}" ${q.answered ? 'aria-disabled="true"' : ''}>${tq ? `<span class="tq-l" aria-hidden="true">${'אבגדהו'[j]}</span>` : ''}<span class="tq-t">${op.html}</span></button>`; return oa ? `<div class="optw" data-hl>${b}<button class="ospk" data-act="say" data-t="${esc(op.v)}" aria-label="השמעת ${esc(op.v)}">${I.spk}</button></div>` : b; }).join('')}</div>`;
   }
   if (!q.answered) h += `<div class="dkrow"><button class="dk" data-act="opt" data-i="-1">אני לא יודעת</button></div>`;
   else if (o.feedback !== false) h += feedback(q);
@@ -9861,7 +9864,7 @@ const ACT = {
   opt: el => answerQ(+el.dataset.i),
   aplay: el => { const q = Q.q, i = +el.dataset.i; q.played = q.played || {}; q.played[i] = 1; TTS.say(q.opts[i], false, el.closest('.aopt') || el); const pk = document.querySelector(`.apick[data-i="${i}"]`); if (pk) pk.classList.remove('wait'); },
   qnext: () => nextQ(),
-  clzhint: () => { const q = Q && Q.q; if (!q || q.answered) return; q.hid = q.hid || []; const w = q.opts.map((_, j) => j).filter(j => j !== q.ans && !q.hid.includes(j)); if (w.length > 1) { q.hid.push(rnd(w)); q.hinted = true; } render(); },
+  clzhint: () => { const q = Q && Q.q; if (!q || q.answered || (q.hid && q.hid.length)) return; q.hid = q.hid || []; const w = q.opts.map((_, j) => j).filter(j => j !== q.ans && !q.hid.includes(j)); if (w.length > 1) { q.hid.push(rnd(w)); q.hinted = true; } render(); },
   hold: () => { if (!Q || !Q.q) return; clearTimeout(AUTO); Q.q._hold = true; render(); },
   qhelp: () => { Q.q.showHelp = !Q.q.showHelp; render(); },
   reflash: () => { const el = document.getElementById('flashw'); if (el) { el.classList.remove('gone'); setTimeout(() => el.classList.add('gone'), 1400); } },
