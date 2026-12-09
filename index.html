@@ -11210,8 +11210,8 @@ function reviewQs(curKeys, n = 3) {
   const cur = new Set(curKeys), t = now(), ok = k => /^(s|a|b|m):/.test(k) && !cur.has(k) && P.items[k] && P.items[k].b >= 1;
   const pool = Object.keys(P.items || {}).filter(ok); if (!pool.length) return [];
   const due = pool.filter(k => P.items[k].d <= t).sort((a, b) => P.items[a].b - P.items[b].b), weak = shuf(pool.filter(k => !due.includes(k) && !known(k))), rest = shuf(pool.filter(k => !due.includes(k) && known(k)));
-  const out = [];
-  for (const k of [...due.slice(0, 2), ...weak, ...rest]) { if (out.length >= n) break; let q = null; try { q = qFromKey(k); } catch (e) { } if (!q || q.t === 'match') continue; q.rv = true; q.variant = null; out.push(q); }
+  const out = []; let sp = false;
+  for (const k of [...due.slice(0, 2), ...weak, ...rest]) { if (out.length >= n) break; let q = null; try { const bw = k[0] === 'b' ? BW(k) : null; if (bw && !sp && P.items[k].b >= 2 && (bw.b >= 2 || isReader()) && Math.random() < .6) { q = qSpell(bw); if (q && q.spell) sp = true; } if (!q) q = qFromKey(k); } catch (e) { } if (!q || q.t === 'match') continue; q.rv = true; q.variant = null; out.push(q); }
   return out;
 }
 const withReview = (qs, curKeys, n) => { const r = reviewQs(curKeys, n); if (!r.length) return qs; const a = [...qs], step = Math.max(2, Math.floor(a.length / (r.length + 1))); r.forEach((q, i) => a.splice(Math.min(a.length, step * (i + 1) + i), 0, q)); return a; };
