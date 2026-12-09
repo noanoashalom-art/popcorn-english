@@ -1892,6 +1892,7 @@ function qPhon(u, type, wo, lvl = 2, o = {}) {
 }
 function qSight(wo, type) {
   const W = wo.w, k = 's:' + W; let q;
+  if ((type === 'listen' || type === 'say') && isReader()) type = rnd(['meaning', 'reverse']);
   if (type === 'listen') q = mcq({ prompt: 'הקשיבי ובחרי את המילה ששמעת', audio: W, listen: true, opts: [W, ...similar(W, 3, okPool(SIGHT_WORDS, 30), 7, true)].map(enOpt), correct: W, rec: [{ k, s: 'sight' }, { s: 'listen' }] });
   else if (type === 'meaning') q = mcq({ prompt: 'מה פירוש המילה?', big: en(W), bigLen: W.length, audio: W, autoplay: false, opts: [wo.he, ...heOpts(wo.he, SIGHT_WORDS.map(x => SMAP[x].he), 3)].map(heOpt), correct: wo.he, rec: [{ k, s: 'sight' }, { k: 'm:' + W, s: 'mean' }] });
   else if (type === 'reverse') {
@@ -1911,6 +1912,7 @@ function qAcad(it, type) {
   const k = 'a:' + it.id; let q;
   if ((type === 'context' || type === 'cloze') && !wordOK(it.ex.replace(new RegExp(reEsc(it.en), 'i'), ''))) type = 'meaning';
   if ((type === 'context' || type === 'cloze') && shaky(k) && !acadSentOk(it)) type = type === 'cloze' ? 'reverse' : 'meaning';
+  if (type === 'listen' && isReader()) type = 'reverse';
   if (type === 'meaning') q = mcq({ prompt: 'מה הפירוש?', big: en(it.en), bigLen: it.en.length, audio: it.en, autoplay: false, opts: [it.he, ...heOpts(it.he, ACAD_HE, 3)].map(heOpt), correct: it.he, rec: [{ k, s: 'expr' }] });
   else if (type === 'reverse') q = mcq({ prompt: 'איך אומרים את זה באנגלית?', bigHe: it.he, opts: [it.en, ...acadPool(it, 3).map(a => a.en)].map(enOpt), correct: it.en, rec: [{ k, s: 'expr' }] });
   else if (type === 'listen') q = mcq({ prompt: 'הקשיבי ובחרי את מה ששמעת', audio: it.en, listen: true, opts: [it.en, ...acadPool(it, 3).map(a => a.en)].map(enOpt), correct: it.en, rec: [{ k, s: 'listen' }] });
@@ -5836,6 +5838,2020 @@ const bSetName = (B, si) => { const st = B.sets[si]; return st.cat + (st.of > 1 
 const bSetBest = (bid, si) => (bandRec()[bid] || {})[si];
 const bKnown = w => known(w.k);
 function bCurSet(bid) { const B = BANDS[bid - 1]; for (let i = 0; i < B.sets.length; i++) if ((bSetBest(bid, i) || 0) < 0.8) return i; return -1; }
+/* simple English definitions (Band 2–3), written with easier Band I–II words */
+const BDEF_RAW = [``, `ability|the power to do something well
+able|can do something
+absent|not in a place, for example not in class
+absolutely|all the way; yes, of course
+accept|to take something that someone gives you
+by accident|not on purpose; you did not plan it
+according to|as someone says or writes
+account|a place where you keep your money and pay with it
+take into account|to think about something before you decide
+act|to do something; to play a part in a movie
+active|always busy and moving
+activity|something that you do for fun or to learn
+actually|really; in real life
+add|to put one more thing with others
+in addition to|and also; together with
+admit|to say that you did something wrong
+adult|a grown-up person, not a child
+advantage|a good thing that helps you
+advertise|to tell people about a thing so they buy it
+advertisement|a short text or film that tells people to buy something
+advice|words that tell you what you should do
+advise|to tell someone what they should do
+afford|to have enough money to buy something
+after all|we must not forget that
+against|not for; on the other side
+ahead|in front; before
+go ahead|yes, you can start now
+aim|the thing you want to do in the end
+air|what we breathe
+alive|living, not dead
+along|from one end to the other, next to it
+along with|together with
+in alphabetical order|from A to Z
+alternative|another thing you can choose
+although|but; even if this is true
+altogether|in all; all together
+among|in the middle of many people or things
+amount|how much there is of something
+announcement|news that someone tells many people
+any time|at every hour; when you want
+anywhere|in every place; in no place
+apart from|but not; except
+apartment|a home with a few rooms in a big house with many homes
+apologize|to say "I am sorry"
+appearance|the way someone or something seems to others
+apply to|to ask in writing for a job or a place
+area|a part of a city or country
+argue|to talk in an angry way because you do not agree
+argument|an angry talk between people who do not agree
+army|the people who fight for a country in a war
+around|in a circle; about, not exactly
+arrange|to plan or put things in order
+arrangement|a plan for how something will happen
+art|pictures and other beautiful things that people make
+article|a text in a newspaper or on a website
+as soon as|right when; at the moment that
+as if|in a way that seems like
+asleep|sleeping
+assessment|a test to see what you know
+available|free to use or to buy now
+awake|not sleeping
+aware|knowing about something
+awful|very bad
+based on|made from; built on
+basic|simple; the first and most important
+basis|the main idea that something is built on
+beat|to win against; to hit again and again
+become|to start to be
+behave|to act in a good or bad way
+behavior|the way you act
+belong to|to be someone's
+below|under
+beyond|on the other side of; farther than
+date of birth|the day you were born
+blame|to say that someone did something bad
+blood|the red liquid in your body
+blow|to push air out of your mouth; the wind does this
+boat|a small thing that you travel on in the water
+border|the line between two countries
+was born|came into the world as a baby
+both… and|this one and also that one
+bother|to make someone angry or not happy
+bottom|the lowest part of something
+brain|the part in your head that thinks
+branch|one shop of a big company; a part of a tree
+bridge|a road over a river
+bright|full of light; smart
+broad|wide
+business|buying and selling to make money
+calendar|a page that shows the days and months of the year
+camera|a thing you use to take photos
+camp|a place where people sleep in tents
+cancel|to say that a planned thing will not happen
+card|a small piece of hard paper
+take care of|to look after; to help and keep safe
+cash|money in coins and paper
+credit card|you pay with it in shops instead of money
+carry|to hold and take something with you
+carry out|to do a job or a plan
+case|one example of something; a box for keeping things
+in any case|it does not matter what happens
+cause|to make something happen; the reason for something
+celebrate|to have a party for a happy day
+celebration|a party for a special day
+century|one hundred years
+certain|sure; one special
+chance|a time when you can do something; how possible something is
+by chance|not planned; it just happened
+chapter|one part of a book
+character|a person in a story; what a person is like
+in charge of|the boss of; the one who must take care of
+check|to look again to see if something is right
+choice|what you take from many things
+choose|to take one thing from many
+circle|a round shape
+city|a very big town
+clever|smart; good at thinking
+climate|the usual weather in a place
+climb|to go up using your hands and feet
+club|people who meet to do something they like together
+clue|a small thing that helps you find an answer
+clothes|shirts, pants, dresses and other things you wear
+cloud|a white or gray thing in the sky that can bring rain
+coast|the land next to the sea
+coat|a warm thing you wear over your clothes
+code|secret letters or numbers
+collect|to bring many things together
+comfortable|nice and soft; it feels good
+common|that you see a lot; that many people have
+in common|the same for two people
+communication|giving ideas and news to others
+company|a business that makes or sells things
+compare|to look at two things to see how they are different
+complain|to say that you are not happy about something
+complete|to finish; with all the parts
+condition|the state that something is in
+on condition that|only if
+connect|to join two things
+connection|the way two things are joined
+consider|to think about something before you decide
+contact|to call or write to someone
+contents|what is inside; the parts of a book in order
+continue|to go on doing something
+control|power over something; to make something do what you want
+under control|safe; not a problem now
+conversation|a talk between people
+cook|to make food hot and ready to eat
+corner|the place where two walls or streets meet
+correct|right, with no mistakes; to fix a mistake
+could|was able to; can you, please
+couple|two people who are together
+a couple of|two or three
+course|lessons on one subject
+cover|to put something over something else
+crazy|very strange; not thinking well
+cream|a thick white food made from milk
+create|to make something new
+crime|something very bad that people must not do
+crowd|a lot of people in one place
+culture|the ideas, art and life of the people of a country
+cupboard|a place with doors where you keep plates and cups
+dance|to move to music
+danger|something that can hurt you
+in danger|maybe will be hurt soon
+dangerous|can hurt you
+dead|not alive
+deal|a plan that two sides agree on
+deal with|to take care of a problem
+a great deal|a lot
+death|the end of life
+deep|going far down
+definitely|for sure; with no question
+definition|the meaning of a word
+delete|to take away; to remove from a computer
+deliver|to bring things to a home or office
+depend on|to need someone or something
+describe|to say what something is like
+description|words that tell what something is like
+desk|a place where you sit to write or work
+detail|one small piece of information
+difference|the way two things are not the same
+make a difference|to change things in a good way
+dig|to make a deep space in the ground
+digital|working with computers
+dinner|the food you eat in the evening
+direction|the way you go: north, south, left or right
+director|the boss of a company; the person who makes a movie
+disappear|to go away so you cannot see it
+disappointed|sad because something was not as good as you hoped
+discover|to find something for the first time
+discuss|to talk about something with others
+discussion|a talk about a subject
+divide|to cut into parts
+have to do with|to be about; to be connected to
+doubt|a feeling that something is not true
+no doubt|for sure
+dramatic|sudden and very exciting
+dream|pictures in your head when you sleep; a wish
+drop|to let something fall
+due to|because of
+during|at the time of
+each other|one and the other; both of them together
+earth|the world we live on; the ground
+east|where the sun comes up
+education|learning at school
+effect|what happens because of something
+make an effort|to try hard
+either… or|this one or that one
+electric|working with power from the wall
+else|other; more
+empty|with nothing inside
+encourage|to help someone feel that they can do it
+energy|power to move and work
+engine|the part of a car that makes it move
+enormous|very, very big
+environment|the air, water and land around us
+equal|the same in size or number
+especially|more than others; very much
+even|more than you think; also
+even if|it does not matter if
+ever|at any time
+ever since|from that time until now
+exact|very correct
+exactly|just right; not more and not less
+examination|a test
+exciting|makes you very happy and full of energy
+excellent|very, very good
+except|but not
+expect|to think that something will happen
+experience|something that happens to you; what you know from doing things
+explain|to make something easy to understand
+explanation|words that help you understand
+expert|a person who knows a lot about one thing
+express|to show or say what you feel
+extremely|very, very
+fail|to not pass; to not do what you tried
+false|not true
+famous|known by many people
+as far as|to that place; I think that
+so far|until now
+fat|big and heavy
+fear|the feeling when you are afraid
+feed|to give food to
+feel like|to want
+festival|a big party with music for many people
+few|not many
+field|land with grass; a subject of study
+fight|to hit and hurt; to argue in an angry way
+file|a text or a picture on a computer
+fill|to make full
+fill in|to write the answers on a paper
+final|the last
+finally|at last; at the end
+finger|one of the five parts at the end of your hand
+at first|at the start
+first of all|before everything else
+fish|an animal that lives in water
+fit|to be the right size
+fix|to make a broken thing work again
+flat|with no high or low parts
+floor|the part of a room you walk on
+follow|to go after someone
+the following|the next ones
+force|to make someone do something they do not want; power
+foreign|from another country
+forest|a place with a lot of trees
+forever|for all time
+forgive|to stop being angry with someone
+form|a paper with questions you must answer; a shape
+fortunately|it is lucky that; it is good that
+forward|to the front
+frequently|often; many times
+fresh|new and good, not old
+frightening|makes you afraid
+fruit|apples, bananas and oranges
+fun|a good time
+furniture|chairs, beds and things like that in a house
+future|the time that will come
+garbage|things you throw away
+gas|what you put in a car to make it go
+general|not exact; for most people
+in general|usually; in most cases
+get back|to come back
+get off|to go out of a bus or train
+get on|to go into a bus or train
+get rid of|to throw away
+get up|to get out of bed
+give up|to stop trying
+go away|to leave
+go back|to return
+go out|to leave home to have fun
+government|the people who run a country
+grammar|the rules for making sentences
+graph|a picture with lines that shows numbers
+gray|the color between black and white
+ground|the earth under your feet
+guy|a friendly word for any man
+on the one hand|one side of the idea is
+on the other hand|but the other side of the idea is
+hardly|almost not
+hate|to not like at all
+headache|when your head hurts
+health|how well your body is
+healthy|well; not sick
+heart|the part in your body that moves the blood
+heat|hot air; when something is hot
+height|how tall something is
+heavy|hard to carry
+hide|to put something where no one can find it
+history|the study of the past
+hit|to touch very hard
+holiday|a special day with no work or school
+honest|always saying what is true
+horrible|very bad
+hospital|a place where doctors help sick people
+hotel|a place where you pay to sleep on a trip
+however|but
+huge|very big
+hurt|to feel bad in your body; to make someone feel bad
+husband|the man a woman is married to
+no idea|I do not know at all
+identify|to know who or what it is
+identity|who you are
+ill|sick
+imagine|to make a picture in your head
+improve|to make better
+include|to have as a part
+increase|to go up; to make bigger
+indeed|really; yes, it is true
+independent|free; does not need help
+individual|one person
+information|what you know about something
+for instance|for example
+instead of|in the place of
+intelligent|very smart
+international|between many countries
+interview|questions you answer for a job or a news story
+introduce|to tell people each other's names
+invent|to make something new for the first time
+invitation|a card that asks you to come
+involved|taking part
+island|land with sea all around it
+issue|a subject or problem to talk about
+item|one thing
+join|to become part of a team or club
+joke|a short funny story
+key|a small thing that opens a door
+kind (adj)|nice and good to others
+knife|a sharp thing for cutting food
+label|a small paper on a thing that tells what it is
+lady|a polite word for a woman
+land|the ground; a country
+laugh|to make happy sounds when something is funny
+lead|to go first and show others the way
+lead to|to make something happen
+leader|the person who is the head of a team or a country
+least|the smallest amount
+let|to say yes to someone who wants to do something
+library|a place with many books that you can take home
+be likely to|will probably
+line|a long thin mark
+limit|the most that is possible
+link|something that joins two things
+a little|not much; a small amount
+load|things that you carry
+local|from the place near you
+lock|to close a door with a key
+long ago|a lot of years before now
+as long as|only if
+no longer|not now, but it was before
+look after|to take care of
+look for|to try to find
+look forward to|to be happy about something that will come
+look like|to look the same as
+look up|to find a word in a dictionary
+lose|to not find; to not win
+loud|with a lot of noise
+low|not high
+lucky|good things happen to you
+machine|a thing with parts that does work for people
+magazine|a thin book with stories and pictures that comes every month
+mail|letters that come to your home
+main|the most important
+mainly|most of all
+mad|angry; crazy
+manage to|to be able to do something hard
+map|a picture of a place that shows roads and cities
+mark|a number for your work at school; a small sign
+market|a place where people buy and sell food
+marry|to become husband and wife
+match|to go well together
+material|what something is made of
+math|numbers and how to work with them
+no matter|it is not important
+maximum|the most
+may|maybe will; it is OK to
+meal|breakfast, lunch or dinner
+meat|food from animals
+member|a person in a club or team
+mention|to say something in a few words
+might|maybe will
+million|1,000,000
+mind|to not like something; to care
+never mind|it is OK; it is not important
+mine|my thing; it is my
+minimum|the smallest number possible
+modern|new; of today
+moment|a very short time
+more and more|again and again more
+more or less|about; not exactly
+mountain|very high land
+museum|a place where you can see old or important things
+must|have to
+nation|a country and its people
+nature|trees, animals, rivers and the world around us
+neat|clean and in order
+necessary|you must have it
+neither… nor|not this one and not that one
+nervous|a little afraid and worried
+newspaper|paper pages with the news of the day
+noise|a loud sound
+none|not one
+normal|usual; like most
+north|the opposite of south
+not only|and also
+note|a short letter; a few words you write
+notice|to see something
+a number of|some; a few
+object|a thing you can see and touch
+occur|to happen
+odd|strange
+offer|to say that you will give or do something
+office|a place where people work at desks
+oil|a liquid for cooking; it also makes cars and machines work
+once again|one more time
+at once|right now
+onto|to a place on top of
+operate|to make a machine work; a doctor cuts a body to fix it
+operation|when a doctor opens the body to fix something
+opinion|what you think about something
+in my opinion|I think that
+opportunity|a good time to do something
+opposite|very different; on the other side
+ordinary|usual; not special
+order|the way things come one after the other
+in order to|so that you can
+ought to|should
+ours|our thing; it is our
+organize|to plan and put in order
+original|the first one; new and different
+on my own|alone
+pair|two things that go together
+park|to stop a car and leave it; a place with grass and trees
+take part in|to join and do something with others
+particular|one special
+in particular|very much; more than others
+partner|a person you work or live with
+party|a meeting with friends, music and food
+passenger|a person who travels in a car, bus or plane but does not drive
+pass|to go by; to do well on a test
+perfect|with no mistakes
+photo|a picture you take with a camera
+take place|to happen
+plenty of|a lot of
+plus|and; added to
+point of view|the way you see something
+police|the people who keep us safe and stop bad people
+popular|liked by many people
+position|the place where something is
+power|being strong; electricity
+powerful|very strong
+predict|to say what will happen in the future
+prefer|to like one thing more than another
+present|a gift; now
+at present|now
+pressure|a strong push
+previous|the one before
+price|how much money something costs
+print|to put words on paper with a machine
+private|only for you; not for everyone
+prize|something you get when you win
+probably|almost for sure
+process|steps that you do one after the other
+program|a show on TV; a plan
+proper|right; good for this time
+protect|to keep safe
+proud|happy about something good that you or your family did
+prove|to show that something is true
+provide|to give what is needed
+public|for everyone
+purpose|the reason why you do something
+on purpose|because you wanted to; not by accident
+quarter|one of four parts; fifteen minutes
+quite|very; a little
+race|a run to see who is the fastest
+rain|water that falls from the sky
+raise|to move up
+rather|a little; instead
+would rather|would like more to
+reach|to come to a place
+realize|to understand something suddenly
+reason|why something happens
+receive|to get
+recent|from a short time ago
+recognize|to know someone or something because you saw it before
+record|to keep sounds or pictures to see or hear later
+regular|usual; happening at the same time every day or week
+relax|to rest and feel calm
+religion|believing in God
+religious|believing in God and doing what God wants
+remind|to help someone not forget
+repeat|to say or do again
+reply|to answer
+report|a text that tells what happened
+request|to ask for something in a polite way
+respect|a good feeling about someone you think is good or important
+responsible for|you must take care of it
+responsibility|a job that you must take care of
+the rest|what is left; the other ones
+result|what happens at the end
+as a result of|because of
+rice|small white food that people cook a lot in Asia
+ride|to sit on a bike and make it go
+ring|to make the sound of a bell; a round thing you wear on your finger
+rise|to go up
+risk|a chance that something bad will happen
+river|water that moves across the land to the sea
+role|the part someone plays
+safe|not in danger
+sale|selling things; selling at a low price
+on sale|cheaper than usual
+salt|white stuff that you put on food; the sea has a lot of it
+save|to keep money for later; to help someone out of danger
+schedule|a plan of times for things to happen
+science|the study of nature and the world
+score|the number you get in a game or a test
+sea|a lot of salt water
+search|to look for
+season|winter, spring, summer or fall
+seat|a place to sit
+secret|something you do not tell anyone
+seem|to look like it is
+sell|to give something for money
+serious|not funny; very important
+serve|to give food to people
+service|work that helps people
+set|things that go together; to put
+set up|to start something new
+several|more than two but not many
+shape|the form of something, like a circle
+shirt|clothes for the top part of your body
+shoes|things you wear on your feet
+shop|a store; to buy things
+go shopping|to go out to buy things
+should|it is a good idea to
+shoot|to take photos or a film
+silent|with no sound
+silence|no sound at all
+silly|not smart; a little stupid
+silver|a gray-white color; something that rings and money are made of
+similar to|almost the same as
+since|from that time; because
+singer|a person who makes music with the voice
+single|only one; not married
+site|a place on the internet
+smell|what you know about something when you breathe it in
+smoke|the gray air that comes from a fire
+so that|in order that
+and so on|and more things like this
+social|with other people
+society|all the people who live in a country
+soft|not hard
+solve|to find the answer
+sort|a kind; a type
+sort of|a little
+sound|something you hear
+south|the opposite of north
+space|an empty place; the place where the stars are
+specific|exact; one special
+speed|how fast something goes
+spend|to use money; to use time
+in spite of|even with; although
+stage|one part of a process; the place where actors play
+standard|how good something must be
+star|a small light in the night sky; a famous person
+state|a country or part of a country; to say
+statement|something that you say or write
+station|a place where trains or buses stop
+step|one move of your foot; one part of a plan
+stick|to make two things stay together
+stay|to not leave
+store|a shop
+strange|not usual
+go on strike|to stop working to ask for more money
+study|to learn
+stuff|things
+stupid|not smart
+subject|what you learn about; a topic
+succeed|to do well
+suggest|to give an idea
+suggestion|an idea that you give
+suit|to be right for someone
+support|to help
+suppose|to think that something is true
+make sure|to check that it is true
+surprise|something you did not know will happen
+sweet|like candy or chocolate
+switch off|to stop a machine or a light
+switch on|to start a machine or a light
+taste|what your mouth tells you about food
+team|people who play or work together
+technology|computers, phones and other modern machines
+teenager|a person between 13 and 19 years old
+tend to|to usually do
+term|a word that has a special meaning; part of a school year
+terrible|very bad
+text|words that you write; a message on a phone
+over there|in that place
+theirs|it belongs to them
+therefore|and so; because of that
+thick|wide; not thin
+thin|not fat; not thick
+thought|an idea in your head
+through|from one side to the other side
+throw|to send something into the air with your hand
+throw away|to put in the garbage
+thousand|1,000
+ticket|a small paper that lets you get on a bus or see a show
+tidy|clean and in order
+all the time|always
+in time|not late
+on time|at the right time
+at the same time|together; in the same moment
+title|the name of a book or a movie
+tool|a thing you use for work, like a knife
+top|the highest part
+topic|a subject to talk about
+total|all of it
+touch|to put your hand on something
+in touch with|talking with; in contact with
+tour|a visit to see a place
+towards|in the direction of
+tradition|something people do for many years
+traffic|cars on the road
+train|a long line of cars that travels on its own road
+translate|to change words from English to Hebrew, for example
+translation|the same words in Hebrew or another way of speaking
+transport|buses, trains and cars
+trash|things you throw away
+travel|to go from place to place
+treasure|things that cost a lot of money and are hidden
+treat|to act toward someone in some way
+trick|something you do to make people believe something that is not true
+trouble|problems
+trust|to believe that someone is good and honest
+tune|music
+type|a kind; to write on a computer
+ugly|not beautiful
+unit|one part
+unless|if not
+up to|until; as many as
+used to|did often in the past, but not now
+be used to|it is not new or strange to you
+useful|helps you
+usual|happens all the time
+as usual|like always
+vegetable|a food from a garden, like a tomato
+view|what you see from a place; an opinion
+village|a very small town
+visit|to go to see a person or a place
+voice|the sound that comes from your mouth
+wake up|to stop sleeping
+warm|a little hot
+warn|to tell about a danger
+waste|to use badly
+wave|to move your hand to say hello
+on the way|while you are going there
+weather|rain, sun, wind and clouds
+weight|how heavy something is
+west|where the sun goes down
+whatever|any thing; it does not matter what
+on the whole|in general
+the whole|all of
+whose|which person's
+wide|big from side to side
+wife|the woman a man is married to
+win|to be the first in a game
+wind|moving air
+within|inside
+wonder|to ask a question in your head
+wood|the hard material that trees are made of
+in other words|said in a different way
+at work|in the place where you work
+would|a word for "if" sentences
+worried|afraid that something bad will happen
+worry|to feel afraid that something bad will happen
+yet|until now
+not yet|not now, but later
+yours|it belongs to you
+zero|0`, `absence|when someone is not there
+absolute|total; complete
+abstract|an idea you cannot see or touch
+abuse|to treat someone very badly
+acceptable|good enough; OK
+access|a way to get into a place or to use something
+accompany|to go with someone
+accordingly|in a way that fits what happened
+accurate|correct, with no mistakes
+achieve|to do something you tried hard to do
+acknowledge|to say that something is true
+acquire|to get something
+act|to do something
+actual|real
+adapt|to change to fit a new place or time
+additional|more; extra
+address|to deal with a problem
+adequate|enough; good enough
+administration|the people who run an office or a country
+adopt|to take a child as your own; to start using an idea
+adjust|to change a little to make it better
+advance|to move forward
+advocate|a person who speaks for an idea or for other people
+affair|a thing that happens
+affect|to change something
+afford|to have enough money for
+afterwards|later; after that
+agent|a person who does business for someone else
+aggression|angry acts that hurt others
+agreement|a plan that people agree on
+agriculture|growing food and keeping animals
+aid|help
+airport|a place where planes come and go
+allow|to say yes; to let someone do something
+alter|to change
+amongst|in the middle of many
+analogy|showing how two things are the same in some way
+analyze|to look at all the parts to understand
+ancient|very, very old
+announce|to tell many people news
+annual|every year
+anxious|very worried
+anybody|any person
+anymore|not now, but in the past
+anyway|it does not matter; also
+apparent|easy to see
+application|a form you fill in to ask for a job or a place
+appreciate|to be happy about something and say thank you
+approach|a way to do something; to come near
+appropriate|right for the time or place
+approve|to say that something is good and can happen
+approximately|about; not exactly
+aspect|one part or side of something
+aspire|to want very much to be or do something
+assignment|work that a teacher gives you
+assist|to help
+associate|to connect in your mind
+assume|to think something is true without checking
+attachment|a file you send with an email
+attack|to try to hurt
+attempt|to try
+attend|to go to a class or a meeting
+attitude|what you think and feel about something
+attract|to make people come
+audience|the people who watch a show
+authentic|real; not a copy
+author|the person who wrote a book
+authority|the power to give orders
+autonomy|the freedom to make your own choices
+average|usual; the middle number
+avoid|to stay away from
+award|a prize
+back|to help or support
+back up|to save a copy of computer files
+background|the things behind; what happened before
+balance|when two sides are the same and do not fall
+ball|a big party with dancing; a round thing in games
+ban|to say that people must not do something
+band|a few people who play music together
+bank|the land at the side of a river
+bar|a place where people drink
+barely|almost not
+barrier|something that stops you from going on
+basically|in the most important way
+battle|a fight between two armies
+beach|the sand next to the sea
+bear|to hold; to accept something hard
+beauty|being very nice to look at
+beginning|the start
+belief|something you think is true
+beneath|under
+benefit|something good that helps you
+bias|an unfair opinion that you have before you know
+bill|the paper that tells you how much to pay
+billion|1,000,000,000
+bind|to make someone do what they said
+biology|the study of living things
+bird|an animal that can fly
+block|to stop something from moving through
+bold|brave; with thick dark letters
+bond|a strong connection between people
+bone|a hard white part inside your body
+boundary|a line that shows where a place ends
+break|a short rest
+breath|the air that goes in and out of you
+brief|short
+budget|a plan for how to spend money
+building|a house, a school or an office
+burn|to be on fire; to hurt with fire
+cabinet|the most important people in a government; a cupboard
+calculate|to find a number using math
+campaign|a plan of work to win something
+cancer|a very dangerous problem in the body that can cause death
+candidate|a person who wants to get a job or win an election
+capable|able to do something
+capacity|how much something can hold
+capture|to catch
+career|the work you do for many years
+carefully|with a lot of care
+category|a kind; things that are the same
+cell|the smallest living part of a body
+cellphone|a phone you carry with you
+census|counting all the people in a country
+central|in the middle; most important
+certainly|for sure
+chain|many stores with the same name
+chairman|the person who leads a meeting or a company
+challenge|something hard to do
+change|when something becomes different
+channel|a station on TV
+characteristic|a special thing that someone or something has
+charge|to ask for money for something
+checklist|things you must check, one after another
+chemistry|the science of what things are made of
+chicken|an animal that people keep for its meat; it can fly only a little
+chief|the head; the boss
+church|a place where Christians pray
+circumstances|what is happening around something
+cite|to use the words of another person who wrote them
+citizen|a person who belongs to a country
+civil|of the people of a country, not the army
+civilized|with good rules and polite people
+claim|to say that something is true
+clarify|to make easy to understand
+classify|to put into kinds
+clearly|in a way that is easy to see or understand
+client|a person who pays for a service
+colleague|a person you work with
+collection|many things of the same kind kept together
+college|a school you go to after high school
+combine|to put together
+commander|the leader of an army
+comment|a short opinion
+commerce|buying and selling
+commit|to do something bad
+committee|a few people who decide things for a bigger club or team
+community|people who live in one place
+comparison|looking at how things are the same or different
+compete|to try to win against others
+completely|all the way; 100%
+complex|with many parts; not simple
+component|one part of something
+compose|to write music
+comprehend|to understand
+comprehensive|full; with all the parts
+comprise|to be made of
+concentrate|to think hard about one thing
+concept|an idea
+concern|a worry
+conclusion|what you decide at the end
+conduct|to do; to lead
+conference|a big meeting
+confident|sure that you can do it
+confirm|to say that something is true
+conflict|a fight; a strong argument
+consensus|when everyone agrees
+consequence|what happens because of something
+considerable|large; a lot
+consideration|careful thinking
+considered|thought to be
+consist|to be made of
+consistent|always the same
+constitution|the most important rules of a country
+construct|to build
+consume|to use; to eat
+contain|to have inside
+contemporary|of today; modern
+context|the words around a word that help you understand it
+continuous|going on and on without a break
+contradict|to say the opposite
+contrast|a big difference
+contribute|to give to help something
+convention|a large meeting; a usual way of doing things
+convert|to change into something else
+convey|to give a message or a feeling
+cooperate|to work together
+coordinate|to make people or things work well together
+core|the center; the most important part
+correspond|to write letters to someone; to match
+council|people who decide things for a town
+count|to say numbers; to be important
+cover|to report news about; to put over
+creative|good at making new things
+criminal|a person who does something very bad and is against the rules of the country
+crisis|a time of great danger or trouble
+criterion|a rule for deciding
+criticize|to say what is bad about something
+crucial|very important
+current|of now
+curriculum|what students learn in a school
+customer|a person who buys in a shop
+cut|making something smaller or less
+cycle|things that happen again and again in the same order
+daily|every day
+damage|harm to something
+data|numbers and information
+debate|a talk where people give opposite opinions
+debt|money that you must pay back
+decade|ten years
+decision|what you choose to do
+declare|to say in public
+decline|to go down
+decrease|to become smaller
+defend|to keep safe from danger
+define|to say what a word means
+degree|what you get when you finish your studies; a unit for heat
+delegation|people sent to speak for others
+demand|to ask in a very strong way
+democracy|a way of ruling where the people choose the government
+demonstrate|to show how
+deny|to say that something is not true
+depart|to leave
+department|one part of a big office or store
+depress|to make very sad
+derive|to come from
+desert|a hot dry place with a lot of sand
+design|to plan how something will look
+desire|a strong wish
+despite|even with; although
+destroy|to break so it cannot be fixed
+detail|a small piece of information
+detect|to find
+determine|to find out; to decide
+develop|to grow; to make better
+device|a small machine
+devise|to plan something new
+diagram|a simple picture that explains something
+dialogue|a talk between two people
+die|to stop living
+difference|the way things are not the same
+differentiate|to see the difference
+difficulty|a problem
+dilemma|a hard choice between two things
+dimension|size; one side of a problem
+diminish|to become less
+direct|going straight; with nothing in the middle
+discipline|keeping the rules
+discovery|something found for the first time
+discriminate|to treat people badly because they are different
+disease|being sick
+dish|a plate; food cooked in a special way
+display|to show
+dispose|to throw away
+dissatisfied|not happy with something
+distance|how far one place is from another
+distinction|a difference
+distribute|to give to many people
+district|an area of a city or country
+disturb|to stop someone from working or resting
+diverse|very different from each other
+division|cutting into parts
+document|an important paper
+domain|an area of study
+domestic|of the home; inside a country
+dominant|the strongest; the most important
+double|two times as much
+dozen|twelve
+draft|the first try at writing something
+drawing|a picture made with a pen or pencil
+driver|a person who makes a car go
+drug|medicine
+dual|two; having two parts
+duty|something you must do
+dynamic|full of energy; always changing
+earn|to get money for work
+easily|with no problem
+eastern|in the east
+economic|about money and business
+edge|the end or side of something
+edit|to fix and change a text
+educate|to teach
+effective|works well
+efficient|does work well without wasting time or money
+egg|a round food that a hen makes
+elect|to choose a leader
+electronic|working with electricity, like a computer
+element|one part of something
+elementary|simple; for people who are new to it
+eliminate|to take away so nothing is left
+elsewhere|in another place
+emerge|to come out
+emergency|a sudden dangerous problem
+emotion|a feeling
+emphasize|to show that something is important
+employ|to give someone a job
+enable|to make possible
+encounter|to meet by chance
+end|what you want to get in the end
+enemy|a person who fights against you
+engage|to take part; to keep someone thinking about something
+engineer|a person who plans machines, roads or bridges
+enhance|to make better
+ensure|to make sure
+enterprise|a business
+entire|whole; all of it
+entitled|have the right to
+entrance|the door or way into a place
+entry|a way in; one word in a dictionary
+environmental|about the air, water and land
+equally|in the same way; the same amount
+equip|to give the things that are needed
+equivalent|equal; the same in price or size
+era|a long time in history
+error|a mistake
+escape|to get away
+essential|very important; necessary
+establish|to start a new company or club
+estimate|to guess a number
+ethical|right and good
+ethnic|about people with the same culture and history
+evaluate|to decide how good something is
+even|a number that you can divide by 2; more than you think
+event|something important that happens
+eventually|in the end
+everywhere|in all places
+evidence|information that shows something is true
+evident|easy to see
+evolve|to change slowly over time
+exceed|to be more than
+except|but not
+exchange|to give one thing and get another
+exclude|to leave out
+exclusive|only for one person or a few people
+executive|a top manager in a company
+exercise|moving your body to stay healthy
+exhibit|to show in a museum
+exist|to be real; to be alive
+exit|the way out
+expand|to become bigger
+expectation|what you think will happen
+expense|money that you spend
+experience|what you know from doing things
+experiment|a test that scientists do
+expert|a person who knows a lot about something
+explicit|said in a very clear way
+exploit|to use someone in an unfair way
+explore|to travel to learn about a new place
+export|to sell to another country
+expose|to show something that was hidden
+expression|a few words with a special meaning; the look on your face
+extend|to make longer
+external|outside
+face|to deal with something hard
+facilitate|to make easier
+facility|a place for a special use
+fact|something that is true
+factor|one of the things that cause a result
+factory|a place where things are made by machines
+failure|not doing well
+fairly|quite; in a way that is right and equal
+faith|believing in a very strong way
+fall|the season after summer
+familiar|you know it well
+fan|a person who likes a team or a singer very much
+farm|land where people grow food and keep animals
+fashion|the clothes that are popular now
+favor|something nice you do to help someone
+feature|an important part of something
+fee|money you pay for a service
+feel|the way something is when you touch it
+female|a woman or a girl
+figure|a number; the shape of a person
+file|a text on a computer; a box for papers
+financial|about money
+findings|what you learn from a study
+fire|to tell someone they cannot work for you now
+firm|a company
+firm (adj)|hard; strong; not changing
+fit|healthy and strong
+flexible|can change with no problem
+flight|a trip on a plane
+flow|to move like water
+focus|to think about one thing only
+folk|of ordinary people
+forest|a lot of trees together
+formal|very correct; for important days
+format|the way something is organized
+former|from before
+formulate|to say an idea in a careful way
+forum|a place where people discuss things
+fraction|a small part
+frame|the wood around a picture
+framework|the main parts that hold something together
+free|able to do what you want
+frequent|happening often
+fuel|gas or oil that gives energy
+fully|all the way; 100%
+function|the job that something does
+fund|money for a special purpose
+fundamental|basic; most important
+further|more; farther
+furthermore|also; and more
+gain|to get more of something
+gate|a door in a fence or wall
+gender|being a man or a woman
+generally|usually
+generate|to make; to create
+generation|all the people born at about the same time
+gentle|soft and kind
+gentleman|a polite man
+geography|the study of countries, mountains and rivers
+global|about the whole world
+goal|what you want to do
+god|the one who made the world, in religion
+gold|a yellow material that costs a lot of money
+goods|things that people sell
+govern|to rule a country
+grant|money given for a special purpose
+graph|a picture with lines that shows numbers
+greatly|very much
+group|people or things together
+growth|getting bigger
+guard|a person who keeps a place safe
+guess|an answer you are not sure about
+guest|a person who comes to visit
+guide|a person who shows the way
+gun|a thing that shoots and can hurt people
+hand|to give to someone
+handle|to deal with
+hardware|the parts of a computer you can touch
+head|the boss; the leader
+hearing|a meeting where a judge listens to people
+heaven|a happy place after death, in religion
+hell|a bad place after death, in religion
+hence|so; because of this
+hero|a brave person
+hierarchy|an order from the highest to the lowest
+highlight|to show that something is important
+highly|very
+hill|a small mountain
+hire|to give someone a job
+historical|about the past
+hole|an empty space in something
+homemaker|a person who takes care of the home
+hopeful|believing that good things will happen
+horizontal|going from side to side, flat
+horse|a big animal that people ride
+host|a person who invites people to a party
+human being|a person
+human|about people
+humanities|the study of history, art and books
+hypothesis|an idea that you must test
+ice|frozen water
+ideal|perfect
+idealist|a person who believes in perfect ideas
+identical|exactly the same
+identification|a card that shows who you are
+ignore|to not listen to or look at
+illegal|something you must not do by the rules of the country
+illness|being sick
+illustrate|to explain with examples; to draw pictures for a book
+image|a picture
+imagination|the power to make pictures in your mind
+immediate|right now
+immigrate|to come to live in a new country
+immoral|not right; bad
+impact|a strong effect
+implementation|doing what was planned
+implication|a possible result
+implicit|not said in a clear way
+import|to buy from another country
+importance|how much something matters
+impose|to force a rule on someone
+impress|to make someone think you are great
+improvement|a change that makes it better
+incentive|something that makes you want to do more
+incident|something that happens, often bad
+including|and also
+income|money you get from work
+increasingly|more and more
+independence|being free
+index|the topics in order at the end of a book
+indicate|to show
+indirect|not straight
+individually|one by one
+industry|making things in big places with machines
+inevitable|sure to happen
+inferior|not as good
+influence|to change what someone thinks or does
+inform|to tell
+informal|relaxed; for usual days
+infrastructure|roads, water and electricity in a country
+inherent|a basic part of something
+initial|first
+initiative|a new plan to fix a problem
+injury|a hurt part of the body
+innovation|a new idea or a new way
+input|information that you give
+inquire|to ask
+insight|a deep understanding
+insist|to say again and again that you want something
+instant|happening right away
+institute|a place for study
+instruction|words that tell you what to do
+instrument|a tool; a thing you play music on
+insurance|money that will pay you if something bad happens
+integrate|to put together as one
+integrity|being honest
+intellectual|about thinking
+intelligence|secret information about another country; being smart
+intend|to plan to do
+intense|very strong
+interact|to talk and work with others
+interest|extra money you pay when you borrow money
+internal|inside
+interpret|to explain the meaning of
+intervention|stepping in to change something
+introduce|to start something new
+invention|something new that someone made
+invest|to put money into a business to make more money
+investigate|to find out what really happened
+invisible|you cannot see it
+involvement|taking part
+iron|a strong gray material for making tools
+irresponsible|not careful; does not think of results
+Islam|the religion of Muslims
+joint|that two or more people have together
+journal|a magazine about one subject
+journalist|a person who writes the news
+Judaism|the religion of Jewish people
+judgment|an opinion after thinking
+jump|to go up into the air from the ground
+just|fair
+justify|to give a good reason for
+key|most important
+kill|to make dead
+king|a man who rules a country
+kit|a set of tools
+kitchen|the room where you cook
+knee|the middle part between your foot and your body; it lets you bend
+knowledge|what you know
+label|a small paper on a thing that tells about it
+labor|hard work
+lack|not having enough
+land|to come down to the ground
+landscape|what you see when you look at the land
+language|words that people speak
+largely|mainly
+last|to go on for some time
+late|dead; not on time
+latter|the second of two
+laughter|the sound of laughing
+law|a rule of a country
+leadership|being a leader
+leaf|a green part of a tree
+lean|thin
+leg|the part of your body you walk with
+legal|OK by the rules of the country
+length|how long something is
+level|how high or good something is
+lift|to raise
+lift (n)|a machine that takes people up and down in a tall house
+light|not heavy
+lips|the soft parts around your mouth
+list|a few things written one after the other
+literature|books and stories
+local|from this area
+locate|to find
+logic|clear thinking
+long-term|for a long time
+looks|how a person's face and body seem
+loss|losing something
+lovely|very nice
+lower|to make go down
+luckily|it is good that
+madam|a polite word for a woman
+maintain|to keep in good condition
+major|very important
+male|a man or a boy
+manage|to be the boss of
+manner|the way you do something
+manners|polite ways of acting
+manufacture|to make with machines
+market|a place where people buy and sell
+marriage|being married
+mass|very large; for many people
+master|a person who is very good at something
+mean|the middle number you get when you add and divide
+measure|to find the size
+mechanism|the parts that make a machine work
+media|TV, radio, newspapers and the internet
+medical|about doctors and sick people
+membership|being a member
+mental|of the mind
+merely|only
+metal|a hard material, like silver
+method|a way of doing something
+mile|about 1,600 meters
+military|of the army
+minimal|very small
+minister|a person who leads a part of the government
+minority|the smaller part
+mirror|glass where you can see your face
+miss|to be sad that someone is not here; to not catch
+mission|an important job
+mobile|can move from place to place
+mode|a way; a state
+model|a small copy of something
+modify|to change a little
+monitor|to watch something for a long time
+moral|good and right
+moreover|also; and more
+mostly|mainly
+motive|a reason for doing something
+motor|an engine
+movement|moving
+multiple|many
+municipal|of a city
+murder|taking a person's life on purpose
+mutual|felt by both people
+myth|an old story; an idea that is not true
+name|to give someone a title; to say who
+natural|not made by people
+nearly|almost
+necessarily|always; for sure
+neck|the part between your head and your body
+need|something you must have
+negative|bad; no
+negotiate|to talk until both sides agree
+net|after taking away costs
+network|computers or people that are connected
+neutral|not on any side
+nevertheless|but still
+norm|what is usual
+normally|usually
+northern|in the north
+nose|the part of your face you smell with
+notion|an idea
+novel|a long story in a book
+nuclear|about atoms and their energy
+numerous|many
+nurse|a person who takes care of sick people in a hospital
+object|to say you do not agree
+objective|what you want to get; fair
+oblige|to force
+observe|to watch with care
+obtain|to get
+obvious|very clear
+occasion|a special time, like a party
+occasionally|sometimes
+occupy|to take and control a place
+occur|to happen
+ocean|a very large sea
+offend|to make someone feel hurt or angry
+offender|a person who did a crime
+offense|a crime
+officer|a person in the army or police who gives orders
+ongoing|still happening
+opening|the start of something
+oppose|to be against
+option|a choice
+organization|people who work together for one purpose
+origin|where something comes from
+otherwise|if not
+outcome|the result
+outline|the main ideas, without details
+output|what is made
+overall|in total; in general
+own|to have something that is yours
+package|a box you send by mail
+pain|the feeling when you are hurt
+paint|to put color on something
+parliament|the people who make the rules of a country
+part|a role in a play or a movie
+participate|to take part
+particularly|especially
+partly|not all the way
+passage|a short part of a text
+passive|not active; letting things happen
+pattern|a way that something happens again and again
+pay|the money you get for work
+peace|a time with no war
+pepper|a hot spice; a vegetable
+per|for each
+perceive|to see; to understand
+percent|one part in a hundred
+perform|to play or sing for people; to do
+period|a time
+permanent|for all time
+permit|to say yes; to let
+personal|about you; private
+personality|what a person is like
+perspective|a way of seeing things
+persuade|to make someone agree
+phase|a stage
+phenomenon|something that happens in nature or society
+physical|of the body
+physics|the science of energy and how things move
+pilot|a person who flies a plane
+place|to put
+planet|a large round world in space, like Earth
+planning|making plans
+plant|a big place where things are made
+plastic|a light material for bottles and bags
+play|a story that actors act on a stage
+pleasure|a happy feeling
+pocket|a small bag in your clothes
+point|an idea or opinion you give
+point (v)|to show with your finger
+policy|a plan of a government or a company
+politics|the work of governments and parties
+pool|a place with water for swimming
+population|the number of people who live in a place
+positive|good; yes
+possess|to own
+possibly|maybe
+post|to put a message online
+potential|possible in the future
+pour|to make a liquid go out of a cup or bottle
+poverty|being very poor
+practical|useful; real, not only ideas
+practically|almost
+precise|exact
+prepare|to get ready
+presentation|a talk with pictures that you give to a class
+president|the head of a country
+press|the newspapers
+press (v)|to push
+pretty|quite
+prevent|to stop something from happening
+previous|before
+pride|a good feeling about what you did
+primary|first; main
+principal|the head of a school
+principle|a basic rule
+prior|before
+prison|a place where bad people must stay
+probable|likely
+problematic|with problems
+proceed|to go on
+process|steps that come one after the other
+produce|to make
+profession|a job that needs study, like a doctor
+profile|a short description of a person
+profit|money you make in business
+progress|moving forward
+project|to guess about the future
+promise|to say that you will do something for sure
+promote|to help something grow or sell
+properly|in the right way
+property|things you own; a house or land
+proportion|a part of the whole
+propose|to suggest
+prospect|a chance for the future
+protection|keeping safe
+protest|to say loudly that you are against something
+provision|giving what is needed
+psychology|the study of the mind
+publish|to print a book or an article for people to read
+pull|to bring toward you
+pursue|to follow; to try to get
+quality|how good something is
+quantity|how much
+race|people with the same skin color and history
+radical|very big and new; extreme
+random|by chance; with no plan
+range|the space between the lowest and the highest
+rapid|very fast
+rate|how fast or how often
+rating|a score that shows how good something is
+ratio|how two numbers are connected
+rational|based on clear thinking
+rationale|the reasons for an idea
+react|to act after something happens
+readily|quickly and with no problem
+reality|what is real
+reasonable|fair; makes sense
+recall|to remember
+receipt|a paper that shows you paid
+reception|the desk at the door of a hotel
+recognition|knowing who someone is; praise for good work
+recommend|to say that something is good
+recover|to get well again
+recruit|to find new people for a job or the army
+reduce|to make less
+refer|to send someone to; to talk about
+reflect|to show a picture, like water does; to think deeply
+reform|a change that makes things better
+refugee|a person who runs from war to another country
+refuse|to say no
+regard|to think of
+regarding|about
+regime|a hard government
+region|an area
+regulation|a rule of the government
+reinforce|to make stronger
+reject|to say no to
+relationship|the connection between people
+relative|a family member
+release|to let go free
+relevant|connected to the subject
+relief|a good feeling after a problem ends
+rely|to trust; to need
+represent|to speak for someone
+require|to need
+research|careful study to learn new things
+resident|a person who lives in a place
+resist|to fight against
+resolve|to find an answer to a problem
+resource|something that you can use, like water or money
+respectively|in the same order
+respond|to answer
+restrict|to limit
+retain|to keep
+reveal|to show something hidden
+review|to look at again
+revise|to change and correct
+revolution|a big change; when people take the power from a government
+ring|the place where boxers fight
+ritual|actions that people do in the same way for religion or tradition
+rock|a very big hard piece of the ground
+roll|to move by turning over and over
+roof|the top part of a house
+root|the part of a tree under the ground
+route|the way from one place to another
+row|a line of seats or people
+rural|of the country, not the city
+rush|to go very fast
+safety|being free from danger
+salary|the money you get every month for your work
+sample|a small part that shows what the whole is like
+sanctions|rules that stop trade with a country
+satisfy|to make happy; to be enough for
+scale|the size; numbers that show how much or how big
+scenario|a possible story of what will happen
+scene|a part of a play or movie; the place where something happened
+scenery|the land you see, like mountains and trees
+scheme|a plan
+science|the study of nature and the world
+score|the number you get on a test
+screen|the flat part of a TV or computer that shows pictures
+secondly|and the next idea is
+section|a part
+sector|a part of the economy
+secure|safe
+seek|to look for
+select|to choose
+senior|higher in rank; an older person
+sensitive|feels things very quickly
+separate|not together
+sequence|an order of things one after another
+series|many things one after another; a TV show with many parts
+seriously|in a way that is not funny
+servant|a person who works in someone's house
+setting|the place and time of a story
+settle|to make a home in a new place
+severe|very bad
+shadow|a dark shape on the ground when something is in the light
+shake|to move quickly from side to side
+share|to give part of what you have to others
+ship|a big boat
+short-term|for a short time
+shot|the sound when someone shoots; medicine with a needle
+shoulder|the part of your body at the top of your arm
+sight|the power to see
+signal|something that gives a message, like a red light
+significant|important
+sir|a polite word for a man
+skill|the ability to do something well
+slight|small
+slip|to fall because the floor is wet
+snow|cold white rain
+software|programs for a computer
+soldier|a person in the army
+sole|only
+solution|an answer to a problem
+somehow|in some way
+somewhat|a little
+somewhere|in some place
+soul|the part of a person that thinks and feels, not the body
+source|where something comes from
+southern|in the south
+spatial|about space
+specialize|to study one subject very well
+specify|to say exactly
+speech|a talk that someone gives to many people
+spirit|the part of you that feels; a strong feeling
+spot|a place; a small mark
+spread|to move to more places
+stable|not changing; strong
+stairs|steps that go up and down
+stand|to accept
+stare|to look for a long time
+statistics|numbers that show information
+status|position in society
+steal|to take what is not yours
+steel|a very strong material for bridges and cars
+stereotype|a fixed idea about all the people of one kind
+stimulate|to make more active
+stock|things kept in a store to sell
+stone|a small hard piece of the ground
+storm|strong wind and rain
+strategy|a plan to get what you want
+strength|power
+stress|worry and pressure
+stretch|to make longer
+strongly|very much
+structure|the way the parts are put together
+struggle|to try very hard
+studio|a room where artists work or films are made
+subjective|based on what one person feels
+subsequent|coming after
+substance|a material
+substantial|large
+success|getting what you wanted
+suffer|to feel bad and hurt
+sufficient|enough
+sugar|sweet white food
+suit|a jacket and pants that go together
+suit (law)|a case in court
+sum|the total
+summarize|to say the main ideas in a short way
+supply|to give what is needed
+surely|without a doubt
+surface|the top or outside part
+surgery|an operation by a doctor
+surround|to be all around
+survey|questions that you ask many people
+survive|to stay alive
+suspect|a person who maybe did a crime
+sustain|to keep going
+symbol|a sign that means something
+system|parts that work together
+table|numbers in lines, one under the other
+talk|a lecture
+target|what you want to get to
+task|a job you must do
+taste|what you like
+teaching|the work of a teacher
+tear|a drop of water from your eye when you cry
+tear (v)|to break paper into pieces
+technical|about machines and how they work
+technique|a special way of doing something
+technology|computers and machines
+temperature|how hot or cold something is
+temporary|for a short time
+tendency|a usual way of acting
+term|a word with a special meaning
+terms|the rules that both sides agree to
+territory|land that belongs to a country
+theater|a place where people watch plays
+theme|the main idea
+theory|an idea that explains something
+thereby|in this way
+threat|a danger
+thus|so
+tie|a long cloth that a man wears with a shirt
+tiny|very small
+tip|a small piece of advice
+tired|needing rest
+tone|the way something sounds
+tooth|one of the white things in your mouth
+totally|all the way; 100%
+touch|the sense of feeling with your hands
+tough|hard; strong
+track|the road for a train
+tradition|something people do for a very long time
+transfer|to move from one place to another
+transform|to change all the way
+transmit|to send a message by radio or TV
+transport|to move from one place to another
+travel|going to other places
+trek|a long hard walk
+trend|a change in one direction
+trial|a case in court
+troops|the people who fight in an army
+truly|really
+trust|believing in someone
+truth|what is true
+twice|two times
+typical|usual; like most others of its kind
+unable|not able
+unemployed|without a job
+unfortunately|it is sad that
+union|workers who work together for their rights
+unique|the only one of its kind
+unite|to come together as one
+universe|all of space and everything in it
+university|a place where people study after high school
+unlikely|probably will not happen
+upper|higher
+urban|of the city
+use|using something
+valid|that you can use; correct by the rules
+value|how much money something costs
+variety|many different kinds
+vary|to be different
+vehicle|a car, bus or truck
+version|one form of something
+vertical|going straight up
+via|through
+victim|a person who is hurt by a crime or an accident
+victory|winning
+video|a film
+violent|using force to hurt
+virtual|on a computer, not real
+virtue|a good thing about a person
+visible|you can see it
+vision|the power to see; an idea of the future
+visitor|a person who comes to see a place
+vital|very important
+volume|how loud the sound is; how much space something takes
+voluntary|done because you want to, not because you must
+volunteer|a person who works for free to help
+vote|to choose in an election
+wave|water that rises and moves in the sea
+way|how you do something; a road
+weak|not strong
+weapon|something used to hurt people in a fight
+weekend|Saturday and Sunday
+welfare|help from the government for people who need it
+western|in the west
+whereas|but on the other side
+whom|which person
+wicked|very bad
+widely|by many people; in many places
+width|how wide something is
+wild|living free in nature
+will|what you want to do
+willing|happy to do something
+wine|a drink made from grapes
+wing|the part of a plane that helps it fly
+winner|the one who wins
+withdraw|to take back; to go back
+witness|a person who saw something happen
+workshop|a short class where you learn by doing
+writer|a person who makes books
+yard|the land around a house
+youth|the time when you are young; young people
+zone|an area
+Asian|from Asia
+British|from Britain
+Catholic|a kind of Christian
+Chinese|from China
+European|from Europe
+German|from Germany
+Christmas|the Christian holiday on December 25
+Easter|a Christian holiday in the spring
+chief of staff|the head of the army
+present|to show
+restaurant|a place where you buy and eat meals
+a degree of|some
+a handful of|a few
+about to|going to do very soon
+aimed at|made for
+all in all|in general
+all sorts of|many different kinds of
+all the way|from the start to the end
+among other things|and also more
+as a matter of fact|really; in real life
+as a whole|all together
+as follows|like this
+as for|about
+as though|as if
+at a time|together, all in one go
+at first sight|the moment you see it
+at risk|in danger
+at the expense of|losing something to get something else
+at times|sometimes
+attached to|loving very much
+be the case|to be true
+be to blame|to be the one who did wrong
+bear in mind|to remember
+better off|in a happier or richer state
+blow up|to explode; to make explode
+bound to|sure to
+break down|to stop working
+break off|to stop suddenly
+break out|to start suddenly, like a war or a fire
+break up|to stop being a couple
+bring up|to raise a child; to start talking about
+by contrast|on the other hand
+by far|by a lot
+by means of|using
+by no means|not at all
+by now|until now
+call for|to ask in a strong way
+can tell|can know; can see
+care for|to look after
+carry on|to continue
+catch up|to reach others who are ahead
+check out|to look at; to leave a hotel
+clean up|to make tidy
+close down|to shut for good
+come across|to find by chance
+come down with|to become sick with
+come on!|hurry up! or try!
+come out|to be printed and sold
+come over|to come to visit
+come true|to really happen
+come up with|to think of an idea
+common sense|simple good thinking
+concerned with|about
+consist of|to be made of
+contrary to|opposite to
+cope with|to deal with something hard
+cut off|to stop giving
+do so|to do it
+in the course of|during
+end up|to be in the end
+even so|but still
+except for|but not
+fail to|to not do
+figure out|to understand
+fond of|liking
+for good|for all time
+for life|for all of your years
+for long|for a long time
+for some time|for a while
+for the moment|for now
+for the sake of|to help
+free from|without
+from time to time|sometimes
+full-time|working all week
+get away with|to do something wrong and not get in trouble
+get into|to enter
+get it|to understand
+get on your nerves|to make you angry
+get on with|to be friends with
+get out|to leave
+get over|to feel better after something bad
+get through|to finish something hard
+get to|to arrive at
+give back|to return
+give in|to stop fighting and accept
+give out|to give to many people
+go for it!|try it!
+go into|to talk about in detail
+go off|to ring, like an alarm; to explode
+go over|to check
+go through|to have a hard experience
+good for you!|well done!
+grow up|to become an adult
+hand out|to give to each person
+hand over|to give
+hang on|wait a minute
+hold back|to not do what you want to do
+hold on|to wait
+hold up|to make late
+how come|why
+what about|how about
+I suppose so|I think so
+had better|should
+if only|I wish
+if so|if this is true
+if you like|if you want
+I'm afraid|I am sorry, but
+in a way|in some way
+in advance|before
+in case of|if there is
+in detail|with all the small parts
+in favor of|for; supporting
+in full|all of it
+in itself|alone
+in need of|must have
+in part|not all; some of it
+in practice|in real life
+in public|in front of people
+in relation to|about
+in return|to give back
+in short|in a few words
+in terms of|about; when you look at
+in that case|if this is so
+in the first place|at the start
+in the form of|as
+in the light of|because of
+in the long run|in the future
+in the meantime|while waiting
+in this respect|about this
+in view of|because of
+with regard to|about
+it would appear|it seems
+it's a good thing|it is lucky that
+just about|almost
+just as|in the same way as
+just in case|to be safe
+keep on|to continue
+keep up|to go at the same speed
+let alone|and not at all
+line up|to wait one after the other
+look down on|to think you are better than
+look out for|to watch for
+look out!|be careful!
+made up of|built from
+make a difference|to change things
+make out|to see or hear with a lot of trouble
+make up your mind|to decide
+make up|to invent a story
+make use of|to use
+move on|to go on to the next thing
+never heard of|did not know about
+next-door|in the next house
+no such thing|it is not real
+no wonder|it is not strange that
+nothing but|only
+now and then|sometimes
+old fashioned|not modern
+on and off|not all the time
+on average|usually
+on behalf of|for
+on board|on a boat or plane
+on the contrary|the opposite is true
+on the grounds of|because of
+open up|to talk about your feelings
+or so|about
+or something|or a thing like it
+other than|except
+out of date|old; not new
+owing to|because of
+part-time|working only some hours
+pass away|to stop living
+pass on|to give to the next person
+pay attention|to listen and look with care
+pay off|to bring a good result
+point out|to show
+prior to|before
+provided that|only if
+put down|to put on a desk; to write
+put forward|to suggest
+put off|to do later
+put on|to wear
+put together|to build
+put up|to let someone stay in your home
+put up with|to accept something bad
+refer to|to talk about
+regardless of|not caring about
+related to|connected to
+rely on|to need; to trust
+result in|to cause
+run into|to meet by chance
+run out of|to have no more
+run over|to hit with a car
+set off|to start a trip
+set out|to start a trip; to explain
+settle down|to start a quiet life in one place
+shake hands|to hold the other person's right hand to say hello
+shake your head|to move it from side to side to say no
+short of|not having enough
+in the short term|for now
+show up|to come
+shut down|to close
+shut up|to stop talking
+slow down|to go less fast
+so as to|in order to
+so-called|known as
+stand for|to be short for
+stand out|to be easy to see
+stand up for|to support
+stand up to|to fight against
+start out|to begin
+straight away|right now
+such as|like
+sum up|to say the main ideas in a short way
+supposed to|should
+take advantage of|to use
+take back|to return
+take for granted|to not see how important it is
+take off|to leave the ground; to remove clothes
+take on|to accept a job
+take over|to take control
+take turns|one after the other
+take up|to start a hobby
+that sort of thing|stuff like that
+that's it|it is all; nothing more
+the idea of|thinking of
+the main thing|what is most important
+the other day|a few days ago
+the other way around|the opposite
+the thing is|the problem is
+these days|now
+things like that|stuff of that kind
+think over|to consider with care
+throw up|to be sick from the mouth
+to date|until now
+to some extent|not all the way; a bit
+turn back|to go back
+turn down|to say no to; to make quieter
+turn off|to stop a machine
+turn on|to start a machine
+turn out|to happen in the end
+turn into|to become
+turn to|to go to for help
+turn up|to make louder; to arrive
+up and down|to the top and to the bottom
+up to date|new; of now
+well-being|health and happiness
+who cares?!|it is not important!
+with respect to|about
+with a view to|in order to
+work out|to exercise; to solve
+worth|with a price of
+would you like|do you want
+write down|to put on paper with a pen`];
+BDEF_RAW.forEach((raw, bi) => { if (!raw) return; const m = {}; raw.split('\n').forEach(l => { const j = l.indexOf('|'); if (j > 0) m[l.slice(0, j)] = l.slice(j + 1); }); BANDS[bi].words.forEach(w => { if (m[w.en]) w.def = m[w.en]; }); });
 const bSent = (w, mode) => {
   const parts = w.ex.split(/(\*[^*]+\*)/);
   return `<span class="en" dir="ltr" lang="en">${parts.map(p => p[0] === '*' ? (mode === 'gap' ? '<span class="gap">_____</span>' : `<mark class="hl">${esc(p.slice(1, -1))}</mark>`) : esc(p)).join('')}</span>`;
@@ -5850,6 +7866,13 @@ function bDist(w, n, field, setW) {
 const bLow = t => /^(I|I'm|I'll)\b/.test(t) ? t : t.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase());
 const bCap = t => t[0].toUpperCase() + t.slice(1);
 const B_TYPES = ['meaning', 'ctxmean', 'cloze', 'reverse', 'listen'];
+const isReader = () => !!P && (P.noPhon || (UNITS.length > 0 && UNITS.filter(u => P.units[u.id] && P.units[u.id].st === 'mast').length >= UNITS.length * 0.7) || (P.track === 'hs' && P.yl >= 4));
+/* Module-E style: six words from the set, three simple definitions */
+function bandDefMatch(ws) {
+  const pool = shuf(ws.filter(w => w.def)); if (pool.length < 4) return null;
+  const items = pool.slice(0, Math.min(6, pool.length)), tg = shuf(items.map((_, i) => i)).slice(0, 3);
+  return { t: 'bvoc', prompt: 'התאימי לכל הגדרה את המילה המתאימה', items: items.map(w => w.en), defs: tg.map(i => [i + 1, items[i].def]), ansText: tg.map(i => items[i].en).join(' · '), rec: [], keys: tg.map(i => items[i].k) };
+}
 let WLV = null;
 const IRREG = { took: 'take', taken: 'take', went: 'go', gone: 'go', saw: 'see', seen: 'see', came: 'come', made: 'make', got: 'get', gave: 'give', given: 'give', ate: 'eat', eaten: 'eat', drank: 'drink', ran: 'run', sat: 'sit', said: 'say', told: 'tell', thought: 'think', bought: 'buy', brought: 'bring', found: 'find', felt: 'feel', left: 'leave', lost: 'lose', met: 'meet', paid: 'pay', put: 'put', read: 'read', sent: 'send', slept: 'sleep', spoke: 'speak', spent: 'spend', stood: 'stand', taught: 'teach', understood: 'understand', won: 'win', wrote: 'write', written: 'write', knew: 'know', known: 'know', heard: 'hear', held: 'hold', kept: 'keep', began: 'begin', broke: 'break', broken: 'break', chose: 'choose', drove: 'drive', fell: 'fall', flew: 'fly', forgot: 'forget', grew: 'grow', hid: 'hide', hurt: 'hurt', led: 'lead', meant: 'mean', rode: 'ride', rang: 'ring', rose: 'rise', sang: 'sing', sold: 'sell', shot: 'shoot', swam: 'swim', threw: 'throw', woke: 'wake', wore: 'wear', children: 'child', men: 'man', women: 'woman', people: 'person', feet: 'foot', teeth: 'tooth', better: 'good', best: 'good', worse: 'bad', worst: 'bad' };
 function wlvInit() {
@@ -5882,10 +7905,14 @@ function sentLvText(plain) {
 }
 function qBand(w, type, setW) {
   if (type === 'cloze' && !w.mark) type = 'ctxmean';
+  /* readers (and every Band 2–3 word) skip "hear it, pick it": a definition question instead */
+  if (type === 'listen' && (w.b >= 2 || isReader())) type = w.def ? 'def' : 'reverse';
+  if (type === 'def' && !w.def) type = 'reverse';
   if ((type === 'cloze' || type === 'ctxmean') && P && shaky(w.k) && sentLv(w) > w.b) type = type === 'cloze' ? 'reverse' : 'meaning';
   const rec = [{ k: w.k, s: 'mean' }]; let q;
   if (type === 'meaning') q = mcq({ prompt: 'מה הפירוש?', big: en(w.en), bigLen: w.en.length, audio: w.say, autoplay: false, opts: [w.he, ...bDist(w, 3, 'he', setW).map(x => x.he)].map(heOpt), correct: w.he, rec });
   else if (type === 'reverse') q = mcq({ prompt: 'איך אומרים את זה באנגלית?', bigHe: w.he, opts: [w.en, ...bDist(w, 3, 'en', setW).map(x => x.en)].map(enOpt), correct: w.en, rec });
+  else if (type === 'def') q = mcq({ prompt: 'איזו מילה מתאימה להגדרה?', sent: `<span class="en" dir="ltr" lang="en">${esc(w.def)}</span>`, opts: [w.en, ...bDist(w, 3, 'en', (setW || []).filter(x => x.def)).map(x => x.en)].map(enOpt), correct: w.en, rec });
   else if (type === 'listen') {
     const all = BANDS[w.b - 1].words.filter(x => x !== w), p0 = all.filter(x => bWordsN(w, x)).map(x => x.en);
     let ds = similar(w.en, 3, p0, 8, true); if (ds.length < 3) ds = similar(w.en, 3, all.map(x => x.en), 8, true);
@@ -5914,7 +7941,8 @@ function bandSetQs(bid, si) {
   const out = shuf(qs), mw = shuf(ws.slice()), half = Math.ceil(mw.length / 2);
   out.splice(0, 0, bandMatch(mw.slice(0, half)));
   if (mw.length - half >= 3) out.splice(Math.floor(out.length / 2), 0, bandMatch(mw.slice(half)));
-  out.push(...sample(ws, 3).map(w => qBand(w, rnd(['reverse', 'listen']), ws)));
+  out.push(...sample(ws, 3).map(w => qBand(w, bid >= 2 ? 'def' : rnd(['reverse', 'listen']), ws)));
+  if (bid >= 2) { const dm = bandDefMatch(ws); if (dm) out.splice(Math.floor(out.length * 0.6), 0, dm); const dm2 = bandDefMatch(ws); if (dm2 && ws.length >= 8) out.push(dm2); }
   return withReview(out, ws.map(w => w.k));
 }
 function startBandSet(bid, si) { P.bandAt = bid; P.bandDay = today(); V = { name: 'bcards', bid, si, i: 0, flip: false, again: [] }; render(true); }
@@ -7618,7 +9646,7 @@ function qView(q, o) {
   if (q.big) h += `<div class="${bigCls('x'.repeat(q.bigLen || 6))} ${q.flash ? 'flash' : ''}" ${q.flash ? 'id="flashw"' : ''}>${q.big}</div>`;
   if (q.flash && !q.answered) h += `<button class="link small" data-act="reflash">הראי שוב</button>`;
   if (q.bigHe) h += `<div class="big-he">${esc(q.bigHe)}</div>`;
-  const clz = q.prompt === 'השלימי את המשפט' && !o.diag, tapS = q.sent && !o.diag && (clz || /במשפט/.test(q.prompt));
+  const clz = q.prompt === 'השלימי את המשפט' && !o.diag, tapS = q.sent && !o.diag && (clz || /במשפט|להגדרה/.test(q.prompt));
   if (q.sent) h += `<div class="sent-q ${tapS ? 'clz-s' : ''}">${tapS ? tapSent(q.sent) : q.sent}</div>`;
   if (tapS && !q.answered) h += `<div class="clz-tools"><span class="muted small">לחצי על מילה לתרגום</span>${clz && !(q.hid || []).length && q.opts.length > 2 ? `<button class="btn sm soft" data-act="clzhint">💡 רמז</button>` : ''}</div>`;
   if (q.audio && !q.listen) h += `<div class="audrow sm">${spk(q.audio)}${spkSlow(q.audio)}</div>`;
@@ -8871,7 +10899,7 @@ VIEWS.bwrite = () => {
 };
 function bvocView(q) {
   const done = q.answered;
-  return `<div class="card qcard"><span class="qhead"><span class="tpchip en">Part II · Lexical knowledge</span></span><p class="prompt">${q.prompt}</p></div>
+  return `<div class="card qcard">${q.keys ? '' : '<span class="qhead"><span class="tpchip en">Part II · Lexical knowledge</span></span>'}<p class="prompt">${q.prompt}</p></div>
   <div class="bv-wrap" dir="ltr"><ol class="bv-items en">${q.items.map((w, i) => `<li><button class="bv-it ${q.sel.includes(i + 1) ? 'used' : ''}" data-act="bvpick" data-n="${i + 1}" ${done ? 'disabled' : ''}><b>${i + 1}</b> ${esc(w)}</button></li>`).join('')}</ol>
   <div class="bv-defs">${q.defs.map(([n, d], j) => { const s = q.sel[j], c = done ? (s === n ? 'right' : 'wrong') : j === q.cur ? 'cur' : ''; return `<button class="bv-def ${c}" data-act="bvdef" data-j="${j}" ${done ? 'disabled' : ''}><span class="bv-box">${s || ''}</span><span class="en">${esc(d)}</span>${done && s !== n ? `<small class="good">${n}</small>` : ''}</button>`; }).join('')}</div></div>
   ${done ? feedback(q) : `<div class="btns end"><button class="btn" data-act="bvcheck" ${q.sel.every(x => x) ? '' : 'disabled'}>בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
@@ -9983,7 +12011,7 @@ const ACT = {
   opfix: () => { const q = Q && Q.q; if (!q || q.ok) return; q.ok = true; Q.ok++; save(); render(); },
   bvpick: el => { const q = Q.q; if (q.answered) return; const n = +el.dataset.n, j = q.sel.indexOf(n); if (j >= 0) q.sel[j] = null; else { q.sel[q.cur] = n; const nx = q.sel.findIndex(x => !x); q.cur = nx < 0 ? q.cur : nx; } render(); },
   bvdef: el => { const q = Q.q; if (q.answered) return; q.cur = +el.dataset.j; render(); },
-  bvcheck: () => { const q = Q.q; if (q.sel.every(x => x)) answerCustom(q.defs.every(([n], j) => q.sel[j] === n)); },
+  bvcheck: () => { const q = Q.q; if (!q.sel.every(x => x)) return; if (q.keys) q.defs.forEach(([n], j) => itemRec(q.keys[j], q.sel[j] === n)); answerCustom(q.defs.every(([n], j) => q.sel[j] === n)); },
   ppick: el => { const q = Q.q, i = +el.dataset.i; if (q.answered) return; if (q.sel.includes(i)) q.sel = q.sel.filter(x => x !== i); else { q.sel.push(i); if (q.sel.length > q.need) q.sel.shift(); } render(); },
   pcheck: () => { const q = Q.q; if (q.sel.length === q.need) answerCustom(q.sel.every(i => q.valid.includes(q.opts[i]))); },
   kw: () => { Q.q.showKw = true; render(); },
