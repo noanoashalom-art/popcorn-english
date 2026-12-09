@@ -610,6 +610,9 @@ i.lg.ac{background:var(--pink)}
 .bv-defs{display:flex;flex-direction:column;gap:8px}.bv-def{display:flex;gap:10px;align-items:center;text-align:start;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font:inherit;cursor:pointer}.bv-def.cur{border:2px solid var(--plum)}.bv-def.right{border-color:#2F9E6E;background:#E6F6EE}.bv-def.wrong{border-color:#D14343;background:#FDECEC}
 .bv-box{flex:none;width:32px;height:32px;border-radius:9px;border:2px dashed var(--lav-2);display:grid;place-items:center;font-weight:700}
 #bwin{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--line);padding:12px;font-size:1rem;line-height:1.6}.wcount{font-weight:600;color:var(--muted)}.wcount.ok{color:#1E6B4F}.wprompt{font-weight:600;font-size:1.05rem}
+.sp-hint{font-size:1.3rem;letter-spacing:.08em;color:var(--plum);margin:0}.big-he{display:block;font-size:1.6rem;font-weight:600;margin-top:6px}
+.allknown{gap:10px}.ak-ic{font-size:2.6rem}
+.he-also{font-size:.78rem;color:#6B5E7A;text-align:center;max-width:85%}
 .rv-chip{display:block;width:max-content;margin:0 auto 6px;padding:2px 10px;border-radius:99px;background:var(--mint-1,#DDF3EA);color:var(--mint-ink,#1E6B4F);font-size:.75rem;font-weight:600}
 .clz-s .ctok{border-bottom:2px dotted var(--lav-2);border-radius:3px;cursor:pointer}
 .clz-s .ctok:hover,.clz-s .ctok:focus-visible{background:var(--lav-1,#EFE9FA)}
@@ -2009,10 +2012,10 @@ function startDk(keys) {
 const BAND_RAW = [`about|על, בנושא|The book is *about* a dog.|under;behind;between
 above|מעל|The lamp is *above* the table.|under;inside;into
 across|מעבר ל־, לרוחב|We walk *across* the street.|into;under;inside
-action|פעולה|We need *action* now!|bread;milk;chair
+action|פעולה|We need *action* now!|angry;asleep;slowly
 address|כתובת|My *address* is 5 Herzl Street, Haifa.|age;color;hair
-afraid|מפחד|She is *afraid* of dogs.|glad;rich;full
-after|אחרי|We go out *after* lunch.|before;behind;under
+afraid|מפחד|She is *afraid* of dogs.|glad;rich;tall
+after|אחרי|We go out *after* lunch.|behind;under;inside
 afternoon|אחר הצהריים|Lunch is at 1:00 in the *afternoon*.|night;morning;week
 again|שוב|Please say it *again*.|never;behind;alone
 age|גיל|My *age* is twenty.|address;color;name
@@ -2022,46 +2025,46 @@ all|כל ה־|*All* the students are here.|No;None;Few
 almost|כמעט|It is 9:55. It is *almost* ten o'clock.|never;behind;away
 alone|לבד|No roommates. She lives *alone*.|together;sad;tall
 already|כבר|I'm not hungry. I have *already* eaten.|never;tomorrow;soon
-also|גם|He is *also* a teacher.|never;behind;yesterday
+also|גם|He is *also* a teacher.|behind;yesterday;ago
 always|תמיד|Every morning I *always* drink coffee.|never;yesterday;ago
 angry|כועס|Dad is very *angry* with me.|glad;funny;beautiful
 animal|חיה|A cat is a small *animal*.|chair;color;book
 another|עוד אחד, אחר|Can I have *another* cup?|last;same;old
 answer|תשובה; לענות|"What is 2 + 2?" "The *answer* is 4."|question;address;age
 any|כלשהו|Do you have *any* questions?|every;each;much
-anyone|מישהו, כל אחד|Is *anyone* at home?|anything;nothing;everything
+anyone|מישהו, כל אחד|Is *anyone* at home?|anywhere;nowhere;always
 anything|משהו, כל דבר|I didn't buy *anything*.|anyone;somebody;everybody
 appear|להופיע|At night the stars *appear*.|cry;eat;buy
 arrive|להגיע|The bus will *arrive* at five.|begin;sleep;cry
-ask|לשאול|Can I *ask* a question?|answer;eat;drink
+ask|לשאול|Can I *ask* a question?|eat;drink;sleep
 ask for|לבקש|I *ask for* help.|look at;lie down;come back
-away|הרחק, משם|Go *away*, dog!|inside;under;between
+away|הרחק, משם|Go *away*, dog!|under;between;above
 baby|תינוק|The *baby* is one month old.|man;teacher;doctor
 back|בחזרה; גב|You are going out? Come *back* soon!|under;between;above
 bad|רע|Rain and wind! The weather is *bad*.|good;great;wonderful
 bag|תיק|My books are in my *bag*.|bread;milk;sky
 be|להיות|I want to *be* a doctor.|go;eat;sleep
-beautiful|יפה|What a *beautiful* flower!|angry;hungry;boring
-because|כי, בגלל ש־|I am tired *because* I worked.|but;or;until
+beautiful|יפה|What a *beautiful* flower!|angry;hungry;thirsty
+because|כי, בגלל ש־|I am tired *because* I worked.|or;than;as
 because of|בגלל|We stayed home *because of* the rain.|instead;in front of;next to
-bed|מיטה|I go to *bed* at eleven.|school;work;bus
+bed|מיטה|I go to *bed* at eleven.|bus;milk;bread
 before|לפני|Wash your hands *before* you eat.|behind;above;under
-begin|להתחיל|The class will *begin* at nine.|finish;close;stop
+begin|להתחיל|The class will *begin* at nine.|eat;sleep;cry
 behind|מאחורי|The cat is *behind* the door.|into;than;of
-believe|להאמין|I *believe* you.|forget;eat;cry
+believe|להאמין|I *believe* you.|eat;cry;sleep
 beside|ליד|Come and sit *beside* me.|into;across;over
-best|הכי טוב|She is my *best* friend.|worst;bad;worse
+best|הכי טוב|She is my *best* friend.|bad;worse;most
 better|טוב יותר|Good, *better*, best.|worse;worst;bad
 between|בין|B is *between* A and C.|behind;above;inside
 big|גדול|An elephant is very *big*.|little;small;short
-birthday|יום הולדת|You are 20 today! Happy *birthday*!|morning;evening;Monday
+birthday|יום הולדת|You are 20 today! Happy *birthday*!|morning;evening;night
 a bit of|קצת|The soup needs *a bit of* salt.|a lot;many;every
 black|שחור|At night the sky is *black*.|white;yellow;green
-blue|כחול|The sky is *blue*.|black;brown;red
+blue|כחול|The sky is *blue*.|brown;green;pink
 board|לוח|The teacher writes on the *board*.|bread;water;sky
 body|גוף|Sport is good for your *body*.|bag;box;chair
 book|ספר|I am reading a good *book*.|chair;bed;door
-bored|משועמם|I have nothing to do. I am *bored*.|busy;angry;hungry
+bored|משועמם|I have nothing to do. I am *bored*.|busy;tall;wooden
 boring|משעמם|I slept in the movie. It was *boring*.|funny;interesting;exciting
 bottle|בקבוק|I want a *bottle* of water.|chair;door;bed
 box|קופסה|We put the toys in a *box*.|sky;sun;water
@@ -2071,15 +2074,15 @@ break|לשבור|Don't *break* the glass!|eat;drink;wear
 breakfast|ארוחת בוקר|In the morning I eat *breakfast*.|supper;dinner;night
 bring|להביא|Don't forget! *Bring* your book to class.|Sleep;Cry;Sit
 brother|אח|My *brother* Dan is older than me.|sister;mother;daughter
-brown|חום|Chocolate is *brown*.|blue;green;white
+brown|חום|Chocolate is *brown*.|blue;green;red
 build|לבנות|They *build* a new school.|eat;drink;sleep
 bus|אוטובוס|I go to work by *bus*.|bed;chair;bag
 busy|עסוק|Ten tasks! I am very *busy* today.|bored;free;alone
 but|אבל|I like tea, *but* not coffee.|because;if;so
-buy|לקנות|I want to *buy* a phone.|sell;sleep;cry
+buy|לקנות|I want to *buy* a phone.|sleep;cry;swim
 by the way|דרך אגב|*By the way*, where is your car?|Thank you;Goodbye;Happy birthday
-call|להתקשר; לקרוא|I will *call* you tonight.|eat;sit;wash
-can|יכול|I *can* swim.|can't;don't;not
+call|להתקשר; לקרוא|I will *call* you tonight.|eat;sit;cry
+can|יכול|I *can* swim.|am;is;are
 capital|עיר בירה; אות גדולה|Jerusalem is the *capital* of Israel.|animal;bottle;color
 car|מכונית|I drive my *car* to work.|bed;book;flower
 take care|שמור על עצמך|Goodbye, and *take care*!|good morning;hello;thank you
@@ -2098,12 +2101,12 @@ classroom|כיתת לימוד|The students sit in the *classroom*.|sky;sea;tree
 clean|לנקות; נקי|Your room is dirty. Please *clean* it.|eat;drink;sing
 clear|ברור; בהיר|The rule is very *clear*.|hungry;angry;tired
 close|לסגור|It is cold. *Close* the window, please.|Eat;Drink;Read
-closed|סגור|It's night. The shop is *closed*.|open;hungry;happy
+closed|סגור|It's night. The shop is *closed*.|hungry;happy;sleepy
 coffee|קפה|I drink *coffee* every morning.|bread;chair;book
 cold|קר|It is snowing. It is *cold* outside.|hot;warm;sunny
 color|צבע|What *color* is your bag?|age;address;time
 come|לבוא|*Come* here, please. Sit with me.|Go;Sleep;Eat
-come back|לחזור|When will you *come back*?|sit down;wake up;stand up
+come back|לחזור|When will you *come back*?|look at;belong to;ask for
 computer|מחשב|I write emails on my *computer*.|bread;tree;sky
 cool|קריר|The evening is *cool*.|angry;hungry;sad
 copy|להעתיק|Don't *copy* my answers!|eat;drink;sleep
@@ -2122,29 +2125,29 @@ day|יום|Today is a good *day*.|night;year;month
 dear|יקר (בפתיחת מכתב)|*Dear* Sarah, how are you?|Goodbye;Sorry;Bad
 decide|להחליט|Tea or coffee? I can't *decide*.|sleep;eat;cry
 dictionary|מילון|I look it up in the *dictionary*.|bottle;kitchen;garden
-different|שונה|We are very *different*.|the same;hungry;cold
+different|שונה|We are very *different*.|the same;wooden;purple
 difficult|קשה|I failed. The test was *difficult*.|easy;simple;short
-do|לעשות|What do you *do* on Fridays?|go;eat;sleep
-doctor|רופא|I need to see a *doctor*.|teacher;singer;student
+do|לעשות|What do you *do* on Fridays?|go;sleep;be
+doctor|רופא|I need to see a *doctor*.|bread;chair;bottle
 dog|כלב|My *dog* likes to bark.|cat;baby;fish
 door|דלת|Somebody is knocking. Open the *door*, please.|sky;bread;water
-down|למטה|Don't stand. Sit *down*, please.|up;over;above
+down|למטה|Don't stand. Sit *down*, please.|over;above;into
 draw|לצייר|She likes to *draw* animals.|drink;sleep;cry
 dress|שמלה|She wears a red *dress*.|bread;tree;bus
 drink|לשתות|You are thirsty. *Drink* some water.|Eat;Read;Write
-drive|לנהוג|I *drive* to work.|swim;fly;read
+drive|לנהוג|I *drive* to work.|read;eat;sleep
 dry|יבש|I used a towel. My hair is *dry*.|wet;hungry;angry
-each|כל אחד|Give *each* student a book.|no;none;nobody
+each|כל אחד|Give *each* student a book.|none;nobody;many
 early|מוקדם|I get up at five, very *early*.|late;slow;long
 ears|אוזניים|We hear with our *ears*.|eyes;hands;feet
 easy|קל|I got 100. The test was *easy*.|difficult;hard;boring
 eat|לאכול|I'm hungry. Let's *eat* dinner.|drink;sleep;wash
 email|דוא"ל, אימייל|I sent you an *email*.|bread;chair;tree
 end|סוף|The last page is the *end*.|start;middle;beginning
-in the end|בסוף|*In the end*, we went home.|At first;Before;Today morning
+in the end|בסוף|*In the end*, we went home.|For example;Because;Goodbye
 English|אנגלית|"Hello" is an *English* word.|Hebrew;French;Arabic
 enjoy|ליהנות|I love books. I *enjoy* reading.|hate;cry;sleep
-enough|מספיק|We have *enough* food.|no;none;less
+enough|מספיק|We have *enough* food.|none;nobody;every
 enter|להיכנס|Please *enter* the room.|eat;drink;sleep
 evening|ערב|Good *evening*! It's 8 p.m.|morning;afternoon;breakfast
 every|כל|I go to the gym *every* day.|no;never;none
@@ -2156,20 +2159,20 @@ for example|לדוגמה|I like fruit, *for example* apples.|because;but;althoug
 excuse me|סליחה|*Excuse me*, where is the bank?|Goodbye;Well done;Happy birthday
 exercise|תרגיל; פעילות גופנית|Do *exercise* 3 on page 10.|breakfast;bread;milk
 expensive|יקר (במחיר)|A million shekels? Too *expensive*!|cheap;hungry;sad
-extra|נוסף|I need *extra* time.|less;no;never
+extra|נוסף|I need *extra* time.|never;none;nobody
 eyes|עיניים|We see with our *eyes*.|ears;hands;feet
-face|פנים|Wash your *face* in the morning.|foot;bag;book
+face|פנים|Wash your *face* in the morning.|bag;book;bread
 in fact|למעשה|*In fact*, I don't like coffee.|For example;Because;Goodbye
 fair|הוגן|That's not *fair*!|hungry;tired;tall
 fall|ליפול|Be careful on the stairs. Don't *fall*.|eat;sing;read
-family|משפחה|I love my *family*.|bread;school;book
+family|משפחה|I love my *family*.|slowly;asleep;never
 far|רחוק|The school is not *far*.|hungry;tired;sad
 fast|מהר; מהיר|He wins every race. He runs *fast*.|slow;slowly;late
 father|אב|My *father* is my dad.|mother;sister;daughter
-favorite|אהוב ביותר|Blue is my *favorite* color.|worst;angry;hungry
+favorite|אהוב ביותר|Blue is my *favorite* color.|angry;hungry;tall
 feel|להרגיש|I *feel* happy today.|eat;drink;wash
 a few|כמה, מעט|I have only *a few* friends.|a lot;many;much
-film|סרט|We saw a good *film*.|bread;bed;bottle
+film|סרט|We saw a good *film*.|quickly;asleep;never
 find|למצוא|I can't *find* my keys.|eat;drink;sleep
 find out|לגלות, לברר|Let's *find out* the answer.|lie down;sit down;go to bed
 fine|בסדר; טוב|"How are you?" "I'm *fine*, thank you."|hungry;angry;sad
@@ -2183,7 +2186,7 @@ foot|כף רגל|I walked a lot. My *foot* hurts.|hair;bag;book
 for|בשביל, עבור|I bought this gift *for* you.|than;under;behind
 forget|לשכוח|Don't *forget* your bag!|remember;eat;drink
 free|חופשי; חינם|I have no work tonight. I'm *free*.|busy;tired;hungry
-friend|חבר|He is my best *friend*.|enemy;doctor;teacher
+friend|חבר|He is my best *friend*.|bread;bottle;chair
 from|מ־|I am *from* Haifa.|for;under;above
 in front of|מול, לפני|The car is *in front of* me, not behind.|behind;under;inside
 full|מלא|No free seats. The bus is *full*.|empty;hungry;angry
@@ -2193,7 +2196,7 @@ garden|גינה|We have trees in our *garden*.|bag;book;bottle
 get|לקבל; להשיג|I *get* many emails every day.|eat;sleep;cry
 girl|ילדה, בחורה|Maya is a little *girl*.|boy;man;father
 give|לתת|*Give* me the pen, please.|Eat;Drink;Sleep
-glad|שמח|I'm *glad* to see you!|sad;angry;sick
+glad|שמח|I'm *glad* to see you!|tall;wooden;purple
 glass|כוס; זכוכית|Can I have a *glass* of water?|chair;bed;door
 go|ללכת, לנסוע|It's late. Let's *go* home.|eat;sleep;cry
 go on|להמשיך|That's interesting! *Go on*, tell me more.|Goodbye;Sit down;Lie down
@@ -2212,7 +2215,7 @@ hand|יד|Raise your *hand*, please.|bread;bag;book
 hang|לתלות|*Hang* your coat on the wall.|Eat;Drink;Read
 happen|לקרות|What will *happen* next?|eat;drink;sleep
 happy|שמח|I won the game! I am *happy*!|sad;angry;afraid
-hard|קשה; בחוזקה|The work is very *hard*.|easy;simple;free
+hard|קשה; בחוזקה|The work is very *hard*.|hungry;tall;wooden
 hat|כובע|He has a *hat* on his head.|shoe;bread;bottle
 have|יש ל־|I *have* two sisters and one brother.|am;eat;go
 have to|חייב|I *have to* go now.|good at;afraid of;interested in
@@ -2227,21 +2230,21 @@ home|בית|I go *home* at four.|bed;breakfast;tomorrow
 hope|לקוות|I *hope* you feel better.|eat;drink;forget
 hot|חם|It is 40 degrees. It is *hot* today.|cold;cool;dark
 hour|שעה|60 minutes is one *hour*.|day;week;year
-house|בית|They live in a big *house*.|bus;bag;bottle
+house|בית|They live in a big *house*.|bag;bottle;cup
 how|איך|"*How* are you?" "I'm fine."|Who;Where;When
 hundred|מאה|100 is one *hundred*.|few;little;half
-hungry|רעב|I didn't eat. I am *hungry*.|full;tired;cold
-idea|רעיון|I have a good *idea*!|bread;chair;bottle
+hungry|רעב|I didn't eat. I am *hungry*.|full;tall;wooden
+idea|רעיון|I have a good *idea*!|slowly;asleep;never
 if|אם|*If* it rains, we will stay home.|But;Or;Because of
 immediately|מייד|Fire! Come out *immediately*!|tomorrow;never;slowly
 important|חשוב|Read this carefully. It is very *important*.|hungry;sleepy;angry
 impossible|בלתי אפשרי|100 pages in an hour? That's *impossible*!|easy;simple;possible
 inside|בפנים|It's raining. Let's go *inside* the house.|outside;over;above
-interested in|מתעניין ב־|I am *interested in* art.|afraid of;angry with;tired of
+interested in|מתעניין ב־|I am *interested in* art.|made of;full of;instead of
 interesting|מעניין|I can't stop reading. It's *interesting*!|boring;angry;hungry
 into|לתוך|He jumped *into* the water and swam.|from;over;under
 invite|להזמין|I want to *invite* you.|eat;drink;sleep
-job|עבודה, משרה|She has a new *job*.|bread;flower;cat
+job|עבודה, משרה|She has a new *job*.|slowly;asleep;never
 just|רק; בדיוק|She is *just* a baby.|ago;never;until
 keep|לשמור|This gift is for you. *Keep* it.|Eat;Drink;Sleep
 kid|ילד (בן או בת)|The *kid* is six years old.|man;woman;father
@@ -2263,7 +2266,7 @@ letter|מכתב; אות|I wrote a *letter* to my cousin.|bread;bed;bus
 lie|לשקר|Don't *lie* to me!|eat;drink;sleep
 lie down|לשכב|I'm tired. I *lie down* on the bed.|stand up;get up;come back
 life|חיים|*Life* is beautiful when you are healthy.|Bread;Paper;Chair
-light|אור|Turn on the *light*.|water;bread;book
+light|אור|Turn on the *light*.|bread;book;bag
 like|לאהוב, לחבב; כמו|Pizza is yummy. I *like* pizza.|hate;sleep;cry
 listen|להקשיב|The teacher is talking. *Listen* to her.|Eat;Sleep;Drink
 little|קטן; מעט|A mouse is a *little* animal.|big;large;tall
@@ -2283,9 +2286,9 @@ me|אותי, לי|I'm here! Look at *me*!|I;my;we
 mean|להתכוון; פירושו|What does this word *mean*?|eat;sleep;cry
 meaning|משמעות, פירוש|What is the *meaning* of this word?|age;address;color
 meet|לפגוש|Hi, I'm Dan. Nice to *meet* you.|eat;drink;sleep
-meeting|פגישה|The workers have a *meeting*.|bread;chair;bottle
-memory|זיכרון|I have a good *memory*.|bottle;bread;chair
-message|הודעה|Did you get my *message*?|bread;chair;tree
+meeting|פגישה|The workers have a *meeting*.|slowly;asleep;never
+memory|זיכרון|I have a good *memory*.|slowly;asleep;never
+message|הודעה|Did you get my *message*?|slowly;asleep;never
 middle|אמצע|B is in the *middle* of A and C.|end;start;first
 milk|חלב|The baby drinks *milk*.|bread;chairs;books
 minute|דקה|There are sixty seconds in a *minute*.|year;week;month
@@ -2294,7 +2297,7 @@ mistake|טעות|2 + 2 = 5? That's a *mistake*.|breakfast;bottle;birthday
 mix|לערבב|Please *mix* the eggs and sugar.|sleep;cry;read
 mom|אמא|My *mom* is my mother.|dad;brother;son
 at the moment|כרגע|I'm busy *at the moment*.|yesterday;last year;ago
-money|כסף|I don't have any *money*.|sky;sun;water
+money|כסף|I don't have any *money*.|slowly;asleep;never
 month|חודש|January is the first *month*.|day;hour;minute
 moon|ירח|At night I see the *moon*.|sun;bread;table
 more|יותר, עוד|Yum! I want *more* cake.|less;few;fewer
@@ -2306,10 +2309,10 @@ move|לזוז; לעבור דירה|We want to *move* to Tel Aviv.|cry;sleep;eat
 movie|סרט|We went to see a *movie*.|bread;bed;bottle
 much|הרבה (לא נספרים)|I don't have *much* time.|many;a few;every
 how much|כמה (מחיר/כמות)|"*How much* is this shirt?" "Fifty shekels."|How many;How old;Who
-music|מוזיקה|I love *music*.|bread;chairs;water
+music|מוזיקה|I love *music*.|slowly;asleep;never
 my|שלי|This is *my* bag.|me;I;mine
 myself|בעצמי|Nobody helped me. I did it *myself*.|me;my;mine
-name|שם|What is your *name*?|age;color;address
+name|שם|What is your *name*?|slowly;asleep;never
 near|קרוב|Five minutes away. It's *near* my house.|far;tall;hungry
 need|להזדקק, צריך|I can't write. I *need* a pen.|eat;cry;sleep
 neighbor|שכן|She is my *neighbor*.|bread;milk;garden
@@ -2318,7 +2321,7 @@ new|חדש|I bought it today. It's *new*.|old;last;bad
 news|חדשות|I watch the *news* on TV.|breakfast;bread;bottle
 next|הבא|See you *next* week.|last;yesterday;ago
 next to|ליד|Come here and sit *next to* me.|under;inside;into
-nice|נחמד|She always helps. She is *nice*.|angry;bad;boring
+nice|נחמד|She always helps. She is *nice*.|angry;bad;wooden
 night|לילה|Good *night*!|morning;afternoon;breakfast
 no problem|אין בעיה|"Can you help me?" "Sure, *no problem*."|goodbye;hello;what a pity
 nobody|אף אחד|The house was empty. *Nobody* was home.|Everybody;Everyone;All
@@ -2347,7 +2350,7 @@ own|של עצמי|I have my *own* room.|never;every;each
 page|עמוד|Open your book to *page* 20.|chair;milk;bed
 paper|נייר|Write your name on the *paper*.|water;milk;bread
 parents|הורים|My mother and father are my *parents*.|children;sisters;friends
-part|חלק|This is the best *part*.|bottle;bread;bag
+part|חלק|This is the best *part*.|slowly;asleep;never
 past|עבר|Yesterday is in the *past*.|future;next;soon
 pay|לשלם|I want to *pay* by card.|eat;drink;sleep
 pen|עט|I write with a blue *pen*.|cup;bed;bus
@@ -2357,7 +2360,7 @@ perhaps|אולי|He isn't here. *Perhaps* he is sick.|Never;Ago;Yesterday
 person|אדם|She is a very kind *person*.|bread;bottle;chair
 pick up|להרים; לאסוף|Please *pick up* the paper.|lie down;sit down;go away
 picture|תמונה|Look at this *picture* of my family.|music;water;sound
-piece|חתיכה|Can I have a *piece* of cake?|bottle;glass;cup
+piece|חתיכה|Can I have a *piece* of cake?|bottle;glass;drop
 place|מקום|It's a nice *place*.|never;slowly;under
 plan|תוכנית; לתכנן|Paris next year! That's my *plan*.|bread;bottle;chair
 play|לשחק; לנגן|The children *play* football in the park.|eat;sleep;drink
@@ -2377,7 +2380,7 @@ radio|רדיו|I listen to the *radio*.|bread;bed;tree
 read|לקרוא|I *read* a book every week.|eat;drink;sleep
 ready|מוכן|Are you *ready* to go?|tired;hungry;old
 real|אמיתי|It isn't a toy. It's *real*.|false;fake;toy
-really|באמת|I *really* like this song.|never;not;no
+really|באמת|I *really* like this song.|no;none;nobody
 red|אדום|Tomatoes are *red*.|blue;black;white
 remember|לזכור|What's his name? I can't *remember* it.|eat;drink;sleep
 rest|לנוח|You are tired. You need to *rest*.|run;work;shout
@@ -2423,7 +2426,7 @@ somebody|מישהו|Knock, knock! *Somebody* is at the door.|Never;Nothing;Anyth
 something|משהו|Listen! I want to tell you *something*.|anyone;anywhere;somebody
 sometimes|לפעמים|I *sometimes* walk, and sometimes I drive.|never;yesterday;ago
 son|בן|Dan is their little *son*.|daughter;sister;mother
-song|שיר|I love this *song*.|bread;bottle;chair
+song|שיר|I love this *song*.|slowly;asleep;never
 soon|בקרוב|The bus will be here *soon*.|ago;yesterday;last
 sorry|מצטער|I'm *sorry* I'm late.|glad;happy;welcome
 speak|לדבר|Do you *speak* English?|eat;drink;sleep
@@ -2478,7 +2481,7 @@ understand|להבין|Please say it again. I don't *understand*.|eat;drink;sleep
 until|עד|The shop is open *until* five.|ago;yesterday;tomorrow
 up|למעלה|Don't sit. Stand *up*, please.|down;under;below
 use|להשתמש|Can I *use* your phone?|eat;drink;sleep
-usually|בדרך כלל|I *usually* get up at seven.|never;yesterday;ago
+usually|בדרך כלל|I *usually* get up at seven.|yesterday;ago;tomorrow
 vacation|חופשה|We are on *vacation* this week.|bread;bottle;milk
 very|מאוד|It is *very* cold. It's snowing!|too much;many;a lot of
 wait|לחכות|I'm coming! *Wait* for me!|Eat;Drink;Sleep
@@ -7851,6 +7854,2367 @@ work out|to exercise; to solve
 worth|with a price of
 would you like|do you want
 write down|to put on paper with a pen`];
+/* curated cloze distractors for Band 2–3: each one is wrong in its sentence, so only one option fits */
+const BCD_RAW = [``, `ability|window;color;table
+able|blue;hungry;wooden
+absent|purple;salty;wooden
+absolutely|yesterday;upstairs;loudly
+accept|eat;wash;paint
+by accident|on Monday;in the sky;at night
+according to|under;behind;inside
+account|kitchen;sandwich;flower
+take into account|turn off;fall asleep;wake up
+act|cooking;reading;painting
+active|empty;salty;yellow
+activity|kitchen;window;cloud
+actually|tomorrow;upstairs;quickly
+add|close;sleep;drive
+in addition to|under;behind;instead of
+admit|cook;paint;swim
+adult|cloud;window;bottle
+advantage|kitchen;window;sandwich
+advertise|sleep;cook;swim
+advertisement|window;bottle;cloud
+advice|quickly;asleep;never
+advise|eat;sleep;cook
+afford|eat;sleep;sing
+after all|upstairs;tomorrow;inside
+against|under;since;during
+ahead|asleep;hungry;angry
+go ahead|go away;get up;wake up
+aim|sleep;swim;sing
+air|angry;never;asleep
+alive|empty;wooden;broken
+along|under;inside;between
+along with|instead of;under;far from
+in alphabetical order|in the morning;on Friday;in the kitchen
+alternative|window;bottle;kitchen
+although|because;so;then
+altogether|upstairs;yesterday;asleep
+among|into;onto;until
+amount|bridge;window;teacher
+announcement|kitchen;bottle;shoe
+any time|nobody;nothing;yesterday
+anywhere|anything;anyone;always
+apart from|instead of;under;far from
+apartment|sandwich;cloud;lesson
+apologize|swim;cook;fly
+appearance|kitchen;weather;bottle
+apply to|wake up;fall asleep;sit down
+area|quickly;asleep;never
+argue|quickly;yesterday;upstairs
+argument|sandwich;window;bottle
+army|sky;moon;rain
+around|under;during;since
+arrange|eat;swim;sleep
+arrangement|sandwich;window;cloud
+art|bread;rain;milk
+article|bottle;shoe;cloud
+as soon as|because of;instead of;in front of
+as if|because;so;although
+asleep|wooden;purple;salty
+assessment|sandwich;window;cloud
+available|wooden;salty;purple
+awake|wooden;salty;purple
+aware|wooden;salty;purple
+awful|asleep;angry;thirsty
+based on|afraid of;full of;angry with
+basic|wooden;purple;salty
+basis|kitchen;sandwich;window
+beat|cooked;washed;painted
+become|eat;cook;drink
+behave|quickly;asleep;hungry
+behavior|quickly;asleep;never
+belong to|look at;wait for;listen to
+below|into;from;during
+beyond|during;since;until
+date of birth|kind of music;cup of tea;piece of cake
+blame|quickly;asleep;hungry
+blood|quickly;asleep;never
+blow|eat;wash;paint
+boat|book;bed;lesson
+border|sandwich;lesson;song
+was born|was cooked;was washed;was painted
+both… and|neither;never;only
+bother|cook;paint;wash
+bottom|bread;milk;sugar
+brain|window;bottle;sandwich
+branch|lesson;sandwich;song
+bridge|lesson;song;dinner
+bright|hungry;angry;thirsty
+broad|hungry;angry;thirsty
+business|quickly;asleep;never
+calendar|bottle;shoe;sandwich
+camera|spoon;pillow;shoe
+camp|bread;soup;rain
+cancel|eat;wash;cook
+card|rain;sky;moon
+take care of|fall asleep;sit down;get up
+cash|bread;rain;milk
+credit card|spoon;pillow;shoe
+carry|drink;sing;sleep
+carry out|fall asleep;wake up;sit down
+case|bread;rain;milk
+in any case|in the sky;under the bed;in a box
+cause|eat;wash;sing
+celebrate|eat;wash;cook
+celebration|quickly;asleep;never
+century|kitchen;bottle;spoon
+certain|wooden;salty;purple
+chance|kitchen;bottle;spoon
+by chance|by hand;by far;by heart
+chapter|spoon;pillow;shoe
+character|spoon;pillow;shoe
+in charge of|full of;made of;instead of
+check|eat;drink;sleep
+choice|quickly;yesterday;upstairs
+choose|eat;drink;wash
+circle|smell;noise;taste
+city|spoon;song;lesson
+clever|wooden;salty;empty
+climate|kitchen;spoon;pillow
+climb|read;drink;cook
+club|spoon;pillow;bread
+clue|quickly;angry;yesterday
+clothes|quickly;never;asleep
+cloud|spoon;shoe;book
+coast|spoon;lesson;song
+coat|spoon;sandwich;song
+code|bread;rain;milk
+collect|eat;drink;sleep
+comfortable|hungry;angry;thirsty
+common|hungry;wooden;purple
+in common|in time;in fact;in love
+communication|quickly;asleep;never
+company|spoon;song;cloud
+compare|eat;drink;sleep
+complain|sleeps;swims;flies
+complete|eat;drink;wash
+condition|lesson;song;kitchen
+on condition that|because of;in front of;instead of
+connect|eat;drink;wash
+connection|kitchen;bottle;spoon
+consider|eat;drink;wash
+contact|eat;drink;wash
+contents|shoes;spoons;clouds
+continue|eat;drink;wash
+control|bread;rain;milk
+under control|quickly;yesterday;never
+conversation|angry;hungry;quickly
+cook|read;sleep;swim
+corner|sky;moon;rain
+correct|hungry;wooden;purple
+could|was;are;is
+couple|bottle;spoon;window
+a couple of|a cup of;a piece of;a glass of
+course|bottle;spoon;window
+cover|read;sing;sleep in
+crazy|wooden;hungry;thirsty
+cream|rain;music;news
+create|eat;sleep;drink
+crime|quickly;asleep;never
+crowd|bottle;spoon;window
+culture|quickly;asleep;never
+cupboard|sky;river;moon
+dance|quickly;asleep;never
+danger|yesterday;asleep;hungry
+in danger|in time;in fact;in general
+dangerous|delicious;hungry;thirsty
+dead|angry;delicious;wooden
+deal|quickly;asleep;hungry
+deal with|look like;belong to;fall asleep
+a great deal|a piece;a glass;a cup
+death|bread;rain;milk
+deep|hungry;angry;tired
+definitely|yesterday;upstairs;nowhere
+definition|bread;sugar;rain
+delete|eat;drink;wash
+deliver|sleep;wear;swim
+depend on|listen to;belong to;fall asleep
+describe|eat;drink;sleep
+description|spoon;window;bottle
+desk|sky;river;moon
+detail|spoon;window;bottle
+difference|quickly;asleep;hungry
+make a difference|fall asleep;sit down;wake up
+dig|read;write;cook
+digital|hungry;angry;tired
+dinner|homework;music;rain
+direction|spoon;window;bottle
+director|spoon;window;bottle
+disappear|eat;cook;read
+disappointed|wooden;purple;salty
+discover|sleep;swim;cry
+discuss|eat;sleep;cook
+discussion|angry;hungry;quickly
+divide|drink;sleep;wash
+have to do with|look like;wait for;fall asleep
+doubt|bread;rain;milk
+no doubt|no time;no money;no water
+dramatic|hungry;wooden;thirsty
+dream|quickly;asleep;hungry
+drop|read;write;sing
+due to|full of;in front of;next to
+during|because;although;if
+each other|nowhere;yesterday;upstairs
+earth|book;song;dream
+east|kitchen;spoon;bottle
+education|quickly;asleep;never
+effect|quickly;asleep;never
+make an effort|make a cake;make a bed;make dinner
+either… or|both;neither;never
+electric|hungry;angry;tired
+else|never;ago;yet
+empty|angry;hungry;tired
+encourage|eat;cook;wash
+energy|quickly;asleep;never
+engine|song;dream;lesson
+enormous|angry;asleep;unhappy
+environment|quickly;asleep;never
+equal|wooden;purple;salty
+especially|never;nowhere;ago
+even|never;nowhere;ago
+even if|because of;instead of;in front of
+ever|ago;soon;tomorrow
+ever since|ago;yesterday;last week
+exact|hungry;angry;thirsty
+exactly|never;nowhere;ago
+examination|spoon;window;bottle
+exciting|angry;empty;asleep
+excellent|hungry;thirsty;asleep
+except|because;so;although
+expect|eat;wear;cook
+experience|quickly;asleep;never
+explain|eat;drink;wash
+explanation|quickly;asleep;hungry
+expert|egg;orange;apple
+express|eat;drink;wash
+extremely|never;nowhere;ago
+fail|eat;drink;wash
+false|hungry;thirsty;asleep
+famous|wooden;salty;purple
+as far as|because of;instead of;in front of
+so far|so much;so many;too much
+fat|wooden;salty;purple
+fear|window;spoon;bottle
+feed|read;write;drive
+feel like|look like;belong to;depend on
+festival|spoon;pillow;window
+few|much;every;any
+field|spoon;sky;moon
+fight|quickly;asleep;never
+file|rain;sky;moon
+fill|read;sing;sleep
+fill in|fall asleep;get up;wake up
+final|hungry;angry;thirsty
+finally|never;nowhere;ago
+finger|sky;moon;song
+at first|at once;at all;at last
+first of all|in front of;because of;instead of
+fish|quickly;asleep;never
+fit|read;eat;drink
+fix|eat;drink;read
+flat|angry;hungry;thirsty
+floor|sky;moon;song
+follow|eat;drink;wash
+the following|the yesterday;the quickly;the asleep
+force|cook;paint;wash
+foreign|wooden;salty;hungry
+forest|spoon;pillow;lesson
+forever|ago;yesterday;last year
+forgive|eat;drink;wash
+form|sky;moon;rain
+fortunately|nowhere;ago;yesterday
+forward|asleep;hungry;angry
+frequently|asleep;hungry;wooden
+fresh|wooden;purple;angry
+frightening|wooden;salty;purple
+fruit|quickly;asleep;never
+fun|quickly;asleep;never
+furniture|quickly;asleep;never
+future|kitchen;spoon;bottle
+garbage|sky;moon;song
+gas|songs;dreams;smells
+general|wooden;salty;purple
+in general|in front;in love;in time
+get back|look like;belong to;depend on
+get off|sit down;wake up;fall asleep
+get on|wake up;fall asleep;sit down
+get rid of|look like;belong to;fall asleep
+get up|look like;belong to;depend on
+give up|look like;belong to;depend on
+go away|look like;belong to;depend on
+go back|fall asleep;sit down;give up
+go out|look like;belong to;depend on
+government|spoon;pillow;window
+grammar|quickly;asleep;never
+graph|sky;moon;rain
+gray|hungry;angry;thirsty
+ground|sky;moon;song
+guy|spoon;window;bottle
+on the one hand|in front of;because of;instead of
+on the other hand|in front of;because of;instead of
+hardly|nowhere;ago;yesterday
+hate|eat;drink;wash
+headache|sky;moon;river
+health|sky;moon;song
+healthy|wooden;purple;angry
+heart|spoon;window;shoe
+heat|quickly;asleep;never
+height|quickly;asleep;never
+heavy|hungry;angry;thirsty
+hide|eat;drink;sing
+history|spoon;pillow;rain
+hit|read;write;sing
+holiday|spoon;pillow;window
+honest|wooden;salty;purple
+horrible|wooden;purple;asleep
+hospital|spoon;cloud;song
+hotel|spoon;cloud;song
+however|because;so;if
+huge|angry;hungry;thirsty
+hurt|read;write;sing
+husband|spoon;window;bottle
+no idea|no water;no bread;no milk
+identify|eat;drink;wash
+identity|kitchen;spoon;cloud
+ill|wooden;purple;salty
+imagine|eat;drink;wash
+improve|eat;drink;wash
+include|eat;drink;wash
+increase|sleep;swim;sing
+indeed|never;nowhere;ago
+independent|wooden;salty;purple
+individual|quickly;asleep;never
+information|quickly;asleep;never
+for instance|in front of;because of;instead of
+instead of|because;although;so
+intelligent|wooden;salty;purple
+international|hungry;angry;thirsty
+interview|spoon;pillow;cloud
+introduce|eat;drink;wash
+invent|eat;drink;wash
+invitation|spoon;pillow;cloud
+involved|wooden;salty;purple
+island|spoon;pillow;song
+issue|spoon;pillow;cloud
+item|quickly;asleep;never
+join|eat;drink;wash
+joke|spoon;pillow;window
+key|sky;moon;rain
+kind (adj)|wooden;purple;salty
+knife|song;dream;cloud
+label|sky;moon;song
+lady|spoon;window;bottle
+land|songs;dreams;smells
+laugh|quickly;asleep;never
+lead|eat;drink;wash
+lead to|look like;belong to;fall asleep
+leader|spoon;window;bottle
+least|much;many;every
+let|eat;drink;wash
+library|sky;moon;river
+be likely to|is angry with;is full of;is made of
+line|spoon;pillow;shoe
+limit|spoon;pillow;shoe
+link|sky;moon;rain
+a little|a piece;a glass;a cup
+load|song;dream;smell
+local|angry;hungry;thirsty
+lock|eat;drink;sing
+long ago|long time;so long;as long
+as long as|because of;instead of;in front of
+no longer|no more;not yet;never ago
+look after|fall asleep;give up;sit down
+look for|look like;fall asleep;give up
+look forward to|look like;belong to;depend on
+look like|fall asleep;give up;sit down
+look up|look like;give up;sit down
+lose|eat;drink;wash
+loud|wooden;salty;purple
+low|angry;hungry;thirsty
+lucky|wooden;salty;purple
+machine|song;dream;smell
+magazine|sky;moon;rain
+mail|quickly;asleep;never
+main|angry;hungry;thirsty
+mainly|never;nowhere;ago
+mad|wooden;salty;purple
+manage to|look like;belong to;depend on
+map|quickly;asleep;never
+mark|eat;drink;wash
+market|sky;moon;song
+marry|eat;drink;wash
+match|eat;drink;sleep
+material|sky;moon;song
+math|quickly;asleep;never
+no matter|no water;no bread;no milk
+maximum|kitchen;spoon;pillow
+may|was;are;is
+meal|sky;moon;rain
+meat|songs;dreams;clouds
+member|spoon;window;bottle
+mention|eat;drink;wash
+might|was;are;is
+million|kitchen;spoon;pillow
+mind|eat;drink;wash
+never mind|never ago;never yet;never tomorrow
+mine|me;I;my
+minimum|kitchen;spoon;pillow
+modern|angry;hungry;thirsty
+moment|spoon;pillow;window
+more and more|again and again;up and down;now and then
+more or less|now and then;up and down;again and again
+mountain|spoon;pillow;song
+museum|spoon;pillow;song
+must|was;are;is
+nation|spoon;pillow;window
+nature|spoon;pillow;window
+neat|hungry;angry;thirsty
+necessary|wooden;salty;purple
+neither… nor|both;either;never
+nervous|wooden;salty;purple
+newspaper|sky;moon;rain
+noise|quickly;asleep;never
+none|nothing;nowhere;never
+normal|wooden;salty;purple
+north|kitchen;spoon;pillow
+not only|not yet;not ago;not never
+note|sky;moon;rain
+notice|quickly;asleep;never
+a number of|a piece of;a glass of;a cup of
+object|quickly;asleep;never
+occur|eat;drink;read
+odd|wooden;salty;purple
+offer|quickly;asleep;never
+office|sky;moon;song
+oil|songs;dreams;clouds
+once again|once upon;ago;never
+at once|at all;in fact;so far
+onto|during;since;until
+operate|quickly;asleep;never
+operation|spoon;pillow;window
+opinion|spoon;pillow;window
+in my opinion|because of;instead of;in front of
+opportunity|quickly;asleep;never
+opposite|during;since;until
+ordinary|wooden;salty;purple
+order|sky;moon;rain
+in order to|because of;instead of;in front of
+ought to|was;are;is
+ours|our;us;we
+organize|eat;drink;wash
+original|angry;hungry;thirsty
+on my own|because of;instead of;in front of
+pair|cup;glass;piece
+park|quickly;asleep;never
+take part in|look like;belong to;fall asleep
+particular|wooden;salty;purple
+in particular|in front;in love;in time
+partner|spoon;window;bottle
+party|sky;moon;rain
+passenger|spoon;window;bottle
+pass|eat;drink;wash
+perfect|wooden;salty;purple
+photo|sky;moon;rain
+take place|take turns;take care;look like
+plenty of|a piece of;a glass of;a cup of
+plus|under;behind;inside
+point of view|cup of tea;piece of cake;glass of milk
+police|spoon;pillow;window
+popular|wooden;salty;hungry
+position|spoon;pillow;window
+power|spoon;pillow;window
+powerful|hungry;sleepy;thirsty
+predict|eat;drink;wash
+prefer|eat;wash;sleep
+present|quickly;asleep;never
+at present|at all;in fact;so far
+pressure|spoon;pillow;window
+previous|hungry;angry;thirsty
+price|sky;moon;rain
+print|eat;drink;sleep
+private|hungry;angry;thirsty
+prize|sky;moon;rain
+probably|ago;yesterday;nowhere
+process|spoon;pillow;window
+program|spoon;pillow;sky
+proper|angry;asleep;thirsty
+protect|quickly;asleep;never
+proud|wooden;salty;purple
+prove|quickly;asleep;never
+provide|eat;drink;sleep
+public|angry;hungry;thirsty
+purpose|spoon;pillow;window
+on purpose|on fire;on sale;on top
+quarter|spoon;pillow;window
+quite|ago;nowhere;yesterday
+race|sky;moon;rain
+rain|quickly;asleep;never
+raise|eat;drink;sleep
+rather|ago;nowhere;yesterday
+would rather|would ago;would nowhere;would yesterday
+reach|eat;drink;wash
+realize|eat;drink;wash
+reason|spoon;pillow;window
+receive|eat;drink;sleep
+recent|angry;hungry;thirsty
+recognize|eat;drink;sleep
+record|eat;drink;sleep
+regular|wooden;salty;purple
+relax|quickly;yesterday;never
+religion|spoon;pillow;window
+religious|wooden;salty;purple
+remind|eat;drink;sleep
+repeat|eat;drink;wash
+reply|spoon;pillow;sky
+report|quickly;asleep;never
+request|quickly;asleep;never
+respect|eat;drink;wash
+responsible for|made of;instead of;in front of
+responsibility|quickly;asleep;never
+the rest|the sky;the moon;the rain
+result|spoon;pillow;window
+as a result of|instead of;in front of;full of
+rice|songs;dreams;clouds
+ride|eat;drink;sleep
+ring|eat;drink;sleep
+rise|eat;drink;wash
+risk|quickly;asleep;never
+river|sky;moon;song
+role|spoon;pillow;window
+safe|wooden;salty;purple
+sale|sky;moon;rain
+on sale|on foot;on Monday;on purpose
+salt|sky;moon;song
+save|sleep;swim;cry
+schedule|spoon;pillow;window
+science|quickly;asleep;never
+score|quickly;asleep;never
+sea|sky;moon;song
+search|eat;drink;sleep
+season|spoon;pillow;window
+seat|sky;moon;song
+secret|quickly;asleep;never
+seem|eat;drink;wash
+sell|drink;sleep;sing
+serious|wooden;salty;purple
+serve|sleep;swim;sing
+service|quickly;asleep;never
+set|sky;moon;rain
+set up|look like;belong to;fall asleep
+several|much;any;every
+shape|quickly;asleep;never
+shirt|sky;moon;song
+shoes|skies;moons;songs
+shop|sky;moon;song
+go shopping|go asleep;go yesterday;go quickly
+should|was;are;is
+shoot|eat;drink;sleep
+silent|hungry;angry;thirsty
+silence|quickly;asleep;never
+silly|wooden;salty;purple
+silver|hungry;angry;thirsty
+similar to|afraid of;made of;full of
+since|ago;during;behind
+singer|spoon;pillow;window
+single|wooden;salty;purple
+site|sky;moon;song
+smell|sleep;cry;swim
+smoke|songs;dreams;smells
+so that|because of;instead of;in front of
+and so on|and never;and ago;and nowhere
+social|wooden;salty;purple
+society|quickly;asleep;never
+soft|angry;hungry;thirsty
+solve|eat;drink;wash
+sort|spoon;pillow;window
+sort of|piece of;cup of;glass of
+sound|eat;drink;sleep
+south|kitchen;spoon;pillow
+space|quickly;asleep;never
+specific|wooden;salty;purple
+speed|spoon;pillow;window
+spend|eat;drink;wash
+in spite of|because;so;although
+stage|spoon;pillow;window
+standard|spoon;pillow;window
+star|quickly;asleep;never
+state|spoon;pillow;window
+statement|spoon;pillow;sky
+station|sky;moon;song
+step|spoon;pillow;window
+stick|eat;drink;sleep
+stay|quickly;yesterday;never
+store|sky;moon;song
+strange|wooden;salty;purple
+go on strike|go asleep;go yesterday;go quickly
+study|eat;drink;sleep
+stuff|sky;moon;rain
+stupid|wooden;salty;purple
+subject|spoon;pillow;window
+succeed|quickly;asleep;never
+suggest|eat;drink;sleep
+suggestion|quickly;asleep;never
+suit|eat;drink;sleep
+support|quickly;asleep;never
+suppose|eat;drink;wash
+make sure|make a cake;make a bed;make dinner
+surprise|spoon;pillow;window
+sweet|wooden;angry;thirsty
+switch off|fall asleep;give up;sit down
+switch on|fall asleep;give up;sit down
+taste|read;sleep;sing
+team|spoon;pillow;window
+technology|spoon;pillow;window
+teenager|spoon;pillow;window
+tend to|look like;belong to;depend on
+term|spoon;pillow;window
+terrible|wooden;salty;purple
+text|sky;moon;rain
+over there|over and over;all over;game over
+theirs|their;them;they
+therefore|because;although;if
+thick|angry;hungry;thirsty
+thin|wooden;salty;purple
+thought|quickly;asleep;never
+through|during;since;until
+throw|read;sleep;sing
+throw away|look like;fall asleep;belong to
+thousand|kitchen;spoon;pillow
+ticket|sky;moon;song
+tidy|angry;hungry;thirsty
+all the time|all of them;all the people;all the books
+in time|in love;in fact;in general
+on time|on sale;on top;on paper
+at the same time|at the same place;at the bottom;at the top
+title|spoon;pillow;window
+tool|sky;moon;song
+top|spoon;pillow;window
+topic|spoon;pillow;window
+total|spoon;pillow;window
+touch|sleep;swim;cry
+in touch with|instead of;because of;full of
+tour|spoon;pillow;window
+towards|during;since;until
+tradition|spoon;pillow;window
+traffic|quickly;asleep;never
+train|spoon;pillow;song
+translate|eat;drink;sleep
+translation|spoon;pillow;sky
+transport|quickly;asleep;never
+trash|sky;moon;song
+travel|quickly;yesterday;never
+treasure|song;dream;smell
+treat|eat;drink;wash
+trick|spoon;pillow;window
+trouble|spoon;pillow;window
+trust|eat;drink;wash
+tune|quickly;asleep;never
+type|spoon;pillow;window
+ugly|angry;hungry;thirsty
+unit|sky;moon;song
+unless|during;since;behind
+up to|in front of;because of;instead of
+used to|look like;belong to;depend on
+be used to|am afraid of;am full of;am made of
+useful|wooden;salty;purple
+usual|wooden;salty;purple
+as usual|as soon;as well;as long
+vegetable|spoon;pillow;window
+view|spoon;pillow;window
+village|spoon;pillow;song
+visit|quickly;asleep;never
+voice|quickly;asleep;never
+wake up|look like;belong to;depend on
+warm|wooden;angry;purple
+warn|eat;drink;sleep
+waste|eat;drink;wash
+wave|eat;drink;sleep
+on the way|on the sky;on the moon;on the song
+weather|quickly;asleep;never
+weight|quickly;asleep;never
+west|kitchen;spoon;pillow
+whatever|whoever;whenever;wherever
+on the whole|on the way;on foot;on fire
+the whole|the every;the quickly;the never
+whose|who;where;when
+wide|angry;hungry;thirsty
+wife|spoon;pillow;window
+win|eat;drink;wash
+wind|quickly;asleep;never
+within|during;since;until
+wonder|eat;drink;wash
+wood|songs;dreams;smells
+in other words|in front of;because of;instead of
+at work|at once;at last;at first
+would|did;was;am
+worried|wooden;salty;purple
+worry|quickly;yesterday;never
+yet|ago;soon;tomorrow
+not yet|not ago;not soon;not tomorrow
+yours|your;you;yourself
+zero|kitchen;spoon;pillow`, `absence|borrow;arrive;explain
+absolute|arrive;whisper;apologize
+abstract|disappear;explain;arrive
+abuse|arrive;explain;whisper
+acceptable|apologize;borrow;disappear
+access|apologize;arrive;disappear
+accompany|careful;honest;empty
+accordingly|yesterday;upstairs;wooden
+accurate|apologize;borrow;disappear
+achieve|honest;lazy;empty
+acknowledge|polite;sweet;proud
+acquire|narrow;careful;famous
+act|careful;honest;empty
+actual|arrive;whisper;apologize
+adapt|proud;narrow;sweet
+additional|borrow;whisper;explain
+address|polite;sweet;proud
+adequate|arrive;whisper;apologize
+administration|borrow;arrive;explain
+adopt|famous;polite;lazy
+adjust|proud;narrow;sweet
+advance|arrive;explain;whisper
+advocate|disappear;borrow;apologize
+affair|apologize;arrive;disappear
+affect|careful;honest;empty
+afford|famous;polite;lazy
+afterwards|disappear;explain;arrive
+agent|arrive;explain;whisper
+aggression|disappear;borrow;apologize
+agreement|apologize;arrive;disappear
+agriculture|borrow;arrive;explain
+aid|whisper;borrow;arrive
+airport|sky;moon;song
+allow|honest;lazy;empty
+alter|polite;sweet;proud
+amongst|during;since;until
+analogy|borrow;arrive;explain
+analyze|famous;polite;lazy
+ancient|disappear;explain;arrive
+announce|honest;lazy;empty
+annual|apologize;borrow;disappear
+anxious|arrive;whisper;apologize
+anybody|anywhere;anymore;anyway
+anymore|anybody;anywhere;nobody
+anyway|anybody;nobody;somebody
+apparent|arrive;whisper;apologize
+application|sky;moon;song
+appreciate|narrow;careful;famous
+approach|borrow;arrive;explain
+appropriate|arrive;whisper;apologize
+approve|proud;narrow;sweet
+approximately|borrow;whisper;explain
+aspect|disappear;borrow;apologize
+aspire|narrow;careful;famous
+assignment|sky;moon;song
+assist|famous;polite;lazy
+associate|proud;narrow;sweet
+assume|honest;lazy;empty
+attachment|disappear;borrow;apologize
+attack|apologize;arrive;disappear
+attempt|borrow;arrive;explain
+attend|famous;polite;lazy
+attitude|explain;whisper;borrow
+attract|honest;lazy;empty
+audience|sky;moon;song
+authentic|arrive;whisper;apologize
+author|sky;moon;song
+authority|whisper;borrow;arrive
+autonomy|explain;whisper;borrow
+average|arrive;whisper;apologize
+avoid|polite;sweet;proud
+award|sky;moon;song
+back|careful;honest;empty
+back up|fall asleep;look like;belong to
+background|skies;moons;songs
+balance|arrive;explain;whisper
+ball|sky;moon;song
+ban|apologize;arrive;disappear
+band|sky;moon;song
+bank|famous;polite;lazy
+bar|sky;moon;song
+barely|arrive;whisper;apologize
+barrier|disappear;borrow;apologize
+basically|borrow;whisper;explain
+battle|sky;moon;song
+beach|sky;moon;song
+bear|proud;narrow;sweet
+beauty|arrive;explain;whisper
+beginning|sky;moon;song
+belief|apologize;arrive;disappear
+beneath|during;since;until
+benefit|skies;moons;songs
+bias|explain;whisper;borrow
+bill|sky;moon;song
+billion|polite;sweet;proud
+bind|narrow;careful;famous
+biology|sky;moon;rain
+bird|cloud;song;smell
+block|sing;cry;sleep
+bold|borrow;whisper;explain
+bond|disappear;borrow;apologize
+bone|sky;moon;song
+boundary|borrow;arrive;explain
+break|sky;moon;song
+breath|sky;moon;song
+brief|arrive;whisper;apologize
+budget|disappear;borrow;apologize
+building|sky;moon;song
+burn|careful;honest;empty
+cabinet|sky;moon;song
+calculate|proud;narrow;sweet
+campaign|arrive;explain;whisper
+cancer|polite;sweet;proud
+candidate|skies;moons;songs
+capable|disappear;explain;arrive
+capacity|sky;moon;song
+capture|proud;narrow;sweet
+career|arrive;explain;whisper
+carefully|disappear;explain;arrive
+category|sky;moon;song
+cell|skies;moons;songs
+cellphone|sky;moon;song
+census|proud;narrow;sweet
+central|borrow;whisper;explain
+certainly|apologize;borrow;disappear
+chain|sky;moon;song
+chairman|sky;moon;song
+challenge|whisper;borrow;arrive
+change|proud;narrow;sweet
+channel|sky;moon;song
+characteristic|disappear;borrow;apologize
+charge|narrow;careful;famous
+checklist|sky;moon;song
+chemistry|sky;moon;song
+chicken|songs;clouds;dreams
+chief|sky;moon;song
+church|sky;moon;song
+circumstances|kitchens;pillows;windows
+cite|careful;honest;empty
+citizen|sky;moon;song
+civil|apologize;borrow;disappear
+civilized|arrive;whisper;apologize
+claim|polite;sweet;proud
+clarify|narrow;careful;famous
+classify|careful;honest;empty
+clearly|arrive;whisper;apologize
+client|sky;moon;song
+colleague|sky;moon;song
+collection|disappear;borrow;apologize
+college|sky;moon;song
+combine|careful;honest;empty
+commander|sky;moon;song
+comment|skies;moons;songs
+commerce|sky;moon;song
+commit|polite;sweet;proud
+committee|sky;moon;song
+community|sky;moon;song
+comparison|whisper;borrow;arrive
+compete|proud;narrow;sweet
+completely|borrow;whisper;explain
+complex|apologize;borrow;disappear
+component|sky;moon;song
+compose|careful;honest;empty
+comprehend|famous;polite;lazy
+comprehensive|apologize;borrow;disappear
+comprise|honest;lazy;empty
+concentrate|polite;sweet;proud
+concept|sky;moon;song
+concern|borrow;arrive;explain
+conclusion|sky;moon;song
+conduct|proud;narrow;sweet
+conference|sky;moon;song
+confident|apologize;borrow;disappear
+confirm|narrow;careful;famous
+conflict|sky;moon;song
+consensus|whisper;borrow;arrive
+consequence|explain;whisper;borrow
+considerable|arrive;whisper;apologize
+consideration|sky;moon;song
+considered|narrow;careful;famous
+consist|careful;honest;empty
+consistent|arrive;whisper;apologize
+constitution|sky;moon;song
+construct|honest;lazy;empty
+consume|polite;sweet;proud
+contain|narrow;careful;famous
+contemporary|disappear;explain;arrive
+context|sky;moon;song
+continuous|apologize;borrow;disappear
+contradict|honest;lazy;empty
+contrast|disappear;borrow;apologize
+contribute|narrow;careful;famous
+convention|borrow;arrive;explain
+convert|famous;polite;lazy
+convey|proud;narrow;sweet
+cooperate|honest;lazy;empty
+coordinate|polite;sweet;proud
+core|apologize;arrive;disappear
+correspond|careful;honest;empty
+council|sky;moon;song
+count|proud;narrow;sweet
+cover|honest;lazy;empty
+creative|disappear;explain;arrive
+criminal|sky;moon;song
+crisis|borrow;arrive;explain
+criterion|sky;moon;song
+criticize|proud;narrow;sweet
+crucial|borrow;whisper;explain
+current|apologize;borrow;disappear
+curriculum|sky;moon;song
+customer|sky;moon;song
+cut|whisper;borrow;arrive
+cycle|explain;whisper;borrow
+daily|arrive;whisper;apologize
+damage|disappear;borrow;apologize
+data|skies;moons;songs
+debate|borrow;arrive;explain
+debt|sky;moon;song
+decade|proud;narrow;sweet
+decision|arrive;explain;whisper
+declare|polite;sweet;proud
+decline|apologize;arrive;disappear
+decrease|careful;honest;empty
+defend|famous;polite;lazy
+define|proud;narrow;sweet
+degree|arrive;explain;whisper
+delegation|disappear;borrow;apologize
+demand|apologize;arrive;disappear
+democracy|borrow;arrive;explain
+demonstrate|famous;polite;lazy
+deny|proud;narrow;sweet
+depart|honest;lazy;empty
+department|disappear;borrow;apologize
+depress|narrow;careful;famous
+derive|careful;honest;empty
+desert|sky;moon;song
+design|explain;whisper;borrow
+desire|arrive;explain;whisper
+despite|because;so;although
+destroy|narrow;careful;famous
+detail|careful;honest;empty
+detect|famous;polite;lazy
+determine|proud;narrow;sweet
+develop|honest;lazy;empty
+device|disappear;borrow;apologize
+devise|narrow;careful;famous
+diagram|borrow;arrive;explain
+dialogue|whisper;borrow;arrive
+die|proud;narrow;sweet
+difference|arrive;explain;whisper
+differentiate|polite;sweet;proud
+difficulty|sky;moon;song
+dilemma|borrow;arrive;explain
+dimension|whisper;borrow;arrive
+diminish|proud;narrow;sweet
+direct|borrow;whisper;explain
+discipline|disappear;borrow;apologize
+discovery|apologize;arrive;disappear
+discriminate|careful;honest;empty
+disease|whisper;borrow;arrive
+dish|sky;moon;song
+display|honest;lazy;empty
+dispose|polite;sweet;proud
+dissatisfied|borrow;whisper;explain
+distance|borrow;arrive;explain
+distinction|whisper;borrow;arrive
+distribute|proud;narrow;sweet
+district|arrive;explain;whisper
+disturb|polite;sweet;proud
+diverse|arrive;whisper;apologize
+division|borrow;arrive;explain
+document|sky;moon;song
+domain|explain;whisper;borrow
+domestic|arrive;whisper;apologize
+dominant|disappear;explain;arrive
+double|narrow;careful;famous
+dozen|careful;honest;empty
+draft|sky;moon;song
+drawing|explain;whisper;borrow
+driver|sky;moon;song
+drug|sky;moon;song
+dual|arrive;whisper;apologize
+duty|borrow;arrive;explain
+dynamic|borrow;whisper;explain
+earn|proud;narrow;sweet
+easily|arrive;whisper;apologize
+eastern|disappear;explain;arrive
+economic|borrow;whisper;explain
+edge|borrow;arrive;explain
+edit|famous;polite;lazy
+educate|proud;narrow;sweet
+effective|borrow;whisper;explain
+efficient|apologize;borrow;disappear
+egg|cloud;song;dream
+elect|careful;honest;empty
+electronic|borrow;whisper;explain
+element|explain;whisper;borrow
+elementary|arrive;whisper;apologize
+eliminate|polite;sweet;proud
+elsewhere|anybody;nobody;somebody
+emerge|careful;honest;empty
+emergency|famous;polite;lazy
+emotion|explain;whisper;borrow
+emphasize|honest;lazy;empty
+employ|polite;sweet;proud
+enable|narrow;careful;famous
+encounter|careful;honest;empty
+end|famous;polite;lazy
+enemy|sky;moon;song
+engage|honest;lazy;empty
+engineer|sky;moon;song
+enhance|narrow;careful;famous
+ensure|careful;honest;empty
+enterprise|whisper;borrow;arrive
+entire|disappear;explain;arrive
+entitled|borrow;whisper;explain
+entrance|disappear;borrow;apologize
+entry|apologize;arrive;disappear
+environmental|disappear;explain;arrive
+equally|borrow;whisper;explain
+equip|proud;narrow;sweet
+equivalent|arrive;whisper;apologize
+era|disappear;borrow;apologize
+error|apologize;arrive;disappear
+escape|careful;honest;empty
+essential|arrive;whisper;apologize
+establish|proud;narrow;sweet
+estimate|honest;lazy;empty
+ethical|apologize;borrow;disappear
+ethnic|arrive;whisper;apologize
+evaluate|careful;honest;empty
+even|borrow;whisper;explain
+event|explain;whisper;borrow
+eventually|arrive;whisper;apologize
+everywhere|anybody;nobody;somebody
+evidence|apologize;arrive;disappear
+evident|apologize;borrow;disappear
+evolve|famous;polite;lazy
+exceed|proud;narrow;sweet
+except|because;so;although
+exchange|polite;sweet;proud
+exclude|narrow;careful;famous
+exclusive|disappear;explain;arrive
+executive|whisper;borrow;arrive
+exercise|explain;whisper;borrow
+exhibit|honest;lazy;empty
+exist|polite;sweet;proud
+exit|apologize;arrive;disappear
+expand|careful;honest;empty
+expectation|whisper;borrow;arrive
+expense|explain;whisper;borrow
+experience|arrive;explain;whisper
+experiment|disappear;borrow;apologize
+expert|apologize;arrive;disappear
+explicit|disappear;explain;arrive
+exploit|famous;polite;lazy
+explore|proud;narrow;sweet
+export|honest;lazy;empty
+expose|polite;sweet;proud
+expression|apologize;arrive;disappear
+extend|careful;honest;empty
+external|arrive;whisper;apologize
+face|proud;narrow;sweet
+facilitate|honest;lazy;empty
+facility|disappear;borrow;apologize
+fact|apologize;arrive;disappear
+factor|borrow;arrive;explain
+factory|whisper;borrow;arrive
+failure|explain;whisper;borrow
+fairly|arrive;whisper;apologize
+faith|disappear;borrow;apologize
+fall|apologize;arrive;disappear
+familiar|apologize;borrow;disappear
+fan|whisper;borrow;arrive
+farm|explain;whisper;borrow
+fashion|arrive;explain;whisper
+favor|disappear;borrow;apologize
+feature|apologize;arrive;disappear
+fee|borrow;arrive;explain
+feel|whisper;borrow;arrive
+female|apologize;borrow;disappear
+figure|arrive;explain;whisper
+file|disappear;borrow;apologize
+financial|borrow;whisper;explain
+findings|borrow;arrive;explain
+fire|famous;polite;lazy
+firm|explain;whisper;borrow
+firm (adj)|borrow;whisper;explain
+fit|apologize;borrow;disappear
+flexible|arrive;whisper;apologize
+flight|borrow;arrive;explain
+flow|famous;polite;lazy
+focus|proud;narrow;sweet
+folk|arrive;whisper;apologize
+forest|disappear;borrow;apologize
+formal|borrow;whisper;explain
+format|borrow;arrive;explain
+former|arrive;whisper;apologize
+formulate|proud;narrow;sweet
+forum|arrive;explain;whisper
+fraction|disappear;borrow;apologize
+frame|apologize;arrive;disappear
+framework|borrow;arrive;explain
+free|borrow;whisper;explain
+frequent|apologize;borrow;disappear
+fuel|arrive;explain;whisper
+fully|disappear;explain;arrive
+function|apologize;arrive;disappear
+fund|careful;honest;empty
+fundamental|arrive;whisper;apologize
+further|disappear;explain;arrive
+furthermore|because;so;although
+gain|polite;sweet;proud
+gate|apologize;arrive;disappear
+gender|borrow;arrive;explain
+generally|borrow;whisper;explain
+generate|proud;narrow;sweet
+generation|arrive;explain;whisper
+gentle|disappear;explain;arrive
+gentleman|apologize;arrive;disappear
+geography|borrow;arrive;explain
+global|arrive;whisper;apologize
+goal|explain;whisper;borrow
+god|arrive;explain;whisper
+gold|apologize;borrow;disappear
+goods|apologize;arrive;disappear
+govern|careful;honest;empty
+grant|whisper;borrow;arrive
+graph|explain;whisper;borrow
+greatly|arrive;whisper;apologize
+group|disappear;borrow;apologize
+growth|apologize;arrive;disappear
+guard|borrow;arrive;explain
+guess|whisper;borrow;arrive
+guest|explain;whisper;borrow
+guide|arrive;explain;whisper
+gun|disappear;borrow;apologize
+hand|narrow;careful;famous
+handle|careful;honest;empty
+hardware|whisper;borrow;arrive
+head|explain;whisper;borrow
+hearing|arrive;explain;whisper
+heaven|disappear;borrow;apologize
+hell|apologize;arrive;disappear
+hence|because;so;although
+hero|whisper;borrow;arrive
+hierarchy|explain;whisper;borrow
+highlight|honest;lazy;empty
+highly|apologize;borrow;disappear
+hill|apologize;arrive;disappear
+hire|careful;honest;empty
+historical|borrow;whisper;explain
+hole|explain;whisper;borrow
+homemaker|arrive;explain;whisper
+hopeful|wooden;salty;purple
+horizontal|borrow;whisper;explain
+horse|borrow;arrive;explain
+host|famous;polite;lazy
+human being|explain;whisper;borrow
+human|borrow;whisper;explain
+humanities|disappear;borrow;apologize
+hypothesis|apologize;arrive;disappear
+ice|borrow;arrive;explain
+ideal|borrow;whisper;explain
+idealist|explain;whisper;borrow
+identical|arrive;whisper;apologize
+identification|disappear;borrow;apologize
+ignore|narrow;careful;famous
+illegal|apologize;borrow;disappear
+illness|whisper;borrow;arrive
+illustrate|proud;narrow;sweet
+image|arrive;explain;whisper
+imagination|disappear;borrow;apologize
+immediate|arrive;whisper;apologize
+immigrate|careful;honest;empty
+immoral|borrow;whisper;explain
+impact|explain;whisper;borrow
+implementation|arrive;explain;whisper
+implication|disappear;borrow;apologize
+implicit|borrow;whisper;explain
+import|careful;honest;empty
+importance|whisper;borrow;arrive
+impose|proud;narrow;sweet
+impress|honest;lazy;empty
+improvement|disappear;borrow;apologize
+incentive|apologize;arrive;disappear
+incident|borrow;arrive;explain
+including|because;so;although
+income|explain;whisper;borrow
+increasingly|arrive;whisper;apologize
+independence|disappear;borrow;apologize
+index|apologize;arrive;disappear
+indicate|careful;honest;empty
+indirect|arrive;whisper;apologize
+individually|disappear;explain;arrive
+industry|arrive;explain;whisper
+inevitable|apologize;borrow;disappear
+inferior|arrive;whisper;apologize
+influence|borrow;arrive;explain
+inform|famous;polite;lazy
+informal|apologize;borrow;disappear
+infrastructure|arrive;explain;whisper
+inherent|disappear;explain;arrive
+initial|borrow;whisper;explain
+initiative|borrow;arrive;explain
+injury|whisper;borrow;arrive
+innovation|explain;whisper;borrow
+input|arrive;explain;whisper
+inquire|polite;sweet;proud
+insight|apologize;arrive;disappear
+insist|careful;honest;empty
+instant|borrow;whisper;explain
+institute|explain;whisper;borrow
+instruction|arrive;explain;whisper
+instrument|disappear;borrow;apologize
+insurance|apologize;arrive;disappear
+integrate|careful;honest;empty
+integrity|whisper;borrow;arrive
+intellectual|disappear;explain;arrive
+intelligence|arrive;explain;whisper
+intend|polite;sweet;proud
+intense|arrive;whisper;apologize
+interact|careful;honest;empty
+interest|whisper;borrow;arrive
+internal|apologize;borrow;disappear
+interpret|honest;lazy;empty
+intervention|disappear;borrow;apologize
+introduce|narrow;careful;famous
+invention|borrow;arrive;explain
+invest|famous;polite;lazy
+investigate|proud;narrow;sweet
+invisible|borrow;whisper;explain
+involvement|disappear;borrow;apologize
+iron|apologize;arrive;disappear
+irresponsible|disappear;explain;arrive
+Islam|whisper;borrow;arrive
+joint|apologize;borrow;disappear
+journal|arrive;explain;whisper
+journalist|disappear;borrow;apologize
+Judaism|apologize;arrive;disappear
+judgment|borrow;arrive;explain
+jump|famous;polite;lazy
+just|disappear;explain;arrive
+justify|honest;lazy;empty
+key|apologize;borrow;disappear
+kill|narrow;careful;famous
+king|borrow;arrive;explain
+kit|whisper;borrow;arrive
+kitchen|explain;whisper;borrow
+knee|arrive;explain;whisper
+knowledge|disappear;borrow;apologize
+label|apologize;arrive;disappear
+labor|borrow;arrive;explain
+lack|whisper;borrow;arrive
+land|proud;narrow;sweet
+landscape|arrive;explain;whisper
+language|disappear;borrow;apologize
+largely|arrive;whisper;apologize
+last|careful;honest;empty
+late|borrow;whisper;explain
+latter|explain;whisper;borrow
+laughter|arrive;explain;whisper
+law|disappear;borrow;apologize
+leadership|apologize;arrive;disappear
+leaf|borrow;arrive;explain
+lean|famous;polite;lazy
+leg|explain;whisper;borrow
+legal|borrow;whisper;explain
+length|disappear;borrow;apologize
+level|apologize;arrive;disappear
+lift|careful;honest;empty
+lift (n)|whisper;borrow;arrive
+light|apologize;borrow;disappear
+lips|arrive;explain;whisper
+list|disappear;borrow;apologize
+literature|apologize;arrive;disappear
+local|apologize;borrow;disappear
+locate|famous;polite;lazy
+logic|explain;whisper;borrow
+long-term|borrow;whisper;explain
+looks|disappear;borrow;apologize
+loss|apologize;arrive;disappear
+lovely|disappear;explain;arrive
+lower|famous;polite;lazy
+luckily|Wooden;Hungry;Asleep
+madam|arrive;explain;whisper
+maintain|polite;sweet;proud
+major|borrow;whisper;explain
+male|apologize;borrow;disappear
+manage|famous;polite;lazy
+manner|explain;whisper;borrow
+manners|arrive;explain;whisper
+manufacture|polite;sweet;proud
+market|apologize;arrive;disappear
+marriage|borrow;arrive;explain
+mass|borrow;whisper;explain
+master|proud;narrow;sweet
+mean|arrive;explain;whisper
+measure|polite;sweet;proud
+mechanism|apologize;arrive;disappear
+media|borrow;arrive;explain
+medical|arrive;whisper;apologize
+membership|explain;whisper;borrow
+mental|borrow;whisper;explain
+merely|apologize;borrow;disappear
+metal|apologize;arrive;disappear
+method|borrow;arrive;explain
+mile|whisper;borrow;arrive
+military|apologize;borrow;disappear
+minimal|arrive;whisper;apologize
+minister|disappear;borrow;apologize
+minority|apologize;arrive;disappear
+mirror|borrow;arrive;explain
+miss|famous;polite;lazy
+mission|explain;whisper;borrow
+mobile|borrow;whisper;explain
+mode|disappear;borrow;apologize
+model|apologize;arrive;disappear
+modify|careful;honest;empty
+monitor|famous;polite;lazy
+moral|apologize;borrow;disappear
+moreover|because;so;although
+mostly|disappear;explain;arrive
+motive|apologize;arrive;disappear
+motor|borrow;arrive;explain
+movement|whisper;borrow;arrive
+multiple|disappear;explain;arrive
+municipal|borrow;whisper;explain
+murder|disappear;borrow;apologize
+mutual|arrive;whisper;apologize
+myth|borrow;arrive;explain
+name|famous;polite;lazy
+natural|apologize;borrow;disappear
+nearly|arrive;whisper;apologize
+necessarily|disappear;explain;arrive
+neck|apologize;arrive;disappear
+need|borrow;arrive;explain
+negative|arrive;whisper;apologize
+negotiate|proud;narrow;sweet
+net|borrow;whisper;explain
+network|disappear;borrow;apologize
+neutral|arrive;whisper;apologize
+nevertheless|because;so;although
+norm|whisper;borrow;arrive
+normally|apologize;borrow;disappear
+northern|arrive;whisper;apologize
+nose|disappear;borrow;apologize
+notion|apologize;arrive;disappear
+novel|borrow;arrive;explain
+nuclear|arrive;whisper;apologize
+numerous|disappear;explain;arrive
+nurse|arrive;explain;whisper
+object|polite;sweet;proud
+objective|apologize;arrive;disappear
+oblige|careful;honest;empty
+observe|famous;polite;lazy
+obtain|proud;narrow;sweet
+obvious|arrive;whisper;apologize
+occasion|disappear;borrow;apologize
+occasionally|borrow;whisper;explain
+occupy|careful;honest;empty
+occur|famous;polite;lazy
+ocean|explain;whisper;borrow
+offend|honest;lazy;empty
+offender|disappear;borrow;apologize
+offense|apologize;arrive;disappear
+officer|borrow;arrive;explain
+ongoing|borrow;whisper;explain
+opening|explain;whisper;borrow
+oppose|honest;lazy;empty
+option|disappear;borrow;apologize
+organization|apologize;arrive;disappear
+origin|borrow;arrive;explain
+otherwise|because;although;since
+outcome|explain;whisper;borrow
+outline|arrive;explain;whisper
+output|disappear;borrow;apologize
+overall|Wooden;Hungry;Asleep
+own|careful;honest;empty
+package|whisper;borrow;arrive
+pain|explain;whisper;borrow
+paint|honest;lazy;empty
+parliament|disappear;borrow;apologize
+part|apologize;arrive;disappear
+participate|careful;honest;empty
+particularly|arrive;whisper;apologize
+partly|disappear;explain;arrive
+passage|arrive;explain;whisper
+passive|apologize;borrow;disappear
+pattern|apologize;arrive;disappear
+pay|borrow;arrive;explain
+peace|borrow;whisper;explain
+pepper|explain;whisper;borrow
+per|under;behind;inside
+perceive|polite;sweet;proud
+percent|apologize;arrive;disappear
+perform|careful;honest;empty
+period|whisper;borrow;arrive
+permanent|disappear;explain;arrive
+permit|arrive;explain;whisper
+personal|apologize;borrow;disappear
+personality|apologize;arrive;disappear
+perspective|borrow;arrive;explain
+persuade|famous;polite;lazy
+phase|explain;whisper;borrow
+phenomenon|arrive;explain;whisper
+physical|disappear;explain;arrive
+physics|apologize;arrive;disappear
+pilot|borrow;arrive;explain
+place|famous;polite;lazy
+planet|explain;whisper;borrow
+planning|arrive;explain;whisper
+plant|disappear;borrow;apologize
+plastic|arrive;whisper;apologize
+play|borrow;arrive;explain
+pleasure|whisper;borrow;arrive
+pocket|explain;whisper;borrow
+point|arrive;explain;whisper
+point (v)|polite;sweet;proud
+policy|apologize;arrive;disappear
+politics|borrow;arrive;explain
+pool|whisper;borrow;arrive
+population|explain;whisper;borrow
+positive|borrow;whisper;explain
+possess|polite;sweet;proud
+possibly|arrive;whisper;apologize
+post|borrow;arrive;explain
+potential|whisper;borrow;arrive
+pour|proud;narrow;sweet
+poverty|arrive;explain;whisper
+practical|disappear;explain;arrive
+practically|borrow;whisper;explain
+precise|apologize;borrow;disappear
+prepare|famous;polite;lazy
+presentation|explain;whisper;borrow
+president|arrive;explain;whisper
+press|disappear;borrow;apologize
+press (v)|narrow;careful;famous
+pretty|disappear;explain;arrive
+prevent|famous;polite;lazy
+previous|apologize;borrow;disappear
+pride|arrive;explain;whisper
+primary|disappear;explain;arrive
+principal|apologize;arrive;disappear
+principle|borrow;arrive;explain
+prior|arrive;whisper;apologize
+prison|explain;whisper;borrow
+probable|borrow;whisper;explain
+problematic|apologize;borrow;disappear
+proceed|narrow;careful;famous
+process|borrow;arrive;explain
+produce|famous;polite;lazy
+profession|explain;whisper;borrow
+profile|arrive;explain;whisper
+profit|disappear;borrow;apologize
+progress|apologize;arrive;disappear
+project|careful;honest;empty
+promise|whisper;borrow;arrive
+promote|proud;narrow;sweet
+properly|borrow;whisper;explain
+property|disappear;borrow;apologize
+proportion|apologize;arrive;disappear
+propose|careful;honest;empty
+prospect|whisper;borrow;arrive
+protection|explain;whisper;borrow
+protest|arrive;explain;whisper
+provision|disappear;borrow;apologize
+psychology|apologize;arrive;disappear
+publish|careful;honest;empty
+pull|famous;polite;lazy
+pursue|proud;narrow;sweet
+quality|arrive;explain;whisper
+quantity|disappear;borrow;apologize
+race|apologize;arrive;disappear
+radical|disappear;explain;arrive
+random|borrow;whisper;explain
+range|explain;whisper;borrow
+rapid|arrive;whisper;apologize
+rate|disappear;borrow;apologize
+rating|apologize;arrive;disappear
+ratio|borrow;arrive;explain
+rational|arrive;whisper;apologize
+rationale|explain;whisper;borrow
+react|honest;lazy;empty
+readily|apologize;borrow;disappear
+reality|apologize;arrive;disappear
+reasonable|disappear;explain;arrive
+recall|famous;polite;lazy
+receipt|explain;whisper;borrow
+reception|arrive;explain;whisper
+recognition|disappear;borrow;apologize
+recommend|narrow;careful;famous
+recover|careful;honest;empty
+recruit|famous;polite;lazy
+reduce|proud;narrow;sweet
+refer|honest;lazy;empty
+reflect|polite;sweet;proud
+reform|apologize;arrive;disappear
+refugee|borrow;arrive;explain
+refuse|famous;polite;lazy
+regard|proud;narrow;sweet
+regarding|because;although;since
+regime|disappear;borrow;apologize
+region|apologize;arrive;disappear
+regulation|borrow;arrive;explain
+reinforce|famous;polite;lazy
+reject|proud;narrow;sweet
+relationship|arrive;explain;whisper
+relative|disappear;borrow;apologize
+release|narrow;careful;famous
+relevant|disappear;explain;arrive
+relief|whisper;borrow;arrive
+rely|proud;narrow;sweet
+represent|honest;lazy;empty
+require|polite;sweet;proud
+research|apologize;arrive;disappear
+resident|borrow;arrive;explain
+resist|famous;polite;lazy
+resolve|proud;narrow;sweet
+resource|arrive;explain;whisper
+respectively|apologize;borrow;disappear
+respond|narrow;careful;famous
+restrict|careful;honest;empty
+retain|famous;polite;lazy
+reveal|proud;narrow;sweet
+review|honest;lazy;empty
+revise|polite;sweet;proud
+revolution|apologize;arrive;disappear
+ring|borrow;arrive;explain
+ritual|whisper;borrow;arrive
+rock|explain;whisper;borrow
+roll|honest;lazy;empty
+roof|disappear;borrow;apologize
+root|apologize;arrive;disappear
+route|borrow;arrive;explain
+row|whisper;borrow;arrive
+rural|apologize;borrow;disappear
+rush|honest;lazy;empty
+safety|disappear;borrow;apologize
+salary|apologize;arrive;disappear
+sample|borrow;arrive;explain
+sanctions|whisper;borrow;arrive
+satisfy|proud;narrow;sweet
+scale|arrive;explain;whisper
+scenario|disappear;borrow;apologize
+scene|apologize;arrive;disappear
+scenery|borrow;arrive;explain
+scheme|whisper;borrow;arrive
+science|explain;whisper;borrow
+score|arrive;explain;whisper
+screen|disappear;borrow;apologize
+secondly|Wooden;Hungry;Asleep
+section|borrow;arrive;explain
+sector|whisper;borrow;arrive
+secure|disappear;explain;arrive
+seek|honest;lazy;empty
+select|polite;sweet;proud
+senior|arrive;whisper;apologize
+sensitive|disappear;explain;arrive
+separate|borrow;whisper;explain
+sequence|explain;whisper;borrow
+series|arrive;explain;whisper
+seriously|disappear;explain;arrive
+servant|apologize;arrive;disappear
+setting|borrow;arrive;explain
+settle|famous;polite;lazy
+severe|disappear;explain;arrive
+shadow|arrive;explain;whisper
+shake|polite;sweet;proud
+share|narrow;careful;famous
+ship|borrow;arrive;explain
+short-term|borrow;whisper;explain
+shot|explain;whisper;borrow
+shoulder|arrive;explain;whisper
+sight|disappear;borrow;apologize
+signal|apologize;arrive;disappear
+significant|apologize;borrow;disappear
+sir|whisper;borrow;arrive
+skill|explain;whisper;borrow
+slight|borrow;whisper;explain
+slip|polite;sweet;proud
+snow|apologize;arrive;disappear
+software|borrow;arrive;explain
+soldier|whisper;borrow;arrive
+sole|apologize;borrow;disappear
+solution|arrive;explain;whisper
+somehow|Wooden;Hungry;Asleep
+somewhat|borrow;whisper;explain
+somewhere|anybody;nobody;somebody
+soul|whisper;borrow;arrive
+source|explain;whisper;borrow
+southern|borrow;whisper;explain
+spatial|apologize;borrow;disappear
+specialize|narrow;careful;famous
+specify|careful;honest;empty
+speech|whisper;borrow;arrive
+spirit|explain;whisper;borrow
+spot|arrive;explain;whisper
+spread|polite;sweet;proud
+stable|borrow;whisper;explain
+stairs|borrow;arrive;explain
+stand|famous;polite;lazy
+stare|proud;narrow;sweet
+statistics|arrive;explain;whisper
+status|disappear;borrow;apologize
+steal|narrow;careful;famous
+steel|borrow;arrive;explain
+stereotype|whisper;borrow;arrive
+stimulate|proud;narrow;sweet
+stock|arrive;explain;whisper
+stone|disappear;borrow;apologize
+storm|apologize;arrive;disappear
+strategy|borrow;arrive;explain
+strength|whisper;borrow;arrive
+stress|explain;whisper;borrow
+stretch|honest;lazy;empty
+strongly|apologize;borrow;disappear
+structure|apologize;arrive;disappear
+struggle|borrow;arrive;explain
+studio|whisper;borrow;arrive
+subjective|apologize;borrow;disappear
+subsequent|arrive;whisper;apologize
+substance|disappear;borrow;apologize
+substantial|borrow;whisper;explain
+success|borrow;arrive;explain
+suffer|famous;polite;lazy
+sufficient|disappear;explain;arrive
+sugar|arrive;explain;whisper
+suit|disappear;borrow;apologize
+suit (law)|apologize;arrive;disappear
+sum|borrow;arrive;explain
+summarize|famous;polite;lazy
+supply|proud;narrow;sweet
+surely|Wooden;Hungry;Asleep
+surface|disappear;borrow;apologize
+surgery|apologize;arrive;disappear
+surround|careful;honest;empty
+survey|whisper;borrow;arrive
+survive|proud;narrow;sweet
+suspect|arrive;explain;whisper
+sustain|polite;sweet;proud
+symbol|apologize;arrive;disappear
+system|borrow;arrive;explain
+table|whisper;borrow;arrive
+talk|explain;whisper;borrow
+target|arrive;explain;whisper
+task|disappear;borrow;apologize
+taste|apologize;arrive;disappear
+teaching|borrow;arrive;explain
+tear|whisper;borrow;arrive
+tear (v)|proud;narrow;sweet
+technical|borrow;whisper;explain
+technique|disappear;borrow;apologize
+technology|apologize;arrive;disappear
+temperature|borrow;arrive;explain
+temporary|borrow;whisper;explain
+tendency|explain;whisper;borrow
+term|arrive;explain;whisper
+terms|disappear;borrow;apologize
+territory|apologize;arrive;disappear
+theater|borrow;arrive;explain
+theme|whisper;borrow;arrive
+theory|explain;whisper;borrow
+thereby|borrow;whisper;explain
+threat|disappear;borrow;apologize
+thus|arrive;whisper;apologize
+tie|borrow;arrive;explain
+tiny|borrow;whisper;explain
+tip|explain;whisper;borrow
+tired|wooden;salty;purple
+tone|disappear;borrow;apologize
+tooth|apologize;arrive;disappear
+totally|apologize;borrow;disappear
+touch|famous;polite;lazy
+tough|disappear;explain;arrive
+track|arrive;explain;whisper
+tradition|disappear;borrow;apologize
+transfer|narrow;careful;famous
+transform|careful;honest;empty
+transmit|famous;polite;lazy
+transport|proud;narrow;sweet
+travel|arrive;explain;whisper
+trek|disappear;borrow;apologize
+trend|apologize;arrive;disappear
+trial|borrow;arrive;explain
+troops|whisper;borrow;arrive
+truly|disappear;explain;arrive
+trust|arrive;explain;whisper
+truth|disappear;borrow;apologize
+twice|arrive;whisper;apologize
+typical|borrow;arrive;explain
+unable|wooden;salty;purple
+unemployed|wooden;salty;purple
+unfortunately|Wooden;Hungry;Asleep
+union|disappear;borrow;apologize
+unique|wooden;salty;purple
+unite|borrow;arrive;explain
+universe|whisper;borrow;arrive
+university|explain;whisper;borrow
+unlikely|wooden;salty;purple
+upper|disappear;borrow;apologize
+urban|apologize;arrive;disappear
+use|borrow;arrive;explain
+valid|wooden;salty;purple
+value|explain;whisper;borrow
+variety|arrive;explain;whisper
+vary|disappear;borrow;apologize
+vehicle|apologize;arrive;disappear
+version|borrow;arrive;explain
+vertical|whisper;borrow;arrive
+via|during;since;until
+victim|arrive;explain;whisper
+victory|disappear;borrow;apologize
+video|apologize;arrive;disappear
+violent|wooden;salty;purple
+virtual|whisper;borrow;arrive
+virtue|explain;whisper;borrow
+visible|wooden;salty;purple
+vision|disappear;borrow;apologize
+visitor|apologize;arrive;disappear
+vital|wooden;salty;purple
+volume|whisper;borrow;arrive
+voluntary|wooden;salty;purple
+volunteer|arrive;explain;whisper
+vote|disappear;borrow;apologize
+wave|apologize;arrive;disappear
+way|borrow;arrive;explain
+weak|wooden;salty;purple
+weapon|explain;whisper;borrow
+weekend|arrive;explain;whisper
+welfare|disappear;borrow;apologize
+western|apologize;arrive;disappear
+whereas|during;since;until
+whom|where;when;why
+wicked|explain;whisper;borrow
+widely|borrow;whisper;explain
+width|disappear;borrow;apologize
+wild|apologize;arrive;disappear
+will|borrow;arrive;explain
+willing|wooden;salty;purple
+wine|explain;whisper;borrow
+wing|arrive;explain;whisper
+winner|disappear;borrow;apologize
+withdraw|narrow;careful;famous
+witness|borrow;arrive;explain
+workshop|whisper;borrow;arrive
+writer|explain;whisper;borrow
+yard|arrive;explain;whisper
+youth|disappear;borrow;apologize
+zone|apologize;arrive;disappear
+Asian|wooden;salty;purple
+British|wooden;salty;purple
+Catholic|wooden;salty;purple
+Chinese|Wooden;Salty;Purple
+European|wooden;salty;purple
+German|wooden;salty;purple
+Christmas|Monday;Summer;Breakfast
+Easter|Monday;Breakfast;Lunch
+chief of staff|cup of tea;piece of cake;glass of milk
+present|honest;lazy;empty
+restaurant|disappear;borrow;apologize
+a degree of|a cup of;a glass of;a bottle of
+a handful of|a cup of;a glass of;a bottle of
+about to|afraid of;full of;made of
+aimed at|made of;full of;afraid of
+all in all|all over;all right;all day
+all sorts of|all day;all right;all over
+all the way|all sorts of;all in all;all of a
+among other things|on the other hand;in front of;at first sight
+as a matter of fact|as soon as;as well as;as long as
+as a whole|as a rule of;as soon as;as much
+as follows|as soon;as long;as much
+as for|as soon;as long;as much
+as though|as for;as soon;as much
+at a time|at all;at last;at once
+at first sight|at all;at last;at least
+at risk|at all;at last;at once
+at the expense of|at the same time;at the top;at the bottom
+at times|at all;at last;at least
+attached to|made of;full of;afraid of
+be the case|to blame;bound to;better off
+be to blame|be the case;be bound;be better off
+bear in mind|break off;cut off;set off
+better off|better than;better at;better for
+blow up|give in;show up;hold up
+bound to|afraid of;full of;made of
+break down|break up;give in;show up
+break off|give back;hand out;show up
+break out|break up;give in;set off
+break up|break out;give out;show up
+bring up|show up;give out;sum up
+by contrast|by far;by now;by heart
+by far|by now;by heart;by contrast
+by means of|by far;by now;by heart
+by no means|by means of;by far;by heart
+by now|by far;by heart;by means
+call for|fond of;free from;full of
+can tell|can make;can set;can cut
+care for|cut off;show up;give in
+carry on|cut off;show up;give in
+catch up|cut off;break off;hold back
+check out|cut off;give in;show up
+clean up|cut off;give in;show up
+close down|cut off;hold back;show up
+come across|cut off;give in;show up
+come down with|fond of;free from;full of
+come on!|come true;come across;come down
+come out|cut off;give in;hold back
+come over|cut off;give in;break off
+come true|come on;come over;come across
+come up with|fond of;free from;full of
+common sense|common cold;common mistake;common ground
+concerned with|afraid of;full of;made of
+consist of|fond of;free from;full of
+contrary to|instead of;because of;full of
+cope with|consist of;fond of;free from
+cut off|give in;show up;pass away
+do so|do up;do it so;do well
+in the course of|in favor of;in need of;in return
+end up|cut off;give in;hold back
+even so|even if;even though;even when
+except for|fond of;free from;full of
+fail to|fond of;free from;full of
+figure out|give in;show up;cut off
+fond of|bound to;about to;supposed to
+for good|for sale;for free;for example
+for life|for sale;for free;for example
+for long|for sale;for free;for example
+for some time|for sale;for free;for example
+for the moment|for sale;for free;for example
+for the sake of|for sale of;for free of;for example of
+free from|fond of;bound to;about to
+from time to time|from A to Z;from here to there;from top to bottom
+full-time|willing;wooden;salty
+get away with|fond of;free from;full of
+get into|give in;show up;cut off
+get it|get up;get off;get on
+get on your nerves|gets out of;gets over it;gets through
+get on with|fond of;free from;full of
+get out|give in;show up;cut off
+get over|give in;show up;cut off
+get through|give in;show up;cut off
+get to|give in;show up;cut off
+give back|give in;show up;cut off
+give in|give back;show up;cut off
+give out|give in;show up;cut off
+go for it!|go off;go into;go over
+go into|give in;show up;cut off
+go off|give in;show up;cut off
+go over|give in;show up;cut off
+go through|give in;show up;cut off
+good for you!|good night;good evening;good morning
+grow up|give in;show up;cut off
+hand out|give in;show up;cut off
+hand over|give in;show up;cut off
+hang on|give in;show up;cut off
+hold back|give in;show up;cut off
+hold on|give in;show up;cut off
+hold up|give in;show up;cut off
+how come|how much;how many;how old
+what about|what for;what if;what else
+I suppose so|Get well soon;Happy birthday;Nice to meet you
+had better|had worse;had much;had more
+if only|if so;if not;if ever
+if so|if only;if ever;if not
+if you like|if only;if ever;if so
+I'm afraid|Who cares;Good for you;Go for it
+in a way|in a box;in a bag;in a car
+in advance|in a way;in short;in part
+in case of|in favor of;in need of;in return
+in detail|in part;in short;in return
+in favor of|in case of;in need of;in return
+in full|in part;in short;in case
+in itself|in return;in short;in case
+in need of|in favor of;in case of;in return
+in part|in full;in itself;in case
+in practice|in return;in full;in case
+in public|in return;in full;in case
+in relation to|in return for;in case of;in need of
+in return|in public;in practice;in itself
+in short|in itself;in practice;in public
+in terms of|in need of;in case of;in favor of
+in that case|in part;in full;in public
+in the first place|in the long run;in the meantime;in this respect
+in the form of|in the light;in the long run;in this respect
+in the light of|in the form;in the meantime;in the first place
+in the long run|in the first place;in the form of;in view of
+in the meantime|in the form of;in view of;in the light of
+in this respect|in the form of;in view of;in the light of
+in view of|in the meantime;in the long run;in the first place
+with regard to|with a view;with respect;with care
+it would appear|it's a good thing;it doesn't matter;it's up to you
+it's a good thing|it would appear;it doesn't matter;it's up to you
+just about|just as;just in case;just right
+just as|just about;just in case;just now
+just in case|just about;just as;just now
+keep on|give in;cut off;show up
+keep up|give in;cut off;show up
+let alone|let go;let in;let out
+line up|give in;cut off;hold back
+look down on|fond of;free from;full of
+look out for|fond of;free from;full of
+look out!|look down on;look up to;look into
+made up of|cope with;deal with;care for
+make a difference|make use of;make out;make up
+make out|make use;make sure;make a difference
+make up your mind|make use of;make out;make a difference
+make up|make out;make use of;make sure
+make use of|make up;make out;make sure
+move on|cut off;hold back;put up with
+never heard of|never mind;never again;never ever
+next-door|next week;next year;next time
+no such thing|no wonder;no doubt;no idea
+no wonder|no such thing;no idea;no matter
+nothing but|nothing else;nothing new;nothing more
+now and then|now or never;by now;until now
+old fashioned|old age;old school;old times
+on and off|on time;on board;on behalf
+on average|on board;on behalf of;on time
+on behalf of|on average;on board;on time
+on board|on behalf;on average;on the contrary
+on the contrary|on the grounds;on board;on average
+on the grounds of|on the contrary;on average;on board
+open up|cut off;hold back;pass away
+or so|or never;or else;or not
+or something|or so;or never;or else
+other than|rather than;more than;less than
+out of date|out of breath;out of work;out of tears
+owing to|thanks for;fond of;full of
+part-time|willing;wooden;salty
+pass away|pass on;put off;take off
+pass on|pass away;put off;take off
+pay attention|pay off;pay back;pay up
+pay off|pay attention;pay a visit;pay up
+point out|put off;put up;pass away
+prior to|fond of;free from;full of
+provided that|fond of;free from;full of
+put down|put off;put up with;put forward
+put forward|put off;put on;put up with
+put off|put on;put up with;put forward
+put on|put off;put forward;put up with
+put together|put off;put forward;put up with
+put up|put off;put down;put forward
+put up with|put up;put off;put down
+refer to|rely on;result in;run into
+regardless of|related to;owing to;prior to
+related to|regardless of;owing to;prior to
+rely on|result in;run over;run out of
+result in|rely on;refer to;run into
+run into|run out of;rely on;result in
+run out of|run into;run over;rely on
+run over|run out of;rely on;result in
+set off|shut up;sum up;stand for
+set out|shut up;sum up;stand for
+settle down|set off;set out;sum up
+shake hands|shake your head;shut up;slow down
+shake your head|shake hands;shut up;show up
+short of|bound to;about to;supposed to
+in the short term|in need of;in favor of;in case of
+show up|shut down;shut up;slow down
+shut down|show up;shut up;stand for
+shut up|stand for;sum up;start out
+slow down|stand for;sum up;start out
+so as to|so that;so far;so much
+so-called|so far;so much;so many
+stand for|stand out;start out;sum up
+stand out|stand for;stand up for;stand up to
+stand up for|stand out;start out;sum up
+stand up to|stand out;start out;sum up
+start out|shut up;sum up;slow down
+straight away|straight on;straight ahead;straight up
+such as|so as;as such;such that
+sum up|set off;show up;shut up
+supposed to|fond of;free from;full of
+take advantage of|take turns;take off;take over
+take back|take off;take on;take over
+take for granted|take back;take off;take on
+take off|take back;take on;take over
+take on|take off;take turns;take back
+take over|take off;take turns;take back
+take turns|take back;take off;take on
+take up|take back;take turns;take over
+that sort of thing|that's it;the thing is;the main thing
+that's it|that sort of thing;the thing is;the main thing
+the idea of|the other day;the thing is;the main thing
+the main thing|the other day;the idea of;these days
+the other day|the main thing;the idea of;the thing is
+the other way around|the other day;the main thing;the idea of
+the thing is|the other day;the idea of;that's it
+these days|those things;these things;the other day
+things like that|that's it;the thing is;the main thing
+think over|throw up;turn back;turn up
+throw up|think over;write down;work out
+to date|up to date;to blame;well-being
+to some extent|to date;up to date;to blame
+turn back|turn down;turn off;turn on
+turn down|turn back;turn into;turn to
+turn off|turn back;turn into;turn to
+turn on|turn back;turn into;turn to
+turn out|turn back;turn off;turn to
+turn into|turn back;turn off;turn down
+turn to|turn back;turn off;turn down
+turn up|turn back;turn into;turn to
+up and down|up to date;up to;well-being
+up to date|up and down;well-being;who cares
+well-being|up to date;up and down;who cares
+who cares?!|well-being;up to date;up and down
+with respect to|with a view to;fond of;full of
+with a view to|with respect to;fond of;free from
+work out|write down;turn into;think over
+worth|wooden;salty;purple
+would you like|would you please;who cares;how come
+write down|turn into;throw up;turn up`];
+BCD_RAW.forEach((raw, bi) => { if (!raw) return; const m = {}; raw.split('\n').forEach(l => { const j = l.indexOf('|'); if (j > 0) m[l.slice(0, j)] = l.slice(j + 1).split(';'); }); BANDS[bi].words.forEach(w => { if (!w.cd && m[w.en]) w.cd = m[w.en]; }); });
+/* the Hebrew sense that matches the example sentence, for words with several meanings */
+const BHS_RAW = `1|answer|תשובה
+1|back|בחזרה
+1|call|להתקשר
+1|capital|עיר בירה
+1|class|שיעור
+1|clean|לנקות
+1|clear|ברור
+1|dark|חשוך
+1|exercise|תרגיל
+1|fast|מהר
+1|fine|בסדר
+1|fly|לעוף
+1|free|פנוי, חופשי
+1|get|לקבל
+1|glass|כוס
+1|grade|ציון
+1|grow|לגדול
+1|hard|קשה
+1|help|לעזור
+1|just|רק
+1|know|לדעת
+1|last|אחרון
+1|letter|מכתב
+1|like|לאהוב, לחבב
+1|little|קטן
+1|live|לגור
+1|mean|פירושו
+1|most|רוב
+1|move|לעבור דירה
+1|old|זקן
+1|open|לפתוח
+1|over|נגמר
+1|pick up|להרים
+1|plan|תוכנית
+1|play|לשחק
+1|poor|עני
+1|return|להחזיר
+1|right|ימינה
+1|short|קצר
+1|sign|שלט
+1|smile|חיוך
+1|so|אז, ולכן
+1|tell|להגיד
+1|time|שעה, זמן
+1|too|מדי
+1|turn|לפנות
+1|watch|לצפות
+1|well|היטב
+1|when|מתי
+1|wish|לאחל
+1|work|לעבוד
+2|act|להתנהג, לפעול
+2|aim|לשאוף, לכוון
+2|altogether|בסך הכול
+2|appearance|מראה חיצוני
+2|apply to|להגיש מועמדות ל־
+2|argument|ויכוח
+2|around|מסביב
+2|beat|להביס, לנצח
+2|blow|לנשוף
+2|branch|סניף
+2|bright|מואר, בהיר
+2|case|מקרה
+2|cause|לגרום
+2|certain|בטוח
+2|character|דמות
+2|common|נפוץ
+2|complete|להשלים
+2|condition|מצב
+2|contents|תוכן העניינים
+2|control|שליטה
+2|correct|נכון
+2|could|האם תוכל
+2|cream|קצפת
+2|dance|לרקוד
+2|director|במאי
+2|doubt|ספק
+2|dream|חלום
+2|drop|להפיל
+2|earth|כדור הארץ
+2|experience|ניסיון
+2|as far as|ככל ש־
+2|field|שדה
+2|fight|לריב
+2|file|קובץ
+2|floor|קומה
+2|follow|ללכת אחרי
+2|force|להכריח
+2|form|טופס
+2|gas|דלק
+2|hide|להחביא
+2|holiday|חג
+2|hurt|לכאוב
+2|increase|לעלות
+2|interview|ראיון
+2|line|שורה
+2|link|קישור
+2|lose|לאבד
+2|mail|דואר
+2|mad|משוגע
+2|mark|לסמן
+2|may|רשאי, מותר
+2|note|פתק
+2|notice|לשים לב
+2|offer|הצעה
+2|oil|שמן
+2|operate|להפעיל
+2|operation|ניתוח
+2|opposite|מול
+2|order|הזמנה
+2|park|לחנות
+2|partner|שותף
+2|position|תפקיד, עמדה
+2|power|כוח
+2|present|מתנה
+2|raise|להרים
+2|rather|די, למדי
+2|record|להקליט
+2|reply|תשובה
+2|report|דוח
+2|request|בקשה
+2|respect|לכבד
+2|ring|לצלצל
+2|save|לחסוך
+2|search|לחפש
+2|serve|להגיש
+2|set|סט, ערכה
+2|shop|חנות
+2|shoot|לצלם
+2|since|מאז
+2|single|רווק
+2|smell|להריח
+2|smoke|עשן
+2|sort|סוג
+2|sound|להישמע
+2|space|מקום
+2|spend|לבלות (זמן)
+2|stage|שלב
+2|state|מדינה
+2|subject|נושא
+2|taste|לטעום
+2|term|סמסטר
+2|text|טקסט
+2|treat|להתייחס
+2|type|סוג
+2|view|נוף
+2|visit|לבקר
+2|wave|לנופף
+2|whatever|כל מה ש־
+3|absence|היעדרות
+3|abuse|ניצול לרעה (שימוש לרעה)
+3|access|גישה
+3|adapt|להסתגל
+3|administration|מינהל, הנהלה
+3|adjust|להסתגל
+3|advance|התקדמות
+3|advocate|תומך, דובר
+3|agreement|הסכם
+3|application|בקשה, טופס
+3|approach|גישה
+3|attachment|היקשרות
+3|attack|התקפה
+3|attempt|ניסיון
+3|authority|סמכות
+3|award|פרס
+3|ball|נשף
+3|ban|איסור
+3|bear|לסבול
+3|bill|חשבון
+3|bind|לחייב
+3|bold|נועז
+3|burn|לשרוף
+3|cabinet|ממשלה (שרים)
+3|capacity|קיבולת
+3|chain|רשת (חנויות)
+3|chicken|עוף
+3|claim|לטעון
+3|comment|הערה
+3|commit|לבצע (פשע)
+3|compose|להלחין
+3|concern|דאגה
+3|convention|כינוס
+3|correspond|להתאים
+3|count|להיחשב
+3|cover|לסקר
+3|criminal|פושע
+3|damage|נזק
+3|decline|ירידה
+3|decrease|לרדת, לפחות
+3|degree|תואר
+3|demand|ביקוש
+3|demonstrate|להדגים
+3|design|עיצוב
+3|develop|להתפתח
+3|diminish|לפחות, להצטמצם
+3|discipline|משמעת
+3|dish|מנה
+3|display|להציג
+3|distinction|הבחנה
+3|division|חלוקה
+3|domestic|מקומי (בתוך המדינה)
+3|double|להכפיל, לגדול פי שניים
+3|drug|תרופה
+3|duty|חובה
+3|engage|לרתק, לשתף
+3|entry|כניסה
+3|estimate|להעריך
+3|even|זוגי
+3|exchange|להחליף
+3|exhibit|להציג
+3|expand|להתרחב
+3|export|לייצא
+3|expression|ביטוי
+3|fairly|די, למדי
+3|favor|טובה
+3|female|נשים, נקבה
+3|figure|נתון, מספר
+3|file|קובץ
+3|flow|לזרום
+3|focus|להתמקד
+3|fraction|חלק קטן
+3|function|תפקיד, תפקוד
+3|fund|לממן
+3|further|נוסף
+3|gain|לרכוש
+3|guard|שומר
+3|guide|מדריך
+3|handle|לטפל ב־
+3|hearing|דיון (בבית משפט)
+3|highlight|להדגיש
+3|highly|מאוד
+3|hire|לשכור
+3|host|לארח
+3|identification|תעודה מזהה
+3|illustrate|להמחיש
+3|image|תמונה
+3|implication|השלכה
+3|import|לייבא
+3|influence|השפעה
+3|input|תרומה, דעה
+3|instant|מיידי
+3|interest|ריבית
+3|interpret|לפרש
+3|introduce|להנהיג
+3|iron|ברזל
+3|journal|כתב עת
+3|judgment|שיקול דעת
+3|label|תווית
+3|labor|כוח עבודה
+3|late|המנוח
+3|law|חוק
+3|lean|להישען
+3|loss|הפסד
+3|lower|להנמיך, להוריד
+3|male|גברים, זכר
+3|master|לשלוט ב־
+3|measure|למדוד
+3|miss|להתגעגע
+3|model|דגם
+3|monitor|לעקוב אחרי
+3|name|לקרוא בשם
+3|net|נטו
+3|objective|מטרה
+3|occupy|לכבוש
+3|offense|עבירה
+3|officer|שוטר
+3|outline|ראשי פרקים
+3|paint|לצבוע
+3|perform|להופיע
+3|permit|היתר
+3|post|פוסט
+3|potential|פוטנציאל
+3|pour|למזוג
+3|practically|כמעט
+3|presentation|מצגת
+3|primary|יסודי
+3|property|רכוש
+3|protest|מחאה
+3|provision|אספקה
+3|pursue|לחתור ל־
+3|readily|בקלות
+3|reception|קבלה (בבית מלון)
+3|refer|להפנות
+3|reflect|לשקף
+3|regard|להחשיב
+3|release|להוציא לאור
+3|review|לחזור על
+3|roll|להתגלגל
+3|scale|סולם
+3|scene|סצנה
+3|senior|בכיר
+3|settle|להתיישב
+3|shake|לנער
+3|share|לחלוק
+3|shot|זריקה
+3|sight|ראייה
+3|signal|קליטה, אות
+3|spread|להתפשט
+3|stock|מלאי
+3|stress|לחץ
+3|stretch|למתוח
+3|struggle|מאבק
+3|supply|לספק
+3|suspect|חשוד
+3|talk|הרצאה
+3|term|מונח
+3|tie|עניבה
+3|touch|לגעת
+3|track|מסילה
+3|transfer|להעביר
+3|transmit|להעביר
+3|transport|להוביל
+3|trial|משפט
+3|unite|לאחד
+3|vision|חזון
+3|volume|עוצמת קול
+3|volunteer|מתנדב
+3|vote|קול (בבחירות)
+3|wild|טבע פראי
+3|withdraw|לסגת
+3|witness|עד
+3|youth|נעורים
+3|blow up|להתפוצץ
+3|break down|להתקלקל
+3|bring up|לגדל
+3|check out|לבדוק
+3|get into|להתקבל ל־
+3|get on with|להסתדר עם
+3|go off|לצלצל (שעון מעורר)
+3|hold on|להחזיק
+3|keep up|להמשיך (באותה רמה)
+3|make out|להבין, להבחין
+3|make up|להמציא
+3|open up|להיפתח (רגשית)
+3|pay off|להשתלם
+3|put down|להניח
+3|set out|לצאת לדרך
+3|shut down|להיכבות
+3|take back|לקחת בחזרה
+3|take off|להמריא
+3|take over|להשתלט על
+3|take up|להתחיל (תחביב)
+3|turn down|לדחות
+3|turn up|להגביר
+3|work out|להתאמן`;
+(() => { const m = {}; BHS_RAW.split('\n').forEach(l => { const p = l.split('|'); if (p.length === 3) m[p[0] + '|' + p[1]] = p[2]; }); BANDS.forEach(B => B.words.forEach(w => { const v = m[B.id + '|' + w.en]; if (v) w.hs = v; })); })();
 BDEF_RAW.forEach((raw, bi) => { if (!raw) return; const m = {}; raw.split('\n').forEach(l => { const j = l.indexOf('|'); if (j > 0) m[l.slice(0, j)] = l.slice(j + 1); }); BANDS[bi].words.forEach(w => { if (m[w.en]) w.def = m[w.en]; }); });
 const bSent = (w, mode) => {
   const parts = w.ex.split(/(\*[^*]+\*)/);
@@ -7868,9 +10232,11 @@ const bCap = t => t[0].toUpperCase() + t.slice(1);
 const B_TYPES = ['meaning', 'ctxmean', 'cloze', 'reverse', 'listen'];
 const isReader = () => !!P && (P.noPhon || (UNITS.length > 0 && UNITS.filter(u => P.units[u.id] && P.units[u.id].st === 'mast').length >= UNITS.length * 0.7) || (P.track === 'hs' && P.yl >= 4));
 /* Module-E style: six words from the set, three simple definitions */
-function bandDefMatch(ws) {
-  const pool = shuf(ws.filter(w => w.def)); if (pool.length < 4) return null;
-  const items = pool.slice(0, Math.min(6, pool.length)), tg = shuf(items.map((_, i) => i)).slice(0, 3);
+function bandDefMatch(ws, targets) {
+  let tw = shuf((targets || ws).filter(w => w.def)).slice(0, 3); const rest = shuf(ws.filter(w => w.def && !tw.includes(w)));
+  if (tw.length < 3) { tw = tw.concat(rest.splice(0, 3 - tw.length)); }
+  if (!tw.length || tw.length + rest.length < 4) return null;
+  const items = shuf([...tw, ...rest.slice(0, 6 - tw.length)]), tg = tw.map(w => items.indexOf(w));
   return { t: 'bvoc', prompt: 'התאימי לכל הגדרה את המילה המתאימה', items: items.map(w => w.en), defs: tg.map(i => [i + 1, items[i].def]), ansText: tg.map(i => items[i].en).join(' · '), rec: [], keys: tg.map(i => items[i].k) };
 }
 let WLV = null;
@@ -7920,34 +10286,43 @@ function qBand(w, type, setW) {
   } else if (type === 'cloze') {
     let ds;
     const easy = t => String(t).split(/\s+/).every(x => wLv(x.replace(/[^A-Za-z'’]/g, '')) <= w.b);
-    if (w.cd) { ds = w.cd.filter(easy); if (ds.length < 3) { const pool = BANDS[w.b - 1].words.filter(x => x.mark && x.set !== w.set && x.mark.toLowerCase() !== w.mark.toLowerCase() && !w.cd.some(c => c.toLowerCase() === x.mark.toLowerCase()) && bWordsN(w, x) && easy(x.mark)); const seen = pool.filter(x => x.set < w.set), rest = pool.filter(x => x.set >= w.set); ds = uniq([...ds, ...shuf(seen).map(x => x.mark), ...shuf(rest).map(x => x.mark)]).slice(0, 3); if (ds.length < 3) ds = uniq([...ds, ...w.cd]).slice(0, 3); } }
+    if (w.cd) ds = uniq([...w.cd.filter(easy), ...w.cd]).slice(0, 3); /* curated: never pad with random words that might also fit */
     else { const other = BANDS[w.b - 1].words.filter(x => x.mark && x.set !== w.set && x.mark.toLowerCase() !== w.mark.toLowerCase() && bWordsN(w, x)); ds = uniq(shuf(other).map(x => x.mark)).slice(0, 3); if (ds.length < 3) { const near = BANDS[w.b - 1].words.filter(x => x.mark && x.set !== w.set && x.mark.toLowerCase() !== w.mark.toLowerCase() && Math.abs(x.mark.split(' ').length - w.mark.split(' ').length) <= 1); ds = uniq([...ds, ...shuf(near).map(x => x.mark)]).slice(0, 3); } }
     const PROPER = /^(January|February|March|April|May|June|July|August|September|October|November|December|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|English|Hebrew|French|Arabic|I|I'm|I'll|OK)$/, atStart = /^[A-Z]/.test(w.mark) && !PROPER.test(w.mark), fx = t => PROPER.test(t) ? t : atStart ? bCap(t) : bLow(t);
     q = mcq({ prompt: 'השלימי את המשפט', sent: bSent(w, 'gap'), opts: uniq([w.mark, ...ds].map(fx)).map(enOpt), correct: fx(w.mark), reveal: bSent(w), rec: [{ k: w.k, s: 'ctx' }] });
-  } else q = mcq({ prompt: 'מה פירוש המילה המסומנת במשפט?', sent: bSent(w), audio: w.plain, autoplay: false, opts: [w.he, ...bDist(w, 3, 'he', setW).map(x => x.he)].map(heOpt), correct: w.he, rec: [{ k: w.k, s: 'ctx' }] });
+  } else { const hs = w.hs || w.he; q = mcq({ prompt: 'מה פירוש המילה המסומנת במשפט?', sent: bSent(w), audio: w.plain, autoplay: false, opts: [hs, ...bDist(w, 3, 'he', setW).map(x => (x.hs || x.he).split(';')[0].trim())].map(heOpt), correct: hs, rec: [{ k: w.k, s: 'ctx' }] }); }
   q.word = w.say; q.variant = () => qBand(w, rnd(B_TYPES.filter(t => t !== type)), setW);
   return q;
 }
-function bandMatch(ws) { return { t: 'match', pairs: ws.map(w => ({ en: w.en, he: w.he, k: w.k })), L: shuf(ws.map((_, i) => i)), R: shuf(ws.map((_, i) => i)), done: [], miss: [], selL: null, rec: [] }; }
+function bandMatch(ws) { return { t: 'match', pairs: ws.map(w => ({ en: w.en, he: w.hs || w.he, k: w.k })), L: shuf(ws.map((_, i) => i)), R: shuf(ws.map((_, i) => i)), done: [], miss: [], selL: null, rec: [] }; }
 const bKnew = w => { const it = P.items && P.items[w.k]; return it ? !(it.w > 0 && it.c === 0) : null; };
-function bandSetQs(bid, si) {
-  const ws = BANDS[bid - 1].sets[si], qs = [];
-  /* a word the student marked "don't know": sentence practice only when the rest of the sentence is at the word's level or easier; otherwise simpler question types */
-  ws.forEach(w => {
-    const dk = shaky(w.k), sl = sentLv(w), okSent = sl <= w.b || (!dk && sl <= w.b + 1);
-    qs.push(qBand(w, okSent ? rnd(['meaning', 'ctxmean']) : 'meaning', ws));
-    qs.push(qBand(w, w.mark && okSent ? 'cloze' : rnd(['reverse', 'listen']), ws));
-  });
-  const out = shuf(qs), mw = shuf(ws.slice()), half = Math.ceil(mw.length / 2);
-  out.splice(0, 0, bandMatch(mw.slice(0, half)));
-  if (mw.length - half >= 3) out.splice(Math.floor(out.length / 2), 0, bandMatch(mw.slice(half)));
-  out.push(...sample(ws, 3).map(w => qBand(w, bid >= 2 ? 'def' : rnd(['reverse', 'listen']), ws)));
-  if (bid >= 2) { const dm = bandDefMatch(ws); if (dm) out.splice(Math.floor(out.length * 0.6), 0, dm); const dm2 = bandDefMatch(ws); if (dm2 && ws.length >= 8) out.push(dm2); }
-  return withReview(out, ws.map(w => w.k));
+/* Practice built for fast, lasting word learning:
+   only the words the student did not know (plus spaced review of earlier words),
+   each word retrieved several times at growing gaps — recognition → meaning in context → recall of the form → writing it */
+function qSpell(w) {
+  const t = w.say;
+  if (!t || /[…()]/.test(t) || t.length > 18) return qBand(w, 'reverse');
+  return { t: 'open', spell: true, target: t, prompt: `<span class="qhead"><span class="tpchip">כתיבה מהזיכרון</span></span><span class="big-he" dir="rtl">${esc(w.hs || w.he)}</span>`, stem: '___', hint: t.split(' ').map(p => p[0] + ' ' + '_ '.repeat(Math.max(0, p.length - 1)).trim()).join('   '), ansText: t, rec: [{ k: w.k, s: 'mean' }], word: t, variant: () => qSpell(w) };
+}
+const spellOk = (t, v) => { const n = x => String(x).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim(); const a = n(v), b = n(t); return a === b || (b.length > 4 && lev(a, b) <= 1); };
+function bandSetQs(bid, si, focus) {
+  const all = BANDS[bid - 1].sets[si], ws = focus && focus.length ? focus : all, part = ws.length < all.length;
+  const ctxOk = w => { if (!w.mark) return false; const sl = sentLv(w); return sl <= w.b || (!shaky(w.k) && sl <= w.b + 1); };
+  const pick = (arr, n) => part ? shuf(arr) : sample(arr, n);
+  const r1 = shuf(ws).map(w => qBand(w, 'meaning', all));
+  const r2 = shuf(ws).map(w => qBand(w, ctxOk(w) ? (Math.random() < 0.5 ? 'ctxmean' : 'cloze') : 'reverse', all));
+  const r3 = pick(ws, 5).map(w => qBand(w, bid >= 2 && w.def ? 'def' : (ctxOk(w) ? 'cloze' : 'reverse'), all));
+  const r4 = (isReader() || bid >= 2) ? pick(ws, 3).map(qSpell) : [];
+  const out = [...r1];
+  if (ws.length >= 3) out.push(bandMatch(shuf(ws).slice(0, 6)));
+  out.push(...r2);
+  if (bid >= 2) { const dm = bandDefMatch(all, ws); if (dm) out.push(dm); }
+  out.push(...r3, ...r4);
+  return withReview(out, all.map(w => w.k), ws.length <= 3 ? 4 : 3);
 }
 function startBandSet(bid, si) { P.bandAt = bid; P.bandDay = today(); V = { name: 'bcards', bid, si, i: 0, flip: false, again: [] }; render(true); }
-function startBandQuiz(bid, si) {
-  startQuiz(arraySrc(bandSetQs(bid, si)), { kind: 'band', area: 'band', title: BANDS[bid - 1].name + ' · ' + bSetName(BANDS[bid - 1], si), tag: 'band:' + bid + ':' + si, back: { name: 'band', bid }, again: () => startBandQuiz(bid, si),
+function startBandQuiz(bid, si, focus) {
+  startQuiz(arraySrc(bandSetQs(bid, si, focus)), { kind: 'band', area: 'band', title: BANDS[bid - 1].name + ' · ' + bSetName(BANDS[bid - 1], si), tag: 'band:' + bid + ':' + si, back: { name: 'band', bid }, again: () => startBandQuiz(bid, si, focus),
     onFinish: sm => { const r = bandRec(); r[bid] = r[bid] || {}; const sc = sm.n ? sm.ok / sm.n : 0; const prev = r[bid][si]; r[bid][si] = Math.max(prev || 0, sc); sm.bset = { best: r[bid][si], rec: prev != null && sc > prev, pass: sc >= 0.8, next: si + 1 < BANDS[bid - 1].sets.length ? si + 1 : null, bid }; } });
 }
 function startBandReview(bid, mode) {
@@ -8028,7 +10403,7 @@ function bandTile(B) {
 }
 function bNext() {
   if (V.i < V.deck.length - 1) { V.i++; V.flip = false; render(); }
-  else { save(); startBandQuiz(V.bid, V.si); }
+  else { save(); const dk = uniq(V.again || []).map(i => BANDS[V.bid - 1].words[i]); if (!dk.length) { V.done = true; render(); } else startBandQuiz(V.bid, V.si, dk); }
 }
 
 /* ===================== A1 cloze sentences + matching for every word set in the path ===================== */
@@ -8856,7 +11231,7 @@ function startQuiz(src, o) { Q = { src, o, q: null, n: 0, ok: 0, times: [], newM
 function nextQ() {
   const q = Q.src.next();
   if (!q) return finishQuiz();
-  clearTimeout(AUTO); Q.q = q; q.answered = false; q._auto = false; q._hold = false; q.sel = (q.t === 'multi' || q.t === 'pick') ? [] : q.t === 'bvoc' ? [null, null, null] : null; if (q.t === 'bvoc') q.cur = 0; Q.t0 = now(); if (q.t !== 'info' && !q.rv) Q.n++;
+  clearTimeout(AUTO); Q.q = q; q.answered = false; q._auto = false; q._hold = false; q.sel = (q.t === 'multi' || q.t === 'pick') ? [] : q.t === 'bvoc' ? q.defs.map(() => null) : null; if (q.t === 'bvoc') q.cur = 0; Q.t0 = now(); if (q.t !== 'info' && !q.rv) Q.n++;
   render(true);
   if (q.audio && q.autoplay !== false) setTimeout(() => { if (Q && Q.q === q) TTS.say(q.audio); }, 350);
   if (q.flash) setTimeout(() => { const el = document.getElementById('flashw'); if (el && Q && Q.q === q && !q.answered) el.classList.add('gone'); }, 1400);
@@ -9760,10 +12135,13 @@ VIEWS.band = () => {
   ${B.cats.map(c => { const u = catUI(c.name); return `<section class="block bcat" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span><small>${c.sets.reduce((a, i) => a + B.sets[i].length, 0)} מילים</small></h2><div class="bgrid">${c.sets.map(i => { const ws = B.sets[i], sc = r[i]; const st = sc == null ? '' : sc >= 0.8 ? 'ok' : 'lr'; return `<button class="bset ${i === cur ? 'cur' : ''} ${st}" data-act="bset" data-b="${bid}" data-i="${i}"><span class="bs-top"><span class="bs-ic">${u.ic}</span><span class="bs-n">${ws.of > 1 ? 'סט ' + ws.n : 'סט אחד'}</span>${st === 'ok' ? `<span class="bs-ok">${I.check}</span>` : i === cur ? '<span class="bs-now">עכשיו</span>' : ''}</span><span class="bs-w en">${esc(ws.slice(0, 3).map(w => w.en).join(' · '))}</span><span class="bs-bar"><i style="width:${Math.round((sc || 0) * 100)}%"></i></span><span class="bs-f">${ws.length} מילים${sc != null ? ` · ${Math.round(sc * 100)}%` : ''}</span></button>`; }).join('')}</div></section>`; }).join('')}`;
 };
 VIEWS.bcards = () => {
+  if (V.done) return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="band" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(1)}<small>${BANDS[V.bid - 1].name} · ${esc(bSetName(BANDS[V.bid - 1], V.si))}</small></div></div>
+  <section class="block"><div class="card qcard allknown"><div class="ak-ic" aria-hidden="true">🍿</div><h2 class="h2">כל המילים בסט מוכרות לך!</h2><p class="muted">אין צורך לתרגל אותן עכשיו. הן יחזרו מדי פעם בחזרות.</p>
+    <div class="btns center"><button class="btn" data-act="bnextset">${I.arrow ? '' : ''}<span>לסט הבא</span></button><button class="btn ghost" data-act="bpracall">בכל זאת לתרגל</button></div></div></section>`;
   const ws = BANDS[V.bid - 1].sets[V.si], deck = V.deck || (V.deck = ws.map(w => w.i)), w = BANDS[V.bid - 1].words[deck[V.i]];
   return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="band" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(V.i / deck.length)}<small>${BANDS[V.bid - 1].name} · ${esc(bSetName(BANDS[V.bid - 1], V.si))} · מילה ${V.i + 1}/${deck.length}</small></div></div>
   <section class="block"><div class="bcard">
-    <div class="bc-top"><div class="pf-wrap"><button class="popflip ${V.flip ? 'on' : ''}" data-act="bflip" aria-pressed="${V.flip ? 'true' : 'false'}" aria-label="הפכי את הפופקורן לפירוש"><span class="pf-in"><span class="popword pf-f"><span class="big en" dir="ltr">${esc(w.en)}</span><span class="pf-hint" aria-hidden="true">↻</span></span><span class="popword pf-b bc-mean"><span class="bc-emo" aria-hidden="true">${BEMO[w.en.toLowerCase()] || catUI(BANDS[V.bid - 1].sets[V.si].cat).ic}</span><span class="he-mean">${esc(w.he)}</span></span></span></button></div><div class="audrow center">${spk(w.say, 'השמעה', 'lg')}${spkSlow(w.say)}</div></div>
+    <div class="bc-top"><div class="pf-wrap"><button class="popflip ${V.flip ? 'on' : ''}" data-act="bflip" aria-pressed="${V.flip ? 'true' : 'false'}" aria-label="הפכי את הפופקורן לפירוש"><span class="pf-in"><span class="popword pf-f"><span class="big en" dir="ltr">${esc(w.en)}</span><span class="pf-hint" aria-hidden="true">↻</span></span><span class="popword pf-b bc-mean"><span class="bc-emo" aria-hidden="true">${BEMO[w.en.toLowerCase()] || catUI(BANDS[V.bid - 1].sets[V.si].cat).ic}</span><span class="he-mean">${esc(w.hs || w.he)}</span>${w.hs ? `<span class="he-also">${esc(w.he.split(/;\s*/).filter(x => x.trim() && !w.hs.includes(x.trim())).join(' · '))}</span>` : ''}</span></span></button></div><div class="audrow center">${spk(w.say, 'השמעה', 'lg')}${spkSlow(w.say)}</div></div>
     <div class="bc-ex"><span class="eyebrow">במשפט</span><p>${bSent(w)}</p>${spk(w.plain, 'השמעת המשפט')}</div>
   </div>
   <div class="btns center"><button class="btn" data-act="bknow">${I.check}<span>יודעת</span></button><button class="btn ghost" data-act="bdk">לא יודעת</button></div>
@@ -9777,6 +12155,9 @@ VIEWS.sight = () => {
   <section class="block"><div class="glist">${SG.map(g => { const k = g.words.filter(w => known('s:' + w.w)).length; return `<button class="gcard ${g.i === cur ? 'cur' : ''}" data-act="sg" data-i="${g.i}"><div class="g-top"><b>${esc(g.name)}</b>${g.i === cur ? '<span class="chip lr">עכשיו</span>' : k === g.words.length ? '<span class="chip ok">שולטת</span>' : ''}</div><div class="g-words en" dir="ltr">${g.words.slice(0, 6).map(w => esc(w.w)).join(' · ')}…</div>${bar(k / g.words.length)}<small>${k}/${g.words.length}</small></button>`; }).join('')}</div></section>`;
 };
 VIEWS.cards = () => {
+  if (V.done) return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="sight" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(1)}<small>${esc(SG[V.g].name)}</small></div></div>
+  <section class="block"><div class="card qcard allknown"><div class="ak-ic" aria-hidden="true">🍿</div><h2 class="h2">כל המילים כאן מוכרות לך!</h2>
+    <div class="btns center"><button class="btn" data-act="snextset">לקבוצה הבאה</button><button class="btn ghost" data-act="spracall">בכל זאת לתרגל</button></div></div></section>`;
   const w = SMAP[V.deck[V.i]];
   return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="sight" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(V.i / V.deck.length)}<small>${esc(SG[V.g].name)} · כרטיסייה ${V.i + 1}/${V.deck.length}</small></div></div>
   <section class="block"><div class="flip ${V.flip ? 'on' : ''}" data-act="flip" role="button" tabindex="0" aria-label="הפכי את הכרטיסייה">
@@ -10913,9 +13294,9 @@ const bagTag = id => { const [a, b] = id.split(':'); return a === 'q' ? 'bagq:' 
 function bagStart(id) { const [a, b] = id.split(':'); if (a === 'q') go('bqt', { k: b }); else if (a === 't') startBagText(b); else go('bwrite', { id: b }); }
 const bagHome = () => { const m = bagMod(), M = BMOD[m]; return `<section class="block"><button class="card bhome" data-act="go" data-v="bagrut"><span class="bm-ic">${PIC.trophy}</span><span><b>הבגרות שלי: ${M.he}</b><small>${M.time} · ${M.dict ? 'מילון מותר' : 'בלי מילון'} · ${M.parts.map(p => p[0]).join(' + ')}</small></span>${I.arrow}</button></section>`; };
 function openView(q) {
-  return `<div class="card qcard"><p class="prompt">${q.prompt}</p></div>
+  return `<div class="card qcard"><p class="prompt">${q.prompt}</p>${q.spell ? `<p class="sp-hint en" dir="ltr" aria-label="רמז: האות הראשונה">${esc(q.hint)}</p>` : ''}</div>
     <div class="trbox opbox"><label class="en op-stem" dir="ltr" for="opin">${esc(q.stem.split('___')[0])}</label><input id="opin" class="en" dir="ltr" lang="en" autocomplete="off" spellcheck="false" value="${esc(q.typed || '')}" ${q.answered ? 'disabled' : ''}><span class="en op-stem" dir="ltr">${esc((q.stem.split('___')[1] || '').trim())}</span></div>
-    ${q.answered ? feedback(q) + (q.ok ? '' : `<div class="btns end"><button class="link small" data-act="opfix">התשובה שלי אומרת את אותו הדבר</button></div>`) : `<div class="btns end"><button class="btn" data-act="opcheck">בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
+    ${q.answered ? feedback(q) + (q.ok || q.spell ? '' : `<div class="btns end"><button class="link small" data-act="opfix">התשובה שלי אומרת את אותו הדבר</button></div>`) : `<div class="btns end"><button class="btn" data-act="opcheck">בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
 }
 
 /* more sample papers */
@@ -11954,6 +14335,15 @@ const ACT = {
   bknow: () => { vocabTick(1); const w = BANDS[V.bid - 1].words[V.deck[V.i]]; if (!P.items[w.k]) P.items[w.k] = { b: 1, d: now() + INT[1], c: 0, w: 0 }; bNext(); },
   bdk: () => { vocabTick(1); const w = BANDS[V.bid - 1].words[V.deck[V.i]]; itemRec(w.k, false); dkAdd(w.k); if (!V.again.includes(w.i)) { V.again.push(w.i); V.deck.push(w.i); } bNext(); },
   bskip: () => { save(); startBandQuiz(V.bid, V.si); },
+  bpracall: () => startBandQuiz(V.bid, V.si),
+  spracall: () => sightQuiz(V.g, uniq(V.deck)),
+  snextset: () => { V.deck.forEach(ww => { const k = 's:' + ww, it = P.items[k] || (P.items[k] = { b: 0, d: 0, c: 0, w: 0 }); if (it.b < 3) { it.b = 3; it.d = now() + INT[3]; } }); if (PN && PN.tag === 'sight:' + V.g) { markNode(PN.key); PN = null; save(); go('home'); return; } save(); const nx = curSight(); if (nx >= 0) startSightGroup(nx); else go('sight'); },
+  bnextset: () => {
+    const bid = V.bid, si = V.si, B = BANDS[bid - 1], r = bandRec(); r[bid] = r[bid] || {}; r[bid][si] = Math.max(r[bid][si] || 0, 0.8);
+    B.sets[si].forEach(w => { const it = P.items[w.k] || (P.items[w.k] = { b: 0, d: 0, c: 0, w: 0 }); if (it.b < 3) { it.b = 3; it.d = now() + INT[3]; } });
+    if (PN && PN.tag === 'band:' + bid + ':' + si) { markNode(PN.key); PN = null; save(); go('home'); return; }
+    save(); if (si + 1 < B.sets.length) startBandSet(bid, si + 1); else go('band', { bid });
+  },
   flip: () => { V.flip = !V.flip; const f = document.querySelector('.flip'); if (f) f.classList.toggle('on', V.flip); else render(); },
   cknow: () => { const k = 's:' + V.deck[V.i]; if (!P.items[k]) P.items[k] = { b: 1, d: now() + INT[1], c: 0, w: 0 }; cardNext(); },
   cagain: () => { const w = V.deck[V.i]; itemRec('s:' + w, false); dkAdd('s:' + w); if (!V.again.includes(w)) { V.again.push(w); V.deck.push(w); } cardNext(); },
@@ -12007,7 +14397,7 @@ const ACT = {
   bwr: el => go('bwrite', { id: el.dataset.id }),
   bwsave: () => { const el = document.getElementById('bwin'), t = el ? el.value : ''; const r = bagRec(); r.wr[V.id] = { txt: t, n: wcount(t), t: now() }; if (PN && PN.tag === 'bagw:' + V.id && wcount(t) >= BWR[V.id].min * 0.8) { markNode(PN.key); PN = null; } save(); toast('נשמר'); render(); },
   bwmodel: () => { const el = document.getElementById('bwin'); if (el) { bagRec().wr[V.id] = { txt: el.value, n: wcount(el.value), t: now() }; save(); } V.model = !V.model; render(); },
-  opcheck: () => { const q = Q && Q.q; if (!q || q.t !== 'open' || q.answered) return; const el = document.getElementById('opin'), v = (el && el.value || '').trim(); if (!v) { if (el) el.focus(); return; } q.typed = v; answerCustom(openOk(q.acc, v)); },
+  opcheck: () => { const q = Q && Q.q; if (!q || q.t !== 'open' || q.answered) return; const el = document.getElementById('opin'), v = (el && el.value || '').trim(); if (!v) { if (el) el.focus(); return; } q.typed = v; answerCustom(q.spell ? spellOk(q.target, v) : openOk(q.acc, v)); },
   opfix: () => { const q = Q && Q.q; if (!q || q.ok) return; q.ok = true; Q.ok++; save(); render(); },
   bvpick: el => { const q = Q.q; if (q.answered) return; const n = +el.dataset.n, j = q.sel.indexOf(n); if (j >= 0) q.sel[j] = null; else { q.sel[q.cur] = n; const nx = q.sel.findIndex(x => !x); q.cur = nx < 0 ? q.cur : nx; } render(); },
   bvdef: el => { const q = Q.q; if (q.answered) return; q.cur = +el.dataset.j; render(); },
@@ -12073,7 +14463,7 @@ Object.assign(ACT, {
 });
 function cardNext() {
   if (V.i < V.deck.length - 1) { V.i++; V.flip = false; render(); const w = V.deck[V.i]; setTimeout(() => TTS.say(w), 150); }
-  else { save(); sightQuiz(V.g, V.again.length ? uniq(V.again) : uniq(V.deck)); }
+  else { save(); if (V.again.length) sightQuiz(V.g, uniq(V.again)); else { V.done = true; render(); } }
 }
 
 function boot() {
