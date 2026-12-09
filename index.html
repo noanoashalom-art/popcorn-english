@@ -1904,6 +1904,7 @@ function acadPool(it, n) {
 function qAcad(it, type) {
   const k = 'a:' + it.id; let q;
   if ((type === 'context' || type === 'cloze') && !wordOK(it.ex.replace(new RegExp(reEsc(it.en), 'i'), ''))) type = 'meaning';
+  if ((type === 'context' || type === 'cloze') && shaky(k) && !acadSentOk(it)) type = type === 'cloze' ? 'reverse' : 'meaning';
   if (type === 'meaning') q = mcq({ prompt: 'מה הפירוש?', big: en(it.en), bigLen: it.en.length, audio: it.en, autoplay: false, opts: [it.he, ...heOpts(it.he, ACAD_HE, 3)].map(heOpt), correct: it.he, rec: [{ k, s: 'expr' }] });
   else if (type === 'reverse') q = mcq({ prompt: 'איך אומרים את זה באנגלית?', bigHe: it.he, opts: [it.en, ...acadPool(it, 3).map(a => a.en)].map(enOpt), correct: it.en, rec: [{ k, s: 'expr' }] });
   else if (type === 'listen') q = mcq({ prompt: 'הקשיבי ובחרי את מה ששמעת', audio: it.en, listen: true, opts: [it.en, ...acadPool(it, 3).map(a => a.en)].map(enOpt), correct: it.en, rec: [{ k, s: 'listen' }] });
@@ -5863,16 +5864,19 @@ function wLv(t) {
   return x.length <= 5 ? 1 : x.length <= 7 ? 2 : 3; /* not on the lists: guess by length */
 }
 /* hardest word in the example sentence, not counting the target word, names and numbers */
-function sentLv(w) {
-  if (w._sl != null) return w._sl;
-  const plain = (w.ex || '').replace(/\*[^*]+\*/g, ' ');
+function sentLv(w) { return w._sl != null ? w._sl : (w._sl = sentLvText((w.ex || '').replace(/\*[^*]+\*/g, ' '))); }
+/* a word/phrase is "shaky" when the student marked it don't-know or has only got it wrong so far */
+const shaky = k => !!(P && ((P.dk && P.dk[k]) || (P.items && P.items[k] && P.items[k].w > 0 && !P.items[k].c)));
+const stuLv = () => { try { return P.bandAt || bandLevel().b || 2; } catch (e) { return 2; } };
+const acadSentOk = it => { const l = it._sl != null ? it._sl : (it._sl = sentLvText((it.ex || '').replace(new RegExp(reEsc(it.en), 'ig'), ' '))); return l <= Math.max(2, stuLv()) || (!shaky('a:' + it.id) && l <= 3); };
+function sentLvText(plain) {
   const toks = plain.match(/[A-Za-z][A-Za-z’']*/g) || [];
   let mx = 0; toks.forEach((t, i) => { if (/^[A-Z]/.test(t) && !/^(I|I'm|I'll|I've|I'd)$/.test(t) && plain.trim().indexOf(t) !== 0 && i > 0) return; mx = Math.max(mx, wLv(t)); });
-  return (w._sl = mx);
+  return mx;
 }
 function qBand(w, type, setW) {
   if (type === 'cloze' && !w.mark) type = 'ctxmean';
-  if ((type === 'cloze' || type === 'ctxmean') && P && ((P.dk && P.dk[w.k]) || bKnew(w) === false) && sentLv(w) > w.b) type = type === 'cloze' ? 'reverse' : 'meaning';
+  if ((type === 'cloze' || type === 'ctxmean') && P && shaky(w.k) && sentLv(w) > w.b) type = type === 'cloze' ? 'reverse' : 'meaning';
   const rec = [{ k: w.k, s: 'mean' }]; let q;
   if (type === 'meaning') q = mcq({ prompt: 'מה הפירוש?', big: en(w.en), bigLen: w.en.length, audio: w.say, autoplay: false, opts: [w.he, ...bDist(w, 3, 'he', setW).map(x => x.he)].map(heOpt), correct: w.he, rec });
   else if (type === 'reverse') q = mcq({ prompt: 'איך אומרים את זה באנגלית?', bigHe: w.he, opts: [w.en, ...bDist(w, 3, 'en', setW).map(x => x.en)].map(enOpt), correct: w.en, rec });
@@ -5897,7 +5901,7 @@ function bandSetQs(bid, si) {
   const ws = BANDS[bid - 1].sets[si], qs = [];
   /* a word the student marked "don't know": sentence practice only when the rest of the sentence is at the word's level or easier; otherwise simpler question types */
   ws.forEach(w => {
-    const dk = !!(P.dk && P.dk[w.k]) || bKnew(w) === false, sl = sentLv(w), okSent = sl <= w.b || (!dk && sl <= w.b + 1);
+    const dk = shaky(w.k), sl = sentLv(w), okSent = sl <= w.b || (!dk && sl <= w.b + 1);
     qs.push(qBand(w, okSent ? rnd(['meaning', 'ctxmean']) : 'meaning', ws));
     qs.push(qBand(w, w.mark && okSent ? 'cloze' : rnd(['reverse', 'listen']), ws));
   });
@@ -7181,7 +7185,7 @@ function startGame(id, lvl) {
   if (id === 'readit') return startQuiz(arraySrc(C(sample(pool, n).map(e => qMeaningEntry(e)))), o);
   if (id === 'match') return startQuiz(arraySrc(Array.from({ length: n }, () => matchQ(pool, 3 + lvl))), o);
   if (id === 'detect') { const us = [...activeUnits(), ...UNITS.filter(u => P.units[u.id].st === 'mast')]; return startQuiz(arraySrc(sample(us.length ? us : UNITS, n).map(detectQ)), o); }
-  if (id === 'cloze') { const c = curAcad(); let its = ACAD.filter(a => c < 0 || a.cat <= c); if (its.length < 10) its = ACAD.filter(a => a.cat <= 1); return startQuiz(arraySrc(C(sample(its, n).map(a => qAcad(a, 'cloze')))), o); }
+  if (id === 'cloze') { const c = curAcad(); let its = ACAD.filter(a => c < 0 || a.cat <= c); if (its.length < 10) its = ACAD.filter(a => a.cat <= 1); const fit = its.filter(a => !shaky('a:' + a.id) || acadSentOk(a)); if (fit.length >= n) its = fit; return startQuiz(arraySrc(C(sample(its, n).map(a => qAcad(a, 'cloze')))), o); }
   if (id === 'surv') return startQuiz(arraySrc(sample(SURV, n).flatMap(survQs)), o);
   if (id === 'mixed') return startQuiz(arraySrc(C(buildMixed(n))), { ...o, kind: 'mixed' });
 }
