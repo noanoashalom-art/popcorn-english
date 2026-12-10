@@ -1066,6 +1066,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .bc-top{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 .bc-ex{width:100%;box-sizing:border-box;background:var(--lav);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .bc-ex p{margin:0;font-size:1.15rem;line-height:1.5}
+.bc-fam{width:100%;box-sizing:border-box;border:1px dashed var(--line);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;align-items:center;gap:4px}.bc-fam p{margin:0;font-size:.95rem;color:var(--muted);text-align:center;display:flex;flex-direction:column;gap:2px}
 .bentry-w .h2{margin:0}
 .brec{outline:3px solid var(--plum);outline-offset:-3px}.brec-tag{position:absolute;bottom:10px;inset-inline-end:10px;z-index:2;background:var(--plum);color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px}
 .bandrec{text-align:center;margin:10px 0 0;font-size:1.05rem}
@@ -5835,12 +5836,241 @@ const BANDS = BAND_RAW.map((raw, bi) => {
   });
   return { id: bi + 1, name: 'Band ' + (bi + 1), he: ['רמה בסיסית', 'רמה בינונית', 'רמה מתקדמת'][bi], words, sets, cats };
 });
-const BW = k => { const p = k.split(':'); const B = BANDS[+p[1] - 1]; return B && B.words[+p[2]]; };
+/* test lists for the Bagrut (e.g. Band III Core I · List A): each list = its own sets; keys b:<4+>:i */
+const BLIST_RAW = [{ id: 'A', name: 'List A', raw: `addition|תוספת|The new library is a great *addition* to our school.|cope;frighten;personally|something that is added|additional (adj) נוסף
+advance|התקדמות|Doctors have made a big *advance* in the fight against cancer.|demonstrate;investigate;seldom|a move forward; progress|
+advanced|מתקדם, ברמה גבוהה|This phone uses very *advanced* technology.|perform;participate;exist|modern; at a high level|
+advertising|פרסום (פרסומות)|Companies spend a lot of money on *advertising* on TV.|vary;investigate;necessarily|telling people about products so they will buy them|
+among other things|בין היתר|At camp we learned, *among other things*, how to build a fire.|even though;except that;unlike|as one of several things|
+analysis|ניתוח|The scientists did an *analysis* of the water in the river.|investigate;recommend;personally|a careful study of something to understand it|analyze (v) לנתח; analyst (n) מנתח/ת
+appear|להיראות, להופיע|He *appears* tired. Maybe he didn't sleep well.|universe;essay;urban|to seem; to come into sight|appearance (n) הופעה, מראה
+approach|גישה, שיטה; לגשת, להתמודד|Our teacher has a new *approach* to teaching grammar.|recommend;perform;personally|a way of dealing with something|
+as|כאשר, בזמן ש|*As* I was walking home, it started to rain.|investigate;vary;participate|at the same time that; while|
+at least|לפחות|You should drink *at least* six glasses of water a day.|even though;in that case;except that|not less than|
+average|ממוצע, רגיל|On an *average* day, I spend two hours on homework.|prevent;vary;investigate|usual or ordinary|on average (phr) בממוצע
+be responsible for|להיות אחראי ל|Dan *is responsible for* feeding the dog every morning.|is unlike;is unless;is despite|to have the job of taking care of something|
+before|לפני (בסדר)|In the dictionary, "apple" comes *before* "banana".|vary;demonstrate;introduce|earlier in order|
+besides|חוץ מ, מלבד, בנוסף ל|*Besides* English, she also speaks French and Arabic.|investigate;prevent;demonstrate|in addition to; also|
+can|עלול (לפעמים קורה)|Winter in the north *can* be very cold.|has;does;is|is sometimes possible|
+challenge|לערער על, להביע אי הסכמה|The student *challenged* the teacher's opinion in class.|guidance;illness;unique|to say that you do not agree with something|
+chance|סיכון|Don't take a *chance*. Wear a helmet when you ride a bike.|invest;frighten;seldom|a risk|
+change|עודף; כסף קטן; שינוי|The shirt cost 80 shekels. I paid 100, so I got 20 shekels *change*.|vary;educate;hopefully|money you get back when you pay too much|change (v) לשנות
+characteristic|מאפיין, תכונה|Kindness is her best *characteristic*.|participate;vary;necessarily|a typical quality of a person or thing|characterize (v) לאפיין
+claim|לטעון|He *claims* that he saw a UFO, but nobody believes him.|proof;flu;flexible|to say that something is true|
+come first|להגיע ראשון, לבוא ראשון|For my mother, family always *comes first*.|comes despite;comes unless;comes between|to be the most important; to be first in order|come after / come last
+common|משותף|Tom and I have a lot in *common*. We both love music.|recommend;vary;investigate|shared by two or more people|
+complicated|מסובך|The instructions were so *complicated* that nobody understood them.|rely;illustrate;react|difficult to understand; not simple|complicate (v) לסבך
+concern|לעסוק ב; להדאיג|This article *concerns* the problem of pollution in cities.|emphasis;guidance;reliable|to be about something; to worry someone|concerned (adj) מודאג; concerning (prep) בנוגע ל
+conditions|תנאים|The workers there live in very bad *conditions*.|cope;revise;naturally|the situation in which people live or work|
+conduct|לערוך, לבצע|The students *conducted* an experiment in the lab.|proof;priority;urban|to carry out; to do|
+consequence|תוצאה, השלכה|Being late every day can have serious *consequences*.|misunderstand;prevent;seldom|a result of something you did|consequently (adv) כתוצאה מכך
+considerable|ניכר, משמעותי|She spent a *considerable* amount of time on her project.|vary;educate;appear|large; important|
+cope|להתמודד|It is hard to *cope* with so much homework.|personality;professor;worthwhile|to deal with a difficult situation|cope with sth להתמודד עם
+critic|מבקר|The film *critic* wrote that the movie was boring.|revise;educate;seldom|a person who gives opinions about books, films, art|criticize (v) לבקר; criticism (n) ביקורת
+current|נוכחי|Who is the *current* prime minister of Israel?|participate;appear;invest|happening now|currently (adv) כרגע
+decrease|לרדת, להפחית; ירידה|The number of students in the class *decreased* from 40 to 30.|knowledge;discovery;visible|to become smaller|
+delayed|מעוכב, נדחה|Our flight was *delayed* because of the storm.|frighten;react;invest|late; happening later than planned|
+deliberately|בכוונה|He broke the window *deliberately*. It wasn't an accident.|destruction;emphasis;recommend|on purpose|deliberate (adj) מכוון
+demonstrate|להראות, להדגים; להפגין|The teacher *demonstrated* how to use the new computer.|discovery;guidance;enjoyable|to show how something works; to march in protest|demonstration (n) הדגמה; הפגנה
+design|עיצוב|I love the *design* of your new kitchen.|cope;demonstrate;essentially|the way something looks or is made|designer (n) מעצב/ת
+destruction|הרס|The war caused terrible *destruction* in the city.|rely;react;naturally|great damage|
+development|התפתחות|There was an interesting *development* in the story yesterday.|recommend;demonstrate;unfortunately|a new event; the process of growing|developing (adj) מתפתח; developed (adj) מפותח
+disagreement|אי הסכמה, מחלוקת|There was a *disagreement* between the two players.|react;recommend;deliberately|a situation when people do not agree|
+disaster|אסון|The flood was a terrible *disaster* for the village.|educate;vary;naturally|a very bad event that causes great damage|
+discovery|גילוי, תגלית|The *discovery* of a new planet surprised scientists.|educate;introduce;essentially|finding something for the first time|
+dislike|לא לאהוב; סלידה|I *dislike* people who are rude to waiters.|disaster;wildlife;visible|to not like|
+do|(להדגשה) באמת|I *do* love you, even when I'm angry.|am;is;has|used to make the verb stronger|
+doubt|לפקפק|I *doubt* that he will come. He is always late.|knowledge;theory;extraordinary|to think that something is probably not true|
+drop|לרדת, לצנוח; ירידה|Prices *dropped* by 20% after the holiday.|personality;destruction;urban|to go down; to become lower|
+educate|לחנך, להשכיל|Parents should *educate* their children to respect others.|discovery;priority;rural|to teach and train someone|educated (adj) משכיל; educator (n) מחנך
+efficient|יעיל|This new machine is fast and *efficient*.|prevent;introduce;rely|working well without wasting time or energy|efficiency (n) יעילות; efficiently (adv) ביעילות
+emphasis|דגש|Our school puts great *emphasis* on reading.|react;recommend;hopefully|special importance|emphasize (v) להדגיש
+enjoyable|מהנה|We had a very *enjoyable* trip to Eilat.|revise;introduce;perform|giving pleasure; fun|enjoyment (n) הנאה
+essay|חיבור|For homework, write an *essay* about your best friend.|recycle;frighten;personally|a short piece of writing on a subject|
+essentially|ביסודו, למעשה|The two plans are *essentially* the same.|guidance;population;invest|basically; in the most important ways|
+even if|גם אם|I will go to the beach tomorrow *even if* it rains.|at least;among other things;in the meantime|whether or not something happens|
+even though|למרות ש|*Even though* he was sick, he went to school.|At least;Besides;In actual fact|in spite of the fact that|
+event|אירוע|The wedding was the biggest *event* of the year.|exist;introduce;necessarily|something important that happens|
+exactly|בדיוק (הסכמה, הדגשה)|"So you think we should leave early?" "*Exactly*!"|Seldom;Unless;Between|used to agree completely|
+except that|חוץ מזה ש|The hotel was great, *except that* the room was small.|in terms of;thanks to;unlike|but; only not this|
+exist|להתקיים, להיות קיים|Do you think aliens really *exist*?|illness;essay;rural|to be real; to be present|existence (n) קיום; existing (adj) קיים
+extraordinary|יוצא דופן|She has an *extraordinary* voice. Everyone stops to listen.|frighten;prevent;rely|very unusual; amazing|
+feature|מאפיין, תכונה חשובה|The camera is the best *feature* of this phone.|generate;react;hopefully|an important part of something|
+feedback|משוב|The teacher gave me good *feedback* on my essay.|recycle;educate;deliberately|comments about how well you did something|
+figure|גזרה, צורת גוף|She exercises every day to keep her *figure*.|frighten;invest;essentially|the shape of a person's body|figure out (phr v) להבין, לפתור
+financial|כספי, פיננסי|The company had *financial* problems and closed.|rely;vary;cope|connected with money|finance (n) כספים, מימון
+findings|ממצאים|The *findings* of the study show that sleep helps memory.|frighten;appear;deliberately|the results of research|
+flexible|גמיש|My working hours are *flexible*, so I can start at 10.|revise;perform;introduce|able to change easily|flexibility (n) גמישות
+flood|שיטפון; להציף|After the heavy rain there was a *flood* in the town.|introduce;demonstrate;personally|a lot of water that covers land|
+flu|שפעת|I stayed in bed for a week with the *flu*.|participate;react;personally|an illness like a bad cold, with fever|
+focus on|להתמקד ב|Turn off your phone and *focus on* your homework.|cope at;rely at;depend in|to give all your attention to|
+focus|מוקד, מרכז תשומת הלב|The *focus* of the lesson was the past tense.|investigate;illustrate;seldom|the main subject of attention|
+frequent|תכוף, שכיח|There are *frequent* buses to Tel Aviv, every 10 minutes.|illustrate;revise;misunderstand|happening often|frequency (n) תדירות
+fresh|טרי, חדש|Let's start again with *fresh* ideas tomorrow.|participate;cope;investigate|new; recent|
+frighten|להפחיד|The loud noise *frightened* the baby.|flu;disaster;enjoyable|to make someone afraid|
+from|מ (נקודת התחלה)|The shop is open *from* 9 to 5.|frighten;perform;participate|starting at|
+gain|לצבור, להרוויח; עלייה|He *gained* five kilos during the holiday.|proof;theory;efficient|to get more of something|
+generate|לייצר, ליצור|Wind can be used to *generate* electricity.|essay;landscape;enjoyable|to create; to produce|
+guidance|הדרכה, הכוונה|Young students need *guidance* when they choose a career.|introduce;frighten;unfortunately|help and advice|
+hopefully|אני מקווה ש|*Hopefully*, the weather will be nice tomorrow.|Unless;Even though;Between|I hope that|hopeful (adj) מלא תקווה
+ideal|אידיאלי|This quiet room is *ideal* for studying.|exist;rely;demonstrate|perfect|
+illness|מחלה|He missed a month of school because of a serious *illness*.|react;participate;seldom|a disease; being sick|
+illustrate|להמחיש|The teacher used a map to *illustrate* her point.|personality;wildlife;relevant|to explain something with examples or pictures|illustration (n) איור, המחשה
+image|תמונה, דימוי|The *images* on TV showed the damage from the storm.|react;educate;seldom|a picture, especially on film or TV|
+in|ב (מצב, רגש)|She left the room *in* tears.|frighten;participate;cope|in a state or feeling|
+in terms of|מבחינת|*In terms of* price, this phone is the best choice.|Even though;Unless;Except that|when you think about something from this side|
+in actual fact|למעשה, בפועל|He looks very strong, but *in actual fact* he is often sick.|thanks to;in terms of;unlike|really; in truth|
+in connection with|בקשר ל|The police want to talk to him *in connection with* the robbery.|even though;even if;unless|about; related to|
+in that case|אם כך, במקרה כזה|"It's raining." "*In that case*, let's stay home."|Even though;Unless;Except that|if that is the situation|
+in the meantime|בינתיים|Dinner will be ready in an hour. *In the meantime*, do your homework.|Even though;Unless;Except that|during the time before something happens|
+initial|ראשוני, התחלתי|My *initial* plan was to study medicine, but I changed my mind.|recycle;react;misunderstand|first; at the beginning|initially (adv) בהתחלה
+instruction|הוראה, לימוד|Students get *instruction* in English four times a week.|appear;generate;necessarily|teaching|
+intelligence|אינטליגנציה, תבונה|Dolphins are known for their *intelligence*.|appear;exist;hopefully|the ability to learn and understand|intelligent (adj) נבון
+interest|תחום עניין, תחביב|My main *interests* are music and sport.|perform;generate;unfortunately|an activity you enjoy|interested in sth מתעניין ב
+introduce|להנהיג, להכניס (משהו חדש)|The school *introduced* a new rule: no phones in class.|psychology;essay;worthwhile|to bring in something new for the first time|
+invest|להשקיע|My parents *invested* their money in a new business.|population;questionnaire;visible|to put money into something to make more money|investor (n) משקיע; investment (n) השקעה
+investigate|לחקור|The police are *investigating* the accident.|knowledge;proof;considerable|to try to find out the truth about something|investigation (n) חקירה; investigator (n) חוקר
+just about|כמעט|I've *just about* finished my homework.|unless;despite;between|almost|
+keep on|להמשיך (לעשות)|He *kept on* talking even when the teacher asked him to stop.|coped on;arrived on;existed on|to continue doing something|
+kind of|די, במידה מסוימת|I'm *kind of* tired. I think I'll go to bed.|unless;despite;between|a little; rather|
+knowledge|ידע|She has a good *knowledge* of history.|prevent;perform;essentially|what you know|
+lack|לחסור, לא להיות|He *lacks* confidence and never speaks in class.|psychology;planet;enjoyable|to not have enough of something|
+landscape|נוף|The *landscape* in the north is green and beautiful.|illustrate;prevent;personally|what you see when you look at a large area of land|
+likely|סביר, צפוי|It is *likely* to rain tomorrow. Take an umbrella.|prevent;illustrate;appear|probably going to happen|
+limited|מוגבל|We have *limited* time, so let's start now.|react;exist;generate|small in amount|limitation (n) מגבלה
+little|קטן, מועט|There is *little* hope that they will find the lost dog.|generate;recycle;react|not much|
+look at|לבחון, לבדוק|The doctor *looked at* my leg and said it was broken.|coped at;existed at;relied at|to examine|
+low|נמוך (בכמות או ברמה)|The prices in this shop are very *low*.|recycle;illustrate;exist|small in amount or level|
+material|חומר, מידע|I need more *material* for my project about Africa.|revise;exist;essentially|information or documents for a piece of work|
+mean|להיות משמעותי, להתכוון|Your friendship *means* a lot to me.|essay;planet;extraordinary|to be important; to have a purpose|meaning (n) משמעות
+means|אמצעי, דרך|The bus is the cheapest *means* of transport.|prevent;react;necessarily|a way or method|
+measure|צעד, אמצעי|The government took *measures* to stop the virus.|cope;illustrate;naturally|an action to deal with a problem|
+mention|להזכיר|She didn't *mention* her new boyfriend.|theory;disaster;relevant|to speak or write about something briefly|
+miss|להחמיץ, לא להספיק|I *missed* the bus, so I was late.|psychology;proof;considerable|to fail to catch or do something|
+misunderstand|לא להבין נכון|Sorry, I *misunderstood* you. I thought you said Monday.|psychology;essay;financial|to understand something wrongly|
+more or less|פחות או יותר|The trip takes three hours, *more or less*.|even though;unless;provided that|about; almost|
+must|בטח (כנראה)|You *must* be tired after such a long trip.|has;does;is|it is very likely that|
+naturally|כמובן, באופן טבעי|*Naturally*, I was nervous before the exam.|Unless;Between;Even though|as expected; of course|
+nature|אופי, טבע (של מישהו)|It is not in her *nature* to be rude.|participate;introduce;personally|the character of a person or thing|
+necessarily|בהכרח|Expensive clothes are not *necessarily* better.|analysis;discovery;illustrate|in every case|
+nevertheless|אף על פי כן|The test was hard. *Nevertheless*, she passed it.|Unless;Between;Even though|but still; however|
+not at all|בכלל לא|"Do you mind if I sit here?" "*Not at all*."|Even though;Unless;Provided that|no, not in any way|
+not only|לא רק|She is *not only* smart but also very kind.|unless;even though;provided that|used before "but also"|
+notice|הודעה מראש|The school closed with only one day's *notice*.|react;misunderstand;personally|a warning that something will happen|
+objective|מטרה|The *objective* of the lesson is to learn new words.|demonstrate;cope;seldom|an aim or purpose|
+occasional|מזדמן, לעתים|I drink an *occasional* cup of coffee, but usually tea.|introduce;revise;demonstrate|happening sometimes but not often|occasionally (adv) מדי פעם
+official|רשמי|English is an *official* language in India.|recommend;misunderstand;rely|approved by the government|
+on the one hand|מצד אחד|*On the one hand*, the city is exciting; on the other hand, it is very noisy.|Unless;Even though;Provided that|used to give one side of an argument|on the other hand – מצד שני
+once|ברגע ש|*Once* you finish your homework, you can go out.|frighten;generate;demonstrate|as soon as|
+others|אחרים (אנשים)|Be kind to *others*, and they will be kind to you.|vary;revise;frighten|other people|
+otherwise|אחרת|Hurry up, *otherwise* we will miss the bus.|rely;demonstrate;react|if not|
+out of date|מיושן, לא עדכני|This map is *out of date*. The new road isn't on it.|at least;in that case;more or less|old and not useful now|old-fashioned (adj) מיושן
+participate|להשתתף|All the students *participated* in the school play.|emphasis;proof;rural|to take part|participant (n) משתתף; participation (n) השתתפות
+particular|מסוים, מיוחד|Is there a *particular* book you want to read?|vary;demonstrate;misunderstand|this one and not another|particularly (adv) במיוחד
+past|קודם, שעבר|In the *past* few weeks, it has rained a lot.|generate;demonstrate;participate|before now|
+perform|לבצע; לתפקד|The students *performed* well on the test.|questionnaire;consequence;frequent|to do an action; to do something well or badly|performance (n) ביצוע, הופעה
+personality|אישיות|She has a warm and friendly *personality*.|frighten;invest;naturally|the kind of person someone is|
+personally|באופן אישי (לדעתי)|*Personally*, I think the movie was too long.|Unless;Between;Even though|in my own opinion|
+planet|כוכב לכת|Earth is the third *planet* from the sun.|illustrate;demonstrate;deliberately|a large round object that moves around a star|
+planning|תכנון|The trip needs a lot of *planning*.|recycle;illustrate;unfortunately|deciding how to do something before you do it|planned (adj) מתוכנן
+plant|לשתול|We *planted* trees in the school garden.|questionnaire;planet;considerable|to put a seed or plant in the ground|
+point of view|נקודת מבט|From my *point of view*, the plan is a good one.|at least;even if;in that case|a way of thinking about something; an opinion|
+policy|מדיניות|The school has a strict *policy* about phones.|vary;cope;unfortunately|a plan or rules of a government or organization|
+pollution|זיהום|Air *pollution* is a big problem in large cities.|perform;invest;hopefully|dirty air, water or land|pollute (v) לזהם
+popular|נפוץ, רווח|It is a *popular* belief that cats have nine lives.|investigate;exist;revise|believed or liked by many people|
+population|אוכלוסייה|The *population* of Israel is about ten million.|vary;appear;personally|the number of people who live in a place|
+prevent|למנוע|Washing your hands can *prevent* illness.|guidance;knowledge;flexible|to stop something from happening|prevention (n) מניעה
+priority|עדיפות, דבר חשוב ראשון|My first *priority* is my family.|frighten;appear;deliberately|the most important thing|
+private|פרטי|She goes to a *private* school that her parents pay for.|revise;misunderstand;generate|paid for by a person, not the government|
+produce|להפיק (סרט, תוכנית)|He *produced* a TV show about animals.|discovery;disagreement;rural|to make a film or TV program|producer (n) מפיק
+profession|מקצוע|Teaching is a hard but important *profession*.|misunderstand;frighten;naturally|a job that needs special training|professional (adj) מקצועי
+professor|פרופסור|My aunt is a *professor* at Tel Aviv University.|rely;participate;deliberately|a senior teacher at a university|
+proof|הוכחה|There is no *proof* that he took the money.|cope;appear;naturally|facts that show something is true|
+proposed|מוצע|The *proposed* new road will cut through the park.|participate;perform;investigate|suggested|
+protest|הפגנה; למחות|Thousands of people joined the *protest* against the new law.|prevent;illustrate;unfortunately|showing strongly that you are against something|
+provided that|בתנאי ש|You can borrow my car, *provided that* you drive carefully.|thanks to;in terms of;unlike|only if|
+psychology|פסיכולוגיה|She studies *psychology* because she wants to help people.|investigate;participate;naturally|the study of the mind and how people behave|psychological (adj) פסיכולוגי; psychologist (n) פסיכולוג
+public|ציבורי, של המדינה|Most children in Israel go to *public* schools.|perform;generate;recommend|for everyone, paid for by the government|publicly (adv) בפומבי
+purpose|מטרה, כוונה|What is the *purpose* of your visit?|revise;cope;necessarily|the reason for doing something|
+quality|תכונה|Patience is an important *quality* for a teacher.|recycle;revise;naturally|a characteristic of a person|
+question (v)|לחקור, לתשאל|The police *questioned* the driver after the accident.|guidance;planet;worthwhile|to ask someone a lot of questions|
+question (n)|שאלה, סוגיה, בעיה|The real *question* is where we will get the money.|appear;recycle;necessarily|a problem or issue|
+questionnaire|שאלון|Please fill in this *questionnaire* about your school.|revise;frighten;personally|a list of questions people answer to give information|
+react|להגיב|How did your parents *react* to the news?|flu;salary;relevant|to respond|reaction (n) תגובה
+reasonable|סביר, הגיוני (מחיר)|The food there is good and the prices are *reasonable*.|cope;recommend;prevent|fair; not too expensive|reasonably (adv) במידה סבירה
+recommend|להמליץ|I *recommend* this book. It's great!|universe;essay;urban|to say that something is good|recommendation (n) המלצה
+recycle|למחזר|We *recycle* bottles and paper at home.|emphasis;priority;considerable|to use again after special treatment|
+regard|להחשיב, לראות כ|I *regard* her as my best friend.|flu;discovery;rural|to consider; to think of|regardless (adv) בלי להתחשב; regarding (prep) בנוגע ל
+region|אזור|It rarely snows in this *region*.|exist;frighten;unfortunately|a large area of a country|regional (adj) אזורי
+regular|רגיל, קבוע|My *regular* coffee is black with no sugar.|frighten;revise;prevent|normal; usual|
+relevant|רלוונטי, קשור לעניין|Please ask only questions that are *relevant* to the lesson.|participate;introduce;react|connected to the subject|relevance (n) רלוונטיות
+reliable|אמין|My old car is very *reliable*. It never breaks down.|misunderstand;prevent;demonstrate|can be trusted|
+rely on|לסמוך על|You can always *rely on* me to help you.|arrive on;keep on;cope on|to trust or depend on|
+request|בקשה; לבקש|The teacher agreed to my *request* for more time.|invest;appear;personally|asking for something politely|
+research|מחקר; לחקור|*Research* shows that exercise is good for the brain.|cope;invest;necessarily|careful study to find new facts|researcher (n) חוקר
+result|תוצאה|What was the *result* of the game? Did we win?|exist;cope;seldom|the final score; what happens because of something|resulting (adj) הנובע
+review|ביקורת; לסקור|The movie got great *reviews* in the newspapers.|exist;generate;essentially|a report that gives an opinion about a book, film, etc.|
+revise|לשנות, לתקן; לחזור על חומר|Read your essay again and *revise* it before you hand it in.|intelligence;personality;relevant|to change something to make it better|revision (n) תיקון, חזרה
+risk|סיכון|Smoking increases the *risk* of heart disease.|generate;introduce;essentially|the chance that something bad will happen|
+run out of|לגמור (מלאי)|We *ran out of* milk, so I went to the shop.|coped out of;existed out of;relied out of|to use all of something|
+rural|כפרי|Life in *rural* areas is quiet and slow.|appear;rely;educate|in the country, not the city|
+salary|משכורת|Teachers in Israel want a higher *salary*.|appear;recommend;seldom|money you get every month for your job|
+sample|דוגמה, מדגם|The nurse took a blood *sample*.|prevent;participate;seldom|a small part that shows what the whole is like|
+seldom|לעתים רחוקות|We *seldom* go to the cinema. It's too expensive.|population;destruction;misunderstand|not often; rarely|
+sense|היגיון, שיקול דעת|It makes *sense* to save money for the future.|recycle;frighten;personally|good judgment; reason|sensible (adj) הגיוני, נבון
+set up|להקים, לייסד|They *set up* a new company last year.|coped up;existed up;relied up|to start a business or organization|set out (phr v) להציג, לצאת לדרך
+significant|משמעותי|There was a *significant* rise in prices this year.|recycle;introduce;frighten|important; large enough to notice|significantly (adv) באופן משמעותי; significance (n) משמעות
+skilled|מיומן|We need *skilled* workers who know how to build houses.|perform;appear;vary|having the ability to do something well|skillful (adj) מיומן
+slight|קל, קטן|I have a *slight* headache. It's not too bad.|react;cope;recommend|small; not serious|slightly (adv) מעט
+specialist|מומחה|My father went to a heart *specialist*.|recycle;investigate;hopefully|an expert in one area|specialize (v) להתמחות
+specific|מסוים, ספציפי|Do you have a *specific* question, or just general questions?|invest;recommend;recycle|exact; particular|specifically (adv) במפורש; specify (v) לפרט
+still|למרות זאת, בכל זאת|It was raining. *Still*, we went for a walk.|Unless;Between;Even though|despite that|
+structure|מבנה|The *structure* of the essay is clear: opening, body, ending.|generate;recommend;unfortunately|the way the parts of something are organized|
+study|מחקר; לבחון|A new *study* shows that teens need more sleep.|recommend;rely;necessarily|a piece of research|
+supposed|אמור, משוער|You are *supposed* to wear a uniform at school.|recommend;recycle;participate|expected to (because of a rule)|
+surface|פני השטח|Leaves were floating on the *surface* of the water.|revise;generate;essentially|the top or outside part of something|
+take advantage of|לנצל|*Take advantage of* the sale and buy shoes now.|Rely at;Keep of;Run on|to use a chance well|
+thanks to|בזכות|*Thanks to* your help, I passed the test.|Even though;Unless;Provided that|because of (something good)|
+theory|תאוריה|Darwin's *theory* explains how animals change over time.|perform;invest;unfortunately|an idea that tries to explain something|theoretical (adj) תאורטי
+throw away|לזרוק (לפח)|Don't *throw away* plastic bottles. Recycle them!|cope away;exist away;rely away|to put something in the trash|throw out (phr v) לזרוק
+transport|תחבורה; להוביל|Public *transport* in the city is cheap and fast.|rely;frighten;deliberately|ways of moving people or things, like buses and trains|transportation (n) תחבורה
+trash|אשפה, זבל|Please take the *trash* out to the bin.|appear;prevent;seldom|things you throw away|
+treatment|יחס, טיפול|Everyone deserves fair *treatment*.|misunderstand;recycle;deliberately|the way you deal with someone|
+unfortunately|לרוע המזל|*Unfortunately*, it rained all week of our vacation.|Unless;Between;Even though|sadly|unfortunate (adj) מצער
+unhealthy|לא בריא|Eating fast food every day is *unhealthy*.|misunderstand;illustrate;educate|bad for your health|
+unique|ייחודי|Every person's fingerprints are *unique*.|demonstrate;educate;appear|the only one of its kind|
+united|מאוחד|The country was *united* after the war.|illustrate;educate;revise|joined together|unity (n) אחדות; unite (v) לאחד
+universe|יקום|There are billions of stars in the *universe*.|appear;misunderstand;unfortunately|everything in space, including all the stars and planets|universal (adj) אוניברסלי
+unknown|לא ידוע|The cause of the fire is still *unknown*.|exist;generate;recycle|not known|
+unlike|שלא כמו, בניגוד ל|*Unlike* her sister, Maya loves sport.|investigate;generate;rely|different from|
+unlikely|לא סביר|It is *unlikely* that it will snow in Tel Aviv.|appear;perform;illustrate|probably not going to happen|
+urban|עירוני|Most people today live in *urban* areas.|appear;react;prevent|in a city or town|
+vary|להשתנות, לנוע בין|Prices *vary* from 10 to 50 shekels.|wildlife;flu;unhealthy|to be different; to change|variation (n) שונות, וריאציה
+view|דעה, השקפה|In my *view*, homework should be shorter.|demonstrate;invest;naturally|an opinion|viewer (n) צופה
+visible|נראה, גלוי לעין|The mountain is *visible* from our window.|perform;introduce;appear|can be seen|
+vision|חזון|The leader shared his *vision* of a better future.|educate;illustrate;necessarily|a dream or idea of the future|
+volume|כמות, נפח|The *volume* of traffic is very high in the morning.|cope;illustrate;hopefully|the amount of something|
+whom|את מי, שאותו|The man *whom* you met yesterday is my uncle.|what;where;which place|the object form of "who"|
+wildlife|חיות בר|The park protects the *wildlife* of the area.|introduce;exist;deliberately|animals that live in nature|
+within|בתוך (זמן, מרחק, גבול)|The pizza will arrive *within* 30 minutes.|frighten;generate;recommend|inside a period of time or distance|
+worthwhile|כדאי, שווה את המאמץ|Volunteering is a *worthwhile* activity.|demonstrate;recycle;invest|worth the time or effort|
+would|(עבר של will בדיבור עקיף)|She said she *would* call me later.|has;does;is|the past form of "will" when we report what someone said|` }];
+/* words close in meaning: never offered together as options */
+const BLIST_GRP = 'characteristic,feature,quality;objective,purpose;view,point of view;just about,more or less;research,study,analysis;findings,result,consequence;approach,means,measure;focus,emphasis;seldom,occasional;generate,produce;demonstrate,protest,illustrate;disaster,destruction;illness,flu;decrease,drop;even if,even though;nevertheless,still;specific,particular;regular,average;low,little,limited,slight;considerable,significant;once,as;conduct,perform;knowledge,intelligence';
+const BLX = BLIST_RAW.map((L, li) => {
+  const id = 4 + li, words = L.raw.split('\n').map((l, i) => { const [enw, he, ex, cd, def, fam] = l.split('|'); const marks = (ex.match(/\*[^*]+\*/g) || []).map(x => x.slice(1, -1)); return { b: 3, lb: id, i, en: enw, say: enw.replace(/\s*\(.*?\)/g, '').replace(/…/g, ' '), he, ex, plain: ex.replace(/\*/g, ''), mark: marks.length === 1 ? marks[0] : null, cd: cd ? cd.split(';') : null, def: def || null, fam: fam || '', k: 'b:' + id + ':' + i }; });
+  const ns = Math.ceil(words.length / 10), sets = [];
+  for (let j = 0; j < ns; j++) { const part = words.slice(Math.round(j * words.length / ns), Math.round((j + 1) * words.length / ns)); part.cat = 'סט'; part.n = j + 1; part.of = ns; part.forEach(w => { w.set = j; }); sets.push(part); }
+  const gi = {}; BLIST_GRP.split(';').forEach((g, n) => g.split(',').forEach(x => { gi[x.trim()] = n + 1; })); words.forEach(w => { if (gi[w.en]) w.grp = gi[w.en]; });
+  return { id, list: true, name: 'Band 3 · ' + L.name, he: 'רשימה למבחן', words, sets, cats: [{ name: L.name, sets: sets.map((_, j) => j) }] };
+});
+const BB = bid => bid > 3 ? BLX[bid - 4] : BANDS[bid - 1];
+const BW = k => { const p = k.split(':'); const B = BB(+p[1]); return B && B.words[+p[2]]; };
 const bandRec = () => P.bandc || (P.bandc = { 1: {}, 2: {}, 3: {} });
 const bSetName = (B, si) => { const st = B.sets[si]; return st.cat + (st.of > 1 ? ' ' + st.n : ''); };
 const bSetBest = (bid, si) => (bandRec()[bid] || {})[si];
 const bKnown = w => known(w.k);
-function bCurSet(bid) { const B = BANDS[bid - 1]; for (let i = 0; i < B.sets.length; i++) if ((bSetBest(bid, i) || 0) < 0.8) return i; return -1; }
+function bCurSet(bid) { const B = BB(bid); for (let i = 0; i < B.sets.length; i++) if ((bSetBest(bid, i) || 0) < 0.8) return i; return -1; }
 /* simple English definitions (Band 2–3), written with easier Band I–II words */
 const BDEF_RAW = [``, `ability|the power to do something well
 able|can do something
@@ -10222,7 +10452,7 @@ const bSent = (w, mode) => {
 };
 const bWordsN = (w, x) => (w.mark || w.en).split(' ').length === (x.mark || x.en).split(' ').length;
 function bDist(w, n, field, setW) {
-  const B = BANDS[w.b - 1].words, ok = x => x !== w && x[field] && x[field] !== w[field] && !overlap(x.he, w.he) && x.en.toLowerCase() !== w.en.toLowerCase();
+  const B = BANDS[w.b - 1].words, ok = x => x !== w && x[field] && x[field] !== w[field] && !overlap(x.he, w.he) && x.en.toLowerCase() !== w.en.toLowerCase() && !(w.grp && x.grp === w.grp);
   const near = (setW || []).filter(ok), far = shuf(B.filter(ok));
   const out = []; for (const x of [...shuf(near), ...far]) { if (out.length >= n) break; if (!out.some(o => o[field].toLowerCase() === x[field].toLowerCase())) out.push(x); }
   return out;
@@ -10233,7 +10463,8 @@ const B_TYPES = ['meaning', 'ctxmean', 'cloze', 'reverse', 'listen'];
 const isReader = () => !!P && (P.noPhon || (UNITS.length > 0 && UNITS.filter(u => P.units[u.id] && P.units[u.id].st === 'mast').length >= UNITS.length * 0.7) || (P.track === 'hs' && P.yl >= 4));
 /* Module-E style: six words from the set, three simple definitions */
 function bandDefMatch(ws, targets) {
-  let tw = shuf((targets || ws).filter(w => w.def)).slice(0, 3); const rest = shuf(ws.filter(w => w.def && !tw.includes(w)));
+  const sep = arr => arr.reduce((a, w) => (w.grp && a.some(x => x.grp === w.grp) ? a : [...a, w]), []);
+  let tw = sep(shuf((targets || ws).filter(w => w.def))).slice(0, 3); const rest = sep(shuf(ws.filter(w => w.def && !tw.includes(w) && !(w.grp && tw.some(t => t.grp === w.grp)))));
   if (tw.length < 3) { tw = tw.concat(rest.splice(0, 3 - tw.length)); }
   if (!tw.length || tw.length + rest.length < 4) return null;
   const items = shuf([...tw, ...rest.slice(0, 6 - tw.length)]), tg = tw.map(w => items.indexOf(w));
@@ -10306,7 +10537,7 @@ function qSpell(w) {
 }
 const spellOk = (t, v) => { const n = x => String(x).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim(); const a = n(v), b = n(t); return a === b || (b.length > 4 && lev(a, b) <= 1); };
 function bandSetQs(bid, si, focus) {
-  const all = BANDS[bid - 1].sets[si], ws = focus && focus.length ? focus : all, part = ws.length < all.length;
+  const all = BB(bid).sets[si], ws = focus && focus.length ? focus : all, part = ws.length < all.length;
   const ctxOk = w => { if (!w.mark) return false; const sl = sentLv(w); return sl <= w.b || (!shaky(w.k) && sl <= w.b + 1); };
   const pick = (arr, n) => part ? shuf(arr) : sample(arr, n);
   const r1 = shuf(ws).map(w => qBand(w, 'meaning', all));
@@ -10320,10 +10551,10 @@ function bandSetQs(bid, si, focus) {
   out.push(...r3, ...r4);
   return withReview(out, all.map(w => w.k), ws.length <= 3 ? 4 : 3);
 }
-function startBandSet(bid, si) { P.bandAt = bid; P.bandDay = today(); V = { name: 'bcards', bid, si, i: 0, flip: false, again: [] }; render(true); }
+function startBandSet(bid, si) { if (bid <= 3) P.bandAt = bid; P.bandDay = today(); V = { name: 'bcards', bid, si, i: 0, flip: false, again: [] }; render(true); }
 function startBandQuiz(bid, si, focus) {
-  startQuiz(arraySrc(bandSetQs(bid, si, focus)), { kind: 'band', area: 'band', title: BANDS[bid - 1].name + ' · ' + bSetName(BANDS[bid - 1], si), tag: 'band:' + bid + ':' + si, back: { name: 'band', bid }, again: () => startBandQuiz(bid, si, focus),
-    onFinish: sm => { const r = bandRec(); r[bid] = r[bid] || {}; const sc = sm.n ? sm.ok / sm.n : 0; const prev = r[bid][si]; r[bid][si] = Math.max(prev || 0, sc); sm.bset = { best: r[bid][si], rec: prev != null && sc > prev, pass: sc >= 0.8, next: si + 1 < BANDS[bid - 1].sets.length ? si + 1 : null, bid }; } });
+  startQuiz(arraySrc(bandSetQs(bid, si, focus)), { kind: 'band', area: 'band', title: BB(bid).name + ' · ' + bSetName(BB(bid), si), tag: 'band:' + bid + ':' + si, back: { name: bid > 3 ? 'blist' : 'band', bid }, again: () => startBandQuiz(bid, si, focus),
+    onFinish: sm => { const r = bandRec(); r[bid] = r[bid] || {}; const sc = sm.n ? sm.ok / sm.n : 0; const prev = r[bid][si]; r[bid][si] = Math.max(prev || 0, sc); sm.bset = { best: r[bid][si], rec: prev != null && sc > prev, pass: sc >= 0.8, next: si + 1 < BB(bid).sets.length ? si + 1 : null, bid }; } });
 }
 function startBandReview(bid, mode) {
   const B = BANDS[bid - 1];
@@ -10333,6 +10564,37 @@ function startBandReview(bid, mode) {
   startQuiz(arraySrc(shuf(ws.map(w => qBand(w, rnd(B_TYPES))))), { kind: 'band', area: 'band', title: mode === 'due' ? 'חזרה: ' + B.name : 'בוחן מהיר: ' + B.name, back: { name: 'band', bid }, again: () => startBandReview(bid, mode) });
 }
 
+/* test-list practice: lots of varied retrieval over the whole list (words she has met first) */
+const blRec = () => P.blt || (P.blt = {});
+function listQs(bid, mode) {
+  const B = BB(bid), met = B.words.filter(w => P.items && P.items[w.k]);
+  const weak = B.words.filter(w => shaky(w.k) || (P.items[w.k] && !known(w.k) && P.items[w.k].w > 0));
+  const pool = mode === 'weak' ? weak : mode === 'test' ? B.words : (met.length >= 12 ? met : B.words);
+  const setOf = w => B.sets[w.set], out = [];
+  const q = (w, t) => qBand(w, t, setOf(w));
+  if (mode === 'def') {
+    for (let r = 0; r < 4; r++) { const dm = bandDefMatch(sample(pool, 6)); if (dm) out.push(dm); }
+    sample(pool, 10).forEach(w => out.push(q(w, 'def')));
+    const nm = out.filter(x => x.t === 'bvoc'); return interleave(nm, shuf(out.filter(x => x.t !== 'bvoc')));
+  }
+  if (mode === 'cloze') return sample(pool.filter(w => w.mark), 15).map(w => q(w, 'cloze'));
+  if (mode === 'mean') { const ws = sample(pool, 12); return interleave([bandMatch(ws.slice(0, 6)), bandMatch(ws.slice(6, 12))].filter(x => x.pairs.length >= 3), ws.map(w => q(w, rnd(['meaning', 'reverse', 'ctxmean'])))); }
+  const n = mode === 'test' ? 30 : mode === 'weak' ? Math.min(20, pool.length * 2) : 20, T = ['meaning', 'def', 'cloze', 'ctxmean', 'reverse', 'def', 'cloze'];
+  const ws = mode === 'weak' ? shuf([...pool, ...pool]).slice(0, n) : sample(pool, n);
+  ws.forEach((w, i) => out.push(q(w, T[i % T.length])));
+  const ex = [bandDefMatch(sample(pool, 6)), bandDefMatch(sample(pool, 6))].filter(Boolean);
+  if (mode !== 'weak' && pool.length >= 6) ex.push(bandMatch(sample(pool, 6)));
+  const res = interleave(ex, shuf(out));
+  if (mode === 'test') res.forEach(x => { x.variant = null; });
+  return res;
+}
+function interleave(few, many) { const a = [...many], step = Math.max(2, Math.floor(a.length / (few.length + 1))); few.forEach((x, i) => a.splice(Math.min(a.length, step * (i + 1) + i), 0, x)); return a; }
+const LMODES = { def: 'התאמת מילה להגדרה', cloze: 'השלמת משפטים', mean: 'מילה ופירוש', mix: 'תרגול מעורב', weak: 'מילים שטעיתי בהן', test: 'מבחן על כל הרשימה' };
+function startListPractice(bid, mode) {
+  const qs = listQs(bid, mode); if (!qs.length) { toast('אין כרגע מילים לתרגול כאן'); return; }
+  startQuiz(arraySrc(qs), { kind: 'band', area: 'band', title: BB(bid).name + ' · ' + LMODES[mode], tag: 'blist:' + bid + ':' + mode, back: { name: 'blist', bid }, again: () => startListPractice(bid, mode),
+    onFinish: sm => { const r = blRec(), k = bid + ':' + mode, sc = sm.n ? sm.ok / sm.n : 0; r[k] = Math.max(r[k] || 0, sc); } });
+}
 const SVGI = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const CI = {
   people: 'M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M16 11a2.5 2.5 0 1 0 0-5M17 14c2.4.3 4 2 4 5',
@@ -10403,7 +10665,7 @@ function bandTile(B) {
 }
 function bNext() {
   if (V.i < V.deck.length - 1) { V.i++; V.flip = false; render(); }
-  else { save(); const dk = uniq(V.again || []).map(i => BANDS[V.bid - 1].words[i]); if (!dk.length) { V.done = true; render(); } else startBandQuiz(V.bid, V.si, dk); }
+  else { save(); const dk = uniq(V.again || []).map(i => BB(V.bid).words[i]); if (!dk.length) { V.done = true; render(); } else startBandQuiz(V.bid, V.si, dk); }
 }
 
 /* ===================== A1 cloze sentences + matching for every word set in the path ===================== */
@@ -12118,7 +12380,7 @@ VIEWS.qdone = () => {
     ${s.techDone ? `<div class="newmast">${I.star}<div><b>סיימת את מדריך המילון!</b></div></div>` : ''}
     ${(s.reassessD || []).length ? `<p class="note">${s.reassessD.map(id => DLM[id].short).join(', ')} חזרה לתרגול אחרי כמה טעויות בחזרה.</p>` : ''}
     ${s.reassess.length ? `<p class="note">${s.reassess.map(id => en(uLabel(UM[id]))).join(', ')} חזר לתרגול אחרי כמה טעויות בחזרה.</p>` : ''}
-    ${s.bset ? `<div class="pathok best">${I.star}<b>${s.bset.rec ? 'שיא חדש! ' : 'השיא בסט: '}${Math.round(s.bset.best * 100)}%</b></div>${s.bset.pass && s.bset.next != null ? `<button class="btn" data-act="bset" data-b="${s.bset.bid}" data-i="${s.bset.next}">לסט הבא: ${esc(bSetName(BANDS[s.bset.bid - 1], s.bset.next))}</button>` : !s.bset.pass ? '<p class="note">כדי להשלים את הסט צריך 80%.</p>' : ''}` : ''}
+    ${s.bset ? `<div class="pathok best">${I.star}<b>${s.bset.rec ? 'שיא חדש! ' : 'השיא בסט: '}${Math.round(s.bset.best * 100)}%</b></div>${s.bset.pass && s.bset.next != null ? `<button class="btn" data-act="bset" data-b="${s.bset.bid}" data-i="${s.bset.next}">לסט הבא: ${esc(bSetName(BB(s.bset.bid), s.bset.next))}</button>` : !s.bset.pass ? '<p class="note">כדי להשלים את הסט צריך 80%.</p>' : ''}` : ''}
     ${(s.dk || []).length ? `<div class="dkbox"><b>סימנת ${s.dk.length === 1 ? 'פריט אחד' : s.dk.length + ' פריטים'} כ"לא יודעת"</b><button class="btn soft" data-act="dkthis">חזרה על מה שלא ידעתי</button></div>` : ''}
     <div class="btns center">${s.path ? `<button class="btn" data-act="back">המשך במסלול</button>${(!s.path.pass || s.path.retry) && o.again ? `<button class="btn ghost" data-act="again">${s.path.retry ? 'לתרגל שוב' : 'נסי שוב'}</button>` : ''}` : `${s.gUnlock ? `<button class="btn" data-act="glnext">לשלב ${s.gUnlock}</button>` : ''}${o.again ? `<button class="btn ${s.gUnlock ? 'ghost' : ''}" data-act="again">סבב נוסף</button>` : ''}<button class="btn ${o.again || s.gUnlock ? 'ghost' : ''}" data-act="back">המשך</button>`}</div></section>`;
 };
@@ -12132,17 +12394,34 @@ VIEWS.band = () => {
   <section class="block"><div class="btabs" role="tablist">${BANDS.map(x => `<button role="tab" aria-selected="${x.id === bid}" class="${x.id === bid ? 'on' : ''}" data-act="btab" data-b="${x.id}"><b class="en">${x.name}</b><small>${x.he} · ${x.words.length} מילים</small></button>`).join('')}</div></section>
   <section class="block card bsum"><div class="bsum-n"><b>${done}<small>/${B.sets.length}</small></b><span>סטים הושלמו</span></div><div class="bsum-n"><b>${kn}<small>/${B.words.length}</small></b><span>מילים בשליטה</span></div>
     <div class="bsum-b">${cur >= 0 ? `<button class="btn" data-act="bset" data-b="${bid}" data-i="${cur}">${done || r[cur] != null ? 'להמשיך' : 'להתחיל'}: ${esc(bSetName(B, cur))}</button>` : '<span class="chip ok">כל הסטים הושלמו!</span>'}${due ? `<button class="btn soft" data-act="bdue" data-b="${bid}">חזרה · ${due}</button>` : ''}${Object.keys(r).length ? `<button class="btn ghost" data-act="bquick" data-b="${bid}">בוחן מהיר</button>` : ''}</div></section>
+  ${bid === 3 && BLX.length ? `<section class="block"><h2 class="h2">רשימות למבחן</h2><div class="bm-list">${listRows()}</div></section>` : ''}
   ${B.cats.map(c => { const u = catUI(c.name); return `<section class="block bcat" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span><small>${c.sets.reduce((a, i) => a + B.sets[i].length, 0)} מילים</small></h2><div class="bgrid">${c.sets.map(i => { const ws = B.sets[i], sc = r[i]; const st = sc == null ? '' : sc >= 0.8 ? 'ok' : 'lr'; return `<button class="bset ${i === cur ? 'cur' : ''} ${st}" data-act="bset" data-b="${bid}" data-i="${i}"><span class="bs-top"><span class="bs-ic">${u.ic}</span><span class="bs-n">${ws.of > 1 ? 'סט ' + ws.n : 'סט אחד'}</span>${st === 'ok' ? `<span class="bs-ok">${I.check}</span>` : i === cur ? '<span class="bs-now">עכשיו</span>' : ''}</span><span class="bs-w en">${esc(ws.slice(0, 3).map(w => w.en).join(' · '))}</span><span class="bs-bar"><i style="width:${Math.round((sc || 0) * 100)}%"></i></span><span class="bs-f">${ws.length} מילים${sc != null ? ` · ${Math.round(sc * 100)}%` : ''}</span></button>`; }).join('')}</div></section>`; }).join('')}`;
 };
+VIEWS.blist = () => {
+  const bid = V.bid || 4, B = BB(bid); if (!B) return '';
+  const cur = bCurSet(bid), r = bandRec()[bid] || {}, lr = blRec();
+  const kn = B.words.filter(bKnown).length, done = B.sets.filter((_, i) => (r[i] || 0) >= 0.8).length;
+  const weak = B.words.filter(w => shaky(w.k) || (P.items[w.k] && !known(w.k) && P.items[w.k].w > 0)).length;
+  const row = (m, ic, sub) => `<div class="bm-row"><span class="bm-ic en">${ic}</span><div><b>${LMODES[m]}</b>${sub ? `<small>${sub}</small>` : ''}</div>${pctChip(lr[bid + ':' + m])}<button class="btn sm ${m === 'test' ? '' : 'soft'}" data-act="lpr" data-b="${bid}" data-m="${m}">${m === 'test' ? 'למבחן' : 'לתרגול'}</button></div>`;
+  return `<button class="back" data-act="go" data-v="${isHS() ? 'bagrut' : 'band'}" data-bid="${isHS() ? '' : 3}">${I.arrow}<span>${isHS() ? 'הבגרות שלי' : 'Band 3'}</span></button>
+  <section class="block"><span class="eyebrow">רשימה למבחן</span><h1 class="h1 en" dir="ltr">${esc(B.name)}</h1><p class="muted">${B.words.length} מילים · ${B.sets.length} סטים</p></section>
+  <section class="block card bsum"><div class="bsum-n"><b>${done}<small>/${B.sets.length}</small></b><span>סטים הושלמו</span></div><div class="bsum-n"><b>${kn}<small>/${B.words.length}</small></b><span>מילים בשליטה</span></div>
+    <div class="bsum-b">${cur >= 0 ? `<button class="btn" data-act="bset" data-b="${bid}" data-i="${cur}">${done || r[cur] != null ? 'להמשיך' : 'להתחיל'}: סט ${cur + 1}</button>` : '<span class="chip ok">כל הסטים הושלמו!</span>'}</div></section>
+  <section class="block"><h2 class="h2">תרגול לקראת המבחן</h2><div class="bm-list">
+    ${row('def', 'Aa', 'הגדרה באנגלית ← המילה')}${row('cloze', '___', 'מילה אחת מתאימה')}${row('mean', 'א↔A', 'תרגום והתאמה')}${row('mix', '✦', 'כל סוגי השאלות')}${weak ? row('weak', '!', weak + ' מילים') : ''}${row('test', '✓', '30 שאלות מכל הרשימה')}
+  </div></section>
+  <section class="block bcat" style="--cc:#6E4FB0"><h2 class="bc-h"><span>הסטים</span><small>${B.words.length} מילים</small></h2><div class="bgrid">${B.sets.map((ws, i) => { const sc = r[i], st = sc == null ? '' : sc >= 0.8 ? 'ok' : 'lr'; return `<button class="bset ${i === cur ? 'cur' : ''} ${st}" data-act="bset" data-b="${bid}" data-i="${i}"><span class="bs-top"><span class="bs-n">סט ${i + 1}</span>${st === 'ok' ? `<span class="bs-ok">${I.check}</span>` : i === cur ? '<span class="bs-now">עכשיו</span>' : ''}</span><span class="bs-w en">${esc(ws.slice(0, 3).map(w => w.en).join(' · '))}</span><span class="bs-bar"><i style="width:${Math.round((sc || 0) * 100)}%"></i></span><span class="bs-f">${ws.length} מילים${sc != null ? ` · ${Math.round(sc * 100)}%` : ''}</span></button>`; }).join('')}</div></section>`;
+};
+const listRows = () => BLX.map(B => { const kn = B.words.filter(bKnown).length; return `<div class="bm-row"><span class="bm-ic en">${B.name.split('· ')[1].replace('List ', '')}</span><div><b class="en" dir="ltr">${esc(B.name)}</b><small>${B.words.length} מילים · ${kn} בשליטה</small></div><button class="btn sm" data-act="go" data-v="blist" data-bid="${B.id}">לתרגול</button></div>`; }).join('');
 VIEWS.bcards = () => {
-  if (V.done) return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="band" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(1)}<small>${BANDS[V.bid - 1].name} · ${esc(bSetName(BANDS[V.bid - 1], V.si))}</small></div></div>
+  if (V.done) return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="${V.bid > 3 ? 'blist' : 'band'}" data-bid="${V.bid}" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(1)}<small>${BB(V.bid).name} · ${esc(bSetName(BB(V.bid), V.si))}</small></div></div>
   <section class="block"><div class="card qcard allknown"><div class="ak-ic" aria-hidden="true">🍿</div><h2 class="h2">כל המילים בסט מוכרות לך!</h2><p class="muted">אין צורך לתרגל אותן עכשיו. הן יחזרו מדי פעם בחזרות.</p>
     <div class="btns center"><button class="btn" data-act="bnextset">${I.arrow ? '' : ''}<span>לסט הבא</span></button><button class="btn ghost" data-act="bpracall">בכל זאת לתרגל</button></div></div></section>`;
-  const ws = BANDS[V.bid - 1].sets[V.si], deck = V.deck || (V.deck = ws.map(w => w.i)), w = BANDS[V.bid - 1].words[deck[V.i]];
-  return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="band" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(V.i / deck.length)}<small>${BANDS[V.bid - 1].name} · ${esc(bSetName(BANDS[V.bid - 1], V.si))} · מילה ${V.i + 1}/${deck.length}</small></div></div>
+  const BX = BB(V.bid), ws = BX.sets[V.si], deck = V.deck || (V.deck = ws.map(w => w.i)), w = BX.words[deck[V.i]];
+  return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="${V.bid > 3 ? 'blist' : 'band'}" data-bid="${V.bid}" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(V.i / deck.length)}<small>${BX.name} · ${esc(bSetName(BX, V.si))} · מילה ${V.i + 1}/${deck.length}</small></div></div>
   <section class="block"><div class="bcard">
-    <div class="bc-top"><div class="pf-wrap"><button class="popflip ${V.flip ? 'on' : ''}" data-act="bflip" aria-pressed="${V.flip ? 'true' : 'false'}" aria-label="הפכי את הפופקורן לפירוש"><span class="pf-in"><span class="popword pf-f"><span class="big en" dir="ltr">${esc(w.en)}</span><span class="pf-hint" aria-hidden="true">↻</span></span><span class="popword pf-b bc-mean"><span class="bc-emo" aria-hidden="true">${BEMO[w.en.toLowerCase()] || catUI(BANDS[V.bid - 1].sets[V.si].cat).ic}</span><span class="he-mean">${esc(w.hs || w.he)}</span>${w.hs ? `<span class="he-also">${esc(w.he.split(/;\s*/).filter(x => x.trim() && !w.hs.includes(x.trim())).join(' · '))}</span>` : ''}</span></span></button></div><div class="audrow center">${spk(w.say, 'השמעה', 'lg')}${spkSlow(w.say)}</div></div>
-    <div class="bc-ex"><span class="eyebrow">במשפט</span><p>${bSent(w)}</p>${spk(w.plain, 'השמעת המשפט')}</div>
+    <div class="bc-top"><div class="pf-wrap"><button class="popflip ${V.flip ? 'on' : ''}" data-act="bflip" aria-pressed="${V.flip ? 'true' : 'false'}" aria-label="הפכי את הפופקורן לפירוש"><span class="pf-in"><span class="popword pf-f"><span class="big en" dir="ltr">${esc(w.en)}</span><span class="pf-hint" aria-hidden="true">↻</span></span><span class="popword pf-b bc-mean"><span class="bc-emo" aria-hidden="true">${(!w.lb && BEMO[w.en.toLowerCase()]) || catUI(BX.sets[V.si].cat).ic}</span><span class="he-mean">${esc(w.hs || w.he)}</span>${w.hs ? `<span class="he-also">${esc(w.he.split(/;\s*/).filter(x => x.trim() && !w.hs.includes(x.trim())).join(' · '))}</span>` : ''}</span></span></button></div><div class="audrow center">${spk(w.say, 'השמעה', 'lg')}${spkSlow(w.say)}</div></div>
+    <div class="bc-ex"><span class="eyebrow">במשפט</span><p>${bSent(w)}</p>${spk(w.plain, 'השמעת המשפט')}</div>${w.fam ? `<div class="bc-fam"><span class="eyebrow">משפחת המילה</span><p>${w.fam.split(/;\s*/).map(f => { const j = f.search(/[\u0590-\u05FF]/), e = (j < 0 ? f : f.slice(0, j)).trim(), h = j < 0 ? '' : f.slice(j).trim(); return `<span class="fam1"><bdi class="en" dir="ltr">${esc(e)}</bdi>${h ? ' · ' + esc(h) : ''}</span>`; }).join('')}</p></div>` : ''}
   </div>
   <div class="btns center"><button class="btn" data-act="bknow">${I.check}<span>יודעת</span></button><button class="btn ghost" data-act="bdk">לא יודעת</button></div>
   <p class="center"><button class="link small" data-act="bskip">דילוג לתרגול</button></p></section>`;
@@ -13256,6 +13535,7 @@ VIEWS.bagrut = () => {
       : `<div class="bm-row"><span class="bm-ic">🚫</span><div><b>אין מילון בשאלון הזה</b><small>מנחשים מילים מההקשר, ונעזרים ב־Glossary שבשאלון</small></div></div>`}
     ${M.wr ? [M.wr.task, M.wr2].filter(Boolean).map((id, j) => `<div class="bm-row"><span class="bm-ic">${PEN_IC}</span><div><b>חיבור דעה ${j + 1} · <bdi dir="ltr">${M.wr.words}</bdi> מילים</b><small class="en" dir="ltr">${esc(BWR[id].prompt.split('?')[0])}?</small></div>${r.wr[id] && r.wr[id].n >= BWR[id].min * 0.8 ? '<span class="chip ok">✓</span>' : ''}<button class="btn sm soft" data-act="bwr" data-id="${id}">לכתיבה</button></div>`).join('') : ''}
   </div></section>
+  ${BLX.length ? `<section class="block"><h2 class="h2">רשימות מילים למבחן</h2><div class="bm-list">${listRows()}</div></section>` : ''}
   <section class="block"><h2 class="h2">שאלון לדוגמה</h2><div class="bm-list">${M.texts.map(id => { const T = BTXM[id]; return `<div class="bm-row"><span class="bm-ic">${I.book}</span><div><b class="en">${esc(T.title)}</b><small>${esc(T.he)} · ${T.paras.length} פסקאות · ${T.qs.length} שאלות</small></div>${pctChip(r.t[id])}<button class="btn sm" data-act="btext" data-id="${id}">התחילי</button></div>`; }).join('')}
     ${m === 'E' ? `<div class="bm-row"><span class="bm-ic en">Aa</span><div><b>חלק ב׳: אוצר מילים</b><small>5 שאלות · 3 מתוך 6 בכל שאלה</small></div>${pctChip(r.qt.voc)}<button class="btn sm" data-act="bqt" data-k="voc">התחילי</button></div>` : ''}</div>
     <p class="muted small">בנוסף לשאלון: בחינה בעל פה וציון שנתי, לפי בית הספר.</p></section>`;
@@ -14087,7 +14367,7 @@ const ACT = {
   slow: () => { SLOW = !SLOW; try { localStorage.setItem(KEY + '-slow', SLOW ? '1' : '0'); } catch (e) { } render(); },
   go: el => {
     if (PN && !el.closest('#nav') && STEP_SECTIONS.includes(el.dataset.v)) { PN = null; go('home', { scrollPath: true }); return; }
-    if (el.dataset.u) go(el.dataset.v, { u: el.dataset.u }); else go(el.dataset.v);
+    if (el.dataset.u) go(el.dataset.v, { u: el.dataset.u }); else if (el.dataset.bid) go(el.dataset.v, { bid: +el.dataset.bid }); else go(el.dataset.v);
   },
   newp: () => {
     const inp = document.getElementById('pname'); const name = (inp.value || '').trim();
@@ -14329,20 +14609,21 @@ const ACT = {
   bopen: el => { P.bandAt = +el.dataset.b; save(); V = { name: 'band', bid: +el.dataset.b }; render(true); },
   btab: el => { P.bandAt = +el.dataset.b; save(); V = { name: 'band', bid: +el.dataset.b }; render(); },
   bset: el => startBandSet(+el.dataset.b, +el.dataset.i),
+  lpr: el => startListPractice(+el.dataset.b, el.dataset.m),
   bdue: el => startBandReview(+el.dataset.b, 'due'),
   bquick: el => startBandReview(+el.dataset.b, 'quick'),
   bflip: () => { V.flip = !V.flip; const f = document.querySelector('.popflip'); if (f) { f.classList.toggle('on', V.flip); f.setAttribute('aria-pressed', V.flip ? 'true' : 'false'); } else render(); },
-  bknow: () => { vocabTick(1); const w = BANDS[V.bid - 1].words[V.deck[V.i]]; if (!P.items[w.k]) P.items[w.k] = { b: 1, d: now() + INT[1], c: 0, w: 0 }; bNext(); },
-  bdk: () => { vocabTick(1); const w = BANDS[V.bid - 1].words[V.deck[V.i]]; itemRec(w.k, false); dkAdd(w.k); if (!V.again.includes(w.i)) { V.again.push(w.i); V.deck.push(w.i); } bNext(); },
+  bknow: () => { vocabTick(1); const w = BB(V.bid).words[V.deck[V.i]]; if (!P.items[w.k]) P.items[w.k] = { b: 1, d: now() + INT[1], c: 0, w: 0 }; bNext(); },
+  bdk: () => { vocabTick(1); const w = BB(V.bid).words[V.deck[V.i]]; itemRec(w.k, false); dkAdd(w.k); if (!V.again.includes(w.i)) { V.again.push(w.i); V.deck.push(w.i); } bNext(); },
   bskip: () => { save(); startBandQuiz(V.bid, V.si); },
   bpracall: () => startBandQuiz(V.bid, V.si),
   spracall: () => sightQuiz(V.g, uniq(V.deck)),
   snextset: () => { V.deck.forEach(ww => { const k = 's:' + ww, it = P.items[k] || (P.items[k] = { b: 0, d: 0, c: 0, w: 0 }); if (it.b < 3) { it.b = 3; it.d = now() + INT[3]; } }); if (PN && PN.tag === 'sight:' + V.g) { markNode(PN.key); PN = null; save(); go('home'); return; } save(); const nx = curSight(); if (nx >= 0) startSightGroup(nx); else go('sight'); },
   bnextset: () => {
-    const bid = V.bid, si = V.si, B = BANDS[bid - 1], r = bandRec(); r[bid] = r[bid] || {}; r[bid][si] = Math.max(r[bid][si] || 0, 0.8);
+    const bid = V.bid, si = V.si, B = BB(bid), r = bandRec(); r[bid] = r[bid] || {}; r[bid][si] = Math.max(r[bid][si] || 0, 0.8);
     B.sets[si].forEach(w => { const it = P.items[w.k] || (P.items[w.k] = { b: 0, d: 0, c: 0, w: 0 }); if (it.b < 3) { it.b = 3; it.d = now() + INT[3]; } });
     if (PN && PN.tag === 'band:' + bid + ':' + si) { markNode(PN.key); PN = null; save(); go('home'); return; }
-    save(); if (si + 1 < B.sets.length) startBandSet(bid, si + 1); else go('band', { bid });
+    save(); if (si + 1 < B.sets.length) startBandSet(bid, si + 1); else go(bid > 3 ? 'blist' : 'band', { bid });
   },
   flip: () => { V.flip = !V.flip; const f = document.querySelector('.flip'); if (f) f.classList.toggle('on', V.flip); else render(); },
   cknow: () => { const k = 's:' + V.deck[V.i]; if (!P.items[k]) P.items[k] = { b: 1, d: now() + INT[1], c: 0, w: 0 }; cardNext(); },
