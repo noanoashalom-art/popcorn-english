@@ -1066,6 +1066,23 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .bc-top{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 .bc-ex{width:100%;box-sizing:border-box;background:var(--lav);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .bc-ex p{margin:0;font-size:1.15rem;line-height:1.5}
+.sp-cat{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));padding-bottom:16px}
+.sp-cat .sp-c{border-color:color-mix(in srgb,var(--cc) 45%,var(--line));color:var(--cc)}
+.sp-cat .sp-n.cur .sp-c{background:var(--cc);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--cc) 18%,transparent)}
+.bcat .bc-h{flex-wrap:wrap}
+
+.lr-all{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:22px;background:var(--surface);border:2px dashed var(--lav-2);text-align:start;transition:transform .15s}.lr-all:hover{transform:translateY(-2px)}
+.lr-all>span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0}.lr-all small{color:var(--muted)}.lr-all .gl-ic{width:46px;height:46px;font-size:1.5rem;background:var(--pb4)}.lr-go{font-size:1.6rem;color:var(--plum)}
+.bag-note{background:var(--bad-bg);color:var(--bad);border-radius:14px;padding:10px 14px;font-size:.92rem}
+.bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.bk-c{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;border:0;color:var(--ink);text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}.bk-c:hover{transform:translateY(-3px) rotate(-.6deg)}
+.bk-cv{width:62px;height:78px;flex:none;border-radius:8px 14px 14px 8px;background:var(--surface);display:grid;place-items:center;font-size:2rem;box-shadow:inset 5px 0 0 color-mix(in srgb,var(--ink) 9%,transparent)}
+.bk-tx{display:flex;flex-direction:column;gap:2px;min-width:0}.bk-tx small{color:var(--muted)}
+.gtiles .gtile{border:0;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
+.gtiles .gtile:nth-child(5n+1){background:var(--pb3)}.gtiles .gtile:nth-child(5n+2){background:var(--pb1)}.gtiles .gtile:nth-child(5n+3){background:var(--pb2)}.gtiles .gtile:nth-child(5n+4){background:var(--pb4)}.gtiles .gtile:nth-child(5n){background:var(--pink)}
+.gtiles .gtile:hover{transform:translateY(-3px) rotate(-1deg)}
+.gtiles .gt-lv i{background:color-mix(in srgb,var(--ink) 14%,transparent)}.gtiles .gt-lv i.on{background:#E9A800}
+
 .lh{gap:14px}.lh-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lh-ring{width:86px;height:86px;border-radius:50%;flex:none;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--surface) 76%,transparent 78% 100%),conic-gradient(var(--plum) calc(var(--p)*1%),var(--lav) 0)}
 .lh-ring b{font-size:1.5rem;line-height:1;color:var(--plum)}.lh-ring small{font-size:.72rem;color:var(--muted)}
@@ -13095,8 +13112,7 @@ VIEWS.band = () => {
   <section class="block"><div class="btabs" role="tablist">${BANDS.map(x => `<button role="tab" aria-selected="${x.id === bid}" class="${x.id === bid ? 'on' : ''}" data-act="btab" data-b="${x.id}"><b class="en">${x.name}</b><small>${x.he} · ${x.words.length} מילים</small></button>`).join('')}</div></section>
   <section class="block card bsum"><div class="bsum-n"><b>${done}<small>/${B.sets.length}</small></b><span>סטים הושלמו</span></div><div class="bsum-n"><b>${kn}<small>/${B.words.length}</small></b><span>מילים בשליטה</span></div>
     <div class="bsum-b">${cur >= 0 ? `<button class="btn" data-act="bset" data-b="${bid}" data-i="${cur}">${done || r[cur] != null ? 'להמשיך' : 'להתחיל'}: ${esc(bSetName(B, cur))}</button>` : '<span class="chip ok">כל הסטים הושלמו!</span>'}${due ? `<button class="btn soft" data-act="bdue" data-b="${bid}">חזרה · ${due}</button>` : ''}${Object.keys(r).length ? `<button class="btn ghost" data-act="bquick" data-b="${bid}">בוחן מהיר</button>` : ''}</div></section>
-  ${bid === 3 && BLX.length ? `<section class="block"><h2 class="h2">רשימות למבחן</h2>${listRows()}</section>` : ''}
-  ${B.cats.map(c => { const u = catUI(c.name); return `<section class="block bcat" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span><small>${c.sets.reduce((a, i) => a + B.sets[i].length, 0)} מילים</small></h2><div class="bgrid">${c.sets.map(i => { const ws = B.sets[i], sc = r[i]; const st = sc == null ? '' : sc >= 0.8 ? 'ok' : 'lr'; return `<button class="bset ${i === cur ? 'cur' : ''} ${st}" data-act="bset" data-b="${bid}" data-i="${i}"><span class="bs-top"><span class="bs-ic">${u.ic}</span><span class="bs-n">${ws.of > 1 ? 'סט ' + ws.n : 'סט אחד'}</span>${st === 'ok' ? `<span class="bs-ok">${I.check}</span>` : i === cur ? '<span class="bs-now">עכשיו</span>' : ''}</span><span class="bs-w en">${esc(ws.slice(0, 3).map(w => w.en).join(' · '))}</span><span class="bs-bar"><i style="width:${Math.round((sc || 0) * 100)}%"></i></span><span class="bs-f">${ws.length} מילים${sc != null ? ` · ${Math.round(sc * 100)}%` : ''}</span></button>`; }).join('')}</div></section>`; }).join('')}`;
+  ${B.cats.map(c => { const u = catUI(c.name); return `<section class="block bcat" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span><small>${c.sets.reduce((a, i) => a + B.sets[i].length, 0)} מילים</small></h2><div class="sp sp-cat">${c.sets.map(i => { const ws = B.sets[i], sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="${esc(c.name)} סט ${ws.n}"><span class="sp-c">${st === 'ok' ? '★' : ws.n}</span>${st === 'ok' ? glStars(sc) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}</button>`; }).join('')}</div></section>`; }).join('')}`;
 };
 VIEWS.blist = () => {
   const bid = V.bid || 4, B = BB(bid); if (!B) return '';
@@ -14250,18 +14266,20 @@ VIEWS.bagrut = () => {
     <div class="bm-parts">${M.parts.map(([n, pts]) => `<div><b>${pts}</b><small>${n}</small></div>`).join('')}</div>
     <p class="muted small">${M.read}${M.wr ? ` · חיבור דעה של <bdi dir="ltr">${M.wr.words}</bdi> מילים` : ''}${m === 'E' ? ' · חלק ב׳: התאמת מילים להגדרות' : ''}</p></section>
   ${bagCountHtml(ms)}
-  <section class="block"><h2 class="h2">מה צריך לדעת</h2><div class="bm-list">
-    <div class="bm-row"><span class="bm-ic">${I.cards}</span><div><b>אוצר מילים: ${bandsL}</b><small>${m === 'E' ? 'חלק ב׳ של השאלון בודק את המילים האלה, בלי מילון' : 'מילה שמכירים = מילה שלא צריך לחפש'}</small></div><button class="btn sm" data-act="go" data-v="band">לתרגול</button></div>
-    ${M.qt.map(k => `<div class="bm-row"><span class="bm-ic en">${BQT[k].ic}</span><div><b>${BQT[k].n}</b><small class="en" dir="ltr">${BQT[k].en}</small></div>${pctChip(r.qt[k])}<button class="btn sm soft" data-act="bqt" data-k="${k}">לתרגול</button></div>`).join('')}
-    ${M.dict ? `<div class="bm-row"><span class="bm-ic">${DICT_ICON}</span><div><b>עבודה עם מילון</b><small>מותר מילון אחד מהרשימה המאושרת</small></div><button class="btn sm soft" data-act="go" data-v="dict">לתרגול</button></div>`
-      : `<div class="bm-row"><span class="bm-ic">🚫</span><div><b>אין מילון בשאלון הזה</b><small>מנחשים מילים מההקשר, ונעזרים ב־Glossary שבשאלון</small></div></div>`}
-    ${M.wr ? [M.wr.task, M.wr2].filter(Boolean).map((id, j) => `<div class="bm-row"><span class="bm-ic">${PEN_IC}</span><div><b>חיבור דעה ${j + 1} · <bdi dir="ltr">${M.wr.words}</bdi> מילים</b><small class="en" dir="ltr">${esc(BWR[id].prompt.split('?')[0])}?</small></div>${r.wr[id] && r.wr[id].n >= BWR[id].min * 0.8 ? '<span class="chip ok">✓</span>' : ''}<button class="btn sm soft" data-act="bwr" data-id="${id}">לכתיבה</button></div>`).join('') : ''}
-  </div></section>
-  ${BLX.length ? `<section class="block"><h2 class="h2">רשימות מילים למבחן</h2>${listRows()}</section>` : ''}
-  <section class="block"><h2 class="h2">שאלון לדוגמה</h2><div class="bm-list">${M.texts.map(id => { const T = BTXM[id]; return `<div class="bm-row"><span class="bm-ic">${I.book}</span><div><b class="en">${esc(T.title)}</b><small>${esc(T.he)} · ${T.paras.length} פסקאות · ${T.qs.length} שאלות</small></div>${pctChip(r.t[id])}<button class="btn sm" data-act="btext" data-id="${id}">התחילי</button></div>`; }).join('')}
-    ${m === 'E' ? `<div class="bm-row"><span class="bm-ic en">Aa</span><div><b>חלק ב׳: אוצר מילים</b><small>5 שאלות · 3 מתוך 6 בכל שאלה</small></div>${pctChip(r.qt.voc)}<button class="btn sm" data-act="bqt" data-k="voc">התחילי</button></div>` : ''}</div>
+  <section class="block"><h2 class="h2">📚 אוצר מילים</h2>${BLX.length && M.bands.includes(3) ? listRows() : ''}
+    <button class="lr-all" data-act="go" data-v="band"><span class="gl-ic" aria-hidden="true">🍿</span><span><b>כל המילים לפי רמות</b><small class="en" dir="ltr">${bandsL}</small></span><span class="lr-go" aria-hidden="true">‹</span></button>
+    <p class="muted small">${m === 'E' ? 'חלק ב׳ של השאלון בודק את המילים האלה, בלי מילון.' : 'מילה שמכירים = מילה שלא צריך לחפש.'}</p></section>
+  <section class="block"><h2 class="h2">🎯 סוגי שאלות</h2><div class="gl">${M.qt.map((k, j) => `<button class="gl-t gl-${GLC[j % GLC.length]}" data-act="bqt" data-k="${k}"><span class="gl-ic" aria-hidden="true">${BQE[k] || '⭐'}</span><b>${BQT[k].n}</b><small class="en" dir="ltr">${BQT[k].en}</small>${glStars(r.qt[k])}</button>`).join('')}
+    ${M.dict ? `<button class="gl-t gl-pk" data-act="go" data-v="dict"><span class="gl-ic" aria-hidden="true">📖</span><b>עבודה עם מילון</b><small>מותר מילון אחד מאושר</small></button>` : ''}</div>
+    ${M.dict ? '' : `<p class="bag-note">🚫 אין מילון בשאלון הזה. מנחשים מההקשר ונעזרים ב־Glossary.</p>`}</section>
+  ${M.wr ? `<section class="block"><h2 class="h2">✍️ כתיבה</h2><div class="gl">${[M.wr.task, M.wr2].filter(Boolean).map((id, j) => { const ok = r.wr[id] && r.wr[id].n >= BWR[id].min * 0.8; return `<button class="gl-t gl-${['pb2', 'pb1'][j % 2]}" data-act="bwr" data-id="${id}"><span class="gl-ic" aria-hidden="true">${ok ? '✅' : '📝'}</span><b>חיבור דעה ${j + 1}</b><small class="en" dir="ltr">${esc(BWR[id].prompt.split('?')[0])}?</small><small><bdi dir="ltr">${M.wr.words}</bdi> מילים</small></button>`; }).join('')}</div></section>` : ''}
+  <section class="block"><h2 class="h2">📝 שאלונים לדוגמה</h2><div class="bk">${M.texts.map((id, j) => { const T = BTXM[id]; return `<button class="bk-c gl-${GLC[(j + 1) % GLC.length]}" data-act="btext" data-id="${id}"><span class="bk-cv" aria-hidden="true">${BKE[j % BKE.length]}</span><span class="bk-tx"><b class="en" dir="ltr">${esc(T.title)}</b><small>${esc(T.he)}</small><small>${T.paras.length} פסקאות · ${T.qs.length} שאלות</small>${glStars(r.t[id])}</span></button>`; }).join('')}
+    ${m === 'E' ? `<button class="bk-c gl-pk" data-act="bqt" data-k="voc"><span class="bk-cv" aria-hidden="true">🧩</span><span class="bk-tx"><b>חלק ב׳: אוצר מילים</b><small>5 שאלות · 3 מתוך 6 בכל שאלה</small>${glStars(r.qt.voc)}</span></button>` : ''}</div>
     <p class="muted small">בנוסף לשאלון: בחינה בעל פה וציון שנתי, לפי בית הספר.</p></section>`;
 };
+const GLC = ['pb3', 'pb1', 'pb2', 'pb4'], BKE = ['📘', '📗', '📙', '📕', '📔'];
+const BQE = { mc: '🔘', open: '❓', complete: '✏️', two: '✌️', voc: '🧩' };
+const glStars = sc => { const n = sc == null ? 0 : sc >= 0.9 ? 3 : sc >= 0.75 ? 2 : 1; return `<span class="gl-st" aria-label="${n} כוכבים">${[0, 1, 2].map(i => `<i class="${i < n ? 'on' : ''}">★</i>`).join('')}</span>`; };
 VIEWS.bqt = () => {
   const k = V.k, B = BQT[k];
   return `<button class="back" data-act="go" data-v="bagrut">${I.arrow}<span>הבגרות שלי</span></button>
