@@ -1073,6 +1073,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 
 .lr-all{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:22px;background:var(--surface);border:2px dashed var(--lav-2);text-align:start;transition:transform .15s}.lr-all:hover{transform:translateY(-2px)}
 .lr-all>span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0}.lr-all small{color:var(--muted)}.lr-all .gl-ic{width:46px;height:46px;font-size:1.5rem;background:var(--pb4)}.lr-go{font-size:1.6rem;color:var(--plum)}
+.bm-one{align-self:flex-start;background:var(--lav);color:var(--plum);font-weight:600;padding:6px 14px;border-radius:999px}
 .bag-note{background:var(--bad-bg);color:var(--bad);border-radius:14px;padding:10px 14px;font-size:.92rem}
 .bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .bk-c{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;border:0;color:var(--ink);text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}.bk-c:hover{transform:translateY(-3px) rotate(-.6deg)}
@@ -14217,8 +14218,9 @@ function bagCountHtml(ms) {
     return `<div class="bcd-c"><span class="bcd-m">${BMOD[m].he} <span class="en">Module ${m}</span></span><b class="bcd-n">${a.days === 0 ? 'היום!' : a.days}</b><span class="bcd-l">${a.days === 0 ? 'בהצלחה!' : a.days === 1 ? 'יום אחד' : 'ימים'}</span><small>מועד ${a.n} · ${bdFmt(a.d)}${a.hr ? ' · ' + a.hr : ''}${a.draft ? ' · טיוטה' : ''}</small>${b ? `<small class="bcd-2">מועד ${b.n}: ${bdFmt(b.d)}${b.draft ? ' (טיוטה)' : ''} · עוד ${b.days} ימים</small>` : ''}</div>`; }).join('');
   return cards ? `<section class="block"><h2 class="h2">ספירה לאחור לבגרות</h2><div class="bcd">${cards}</div><p class="muted small">התאריכים לפי לוח משרד החינוך. מועד קיץ עדיין בטיוטה. בדקי את התאריך בזימון שלך.</p></section>` : '';
 }
-const bagMods = () => YL_MODS[P.yl || 3] || YL_MODS[3];
-function bagDefMod() { const ms = bagMods(), g = +P.grade || 11; return P.yl === 3 ? (g <= 10 ? 'A' : 'C') : P.yl === 4 ? (g <= 11 ? 'C' : 'E') : (g <= 11 ? 'E' : 'G'); }
+/* she studies for the questionnaire of her grade only (e.g. 11th grade, 5 units → Module E) */
+const bagMods = () => P.grade ? [bagDefMod()] : (YL_MODS[P.yl || 3] || YL_MODS[3]);
+function bagDefMod() { const g = +P.grade || 11; return P.yl === 3 ? (g <= 10 ? 'A' : 'C') : P.yl === 4 ? (g <= 11 ? 'C' : 'E') : (g <= 11 ? 'E' : 'G'); }
 const bagMod = () => { const m = P.bmod && bagMods().includes(P.bmod) ? P.bmod : bagDefMod(); return bagMods().includes(m) ? m : bagMods()[0]; };
 /* open-answer check: any group of key words (word stems; a|b = either) found in the answer */
 function openOk(acc, v) {
@@ -14261,7 +14263,7 @@ VIEWS.bagrut = () => {
   const ms = bagMods(), m = bagMod(), M = BMOD[m], r = bagRec();
   const bandsL = M.bands.map(b => 'Band ' + ['I', 'II', 'III'][b - 1]).join(' · ');
   return `<section class="block"><span class="eyebrow">הבגרות שלי · ${P.yl || 3} יח״ל</span><h1 class="h1">מה יש בשאלון ואיך מתכוננים</h1>
-    <div class="seg g-keep bmods" role="tablist">${ms.map(k => `<button role="tab" aria-selected="${k === m}" class="${k === m ? 'on' : ''}" data-act="bmod" data-m="${k}">${BMOD[k].he} <span class="en">Module ${k}</span></button>`).join('')}</div></section>
+    ${ms.length === 1 ? `<p class="bm-one">${BMOD[m].he} · <span class="en">Module ${m}</span></p>` : ''}${ms.length > 1 ? `<div class="seg g-keep bmods" role="tablist">${ms.map(k => `<button role="tab" aria-selected="${k === m}" class="${k === m ? 'on' : ''}" data-act="bmod" data-m="${k}">${BMOD[k].he} <span class="en">Module ${k}</span></button>`).join('')}</div>` : ''}</section>
   <section class="block card bm-head"><div class="bm-facts"><span><b>⏱</b>${M.time}</span><span class="${M.dict ? 'ok' : 'no'}"><b>${M.dict ? '📖' : '🚫'}</b>${M.dict ? 'מילון מותר' : 'בלי מילון'}</span><span class="en">${M.code}</span></div>
     <div class="bm-parts">${M.parts.map(([n, pts]) => `<div><b>${pts}</b><small>${n}</small></div>`).join('')}</div>
     <p class="muted small">${M.read}${M.wr ? ` · חיבור דעה של <bdi dir="ltr">${M.wr.words}</bdi> מילים` : ''}${m === 'E' ? ' · חלק ב׳: התאמת מילים להגדרות' : ''}</p></section>
