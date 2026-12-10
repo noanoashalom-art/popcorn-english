@@ -1066,6 +1066,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .bc-top{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 .bc-ex{width:100%;box-sizing:border-box;background:var(--lav);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .bc-ex p{margin:0;font-size:1.15rem;line-height:1.5}
+.bcd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.bcd-c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;box-shadow:var(--shadow)}.bcd-m{font-weight:600;font-size:.9rem}.bcd-m .en{color:var(--muted);font-weight:500}.bcd-n{font-family:var(--f-en);font-size:2.6rem;line-height:1.1;color:var(--plum);font-variant-numeric:tabular-nums}.bcd-l{color:var(--rose);font-weight:600}.bcd-c small{color:var(--muted)}.bcd-2{font-size:.78rem}
 .bc-fam{width:100%;box-sizing:border-box;border:1px dashed var(--line);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;align-items:center;gap:4px}.bc-fam p{margin:0;font-size:.95rem;color:var(--muted);text-align:center;display:flex;flex-direction:column;gap:2px}
 .bentry-w .h2{margin:0}
 .brec{outline:3px solid var(--plum);outline-offset:-3px}.brec-tag{position:absolute;bottom:10px;inset-inline-end:10px;z-index:2;background:var(--plum);color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px}
@@ -6054,14 +6055,678 @@ whom|את מי, שאותו|The man *whom* you met yesterday is my uncle.|what;wh
 wildlife|חיות בר|The park protects the *wildlife* of the area.|introduce;exist;deliberately|animals that live in nature|
 within|בתוך (זמן, מרחק, גבול)|The pizza will arrive *within* 30 minutes.|frighten;generate;recommend|inside a period of time or distance|
 worthwhile|כדאי, שווה את המאמץ|Volunteering is a *worthwhile* activity.|demonstrate;recycle;invest|worth the time or effort|
-would|(עבר של will בדיבור עקיף)|She said she *would* call me later.|has;does;is|the past form of "will" when we report what someone said|` }];
+would|(עבר של will בדיבור עקיף)|She said she *would* call me later.|has;does;is|the past form of "will" when we report what someone said|` }, { id: 'B', name: 'List B', grp: 'incredible,spectacular,outstanding;occupation,living;summary,sum up;issue,theme;scene,setting;role,position;reason,judgment;contest,final;peculiar,mystery;mend,replace;acquire,get rid of', raw: `above|הנ"ל, שהוזכר קודם|Read the *above* text and answer the questions.|illustrate;exist;revise|mentioned earlier in the same text|
+account|דיווח, תיאור|He gave a full *account* of what happened at the party.|vary;invest;seldom|a report or description of an event|
+acquire|לרכוש, להשיג|She *acquired* good English by watching films.|proof;universe;unhealthy|to get or gain something|acquisition (n) רכישה
+age|תקופה, עידן|We live in the *age* of computers.|illustrate;appear;essentially|a period of history|aged (adj) בגיל
+agriculture|חקלאות|Many people in the village work in *agriculture*.|demonstrate;illustrate;deliberately|farming; growing food and raising animals|agricultural (adj) חקלאי
+all of a sudden|לפתע, פתאום|We were sitting in the park when, *all of a sudden*, it started to rain.|even though;provided that;in terms of|suddenly; quickly and without warning|
+altogether|בסך הכל|There are 30 students in the class *altogether*.|generate;introduce;investigate|in total|
+anxious|מודאג, חרד|She was *anxious* before her driving test.|demonstrate;educate;vary|worried and nervous|anxiety (n) חרדה
+apparent|ברור, גלוי|It was *apparent* that he was not telling the truth.|rely;generate;recycle|clear; easy to see or understand|apparently (adv) כנראה
+appropriate|מתאים, הולם|Jeans are not *appropriate* for a wedding.|appear;introduce;revise|right or suitable for a situation|
+atmosphere|אווירה|The party had a warm and happy *atmosphere*.|prevent;rely;naturally|the feeling or mood in a place|
+automatically|באופן אוטומטי|The door opens *automatically* when you walk near it.|illustrate;participate;investigate|by itself, without a person doing it|
+bad|רקוב, מקולקל|Don't drink the milk. It has gone *bad*.|generate;investigate;demonstrate|not fresh; rotten|
+be in charge|להיות אחראי, לנהל|Who *is in charge* of the school trip?|is unlike;is despite;is unless|to be the person who controls or manages something|
+be situated|להיות ממוקם|The hotel *is situated* by the sea.|is rely;is cope;is exist|to be in a particular place|
+behind|מפגר, מאחור (בהתקדמות)|I was sick for a week, so now I'm *behind* in math.|recommend;react;rely|slower than others; late with work|
+believe in|להאמין ב|I *believe in* hard work. It always pays off.|arrive in;cope in;rely in|to think that something is good or right|
+blame|אשמה|Don't put the *blame* on me. It wasn't my fault.|frighten;rely;deliberately|saying that someone is responsible for something bad|
+block|לחסום|A fallen tree *blocked* the road.|personality;consequence;extraordinary|to stop something from passing|
+brilliant|מבריק, חכם מאוד|She is a *brilliant* student. She always gets 100.|prevent;appear;educate|very intelligent|
+bring up|לגדל (ילדים)|My grandmother *brought up* six children.|relied on;coped with;focused on|to take care of a child until it is an adult|
+calculate|לחשב|*Calculate* how much money we need for the trip.|analysis;landscape;relevant|to find a number using math|calculator (n) מחשבון
+clothing|ביגוד|Bring warm *clothing*. It's cold in the mountains.|prevent;generate;seldom|clothes|
+competitive|תחרותי|Sport is very *competitive*. Everyone wants to win.|demonstrate;react;illustrate|wanting to win; trying to be better than others|competitor (n) מתחרה
+contemporary|עכשווי, בן זמננו|I like *contemporary* art more than old paintings.|educate;cope;recycle|modern; of the present time|
+contest|תחרות|She won first prize in a singing *contest*.|react;misunderstand;naturally|a competition|
+continent|יבשת|Africa is a huge *continent*.|illustrate;vary;essentially|one of the seven very large areas of land on Earth|
+copy|עותק|I bought a *copy* of the new Harry Potter book.|invest;prevent;necessarily|one single book, newspaper, etc.|
+criterion|קריטריון, אמת מידה|Price is not the only *criterion* when you buy a phone.|rely;prevent;necessarily|a standard used to judge something|
+cut down|לצמצם, להפחית|The doctor told him to *cut down* on sugar.|rely down;exist down;cope down|to do or use less of something|
+decade|עשור|My parents have lived here for a *decade*.|generate;recommend;deliberately|a period of ten years|
+declare|להכריז|The country *declared* independence in 1948.|priority;wildlife;financial|to say something officially|declaration (n) הצהרה
+degree|תואר (אקדמי)|She has a *degree* in biology from the university.|educate;revise;seldom|a qualification you get from a university|
+deliver|למסור, להעביר|The mailman *delivers* letters every morning.|landscape;knowledge;financial|to bring something to a person or place|
+demanding|תובעני, דורש מאמץ|Being a nurse is a very *demanding* job.|misunderstand;generate;cope|needing a lot of time and effort|
+detect|לגלות, לזהות|The machine can *detect* metal in bags.|theory;disaster;urban|to notice or discover something|
+determine|לקבוע|Your test results will *determine* which class you go to.|planet;flu;rural|to decide; to find out exactly|
+differ|לחלוק על, לא להסכים|We *differ* on many things, but we are still friends.|population;professor;urban|to disagree|
+differ from|להיות שונה מ|Prices *differ from* shop to shop.|rely from;cope from;exist from|to vary; to be different|
+disappointed|מאוכזב|I was *disappointed* that I didn't get the job.|cope;introduce;frighten|sad because something was not as good as you hoped|disappointment (n) אכזבה
+divide|לחלק|If you *divide* 10 by 2, you get 5.|theory;landscape;rural|to find how many times one number goes into another|division (n) חילוק, חלוקה
+domestic|פנימי, מקומי (של המדינה)|There are cheap *domestic* flights from Tel Aviv to Eilat.|educate;invest;cope|inside one country|
+done|גמור, סיים|Are you *done* with your homework? Let's go out.|investigate;invest;react|finished|
+double|להכפיל; פי שניים|The price of the ticket has *doubled*. It was 50 and now it's 100.|discovery;personality;considerable|to become two times bigger|
+economical|חסכוני|This small car is very *economical*. It uses little fuel.|misunderstand;rely;illustrate|not using a lot of money or fuel|
+editor|עורך|The *editor* of the newspaper decides what to print.|perform;introduce;unfortunately|a person who decides what goes into a newspaper or book|
+either way|כך או כך|We can take the bus or the train. *Either way*, we'll be late.|Even though;Provided that;Unless|in both cases|
+element|רכיב, מרכיב|Trust is an important *element* in any friendship.|revise;rely;seldom|a part of something|
+emerge|לצאת, להופיע|The sun *emerged* from behind the clouds.|knowledge;universe;rural|to come out; to appear|
+emotion|רגש|She cried with *emotion* at her daughter's wedding.|introduce;misunderstand;personally|a strong feeling like love, fear or anger|emotional (adj) רגשי
+exception|יוצא מן הכלל|Everyone came to the party, with the *exception* of Dan.|prevent;perform;essentially|a person or thing that is not included|
+exchange|להחליף|Can I *exchange* this shirt for a bigger one?|emphasis;disagreement;extraordinary|to give something and get something else for it|
+expected|צפוי|The *expected* weather for tomorrow is sunny.|invest;misunderstand;recommend|thought likely to happen|
+expedition|מסע, משלחת|They went on an *expedition* to the North Pole.|revise;participate;personally|a long trip for a special purpose|
+expense|הוצאה|A car is a big *expense*.|prevent;illustrate;necessarily|money you spend on something|at the expense of – על חשבון
+export|לייצא; ייצוא|Israel *exports* oranges to Europe.|proof;landscape;worthwhile|to sell goods to another country|
+expression|ביטוי|"Break a leg" is an *expression* that means "good luck".|recommend;demonstrate;hopefully|a word or phrase|
+extend|להאריך|The school *extended* the trip by two days.|proof;universe;rural|to make something last longer|
+extreme|קיצוני|Some animals can live in *extreme* cold.|recommend;frighten;exist|very great; very strong|
+further|רחוק יותר; נוסף|Tel Aviv is *further* from here than Haifa.|frighten;recommend;misunderstand|more far|farther (adj, adv) רחוק יותר
+fed up|נמאס, מאס|I'm *fed up* with the rain. I want summer!|in terms;at least;in charge|bored and annoyed with something|
+fetch|להביא|Please *fetch* me a glass of water from the kitchen.|population;theory;relevant|to go and bring back something|
+final|גמר (תחרות)|Our team reached the *final* of the competition.|cope;prevent;personally|the last game in a competition|semi-final (n) חצי גמר
+fit|בכושר, בריא|He runs every day to stay *fit*.|react;misunderstand;prevent|healthy and strong|fitness (n) כושר
+generation|דור|My grandparents' *generation* didn't have smartphones.|rely;frighten;seldom|all the people of about the same age|
+genuine|אמיתי, מקורי|Is this a *genuine* diamond or a fake?|frighten;introduce;generate|real; not false|
+get rid of|להיפטר מ|It's time to *get rid of* these old shoes.|rely rid of;cope rid of;exist rid of|to throw away or remove something you don't want|
+get wrong|לטעות ב|I always *get* his name *wrong*. Is it Dan or Dani?|rely ... wrong;cope ... wrong;exist ... wrong|to make a mistake about something|
+get worse|להחמיר|If you don't see a doctor, your cough will *get worse*.|rely worse;cope worse;exist worse|to become more bad|
+give away|לתת (בחינם), למסור|She *gave away* all her old toys to poor children.|relied on;coped with;focused on|to give something for free|
+go out|לצאת (לבלות)|Do you want to *go out* tonight? We can see a movie.|rely out;cope out;exist out|to leave home to have fun|
+hidden|חבוי, נסתר|The treasure was *hidden* under a tree.|frighten;cope;revise|kept where people cannot see it|
+highlight|להדגיש|The report *highlights* the need for more teachers.|intelligence;analysis;worthwhile|to show that something is important|
+historian|היסטוריון|A *historian* studies events of the past.|recommend;revise;seldom|an expert in history|
+historic|היסטורי (בעל חשיבות)|The first man on the moon was a *historic* moment.|vary;illustrate;prevent|very important in history|
+identical|זהה|The twins wear *identical* clothes.|revise;illustrate;prevent|exactly the same|
+immigration|הגירה, עלייה|*Immigration* to Israel grew in the 1990s.|educate;misunderstand;necessarily|coming to live in a new country|immigrant (n) מהגר, עולה
+import|לייבא; ייבוא|Israel *imports* cars from Japan.|population;planet;relevant|to buy goods from another country|
+impress|להרשים|She *impressed* everyone with her beautiful voice.|planet;disagreement;unique|to make people admire you|impressive (adj) מרשים
+impression|רושם|He made a good *impression* at the job interview.|appear;revise;personally|what you think or feel about someone|
+incredible|מדהים, לא ייאמן|The view from the mountain was *incredible*.|frighten;recycle;illustrate|amazing; hard to believe|incredibly (adv) באופן מדהים
+indoors|בפנים, בתוך הבית|It's raining. Let's play *indoors*.|misunderstand;prevent;revise|inside a building|
+infection|זיהום, דלקת|The doctor gave me medicine for my ear *infection*.|appear;frighten;deliberately|an illness caused by germs|
+input|תרומה, קלט|Thanks for your *input*. Your ideas really helped.|misunderstand;cope;essentially|ideas or help given to a project|
+inside|בפנים (ברגשות)|He smiled, but *inside* he was very sad.|perform;rely;react|in your feelings|
+interaction|אינטראקציה, קשר הדדי|There is a lot of *interaction* between students in this class.|vary;demonstrate;deliberately|people talking and working together|interact (v) לתקשר
+interpret|לתרגם (בעל פה)|She *interprets* Hebrew into Arabic at the hospital.|destruction;personality;efficient|to change spoken words into another language|
+interrupt|להפריע, לקטוע|Please don't *interrupt* me when I'm speaking.|salary;guidance;efficient|to stop someone while they are speaking|interruption (n) הפרעה
+involvement|מעורבות|Parents' *involvement* in school helps children.|frighten;recycle;unfortunately|taking part in something|involved (adj) מעורב; involve (v) לערב
+issue|נושא, סוגיה|Pollution is an important *issue* today.|introduce;generate;essentially|an important subject or problem|
+it looks like|נראה ש|*It looks like* it's going to rain.|In terms of;Provided that;Thanks to|it seems that|it looks as if / as though
+jam|פקק (תנועה)|We were stuck in a traffic *jam* for an hour.|vary;revise;essentially|a lot of cars that cannot move|
+journalist|עיתונאי|The *journalist* wrote an article about the election.|react;recommend;deliberately|a person who writes for newspapers or TV news|
+judgment|שיקול דעת|I trust your *judgment*. You always make good choices.|misunderstand;revise;unfortunately|the ability to make good decisions|
+just as good|טוב באותה מידה|The cheap phone is *just as good* as the expensive one.|in terms of;rely on;at least|equally good|just as bad / tall / clever
+justice|צדק|The people want *justice* for the victims.|recommend;demonstrate;unfortunately|fair treatment by the law|just (adj) צודק
+keen|נלהב, להוט|She is very *keen* on dancing.|react;vary;participate|very interested; wanting to do something|
+keep|לעכב|Sorry I'm late. What *kept* you?|theory;psychology;efficient|to delay someone|
+kit|ערכה|Every car should have a first-aid *kit*.|illustrate;investigate;unfortunately|a set of tools or things for a purpose|
+learn|לשנן, ללמוד בעל פה|Actors have to *learn* their lines.|professor;consequence;unique|to remember by heart|
+lecture|הרצאה|The professor gave a *lecture* on the history of Rome.|vary;appear;personally|a talk to a group of students|
+light|להאיר; להדליק|Candles *lit* the dark room.|wildlife;questionnaire;enjoyable|to give light to a place|in light of – לאור
+living|פרנסה|What do you do for a *living*? I'm a teacher.|recommend;demonstrate;personally|the money you earn from work|
+logical|הגיוני|There must be a *logical* reason for his behavior.|recommend;perform;invest|making sense|logic (n) היגיון
+look forward to|לצפות בכיליון עיניים|I'm *looking forward to* the summer vacation.|relying at;coping at;existing at|to feel happy about something that will happen|
+lower|להנמיך, להוריד|Please *lower* your voice. The baby is sleeping.|salary;illness;financial|to make something less high or less loud|
+make sense|להיות הגיוני|His story doesn't *make sense*. I don't believe him.|rely sense;cope sense;exist sense|to be clear and logical|
+make up|להמציא|She didn't really see a ghost. She *made* it *up*.|relied ... on;coped ... with;focused ... on|to invent a story that is not true|made up of – מורכב מ
+make up your mind|להחליט|I can't *make up my mind*. Should I buy the red or the blue one?|rely up my mind;cope up my mind;exist up my mind|to decide|
+mend|לתקן|Can you *mend* the hole in my shirt?|illness;destruction;reliable|to repair; to fix|
+mixture|תערובת|The cake is a *mixture* of flour, eggs and sugar.|recycle;appear;naturally|things mixed together|
+monthly|חודשי|We pay a *monthly* fee for the gym.|appear;perform;recycle|happening every month|
+mystery|תעלומה|How the money disappeared is still a *mystery*.|introduce;educate;necessarily|something that nobody can explain|mysterious (adj) מסתורי
+name|לנקוב בשם|The police haven't *named* the driver yet.|population;landscape;efficient|to tell the public who someone is|
+native|יליד; שפת אם|English is his *native* language.|react;introduce;demonstrate|connected with the place where you were born|native language – שפת אם
+neither … nor|לא… ולא|*Neither* Dan *nor* Ron came to class.|Thanks to;In terms of;Rely on|not one and not the other|
+nightmare|סיוט|I had a *nightmare* about a big snake.|misunderstand;recommend;personally|a very bad dream|
+nonsense|שטויות|That's *nonsense*! Cats can't fly.|generate;invest;necessarily|something that is silly or not true|
+not believe a word|לא להאמין למילה|He says he was sick, but I *don't believe a word* of it.|don't rely a word;don't cope a word;don't exist a word|to not believe anything someone says|not understand / hear / say a word
+not until|רק כאשר, לא לפני|You can't go out *until* you finish your homework.|thanks to;in terms of;at least|only after|
+occupation|מקצוע, עיסוק|Please write your name and *occupation* on the form.|participate;demonstrate;personally|a job|
+occupy|לתפוס, למלא (מקום, זמן)|Video games *occupy* most of his free time.|proof;professor;reliable|to fill a place or a period of time|occupied (adj) תפוס
+oil|נפט|Saudi Arabia sells a lot of *oil*.|prevent;rely;personally|a thick liquid from under the ground used as fuel|
+on the whole|בסך הכל, באופן כללי|*On the whole*, the trip was great.|Unless;Even though;Provided that|generally; in most ways|
+open|לפתוח (רשמית)|The mayor *opened* the new library.|knowledge;psychology;reliable|to start something officially|opening (n) פתיחה
+operate|לנתח (רפואית)|The doctors had to *operate* on his knee.|population;disaster;frequent|to do surgery|operation (n) ניתוח
+organ|איבר (בגוף)|The heart is an important *organ*.|exist;misunderstand;unfortunately|a part of the body, like the heart or lungs|
+organization|ארגון, סידור|Good *organization* is the key to a successful party.|rely;generate;essentially|the way things are arranged|
+outstanding|יוצא מן הכלל, מצוין|She got a prize for her *outstanding* work.|demonstrate;perform;generate|excellent|
+part-time|במשרה חלקית|He has a *part-time* job in a café after school.|at least;in terms of;thanks to|working only some hours of the day or week|
+patient|סבלני|Be *patient*. The bus will come soon.|frighten;misunderstand;generate|able to wait calmly|patience (n) סבלנות
+peculiar|מוזר, משונה|There is a *peculiar* smell in the kitchen.|introduce;recommend;generate|strange; unusual|
+place|מקום (באוניברסיטה, בתחרות)|She won first *place* in the race.|appear;illustrate;seldom|a position in a race; a place at university|
+point (n)|נקודה (בזמן), רגע|At that *point*, everyone started to laugh.|invest;frighten;unfortunately|a particular time or place|
+point (v)|להפנות, לכוון|Don't *point* at people. It's rude.|professor;salary;frequent|to show something with your finger|
+position|מצב|I'm in a difficult *position*. I promised to help both of them.|rely;cope;necessarily|the situation someone is in|
+potential|פוטנציאל|She has the *potential* to be a great singer.|misunderstand;cope;unfortunately|ability that can develop in the future|potentially (adv) באופן פוטנציאלי
+preference|העדפה|Do you have a *preference*, tea or coffee?|rely;illustrate;unfortunately|liking one thing more than another|
+present|להעניק, להגיש|The principal *presented* the prizes to the winners.|consequence;flu;reliable|to give something formally|
+pressure|לחץ|There is a lot of *pressure* on students before exams.|demonstrate;revise;unfortunately|a feeling that you must do something|
+prime|ראשי, עיקרי|Safety is our *prime* concern.|illustrate;revise;demonstrate|main; most important|primary (adj) ראשוני, יסודי
+principal|מנהל בית ספר; עיקרי|The *principal* spoke to all the students.|participate;demonstrate;hopefully|the head of a school|
+promote|לקדם (בדרגה)|She worked hard and was *promoted* to manager.|analysis;salary;urban|to give someone a higher position at work|promotion (n) קידום
+put up with|לסבול, להשלים עם|I can't *put up with* this noise any longer!|rely up with;cope up with;exist up with|to accept something bad without complaining|
+reach|להושיט יד, להגיע אל|I can't *reach* the top shelf. Can you help me?|knowledge;disagreement;visible|to stretch out your arm to touch something|
+reason|היגיון, שכל|He won't listen to *reason*.|cope;recommend;naturally|good sense; good judgment|
+record|לתעד, לרשום|The nurse *recorded* my weight and height.|guidance;illness;unique|to write down information to keep it|
+reflect|לשקף, להחזיר בבואה|The mountains were *reflected* in the lake.|personality;psychology;enjoyable|to show an image, like a mirror|reflection (n) השתקפות
+register|להירשם|You must *register* for the course before Sunday.|emphasis;salary;considerable|to put your name on an official list|registration (n) הרשמה
+regret|להצטער על|I *regret* saying those things to my friend.|emphasis;population;financial|to feel sorry about something you did|
+relate|לקשר, להתייחס|I can't *relate* to people who hate animals.|theory;population;efficient|to connect; to understand someone's feelings|related (adj) קשור; relationship (n) מערכת יחסים; relative (adj) יחסי
+relax|להירגע|After work I like to *relax* on the sofa.|destruction;landscape;unhealthy|to rest and feel calm|relaxed (adj) רגוע
+remark|הערה|He made a funny *remark* about my hat.|introduce;misunderstand;essentially|a comment|
+remote|נידח, מרוחק|They live in a *remote* village in the mountains.|frighten;educate;recycle|far away from other places|
+replace|להחליף (במקום)|We need to *replace* the broken window.|destruction;landscape;financial|to put a new thing in place of an old one|replacement (n) תחליף
+rescue|להציל; הצלה|The firefighters *rescued* the family from the fire.|universe;priority;reliable|to save someone from danger|
+respect|כבוד; לכבד|Children should show *respect* to their teachers.|exist;rely;personally|a feeling that someone is good and important|respectable (adj) מכובד
+retire|לצאת לפנסיה|My grandfather *retired* at the age of 67.|salary;personality;worthwhile|to stop working because you are old|retired (adj) בפנסיה; retirement (n) פרישה
+right|נכון, ראוי (מוסרית)|It's not *right* to take things that aren't yours.|recycle;appear;introduce|morally good; fair|
+role|תפקיד|Parents play an important *role* in a child's education.|investigate;react;naturally|the job or function someone has|
+room|מקום|Is there *room* for one more person in the car?|cope;generate;personally|space|
+rough|משוער, לא מדויק|Can you give me a *rough* idea of the price?|illustrate;frighten;appear|not exact|roughly (adv) בערך
+rule (n)|כלל, חוק|It's a school *rule*: no phones in class.|demonstrate;prevent;naturally|something you must or must not do|
+rule (v)|לשלוט, למלוך|The king *ruled* the country for forty years.|landscape;knowledge;considerable|to control a country|ruler (n) שליט
+run|לנהל|My aunt *runs* a small bakery.|analysis;theory;visible|to manage a business|
+rush|למהר; חיפזון|Don't *rush*. We have plenty of time.|wildlife;destruction;extraordinary|to do something or go somewhere very quickly|
+satisfy|לספק, להשביע רצון|Nothing *satisfies* him. He always complains.|salary;illness;efficient|to make someone happy by giving what they want|satisfaction (n) סיפוק; satisfied (adj) מרוצה; satisfactory (adj) משביע רצון
+scale|קנה מידה, היקף|The fire caused damage on a huge *scale*.|investigate;cope;unfortunately|the size of something|
+scene|סצנה|The last *scene* of the film was very sad.|demonstrate;illustrate;seldom|a part of a film or play|scenery (n) נוף, תפאורה
+schedule|לוח זמנים|What's on your *schedule* for today?|investigate;recommend;personally|a plan of what you will do and when|
+sensitive|רגיש|She is very *sensitive*. She cries easily.|recycle;participate;cope|easily upset|sensitivity (n) רגישות
+service|שירות|My brother did his army *service* in the north.|educate;recycle;essentially|work you do for the country or for others|serve (v) לשרת
+set|קבוע, נקבע מראש|The school starts at a *set* time every day.|recommend;invest;revise|fixed; decided before|
+setting|רקע, מקום ההתרחשות|The *setting* of the story is a small town in Italy.|exist;participate;necessarily|the time and place where a story happens|
+shortly|בקרוב, תוך זמן קצר|The doctor will see you *shortly*.|investigate;appear;educate|soon|
+shut down|לסגור (לצמיתות); לכבות|The factory *shut down* last year.|relied down;coped down;existed down|to close a business; to stop working|
+similarity|דמיון|There is a great *similarity* between the two sisters.|exist;frighten;unfortunately|being like something else|
+slow down|להאט|*Slow down*! You're driving too fast.|Rely down;Cope down;Exist down|to go less fast|slow up
+so-called|כביכול, מה שנקרא|The *so-called* "healthy" snack was full of sugar.|in terms;at least;thanks|named in a way you think is not true|
+society|אגודה, מועדון|She joined the school's drama *society*.|demonstrate;react;seldom|a club or organization|social (adj) חברתי
+sooner or later|במוקדם או במאוחר|Don't worry. *Sooner or later* you'll find a job.|In terms of;Unless;Provided that|at some time in the future|
+spectacular|מרהיב|The fireworks were *spectacular*.|perform;react;invest|very exciting to see|
+speech|נאום|The president gave a *speech* on TV.|demonstrate;cope;hopefully|a formal talk to a group of people|
+spoil|לקלקל, להרוס|The rain *spoiled* our picnic.|landscape;disagreement;extraordinary|to ruin; to make something bad|
+start off|להתחיל|Let's *start off* with a short game.|rely off;cope off;exist off|to begin|
+style|סגנון|I love her *style*. She always looks great.|invest;introduce;seldom|a special way of doing or making something|
+sum up|לסכם|At the end of the lesson, the teacher *summed up* the main points.|relied up;coped up;existed up|to give the main points in a few words|
+summary|סיכום|Write a short *summary* of the story.|revise;frighten;personally|a short text that gives the main points|
+support|לתמוך, לעודד|I *support* Maccabi Haifa. I go to every game.|analysis;disagreement;flexible|to want a team or person to succeed; to help|supporter (n) אוהד, תומך
+survive|לשרוד|Only three people *survived* the plane crash.|population;professor;financial|to stay alive after something dangerous|survival (n) הישרדות; survivor (n) ניצול
+take into account|להביא בחשבון|You should *take into account* that the shops close early on Friday.|rely into account;cope into account;exist into account|to think about something when you decide|
+take part|להשתתף|Twenty students will *take part* in the competition.|rely part;cope part;exist part|to join in an activity|
+take place|להתקיים, להתרחש|The wedding will *take place* in June.|rely place;cope place;exist place|to happen|
+take the opportunity|לנצל את ההזדמנות|I'd like to *take this opportunity* to thank my parents.|rely this opportunity;cope this opportunity;exist this opportunity|to use a chance to do something|
+take seriously|להתייחס ברצינות|You should *take* your health *seriously*.|rely ... seriously;cope ... seriously;exist ... seriously|to think something is important|seriously (adv) ברצינות
+take responsibility for|לקחת אחריות על|He *took responsibility for* the mistake and said sorry.|relied for;coped for;existed for|to say that something is your job or your fault|accept / claim responsibility for
+the headlines|הכותרות|The election was in all *the headlines*.|the arrive;the cope;the slowly|the most important news stories|
+the heart of|לב (העניין, המקום)|The hotel is in *the heart of* the city.|the rely of;the cope of;the slowly of|the center or most important part of|
+the main thing|העיקר|*The main thing* is that nobody was hurt.|The rely thing;The slowly thing;The cope thing|the most important thing|
+the reality of|המציאות של|*The reality of* life in the army is hard.|The rely of;The slowly of;The cope of|the true situation of something|
+theme|נושא מרכזי|Love is the main *theme* of the song.|introduce;vary;unfortunately|the main subject|
+to|עד (טווח)|The shop is open from 8 *to* 6.|investigate;vary;exist|until (in a range)|
+to start with|ראשית, קודם כל|*To start with*, we need to find a place to live.|Unless;Even though;Rely on|first; at the beginning|
+treasure|אוצר|The pirates buried their *treasure* on the island.|revise;invest;deliberately|gold, jewels or other valuable things|
+try|ניסיון|It's hard, but give it a *try*.|perform;illustrate;unfortunately|an attempt|
+turn|תור|Wait for your *turn*. Don't push.|exist;introduce;deliberately|the time when it is your chance to do something|
+uncomfortable|לא נוח|These shoes are *uncomfortable*. They hurt my feet.|investigate;revise;react|not comfortable|
+underneath|מתחת|I found my keys *underneath* the sofa.|prevent;generate;recommend|under|
+understand|להבין (רגשות), להזדהות|I *understand* how you feel. I was also sad when my dog died.|wildlife;psychology;visible|to know how someone feels|understanding (n) הבנה; (adj) מבין, אוהד
+undo|לבטל, לפתוח (כפתור)|I can't *undo* this button.|essay;theory;efficient|to open something that is tied or closed; to cancel|
+unemployed|מובטל|He has been *unemployed* for six months.|recommend;react;exist|without a job|
+unexpected|בלתי צפוי|We had an *unexpected* visit from my uncle.|illustrate;invest;introduce|surprising; not expected|
+up-to-date|עדכני|This website gives *up-to-date* news.|at least;in terms of;thanks to|modern; with the latest information|
+urgent|דחוף|Please call me back. It's *urgent*.|vary;rely;introduce|needing action now|urgently (adv) בדחיפות
+use up|לגמור, לנצל עד הסוף|We *used up* all the milk. Let's buy more.|relied up;coped up;existed up|to use all of something|
+virtual reality|מציאות מדומה|With *virtual reality* glasses, you feel like you are in space.|at least;in terms of;thanks to|a computer world that seems real|
+vowel|תנועה (אות ניקוד)|A, e, i, o and u are *vowels*.|invest;prevent;seldom|the letters a, e, i, o, u|
+waste|לבזבז|Don't *waste* water. Turn off the tap.|disaster;essay;reliable|to use too much of something or use it badly|
+wealth|עושר|He made his *wealth* from oil.|demonstrate;participate;unfortunately|a lot of money|wealthy (adj) עשיר
+welcome|לקבל בברכה|I *welcome* your ideas. Please share them.|psychology;emphasis;relevant|to be happy to get something|
+wherever|בכל מקום ש|Sit *wherever* you like.|react;participate;appear|in any place|` }, { id: 'C', name: 'List C', grp: 'marvelous,super;quarrel,dispute;reassure,assure;annoy,bother,disturb;capture,grab;quit,give up,give in;ashamed,shame,shaming;log off,log in;deaf,disabled;smart,wise;tiring,tough', raw: `on your own|לבד, בעצמך|Did you build this model all *on your own*?|in terms of;thanks to;provided that|alone; without help|all on your own
+any minute now|בכל רגע|Get ready. The guests will arrive *any minute now*.|in terms of;thanks to;provided that|very soon|at any minute
+in your twenties|בשנות העשרים לחייך|My parents met when they were *in their twenties*.|rely their twenties;cope their twenties;exist their twenties|between the ages of 20 and 29|in your thirties / 30s
+absorb|לספוג|A sponge *absorbs* water.|landscape;analysis;rural|to take in liquid|
+access|גישה|Students have *access* to the library all day.|exist;educate;hopefully|a way to get to or use something|accessible (adj) נגיש
+ambition|שאיפה, אמביציה|Her *ambition* is to become a doctor.|vary;rely;deliberately|a strong wish to achieve something|ambitious (adj) שאפתן
+annoy|להרגיז, לעצבן|It really *annoys* me when people are late.|questionnaire;theory;frequent|to make someone a little angry|annoyed (adj) מעוצבן; annoying (adj) מעצבן
+argue|לטעון, לנמק|Some people *argue* that homework is not useful.|priority;guidance;rural|to give reasons why you think something|argument (n) טענה, ויכוח
+as a matter of fact|למען האמת, בעצם|"Do you know Dan?" "*As a matter of fact*, he's my cousin."|Provided that;Unless;Even though|actually; in fact|
+ashamed|מתבייש|I was *ashamed* of my bad behavior.|appear;frighten;introduce|feeling bad about something you did|
+aside|הצידה|Please step *aside* and let the doctor pass.|cope;frighten;invest|to one side|
+assure|להבטיח, להרגיע|I *assure* you that everything will be fine.|disaster;planet;extraordinary|to promise; to tell someone not to worry|assurance (n) הבטחה
+at its best|במיטבו|The city is *at its best* in spring.|rely its best;cope its best;exist its best|as good as it can be|at his / her best
+attraction|אטרקציה, מוקד משיכה|The Western Wall is a big tourist *attraction*.|educate;revise;naturally|a place people want to visit|
+awareness|מודעות|We need more *awareness* of the dangers of smoking.|recommend;cope;necessarily|knowing about something|
+barely|בקושי|I was so tired I could *barely* open my eyes.|invest;participate;misunderstand|almost not|
+barrier|מחסום|The police put a *barrier* across the road.|demonstrate;recommend;unfortunately|something that blocks the way|
+be about to|עומד ל|Hurry! The train *is about to* leave.|is rely to;is cope to;is exist to|to be going to do something very soon|be just about to
+be out of|לגמור, שאין עוד|We *are out of* bread. Can you buy some?|are rely of;are cope of;are exist of|to have no more of something|
+beat|קצב|I love the *beat* of this song. It makes me dance.|illustrate;exist;unfortunately|the rhythm in music|
+bend|לכופף, להתכופף|*Bend* your knees when you lift heavy things.|analysis;wildlife;unique|to make something curved; to move your body down|bent (adj) כפוף
+biology|ביולוגיה|In *biology* we learn about plants and animals.|prevent;generate;necessarily|the study of living things|
+bitter|מר|This coffee is too *bitter*. Add some sugar.|investigate;exist;recommend|with a strong, sharp taste, not sweet|
+bold|נועז, אמיץ|It was a *bold* decision to leave his job and travel.|introduce;prevent;educate|brave; not afraid of risks|
+bother|להטריד, להפריע|Does the music *bother* you? I can turn it off.|emphasis;wildlife;rural|to annoy or worry someone|
+bottom|תחתון|The books are on the *bottom* shelf.|exist;cope;recommend|lowest|
+breeze|רוח קלה, בריזה|A cool *breeze* came in from the sea.|revise;introduce;hopefully|a light wind|
+brilliant|בוהק, צבעוני|She wore a dress in *brilliant* red.|participate;perform;react|very bright and full of color|
+can tell|לזהות, להבחין|I *can tell* you're tired. You're yawning all the time.|rely tell;cope tell;exist tell|to know from what you see or hear|
+capacity|קיבולת|The stadium has a *capacity* of 30,000 people.|perform;revise;hopefully|the amount something can hold|
+cash|לפדות (צ'ק)|I went to the bank to *cash* a check.|intelligence;theory;urban|to change a check into money|
+capture|ללכוד, לתפוס|The police *captured* the thief.|flu;proof;worthwhile|to catch|
+casual|יומיומי, לא רשמי|On Fridays we wear *casual* clothes to work.|recycle;vary;misunderstand|relaxed; not formal|
+ceremony|טקס|The graduation *ceremony* was very moving.|prevent;illustrate;naturally|a formal event, like a wedding|
+chairperson|יושב ראש|The *chairperson* opened the meeting.|participate;illustrate;unfortunately|the person who leads a meeting or committee|
+chase|לרדוף אחרי; מרדף|The dog *chased* the cat up a tree.|guidance;universe;considerable|to run after someone to catch them|
+cheat|לרמות; רמאי|He *cheated* on the test and got caught.|wildlife;planet;visible|to act dishonestly to win or to pass|
+classic|קלאסי, מופתי|"Casablanca" is a *classic* film.|vary;generate;perform|very good and popular for a long time|classical (adj) קלאסי (מוזיקה)
+clinic|מרפאה|I have an appointment at the eye *clinic*.|introduce;appear;necessarily|a place where you see a doctor|clinical (adj) קליני
+coach|מאמן|The *coach* told the players to run faster.|exist;perform;necessarily|a person who trains a sports team|
+collector|אספן|My uncle is a stamp *collector*.|educate;introduce;essentially|a person who collects things as a hobby|
+correspond|להתכתב|I *correspond* with a pen pal in Canada.|proof;flu;efficient|to write letters to someone|correspondent (n) כתב; correspondence (n) התכתבות
+costume|תחפושת|What *costume* are you wearing for Purim?|recycle;demonstrate;naturally|special clothes you wear to look like someone else|
+courage|אומץ|It takes *courage* to say you're sorry.|misunderstand;exist;personally|bravery|courageous (adj) אמיץ
+cover|לסקר (חדשות)|Three TV channels *covered* the story.|population;proof;worthwhile|to report on news|coverage (n) סיקור
+cure|לרפא; תרופה|There is still no *cure* for the common cold.|cope;react;seldom|something that makes an illness go away|
+cyberbullying|בריונות ברשת|*Cyberbullying* can hurt as much as hitting.|generate;perform;deliberately|being cruel to someone online|
+cycle|לרכוב על אופניים|I *cycle* to school every day.|flu;intelligence;unique|to ride a bicycle|cyclist (n) רוכב אופניים
+deaf|חירש|He is *deaf*, so we talk in sign language.|introduce;recycle;generate|not able to hear|
+debt|חוב|He is in *debt*. He owes the bank a lot of money.|participate;invest;hopefully|money you owe|
+decorate|לקשט|We *decorated* the classroom for the party.|psychology;questionnaire;worthwhile|to make something look nice|decoration (n) קישוט
+dedicate|להקדיש|She *dedicated* the book to her mother.|essay;disaster;visible|to say that something is in honor of someone|
+departure|יציאה, המראה|Our *departure* is at 6 a.m.|introduce;educate;necessarily|leaving a place|depart (v) לצאת, לעזוב
+deposit|פיקדון, מקדמה|You must pay a *deposit* when you rent a flat.|participate;generate;hopefully|money paid first as part of a payment|
+deserve|להיות ראוי ל|You worked hard. You *deserve* a rest.|knowledge;analysis;worthwhile|to have earned something|
+destination|יעד|Eilat is a popular holiday *destination*.|perform;recycle;unfortunately|the place you are going to|
+direct|לביים|Steven Spielberg *directed* this film.|guidance;intelligence;frequent|to be in charge of making a film or play|direction (n) כיוון; בימוי
+disabled|נכה, בעל מוגבלות|There is a parking space for *disabled* people.|cope;demonstrate;educate|having a condition that makes some actions hard|
+dispute|מחלוקת, סכסוך|There is a *dispute* between the two countries about the border.|demonstrate;frighten;personally|a disagreement|
+distinguish|להבחין, להבדיל|Can you *distinguish* between the twins?|theory;personality;reliable|to see the difference|
+disturb|להפריע|Please don't *disturb* me. I'm studying.|guidance;personality;relevant|to interrupt or bother someone|
+do a good job|לעשות עבודה טובה|You *did a great job* on this project!|relied a great job;coped a great job;existed a great job|to do something well|do an excellent job
+dozen|תריסר|I bought a *dozen* eggs.|generate;vary;deliberately|twelve|
+draft|טיוטה|This is just the first *draft* of my essay.|introduce;generate;personally|a first version of a piece of writing|
+dramatic|דרמטי|There was a *dramatic* rise in prices.|illustrate;educate;misunderstand|sudden and very great|
+earth|אדמה|Plant the seeds in the *earth*.|educate;recommend;naturally|soil; ground|
+earthquake|רעידת אדמה|The *earthquake* destroyed many buildings.|demonstrate;invest;deliberately|a sudden shaking of the ground|
+elderly|קשיש, מבוגר|We help an *elderly* woman with her shopping.|generate;prevent;frighten|old|
+enter|להקליד, להזין|*Enter* your password and click OK.|illness;knowledge;efficient|to type information into a computer|
+episode|פרק (בסדרה)|Did you see the last *episode* of the series?|introduce;exist;naturally|one part of a TV series|
+equal|לשוות, להיות שווה ל|Two plus two *equals* four.|illness;intelligence;relevant|to be the same in amount|equality (n) שוויון
+escape|בריחה|The prisoner's *escape* was on the news.|prevent;recycle;necessarily|getting away from a place|
+fare|מחיר נסיעה|The bus *fare* is six shekels.|generate;revise;unfortunately|money you pay to travel|
+fire|לפטר|The boss *fired* him because he was always late.|planet;discovery;frequent|to make someone leave their job|
+firm|קשה, יציב|This bed is too *firm*. I like soft beds.|recycle;recommend;invest|hard; solid|firmly (adv) בחוזקה
+float|לצוף|Wood *floats* on water.|emphasis;landscape;urban|to stay on top of water|
+fold|לקפל|*Fold* the paper in half.|disaster;population;flexible|to bend paper or cloth over itself|
+follow|להבין, לעקוב|Sorry, I can't *follow* you. Can you explain again?|wildlife;consequence;extraordinary|to understand|
+for the sake of|למען|He stopped smoking *for the sake of* his children.|in terms;rely on;at least|to help or because of someone|for your sake
+formal|רשמי|You must wear *formal* clothes to the dinner.|revise;demonstrate;participate|official; not casual|
+former|לשעבר|The *former* president visited our school.|participate;appear;perform|from before; past|formerly (adv) בעבר
+fortune|הון|He made a *fortune* selling phones.|appear;illustrate;necessarily|a very large amount of money|
+free|חופשי|You are *free* to choose any book you like.|demonstrate;vary;investigate|able to do what you want|
+free will|בחירה חופשית|He joined the army of his own *free will*.|in terms of;thanks to;at least|the ability to make your own choices|
+frozen|קפוא|We eat *frozen* vegetables in winter.|introduce;revise;educate|kept very cold so it becomes hard|
+generous|נדיב|My uncle is very *generous*. He gives us nice gifts.|frighten;investigate;misunderstand|happy to give things to others|
+get|לענות (לטלפון, לדלת)|Can you *get* the phone? I'm in the shower.|destruction;questionnaire;flexible|to answer the phone or the door|
+get in touch|ליצור קשר|*Get in touch* with me when you arrive.|Rely in touch;Cope in touch;Exist in touch|to contact someone|
+give in|להיכנע, לוותר|He asked and asked until his mother *gave in*.|relied in;coped in;existed in|to stop arguing and agree|give up
+give up|להפסיק, לוותר על|My father *gave up* smoking last year.|relied up;coped up;existed up|to stop doing something|
+go ahead|להמשיך, קדימה|"Can I ask a question?" "Sure, *go ahead*."|rely ahead;cope ahead;exist ahead|to start or continue|
+grab|לחטוף, לתפוס|He *grabbed* my bag and ran away.|analysis;intelligence;frequent|to take something quickly|
+grateful|אסיר תודה|I'm *grateful* for your help.|educate;rely;recycle|thankful|
+hardware|חומרה (מחשב)|The computer *hardware* is old, but it works.|invest;recommend;deliberately|the machine parts of a computer|
+headquarters|מטה|The company's *headquarters* are in Tel Aviv.|introduce;revise;necessarily|the main office of an organization|
+here you are|הנה, בבקשה|"Can I have the salt?" "*Here you are*."|Rely you are;Cope you are;Exist you are|said when you give something to someone|here it is
+hold up|לעכב|Sorry I'm late. I was *held up* in traffic.|relied up;coped up;existed up|to delay|
+honesty|כנות, יושר|I like his *honesty*. He always tells the truth.|illustrate;demonstrate;necessarily|telling the truth|
+idiom|ניב, ביטוי|"It's raining cats and dogs" is an *idiom*.|react;prevent;essentially|a group of words with a special meaning|
+in turn|בתורו, בזה אחר זה|The students read the poem *in turn*.|at least;thanks to;provided that|one after another|
+incident|תקרית|There was a small *incident* at the game, but nobody was hurt.|prevent;react;seldom|an event, often a bad one|
+laugh|צחוק|She has a loud *laugh*.|misunderstand;investigate;seldom|the sound you make when something is funny|laughter (n) צחוק
+layer|שכבה|There was a thin *layer* of dust on the table.|introduce;appear;unfortunately|a flat part that covers something|
+leave behind|להשאיר מאחור|I *left* my phone *behind* at school.|relied ... on;coped ... with;existed ... in|to forget to take something with you|
+let out|לשחרר, להוציא|*Let* the cat *out*. It wants to go outside.|Rely ... in;Cope ... with;Exist ... on|to allow someone to leave|
+let in|להכניס|Don't *let* anyone *in* while I'm out.|rely ... on;cope ... with;exist ... on|to allow someone to enter|let past / through
+light|להדליק|*Light* the candles on the cake.|population;destruction;reliable|to make something start to burn|
+lightly|קלות, בעדינות|He touched my arm *lightly*.|invest;cope;revise|gently; not strongly|
+liquid|נוזל|Water and milk are *liquids*.|invest;appear;essentially|something like water that flows|
+lively|תוסס, מלא חיים|The market is a *lively* place full of colors and noise.|participate;rely;revise|full of energy|
+load|להוריד/להעלות (מחשב)|The page is *loading*. Please wait.|psychology;illness;financial|to put data into a computer|download (v) להוריד; upload (v) להעלות
+loan|הלוואה|He took a *loan* from the bank to buy a car.|educate;appear;naturally|money that you borrow|
+log in|להתחבר (מחשב)|*Log in* with your name and password.|Rely in;Cope in;Exist in|to start using a computer system|log on
+log off|להתנתק|Don't forget to *log off* when you finish.|rely off;cope off;exist off|to stop using a computer system|log out
+lonely|בודד|He felt *lonely* in the new city.|cope;invest;perform|sad because you are alone|
+look|מבט|She gave me an angry *look*.|revise;rely;seldom|the act of looking|
+lose patience|לאבד סבלנות|The teacher *lost patience* with the noisy class.|relied patience;coped patience;existed patience|to stop being patient|lose interest
+maker|יצרן|Toyota is a famous car *maker*.|invest;prevent;naturally|a company that makes something|
+mark|כתם, סימן|There is a dirty *mark* on your shirt.|prevent;rely;unfortunately|a small spot or line|
+marvelous|נפלא|We had a *marvelous* time in Paris.|invest;revise;appear|wonderful|
+mayor|ראש עיר|The *mayor* opened the new park.|invest;recommend;naturally|the head of a city|
+melt|להימס|The ice cream *melted* in the sun.|population;proof;unhealthy|to change from solid to liquid with heat|
+membership|חברות (במועדון)|*Membership* in the gym costs 200 shekels a month.|rely;cope;essentially|being a member of a group|
+message|מסר|The *message* of the film is that family is important.|appear;participate;deliberately|the main idea|
+might as well|כדאי כבר, אין סיבה שלא|The bus is late. We *might as well* walk.|rely as well;cope as well;exist as well|to do something because there's no better choice|
+miss|החטאה|After two *misses*, he finally scored a goal.|revise;recommend;hopefully|a shot that does not hit|
+modest|צנוע|He's very *modest*. He never talks about his success.|recommend;misunderstand;introduce|not proud|
+mood|מצב רוח|She's in a good *mood* today.|rely;vary;unfortunately|the way you feel|
+name|שם, מוניטין|The restaurant has a good *name* in town.|recommend;illustrate;essentially|reputation|
+off|הנחה; חופשי מעבודה|Everything is 20% *off* this week.|questionnaire;psychology;extraordinary|less than the usual price|
+offense|עבירה|Driving without a license is an *offense*.|investigate;frighten;necessarily|a crime|
+once in a while|מדי פעם|We go to the cinema *once in a while*.|in terms of;thanks to;provided that|sometimes; not often|every once in a while
+or so|בערך|It will take an hour *or so*.|or rely;or cope;or exist|about; more or less|
+organic|אורגני|We buy *organic* vegetables.|frighten;revise;appear|grown without chemicals|
+pace|קצב|Walk at your own *pace*.|exist;educate;unfortunately|the speed of moving or doing something|
+partner|שותף|She opened a business with a *partner*.|frighten;recommend;seldom|a person you work or do business with|partnership (n) שותפות
+pause|הפסקה קצרה|After a short *pause*, he answered.|recommend;participate;necessarily|a short stop|
+peaceful|שליו, שקט|The village is quiet and *peaceful*.|demonstrate;vary;exist|calm and quiet|
+plot|עלילה|The *plot* of the film was hard to follow.|introduce;revise;essentially|the story of a book or film|
+position|עמדה, תפקיד|He plays in the *position* of goalkeeper.|perform;react;essentially|a job; the part someone plays in a team|
+pour|לרדת גשם חזק|Take an umbrella. It's *pouring*.|consequence;universe;unhealthy|to rain heavily|
+powder|אבקה|Add the *powder* to the milk.|demonstrate;investigate;essentially|very small dry pieces, like flour|
+preposition|מילת יחס|"In", "on" and "at" are *prepositions*.|generate;demonstrate;naturally|a word like in, on, at|
+pride|גאווה|She looked at her son with *pride*.|demonstrate;recommend;naturally|a feeling of being proud|
+punish|להעניש|The teacher *punished* him for being rude.|destruction;proof;enjoyable|to make someone suffer for doing wrong|punishment (n) עונש
+quarrel|ריב; לריב|The children had a *quarrel* about the toy.|react;perform;naturally|an angry argument|
+quit|לעזוב, להפסיק|She *quit* her job and went to study.|universe;questionnaire;relevant|to stop doing something; to leave|
+race|גזע|People of every *race* live in this city.|exist;recycle;seldom|a group of people with the same origin|racial (adj) גזעי
+raw|נא, לא מבושל|You can eat carrots *raw*.|illustrate;demonstrate;recommend|not cooked|
+reassure|להרגיע|The doctor *reassured* me that it was nothing serious.|analysis;emphasis;considerable|to tell someone not to worry|
+remain calm|להישאר רגוע|Try to *remain calm* during the test.|rely calm;cope calm;exist calm|to stay calm|remain open
+reserve|להזמין (מקום)|I *reserved* a table for four at the restaurant.|population;emphasis;reliable|to book|reservation (n) הזמנה
+server|שרת|The website is down because the *server* stopped working.|educate;prevent;deliberately|a computer that stores websites and data|
+shame|חבל; בושה|It's a *shame* you can't come to the party.|frighten;generate;unfortunately|something sad or disappointing|
+shaming|הלבנת פנים, ביוש|Online *shaming* can hurt young people.|cope;recycle;hopefully|making someone feel ashamed in public|
+shelter|מחסה, מקלט|We found *shelter* from the rain under a tree.|react;investigate;personally|a place that protects you|
+show up|להגיע, להופיע|Only half of the students *showed up* to the party.|relied up;coped up;existed up|to arrive|
+side|צד (של אישיות)|I've never seen this *side* of you before.|revise;react;unfortunately|one part of someone's character|
+sign|לחתום|*Sign* your name at the bottom of the page.|illness;universe;relevant|to write your name|signature (n) חתימה
+signal|רמזור, אות|The driver stopped at the red *signal*.|prevent;react;hopefully|a light or sign that gives information|
+sink|לשקוע|The boat hit a rock and *sank*.|proof;knowledge;rural|to go down under water|
+slip|להחליק|Be careful. Don't *slip* on the wet floor.|consequence;proof;rural|to slide and fall|
+smart|חכם; מסודר|He's a *smart* boy. He learns fast.|invest;react;illustrate|clever|
+smooth|חלק|The baby's skin is so *smooth*.|cope;recommend;introduce|flat, without rough parts|
+so did we|גם אנחנו|"They went to Eilat last summer." "*So did we*!"|Rely did we;Cope did we;Exist did we|we did too|so have I; so is mine
+some kind of|סוג של|There was *some kind of* problem with the car.|rely of;cope of;at least|a type of; not sure exactly what|
+somewhere around|בערך, איפשהו|She is *somewhere around* forty years old.|rely around;cope around;exist around|about; approximately|somewhere between
+sound angry|להישמע כועס|You *sound angry*. What happened?|rely angry;cope angry;exist angry|to seem angry from your voice|sound happy / rude
+speak about|לדבר על|The lecturer *spoke about* climate change.|relied about;coped about;existed about|to talk about a subject|speak of
+special offer|מבצע|There's a *special offer*: buy one, get one free.|at least;in terms of;thanks to|a lower price for a short time|
+speed|מהירות|He was driving at a high *speed*.|appear;demonstrate;personally|how fast something moves|speed limit – הגבלת מהירות
+spill|לשפוך (בטעות)|Oops! I *spilled* my coffee on the table.|knowledge;discovery;rural|to let liquid fall out by accident|
+spirit|מורל, רוח|The team's *spirit* was high after the win.|perform;investigate;seldom|attitude; how happy or confident a group feels|
+spread|להתפשט|The fire *spread* quickly through the forest.|discovery;theory;visible|to move to cover a larger area|
+stay|שהייה|Enjoy your *stay* in Jerusalem!|prevent;illustrate;hopefully|a period of time you spend in a place|
+strengthen|לחזק|Exercise *strengthens* your muscles.|flu;personality;flexible|to make stronger|
+strike|שביתה; לשבות|The teachers are on *strike*. There's no school today.|recycle;recommend;seldom|when workers stop working to protest|
+strong|חזק (אופי, קשר)|They have a *strong* friendship.|generate;recommend;demonstrate|firm; difficult to break|
+struggle|להיאבק, להתקשות|She *struggled* to carry the heavy box.|professor;landscape;unhealthy|to try very hard to do something difficult|
+subway|רכבת תחתית|We took the *subway* to Central Park.|illustrate;demonstrate;naturally|an underground train|
+suffer from|לסבול מ|Many people *suffer from* headaches.|rely from;cope from;exist from|to have an illness or problem|
+super|נהדר, מעולה|We had a *super* time at the beach.|misunderstand;exist;demonstrate|very good|superb (adj) מצוין
+swear|להישבע|I *swear* I didn't take your phone!|professor;proof;flexible|to promise seriously|
+suspect|לחשוד; חשוד|The police *suspect* that he took the money.|analysis;illness;enjoyable|to think someone did something wrong|suspicion (n) חשד; suspicious (adj) חשוד
+switch|מתג|Where is the light *switch*?|generate;cope;essentially|a small button that turns electricity on or off|
+symbol|סמל|The dove is a *symbol* of peace.|vary;invest;essentially|a sign or picture that means something|symbolic (adj) סמלי
+table|טבלה|Look at the *table* on page 20.|rely;perform;essentially|a chart with rows and columns|
+take pride in|להתגאות ב|She *takes pride in* her work.|relies pride in;copes pride in;exists pride in|to feel proud of|take pleasure / an interest in
+take someone's place|להחליף מישהו, לתפוס את מקומו|When the teacher was sick, Ms. Cohen *took her place*.|relied her place;coped her place;existed her place|to do something instead of someone|
+tear|לקרוע|Be careful, don't *tear* the page.|analysis;planet;efficient|to pull something apart|
+term|תנאי|Read the *terms* before you sign.|prevent;participate;deliberately|the rules of an agreement|
+terminal|מסוף, טרמינל|Our flight leaves from *Terminal* 3.|frighten;introduce;essentially|a building at an airport or bus station|
+that kind of thing|דברים כאלה|I like music, art, *that kind of thing*.|rely of thing;cope of thing;exist of thing|things like that|that sort of thing
+that's it|זהו, זה הכל|Two coffees? *That's it*? Nothing else?|That's rely;That's cope;That's slowly|that is all|
+the following day|למחרת|We arrived on Monday, and *the following day* we went to the beach.|the rely day;the cope day;the slowly day|the next day|the following morning
+thief|גנב|The *thief* took my bag.|introduce;appear;seldom|a person who steals|theft (n) גניבה
+tight|צמוד, הדוק|These jeans are too *tight*.|prevent;frighten;illustrate|fitting too closely|
+tip|טיפ, עצה|Here's a *tip*: read the questions before the text.|appear;recommend;seldom|a piece of advice|
+tired of|נמאס מ|I'm *tired of* eating pizza every day.|rely of;cope of;exist of|bored with something|
+tiring|מעייף|It was a long and *tiring* day.|vary;invest;revise|making you tired|
+touch|נגיעה|I felt a light *touch* on my shoulder.|demonstrate;misunderstand;essentially|the act of touching|
+tough|קשה, קשוח|It was a *tough* exam. Nobody finished.|rely;frighten;recycle|difficult|
+trade|מקצוע, מלאכה|He's a carpenter by *trade*.|misunderstand;generate;deliberately|a job that needs skill with your hands|
+transfer|להעביר|She *transferred* to a new school this year.|illness;knowledge;unhealthy|to move from one place to another|
+tribe|שבט|The *tribe* lives deep in the forest.|recommend;react;hopefully|a group of families with the same culture|
+trick|תעלול, טריק|The magician showed us a card *trick*.|prevent;rely;essentially|something done to fool people|tricky (adj) מסובך
+turn into|להפוך ל|The caterpillar *turned into* a butterfly.|relied into;coped into;existed into|to change and become something else|
+underline|להדגיש|The report *underlines* the need for more doctors.|wildlife;knowledge;extraordinary|to show that something is important|
+union|איגוד (עובדים)|The teachers' *union* asked for higher salaries.|demonstrate;generate;unfortunately|a group of workers who protect their rights|
+use|שימוש|The *use* of phones is not allowed in class.|recommend;cope;necessarily|the way something is used|
+via|דרך, באמצעות|We flew to New York *via* London.|introduce;demonstrate;generate|through; by way of|
+victim|קורבן|The *victims* of the accident were taken to hospital.|illustrate;recommend;deliberately|a person who is hurt or killed|
+warm|לחמם|*Warm* your hands by the fire.|universe;destruction;relevant|to make warmer|warmth (n) חום
+weakness|חולשה|Chocolate is my *weakness*.|perform;investigate;hopefully|something you cannot stop liking; not being strong|
+wear out|להתבלות, לשחוק|My shoes *wore out* after a year.|relied out;coped out;existed out|to become old and useless from use|
+weather forecast|תחזית מזג אוויר|The *weather forecast* says it will rain tomorrow.|at least;in terms of;thanks to|a report about what the weather will be|
+weigh|לשקול|*Weigh* the flour before you add it.|professor;essay;flexible|to find out how heavy something is|
+weird|מוזר|He has some *weird* ideas.|frighten;demonstrate;appear|strange|
+whatever|מה ש, כל מה ש|You can eat *whatever* you want.|frighten;rely;hopefully|anything|
+Who cares?|למי אכפת?|"Your shirt is dirty." "*Who cares*? It's only us."|Who relies?;Who copes?;Who exists?|it is not important|care for (v) לדאוג ל
+wise|חכם, נבון|My grandmother is a *wise* woman.|prevent;react;perform|having good judgment from experience|wisdom (n) חוכמה
+wrap|לעטוף|She *wrapped* the gift in pink paper.|personality;proof;rural|to cover something with paper or cloth|
+Yours sincerely|בכבוד רב|*Yours sincerely*, Dan Levi|At least;Thanks to;In terms of|a way to end a formal letter|
+will|כוח רצון|She has a strong *will* to win.|revise;participate;seldom|strong determination|` }, { id: 'D', name: 'List D', grp: 'dreadful,nasty;pavement,sidewalk;horror,terror;shore,bank;bunch,pack;sore,painful;rubbish,mess;cab,van;hut,cabin;stream,bay;split up,separate;see off,show around', raw: `a little|קצת|I'm *a little* tired, but I'm OK.|rely;cope;exist|slightly; not very|
+aggressive|תוקפני|The dog is *aggressive*. Don't touch it.|exist;investigate;vary|ready to attack or fight|
+air force|חיל האוויר|My cousin is a pilot in the *air force*.|rely force;cope force;slowly force|the part of the army that flies planes|
+alarm|אזעקה, שעון מעורר|The fire *alarm* rang and everyone left the building.|prevent;demonstrate;personally|a bell or sound that warns of danger|
+all is well|הכל בסדר|The doctor said *all is well* with the baby.|rely is well;cope is well;exist is well|everything is fine|
+all over the place|בכל מקום, מפוזר|There were toys *all over the place*.|rely over the place;cope over the place;exist over the place|everywhere|
+ambassador|שגריר|The Israeli *ambassador* to France gave a speech.|recycle;investigate;personally|a person who represents their country in another country|
+arrow|חץ (סימן)|Follow the *arrows* to the exit.|participate;prevent;deliberately|a sign that shows a direction|
+artistic|אמנותי|She is very *artistic*. She draws and paints beautifully.|frighten;educate;invest|good at art|
+at fault|אשם|The driver who hit the car was *at fault*.|in terms;thanks to;at least|responsible for a mistake|
+bank|גדת נהר|We had a picnic on the *bank* of the river.|frighten;investigate;deliberately|the land along the side of a river|
+bank account|חשבון בנק|I put my salary into my *bank account*.|at least;in terms of;thanks to|an arrangement to keep money in a bank|
+bargain|מציאה|Only 20 shekels for these shoes? What a *bargain*!|introduce;vary;personally|something bought for a low price|
+base|בסיס (צבאי)|The soldiers returned to the army *base*.|investigate;vary;naturally|a place where soldiers live and work|
+bay|מפרץ|The boats are in the *bay*.|appear;rely;necessarily|a part of the sea with land around it|
+be expecting|להיות בהיריון, לצפות ללידה|My sister *is expecting* a baby in May.|is rely;is cope;is exist|to be pregnant|
+believe it or not|תאמינו או לא|*Believe it or not*, I've never seen the sea.|Rely it or not;Cope it or not;Exist it or not|it's surprising but true|
+bell|פעמון|The school *bell* rings at 8 o'clock.|exist;demonstrate;naturally|a metal object that makes a ringing sound|
+bench|ספסל|We sat on a *bench* in the park.|frighten;introduce;personally|a long seat for several people|
+blow up|לפוצץ; להתפוצץ|The soldiers *blew up* the bridge.|relied up;coped up;existed up|to destroy with a bomb|
+boiled|מבושל, רתוח|I eat a *boiled* egg every morning.|cope;illustrate;react|cooked in very hot water|boiling (adj) רותח
+brake|לבלום; בלם|The driver *braked* suddenly to stop the car.|essay;questionnaire;enjoyable|to make a car stop or go slower|
+branch|סניף|The bank has a *branch* in every city.|invest;misunderstand;naturally|one office or shop of a big company|
+brick|לבנה|The house is made of red *bricks*.|misunderstand;vary;necessarily|a block used for building walls|
+bucket|דלי|Fill the *bucket* with water.|introduce;participate;necessarily|a round container with a handle|
+bug|חרק; באג|There's a *bug* in my salad!|revise;vary;seldom|a small insect|
+bull|שור|The *bull* ran across the field.|introduce;misunderstand;unfortunately|a male cow|
+bunch|זר, צרור|He gave her a *bunch* of flowers.|prevent;recommend;deliberately|a group of things held together|
+burst into tears|לפרוץ בבכי|When she heard the news, she *burst into tears*.|relied into tears;coped into tears;existed into tears|to start crying suddenly|
+bury|לקבור|The dog *buried* a bone in the garden.|population;guidance;extraordinary|to put something under the ground|
+butcher|קצב|The *butcher* sells meat and chicken.|investigate;cope;essentially|a person who sells meat|
+cab|מונית|We took a *cab* to the airport.|react;educate;deliberately|a taxi|
+cabin|בקתה; תא|We stayed in a small *cabin* in the forest.|illustrate;misunderstand;personally|a small wooden house|
+catalog|קטלוג|I chose a sofa from the furniture *catalog*.|frighten;cope;personally|a book with pictures of things you can buy|catalogue
+cave|מערה|Bats live in the *cave*.|educate;invest;seldom|a large hole in a rock or mountain|
+certificate|תעודה|You'll get a *certificate* at the end of the course.|exist;misunderstand;necessarily|an official paper that shows you did something|
+charge|להטעין|I need to *charge* my phone. The battery is low.|universe;psychology;unhealthy|to put electricity into a battery|
+check in|להירשם (במלון, בטיסה)|We *checked in* at the hotel at 3 p.m.|relied in;coped in;existed in|to arrive and register at a hotel or airport|check out – לעזוב (מלון)
+Cheers!|לחיים!|*Cheers!* Happy birthday!|Rely!;Cope!;Slowly!|said when people drink together|
+cold|קר, לא ידידותי|She was very *cold* to me. She didn't even say hello.|introduce;vary;illustrate|unfriendly|
+collar|צווארון; קולר|The dog has a red *collar* with its name on it.|illustrate;educate;unfortunately|the part of a shirt around the neck; a band around an animal's neck|
+crash|להתרסק, להתנגש; התרסקות|The car *crashed* into a tree.|flu;destruction;considerable|to hit something hard in an accident|
+cross|צלב, איקס|Put a *cross* next to the wrong answers.|invest;revise;naturally|a mark like X or +|
+customs|מכס|We went through *customs* at the airport.|vary;illustrate;deliberately|the place at an airport where bags are checked|
+date|פגישה רומנטית|He asked her out on a *date*.|exist;misunderstand;personally|a romantic meeting|
+deck|סיפון|We sat on the *deck* of the ship and watched the sea.|vary;educate;hopefully|the floor on a ship|
+defeat|להביס; תבוסה|Our team *defeated* the champions 3–1.|disaster;analysis;frequent|to win against someone|
+devil|שטן|In the story, the *devil* wants to steal people's souls.|prevent;illustrate;deliberately|an evil spirit|
+diagram|תרשים|The *diagram* shows how the heart works.|recycle;illustrate;personally|a drawing that explains something|
+difficult|קשה (אדם), לא נעים|My neighbor is a *difficult* person. He complains about everything.|recommend;rely;investigate|not friendly; hard to deal with|
+dishonest|לא ישר|It's *dishonest* to copy someone's homework.|introduce;educate;rely|not honest|
+disk|דיסק|Save the file on the *disk*.|recommend;react;unfortunately|a flat object that stores computer information|
+divorce|גירושים|Their *divorce* was hard for the children.|illustrate;educate;necessarily|the legal end of a marriage|divorced (adj) גרוש
+Don't ask me!|אל תשאל אותי! (אין לי מושג)|"Where are the keys?" "*Don't ask me!* I didn't take them."|Rely me!;Cope me!;Exist me!|I don't know|
+Don't ask!|אל תשאל! (זה היה גרוע)|"How was the test?" "*Don't ask!*"|Rely!;Cope!;Exist!|it was so bad I don't want to talk about it|
+dreadful|נורא, איום|The weather was *dreadful*. It rained all week.|appear;participate;vary|very bad|
+drink|לשתות (אלכוהול)|He doesn't *drink*, so he can drive us home.|consequence;disagreement;unique|to drink alcohol|
+drive|כונן (מחשב)|Save the file on the C *drive*.|invest;illustrate;essentially|a part of a computer that stores information|
+drop|טיפה|A *drop* of rain fell on my nose.|react;revise;personally|a very small amount of liquid|
+drunk|שיכור|He was *drunk*, so his friend drove him home.|revise;frighten;recommend|having drunk too much alcohol|
+elbow|מרפק|I hit my *elbow* on the table.|generate;rely;naturally|the middle part of your arm where it bends|
+engagement|אירוסין|They announced their *engagement* last week.|perform;educate;essentially|an agreement to get married|engaged (adj) מאורס
+explode|להתפוצץ|The bomb *exploded* in the street.|planet;flu;flexible|to burst with a loud noise|explosion (n) פיצוץ
+fall in love|להתאהב|They *fell in love* at first sight.|relied in love;coped in love;existed in love|to start loving someone romantically|
+fasten|להדק, לחגור|Please *fasten* your seat belts.|analysis;guidance;worthwhile|to close or tie something firmly|
+fly|זבוב|There's a *fly* in my soup!|frighten;revise;seldom|a small flying insect|
+folk|עממי|We danced to Israeli *folk* music.|illustrate;demonstrate;appear|traditional; of ordinary people|
+fool|טיפש|Don't be a *fool*! Wear a helmet.|frighten;invest;seldom|a silly person|foolish (adj) טיפשי
+for fun|בשביל הכיף|We went to the beach just *for fun*.|in terms;at least;provided that|for enjoyment|for the fun of it
+force|כוח (קבוצה)|The police *force* arrived quickly.|demonstrate;illustrate;hopefully|a group of people trained to protect, like police or army|
+forehead|מצח|He wiped the sweat from his *forehead*.|invest;revise;seldom|the part of your face above your eyes|
+forgetful|שכחן|My grandfather is getting *forgetful*.|invest;recycle;prevent|often forgetting things|
+garage|מוסך|I took my car to the *garage* to be fixed.|illustrate;appear;deliberately|a place where cars are repaired|
+gate|שער (בשדה תעופה)|Our flight boards at *gate* 12.|appear;introduce;personally|the place at an airport where you get on the plane|
+gentleman|ג'נטלמן|He is a real *gentleman*. He always opens the door for others.|vary;investigate;unfortunately|a polite and kind man|
+get away with|לצאת בלי עונש|He cheated on the test and *got away with* it.|relied away with;coped away with;existed away with|to do something wrong and not be punished|
+get in|להיכנס (לרכב)|*Get in* the car. We're late!|Rely in;Cope in;Exist in|to enter a car|
+ghost|רוח רפאים|Do you believe in *ghosts*?|perform;frighten;personally|the spirit of a dead person|
+giant|ענק|Elephants are *giants* among animals.|demonstrate;recycle;seldom|a very large person, animal or thing|
+grow tired|להתעייף|After the long walk, the children *grew tired*.|relied tired;coped tired;existed tired|to become tired|grow old / calm
+hang around|להסתובב, לבלות זמן|Teenagers *hang around* the mall after school.|rely around;cope around;exist around|to spend time somewhere without doing much|hang about
+hang out|לבלות (עם חברים)|I like to *hang out* with my friends on weekends.|rely out;cope out;exist out|to spend time with friends|
+harbor|נמל|The ships are in the *harbor*.|illustrate;introduce;seldom|a place where ships stay|harbour
+heaven|גן עדן|She believes good people go to *heaven*.|cope;appear;essentially|the place where God lives, in some religions|
+heel|עקב|My new shoes hurt my *heel*.|introduce;frighten;seldom|the back part of your foot|
+hell|גיהנום|The war was *hell* for the soldiers.|appear;participate;unfortunately|a place of great suffering|
+horror|אימה|She watched in *horror* as the car crashed.|prevent;cope;naturally|great fear|
+hunt|לצוד, לחפש|Lions *hunt* other animals for food.|salary;universe;enjoyable|to chase animals to kill them|
+hurry up|למהר|*Hurry up*! The bus is leaving.|Rely up;Cope up;Exist up|to be quick|
+hut|צריף|The farmer lives in a small *hut*.|perform;cope;deliberately|a small simple house|
+immoral|לא מוסרי|Lying to sick people is *immoral*.|rely;generate;recycle|not morally right|
+in tears|בוכה|She came home *in tears*.|in terms;at least;thanks to|crying|
+initial|אות ראשונה (של שם)|Write your *initials* at the bottom: D.L. for Dan Levi.|recommend;exist;personally|the first letter of a name|
+insult|להעליב|He *insulted* me by calling me stupid.|destruction;intelligence;rural|to say something rude to someone|
+insurance|ביטוח|Car *insurance* is very expensive.|illustrate;react;necessarily|money you pay so a company pays you if something bad happens|insure (v) לבטח
+iron|לגהץ|*Iron* your shirt before the party.|essay;emphasis;relevant|to make clothes smooth with a hot tool|
+jog|לרוץ בקלילות|She *jogs* in the park every morning.|psychology;universe;rural|to run slowly for exercise|jogging (n) ריצה קלה
+jump|לקפוץ (מבהלה)|The loud noise made me *jump*.|questionnaire;knowledge;urban|to make a sudden movement because you are scared|
+jury|חבר מושבעים|The *jury* decided he was guilty.|appear;invest;hopefully|a group of people who decide in a court case|
+knit|לסרוג|My grandmother *knitted* me a warm sweater.|psychology;analysis;extraordinary|to make clothes from wool with long needles|
+laser|לייזר|The doctor used a *laser* to fix my eyes.|participate;introduce;necessarily|a very strong beam of light|
+lead|הובלה (בתחרות)|Our team is in the *lead* with 3 points.|recommend;educate;hopefully|the first place in a race or game|
+learning|למידה, השכלה|*Learning* a language takes time.|exist;prevent;hopefully|getting knowledge|learned (adj) מלומד
+lightning|ברק|The tree was hit by *lightning*.|investigate;participate;personally|a flash of light in the sky during a storm|
+literary|ספרותי|She won a *literary* prize for her novel.|recycle;exist;participate|connected with literature|
+loaf|כיכר (לחם)|Buy a *loaf* of bread on your way home.|misunderstand;vary;unfortunately|bread baked in one piece|
+loose|רפוי, משוחרר|My tooth is *loose*. It's going to fall out.|exist;demonstrate;frighten|not tight; not firmly fixed|
+madam|גברתי|"Can I help you, *madam*?" asked the waiter.|introduce;frighten;seldom|a polite way to speak to a woman|
+magnificent|מפואר, נהדר|The palace is *magnificent*.|frighten;demonstrate;invest|very beautiful and impressive|
+make|להגיע, להספיק|We ran and just *made* the train.|psychology;proof;rural|to arrive in time for something|
+marriage|נישואים|They have a happy *marriage*.|perform;recommend;deliberately|the relationship between husband and wife|
+mask|מסכה|He wore a *mask* at the Purim party.|misunderstand;investigate;naturally|a cover for the face|
+mate|חבר, שותף|He went to the beach with his *mates*.|exist;rely;seldom|a friend|
+mess|בלגן|Your room is a *mess*! Clean it up.|frighten;rely;deliberately|a dirty or untidy state|
+mineral water|מים מינרליים|Can I have a bottle of *mineral water*?|at least;in terms of;thanks to|water from a natural spring, sold in bottles|
+mix up|לבלבל|I always *mix up* the twins. They look the same.|rely up;cope up;exist up|to think one person or thing is another|
+monster|מפלצת|The children were afraid of the *monster* in the movie.|cope;exist;personally|a big, frightening creature|
+moral|מוסר השכל|The *moral* of the story is: don't lie.|participate;prevent;unfortunately|a lesson about right and wrong from a story|
+naked|ערום|The baby ran around *naked* after his bath.|exist;prevent;illustrate|without clothes|
+nasty|מגעיל, רע|That was a *nasty* thing to say.|frighten;perform;appear|very unkind; very unpleasant|
+navy|חיל הים|He served in the *navy* for three years.|demonstrate;invest;necessarily|the part of the army that works at sea|
+neat|מסודר, נקי|Her room is always *neat* and clean.|demonstrate;vary;appear|tidy|
+next door|בבית הסמוך|My best friend lives *next door*.|at least;in terms of;thanks to|in the house beside yours|
+not believe your eyes|לא להאמין למראה עיניך|When I saw the prize, I *couldn't believe my eyes*.|couldn't rely my eyes;couldn't cope my eyes;couldn't exist my eyes|to be very surprised by what you see|not believe your ears
+nut|אגוז|Squirrels eat *nuts*.|investigate;educate;deliberately|a dry fruit with a hard shell|peanut (n) בוטן
+on a diet|בדיאטה|No cake for me, thanks. I'm *on a diet*.|in terms;at least;thanks to|eating less to lose weight|
+on board|על הסיפון, במטוס|There were 200 people *on board* the plane.|in terms;at least;thanks to|on a ship, plane or train|
+on display|מוצג|Her paintings are *on display* at the museum.|in terms;at least;thanks to|shown in a public place|
+on duty|בתורנות, במשמרת|The doctor *on duty* tonight is Dr. Cohen.|in terms;at least;thanks to|working at this time|off duty – לא בתורנות
+orchestra|תזמורת|The *orchestra* played Mozart.|illustrate;exist;personally|a large group of musicians|
+pack|חבילה, קופסה|He bought a *pack* of gum.|exist;educate;essentially|a small box or bag of things|
+painful|כואב|The injection was *painful*.|revise;recycle;rely|causing pain|painless (adj) ללא כאב
+pale|חיוור|You look *pale*. Are you sick?|recommend;introduce;frighten|having less color than usual|
+passage|מעבר, מסדרון|A long *passage* leads to the kitchen.|frighten;perform;unfortunately|a narrow way between rooms or buildings|
+pavement|מדרכה|Walk on the *pavement*, not in the road.|investigate;illustrate;necessarily|a path at the side of a road|
+peak|פסגה|The *peak* of the mountain was covered in snow.|appear;illustrate;naturally|the top of a mountain|
+penalty|עונש; פנדל|The *penalty* for parking here is 250 shekels.|investigate;illustrate;essentially|a punishment for breaking a rule|
+pill|כדור (תרופה)|Take one *pill* after every meal.|prevent;demonstrate;seldom|a small round piece of medicine|
+pin|סיכה|Use a *pin* to hold the papers together.|appear;vary;naturally|a thin piece of metal with a sharp point|
+pity|רחמים; חבל|It's a *pity* you can't come.|introduce;vary;hopefully|a sad situation|
+pray|להתפלל|They *pray* in the synagogue every Saturday.|discovery;population;relevant|to speak to God|prayer (n) תפילה
+pregnant|בהיריון|She's *pregnant* with her second child.|react;investigate;revise|going to have a baby|pregnancy (n) היריון
+priest|כומר|The *priest* spoke in the church.|react;recommend;unfortunately|a religious leader in a church|
+propose|להציע נישואין; להציע|He *proposed* to her on the beach.|intelligence;analysis;enjoyable|to ask someone to marry you; to suggest|proposal (n) הצעה
+pump|משאבה; לשאוב|Use the *pump* to put air in the tire.|recycle;revise;hopefully|a machine that moves air or liquid|
+queue|תור|There was a long *queue* at the bank.|frighten;educate;seldom|a line of people waiting|
+racket|מחבט|Bring your tennis *racket*.|react;generate;necessarily|a bat used in tennis|
+rainbow|קשת בענן|After the rain, we saw a *rainbow*.|vary;perform;essentially|colored lines in the sky after rain|
+range|רכס הרים|The Carmel is a mountain *range*.|frighten;participate;naturally|a line of mountains|
+refund|החזר כספי|The shirt was broken, so I asked for a *refund*.|exist;appear;unfortunately|money given back to you|
+regards|ד"ש, איחולים|Give my *regards* to your parents.|recommend;rely;seldom|good wishes|
+republic|רפובליקה|France is a *republic*.|appear;recommend;essentially|a country with an elected leader, not a king|
+resort|אתר נופש|We stayed at a beach *resort* in Eilat.|perform;cope;seldom|a place where people go on holiday|
+rob|לשדוד|Two men *robbed* the bank.|universe;professor;flexible|to steal from a person or place|robber (n) שודד
+romantic|רומנטי|They had a *romantic* dinner by the sea.|perform;exist;recommend|connected with love|romance (n) רומנטיקה
+rope|חבל|Tie the boat with a *rope*.|demonstrate;vary;personally|a thick, strong string|
+rub out|למחוק (בגומי)|*Rub out* the wrong answer and write it again.|Rely out;Cope out;Exist out|to remove with an eraser|
+rubber|גומי|The tires are made of *rubber*.|prevent;recommend;deliberately|a soft material that stretches|
+rubbish|זבל; שטויות|Put the *rubbish* in the bin.|investigate;misunderstand;deliberately|things you throw away|
+rude|גס, לא מנומס|It's *rude* to talk with your mouth full.|perform;demonstrate;react|not polite|
+scandal|שערורייה|The minister had to leave because of a *scandal*.|misunderstand;prevent;hopefully|something that shocks people|
+scratch|שריטה; לשרוט|The cat gave me a *scratch* on my arm.|illustrate;vary;deliberately|a thin cut on the skin or a surface|
+sculpture|פסל|There is a big *sculpture* in the middle of the square.|misunderstand;illustrate;seldom|art made from stone, metal or wood|
+see off|ללוות (לפרידה)|We went to the airport to *see* him *off*.|rely ... on;cope ... with;exist ... in|to go with someone to say goodbye|
+selfish|אנוכי|Don't be *selfish*. Share your candy.|recycle;revise;introduce|thinking only of yourself|
+separate|להיפרד (בני זוג)|Her parents *separated* when she was ten.|emphasis;population;extraordinary|to stop living together as a couple|
+shade|צל|Let's sit in the *shade*. It's too hot.|prevent;illustrate;necessarily|a place without direct sunlight|
+shake your head|לנענע בראש (לא)|When I asked, she just *shook her head*.|relied her head;coped her head;existed her head|to move your head from side to side to say no|
+shave|להתגלח|My father *shaves* every morning.|essay;salary;unique|to cut hair from your face|
+shore|חוף|We walked along the *shore*.|prevent;revise;necessarily|the land at the edge of the sea|
+show around|לערוך סיור, להראות את המקום|Let me *show* you *around* the school.|rely ... on;cope ... with;exist ... in|to take someone on a tour of a place|show round
+shut up|לשתוק|*Shut up*! I'm trying to sleep.|Rely up;Cope up;Exist up|to stop talking (not polite)|
+sidewalk|מדרכה|Kids, stay on the *sidewalk*!|generate;react;seldom|a path at the side of a street|
+sigh|להיאנח; אנחה|She *sighed* and said, "I'm so tired."|salary;knowledge;rural|to breathe out loudly because you are sad or tired|
+silk|משי|She wore a *silk* dress.|recycle;investigate;demonstrate|a soft, smooth cloth|
+sit up straight|לשבת זקוף|*Sit up straight*! Don't lean on the table.|Rely up straight;Cope up straight;Exist up straight|to sit with your back straight|stand up straight
+slave|עבד|The *slaves* worked in the fields without pay.|recommend;revise;necessarily|a person who is owned by another person|
+sleeve|שרוול|This shirt has short *sleeves*.|cope;illustrate;naturally|the part of a shirt that covers your arm|
+sore|כואב|I have a *sore* throat.|misunderstand;educate;appear|painful|
+split up|להיפרד|Dan and Maya *split up* after two years together.|relied up;coped up;existed up|to end a relationship|
+sportsman|ספורטאי|He's a great *sportsman*. He plays three sports.|cope;recommend;hopefully|a man who plays sports|sportswoman (n) ספורטאית
+spot|להבחין|I *spotted* my friend in the crowd.|priority;consequence;frequent|to notice; to see|
+spy|מרגל; לרגל|The *spy* sent secret information to his country.|prevent;recommend;essentially|a person who secretly gets information|
+squeeze|לסחוט, ללחוץ|*Squeeze* the lemon into the tea.|landscape;discovery;considerable|to press something hard|
+stare|לבהות|It's rude to *stare* at people.|theory;emphasis;unique|to look at something for a long time|
+stay over|לישון אצל מישהו|Can I *stay over* at Noa's house tonight?|rely over;cope over;exist over|to sleep at someone else's home|
+stay up|להישאר ער|We *stayed up* until 2 a.m. watching movies.|relied up;coped up;existed up|to not go to bed|
+steep|תלול|The road up the hill is very *steep*.|recommend;educate;demonstrate|rising or falling sharply|
+step back|לצעוד אחורה|Please *step back* from the edge.|rely back;cope back;exist back|to move back a little|step forward / over
+step on|לדרוך על|Be careful not to *step on* the glass.|rely on;cope with;exist in|to put your foot on something|step in
+stick|מקל|The dog brought back the *stick*.|participate;appear;essentially|a thin piece of wood|
+strangely enough|באופן מוזר|*Strangely enough*, I wasn't tired after the long trip.|Rely enough;Cope enough;Exist enough|surprisingly|
+stream|נחל|We crossed a small *stream*.|generate;recommend;seldom|a small river|
+stretch|להתמתח|*Stretch* your arms before you run.|guidance;emphasis;financial|to make your body longer by pushing your arms or legs|
+strict|קפדני|Our teacher is very *strict*. No talking in class!|prevent;demonstrate;cope|making people obey rules|
+string|חוט; מיתר|Tie the box with *string*.|perform;recommend;seldom|thin rope|
+stripe|פס|The flag has blue *stripes*.|invest;exist;necessarily|a long line of color|
+suit|להתאים, להלביש יפה|That color really *suits* you.|planet;universe;efficient|to look good on someone|
+swear|לקלל|Don't *swear*! It's not nice.|questionnaire;destruction;frequent|to use rude words|
+sweep|לטאטא|*Sweep* the floor after dinner.|consequence;theory;reliable|to clean with a broom|
+sword|חרב|The knight held a *sword*.|rely;investigate;essentially|a long, sharp metal weapon|
+tail|זנב|The dog wagged its *tail*.|prevent;invest;deliberately|the part at the back of an animal's body|
+take a risk|לקחת סיכון|Don't *take a risk*. Wear your seat belt.|rely a risk;cope a risk;exist a risk|to do something that could be dangerous|
+take out|להוציא (לבילוי)|He *took* her *out* for dinner.|relied ... on;coped ... with;existed ... in|to take someone to a restaurant or event|
+tap|ברז|Turn off the *tap*. Don't waste water.|illustrate;recommend;essentially|the thing you turn to get water|
+temple|מקדש|The ancient *temple* was destroyed.|educate;illustrate;necessarily|a building for worship|
+territory|שטח, טריטוריה|The cat protects its *territory*.|educate;participate;hopefully|an area of land controlled by someone|
+terror|אימה, טרור|The people ran in *terror*.|demonstrate;educate;unfortunately|great fear|terrorism (n) טרור; terrorist (n) מחבל
+tie up|לקשור|They *tied up* the boat.|relied up;coped up;existed up|to fasten with rope|
+tournament|טורניר|Our school won the chess *tournament*.|educate;recommend;personally|a sports competition with many games|
+track|מסלול (ריצה)|The runners ran around the *track*.|participate;invest;hopefully|a path for racing|
+tragedy|טרגדיה, אסון|The accident was a terrible *tragedy*.|react;misunderstand;deliberately|a very sad event|tragic (adj) טרגי
+triangle|משולש|A *triangle* has three sides.|misunderstand;rely;unfortunately|a shape with three sides|
+tube|שפופרת, צינור|A *tube* of toothpaste costs 10 shekels.|cope;investigate;essentially|a long, thin container|
+undressed|לא לבוש, התפשט|The baby was *undressed* for his bath.|participate;generate;introduce|not wearing clothes|
+unpack|לפרוק (מזוודה)|We *unpacked* our bags at the hotel.|consequence;analysis;rural|to take things out of a bag or box|
+van|טנדר|They moved all the furniture in a *van*.|misunderstand;illustrate;necessarily|a big car for carrying things|
+verse|בית (בשיר)|Let's sing the first *verse* again.|frighten;generate;personally|one part of a poem or song|
+weapon|נשק|Guns and knives are *weapons*.|invest;investigate;seldom|something used to hurt or kill|
+web|קורי עכביש|The spider is in its *web*.|illustrate;frighten;hopefully|a net made by a spider|
+wheat|חיטה|Bread is made from *wheat*.|generate;revise;naturally|a plant used to make flour|` }];
 /* words close in meaning: never offered together as options */
 const BLIST_GRP = 'characteristic,feature,quality;objective,purpose;view,point of view;just about,more or less;research,study,analysis;findings,result,consequence;approach,means,measure;focus,emphasis;seldom,occasional;generate,produce;demonstrate,protest,illustrate;disaster,destruction;illness,flu;decrease,drop;even if,even though;nevertheless,still;specific,particular;regular,average;low,little,limited,slight;considerable,significant;once,as;conduct,perform;knowledge,intelligence';
 const BLX = BLIST_RAW.map((L, li) => {
+  const GRP = L.grp || (L.id === 'A' ? BLIST_GRP : '');
   const id = 4 + li, words = L.raw.split('\n').map((l, i) => { const [enw, he, ex, cd, def, fam] = l.split('|'); const marks = (ex.match(/\*[^*]+\*/g) || []).map(x => x.slice(1, -1)); return { b: 3, lb: id, i, en: enw, say: enw.replace(/\s*\(.*?\)/g, '').replace(/…/g, ' '), he, ex, plain: ex.replace(/\*/g, ''), mark: marks.length === 1 ? marks[0] : null, cd: cd ? cd.split(';') : null, def: def || null, fam: fam || '', k: 'b:' + id + ':' + i }; });
   const ns = Math.ceil(words.length / 10), sets = [];
   for (let j = 0; j < ns; j++) { const part = words.slice(Math.round(j * words.length / ns), Math.round((j + 1) * words.length / ns)); part.cat = 'סט'; part.n = j + 1; part.of = ns; part.forEach(w => { w.set = j; }); sets.push(part); }
-  const gi = {}; BLIST_GRP.split(';').forEach((g, n) => g.split(',').forEach(x => { gi[x.trim()] = n + 1; })); words.forEach(w => { if (gi[w.en]) w.grp = gi[w.en]; });
+  const gi = {}; GRP.split(';').forEach((g, n) => g.split(',').forEach(x => { gi[x.trim()] = n + 1; })); words.forEach(w => { if (gi[w.en]) w.grp = gi[w.en]; });
   return { id, list: true, name: 'Band 3 · ' + L.name, he: 'רשימה למבחן', words, sets, cats: [{ name: L.name, sets: sets.map((_, j) => j) }] };
 });
 const BB = bid => bid > 3 ? BLX[bid - 4] : BANDS[bid - 1];
@@ -13480,6 +14145,19 @@ const BVOC = [
   [['in advance', 'on purpose', 'by mistake', 'at once', 'in charge of', 'for good'], [[1, 'before the time that something happens'], [2, 'because you wanted to; not by accident'], [5, 'responsible for something or someone']]]
 ];
 const bagRec = () => P.bag || (P.bag = { t: {}, qt: {}, voc: null, wr: {} });
+/* exam dates: winter 2027 = final timetable; summer 2027 = Ministry draft (may change) */
+const BDATES = { A: [['חורף', '2027-01-20T12:00', '12:00'], ['קיץ', '2027-05-31T09:00', '', 1]], C: [['חורף', '2027-01-21T12:00', '12:00'], ['קיץ', '2027-06-01T09:00', '', 1]], E: [['חורף', '2027-01-20T14:00', '14:00'], ['קיץ', '2027-05-31T09:00', '', 1]], G: [['חורף', '2027-01-21T14:00', '14:00'], ['קיץ', '2027-06-01T09:00', '', 1]] };
+function bagCount(m) {
+  const t = new Date(), d0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  const up = (BDATES[m] || []).map(([n, iso, hr, draft]) => { const d = new Date(iso), dd = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return { n, d, hr, draft, days: Math.round((dd - d0) / 864e5) }; }).filter(x => x.days >= 0);
+  return up;
+}
+const bdFmt = d => d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear();
+function bagCountHtml(ms) {
+  const cards = ms.map(m => { const up = bagCount(m); if (!up.length) return ''; const a = up[0], b = up[1];
+    return `<div class="bcd-c"><span class="bcd-m">${BMOD[m].he} <span class="en">Module ${m}</span></span><b class="bcd-n">${a.days === 0 ? 'היום!' : a.days}</b><span class="bcd-l">${a.days === 0 ? 'בהצלחה!' : a.days === 1 ? 'יום אחד' : 'ימים'}</span><small>מועד ${a.n} · ${bdFmt(a.d)}${a.hr ? ' · ' + a.hr : ''}${a.draft ? ' · טיוטה' : ''}</small>${b ? `<small class="bcd-2">מועד ${b.n}: ${bdFmt(b.d)}${b.draft ? ' (טיוטה)' : ''} · עוד ${b.days} ימים</small>` : ''}</div>`; }).join('');
+  return cards ? `<section class="block"><h2 class="h2">ספירה לאחור לבגרות</h2><div class="bcd">${cards}</div><p class="muted small">התאריכים לפי לוח משרד החינוך. מועד קיץ עדיין בטיוטה. בדקי את התאריך בזימון שלך.</p></section>` : '';
+}
 const bagMods = () => YL_MODS[P.yl || 3] || YL_MODS[3];
 function bagDefMod() { const ms = bagMods(), g = +P.grade || 11; return P.yl === 3 ? (g <= 10 ? 'A' : 'C') : P.yl === 4 ? (g <= 11 ? 'C' : 'E') : (g <= 11 ? 'E' : 'G'); }
 const bagMod = () => { const m = P.bmod && bagMods().includes(P.bmod) ? P.bmod : bagDefMod(); return bagMods().includes(m) ? m : bagMods()[0]; };
@@ -13528,6 +14206,7 @@ VIEWS.bagrut = () => {
   <section class="block card bm-head"><div class="bm-facts"><span><b>⏱</b>${M.time}</span><span class="${M.dict ? 'ok' : 'no'}"><b>${M.dict ? '📖' : '🚫'}</b>${M.dict ? 'מילון מותר' : 'בלי מילון'}</span><span class="en">${M.code}</span></div>
     <div class="bm-parts">${M.parts.map(([n, pts]) => `<div><b>${pts}</b><small>${n}</small></div>`).join('')}</div>
     <p class="muted small">${M.read}${M.wr ? ` · חיבור דעה של <bdi dir="ltr">${M.wr.words}</bdi> מילים` : ''}${m === 'E' ? ' · חלק ב׳: התאמת מילים להגדרות' : ''}</p></section>
+  ${bagCountHtml(ms)}
   <section class="block"><h2 class="h2">מה צריך לדעת</h2><div class="bm-list">
     <div class="bm-row"><span class="bm-ic">${I.cards}</span><div><b>אוצר מילים: ${bandsL}</b><small>${m === 'E' ? 'חלק ב׳ של השאלון בודק את המילים האלה, בלי מילון' : 'מילה שמכירים = מילה שלא צריך לחפש'}</small></div><button class="btn sm" data-act="go" data-v="band">לתרגול</button></div>
     ${M.qt.map(k => `<div class="bm-row"><span class="bm-ic en">${BQT[k].ic}</span><div><b>${BQT[k].n}</b><small class="en" dir="ltr">${BQT[k].en}</small></div>${pctChip(r.qt[k])}<button class="btn sm soft" data-act="bqt" data-k="${k}">לתרגול</button></div>`).join('')}
