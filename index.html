@@ -1066,6 +1066,42 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .bc-top{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 .bc-ex{width:100%;box-sizing:border-box;background:var(--lav);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .bc-ex p{margin:0;font-size:1.15rem;line-height:1.5}
+.lh{gap:14px}.lh-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lh-ring{width:86px;height:86px;border-radius:50%;flex:none;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--surface) 76%,transparent 78% 100%),conic-gradient(var(--plum) calc(var(--p)*1%),var(--lav) 0)}
+.lh-ring b{font-size:1.5rem;line-height:1;color:var(--plum)}.lh-ring small{font-size:.72rem;color:var(--muted)}
+.lh-bar{position:relative;height:14px;border-radius:99px;background:var(--lav);margin:14px 14px 10px}.lh-bar>span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--plum),var(--rose));transition:width .5s}
+.lh-bar i{position:absolute;top:50%;transform:translate(50%,-50%);font-style:normal;font-size:1.3rem}.lh-bar i.got{animation:bob 1.6s ease-in-out infinite}
+.lh-msg{text-align:center;color:var(--plum);font-weight:500}.lh .btn{align-self:center}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gl-t{position:relative;border-radius:22px;padding:16px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:0;color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}
+.gl-t:hover{transform:translateY(-3px) rotate(-1deg)}.gl-t:active{transform:translateY(1px)}
+.gl-t b{font-size:1rem;line-height:1.25}.gl-t small{color:var(--muted)}
+.gl-ic{width:58px;height:58px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:1.9rem;flex:none;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 6%,transparent)}
+.gl-t:hover .gl-ic{animation:bob .8s ease-in-out infinite}
+.gl-pb1{background:var(--pb1)}.gl-pb2{background:var(--pb2)}.gl-pb3{background:var(--pb3)}.gl-pb4{background:var(--pb4)}.gl-pk{background:var(--pink)}
+.gl-test{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;padding:14px 16px;background:linear-gradient(120deg,var(--plum),var(--rose));color:var(--on-plum);text-align:start}
+.gl-test .gl-tx{display:flex;flex-direction:column;flex:1;min-width:0}.gl-test small{color:color-mix(in srgb,var(--on-plum) 80%,transparent)}
+.gl-st{display:inline-flex;gap:1px;font-size:1rem}.gl-st i{font-style:normal;color:color-mix(in srgb,var(--ink) 18%,transparent)}.gl-st i.on{color:#E9A800}
+.gl-test .gl-st i{color:color-mix(in srgb,var(--on-plum) 35%,transparent)}.gl-test .gl-st i.on{color:#FFD54A}
+.sp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px;padding:6px 0 18px}
+@media (min-width:620px){.sp{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.sp-n{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.sp-n:nth-child(even){transform:translateY(14px)}
+.sp-c{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-en);font-weight:600;font-size:1.15rem;background:var(--surface);border:2.5px dashed var(--lav-2);color:var(--muted);transition:transform .15s}
+.sp-n:hover .sp-c{transform:scale(1.08)}
+.sp-n small{font-size:.72rem;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-n.ok .sp-c{background:var(--good-bg);border:2.5px solid var(--good);color:#E9A800;font-size:1.5rem}
+.sp-n.lr .sp-c{background:var(--pink);border:2.5px solid var(--rose);color:var(--rose)}
+.sp-n.cur .sp-c{background:var(--plum);border:0;color:var(--on-plum);width:62px;height:62px;font-size:1.3rem;box-shadow:0 0 0 6px var(--lav);animation:bob 1.6s ease-in-out infinite}
+.sp-now{color:var(--plum)!important;font-weight:600}
+.sp-gift{position:absolute;top:-8px;inset-inline-end:4px;font-size:1.05rem}
+.lr-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lr-c{border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;border:0;color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}
+.lr-c:hover{transform:translateY(-3px)}
+.lr-l{width:40px;height:40px;border-radius:12px;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:1.3rem;color:var(--plum)}
+.lr-b{align-self:stretch;height:8px;border-radius:99px;background:color-mix(in srgb,var(--surface) 70%,transparent);overflow:hidden}.lr-b i{display:block;height:100%;background:var(--plum);border-radius:99px}
+.lr-c small{color:var(--muted)}
+
 .bcd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.bcd-c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;box-shadow:var(--shadow)}.bcd-m{font-weight:600;font-size:.9rem}.bcd-m .en{color:var(--muted);font-weight:500}.bcd-n{font-family:var(--f-en);font-size:2.6rem;line-height:1.1;color:var(--plum);font-variant-numeric:tabular-nums}.bcd-l{color:var(--rose);font-weight:600}.bcd-c small{color:var(--muted)}.bcd-2{font-size:.78rem}
 .bc-fam{width:100%;box-sizing:border-box;border:1px dashed var(--line);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;align-items:center;gap:4px}.bc-fam p{margin:0;font-size:.95rem;color:var(--muted);text-align:center;display:flex;flex-direction:column;gap:2px}
 .bentry-w .h2{margin:0}
@@ -13059,25 +13095,32 @@ VIEWS.band = () => {
   <section class="block"><div class="btabs" role="tablist">${BANDS.map(x => `<button role="tab" aria-selected="${x.id === bid}" class="${x.id === bid ? 'on' : ''}" data-act="btab" data-b="${x.id}"><b class="en">${x.name}</b><small>${x.he} · ${x.words.length} מילים</small></button>`).join('')}</div></section>
   <section class="block card bsum"><div class="bsum-n"><b>${done}<small>/${B.sets.length}</small></b><span>סטים הושלמו</span></div><div class="bsum-n"><b>${kn}<small>/${B.words.length}</small></b><span>מילים בשליטה</span></div>
     <div class="bsum-b">${cur >= 0 ? `<button class="btn" data-act="bset" data-b="${bid}" data-i="${cur}">${done || r[cur] != null ? 'להמשיך' : 'להתחיל'}: ${esc(bSetName(B, cur))}</button>` : '<span class="chip ok">כל הסטים הושלמו!</span>'}${due ? `<button class="btn soft" data-act="bdue" data-b="${bid}">חזרה · ${due}</button>` : ''}${Object.keys(r).length ? `<button class="btn ghost" data-act="bquick" data-b="${bid}">בוחן מהיר</button>` : ''}</div></section>
-  ${bid === 3 && BLX.length ? `<section class="block"><h2 class="h2">רשימות למבחן</h2><div class="bm-list">${listRows()}</div></section>` : ''}
+  ${bid === 3 && BLX.length ? `<section class="block"><h2 class="h2">רשימות למבחן</h2>${listRows()}</section>` : ''}
   ${B.cats.map(c => { const u = catUI(c.name); return `<section class="block bcat" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span><small>${c.sets.reduce((a, i) => a + B.sets[i].length, 0)} מילים</small></h2><div class="bgrid">${c.sets.map(i => { const ws = B.sets[i], sc = r[i]; const st = sc == null ? '' : sc >= 0.8 ? 'ok' : 'lr'; return `<button class="bset ${i === cur ? 'cur' : ''} ${st}" data-act="bset" data-b="${bid}" data-i="${i}"><span class="bs-top"><span class="bs-ic">${u.ic}</span><span class="bs-n">${ws.of > 1 ? 'סט ' + ws.n : 'סט אחד'}</span>${st === 'ok' ? `<span class="bs-ok">${I.check}</span>` : i === cur ? '<span class="bs-now">עכשיו</span>' : ''}</span><span class="bs-w en">${esc(ws.slice(0, 3).map(w => w.en).join(' · '))}</span><span class="bs-bar"><i style="width:${Math.round((sc || 0) * 100)}%"></i></span><span class="bs-f">${ws.length} מילים${sc != null ? ` · ${Math.round(sc * 100)}%` : ''}</span></button>`; }).join('')}</div></section>`; }).join('')}`;
 };
 VIEWS.blist = () => {
   const bid = V.bid || 4, B = BB(bid); if (!B) return '';
   const cur = bCurSet(bid), r = bandRec()[bid] || {}, lr = blRec();
-  const kn = B.words.filter(bKnown).length, done = B.sets.filter((_, i) => (r[i] || 0) >= 0.8).length;
+  const kn = B.words.filter(bKnown).length, done = B.sets.filter((_, i) => (r[i] || 0) >= 0.8).length, pct = kn / B.words.length;
   const weak = B.words.filter(w => shaky(w.k) || (P.items[w.k] && !known(w.k) && P.items[w.k].w > 0)).length;
-  const row = (m, ic, sub) => `<div class="bm-row"><span class="bm-ic en">${ic}</span><div><b>${LMODES[m]}</b>${sub ? `<small>${sub}</small>` : ''}</div>${pctChip(lr[bid + ':' + m])}<button class="btn sm ${m === 'test' ? '' : 'soft'}" data-act="lpr" data-b="${bid}" data-m="${m}">${m === 'test' ? 'למבחן' : 'לתרגול'}</button></div>`;
+  const stars = sc => sc == null ? 0 : sc >= 0.9 ? 3 : sc >= 0.75 ? 2 : 1;
+  const starRow = n => `<span class="gl-st" aria-label="${n} כוכבים">${[0, 1, 2].map(i => `<i class="${i < n ? 'on' : ''}">★</i>`).join('')}</span>`;
+  const next = [0.25, 0.5, 0.75, 1].find(x => pct < x), need = next ? Math.ceil(next * B.words.length) - kn : 0;
+  const G = [['def', '🧩', 'התאמת מילה להגדרה', 'pb3'], ['cloze', '✏️', 'השלמת משפטים', 'pb1'], ['mean', '🔁', 'מילה ופירוש', 'pb2'], ['mix', '🎲', 'תרגול מעורב', 'pb4']];
+  if (weak) G.push(['weak', '🎯', 'מילים שטעיתי בהן', 'pk']);
+  const tile = ([m, ic, n, c]) => { const sc = lr[bid + ':' + m]; return `<button class="gl-t gl-${c}" data-act="lpr" data-b="${bid}" data-m="${m}"><span class="gl-ic" aria-hidden="true">${ic}</span><b>${n}</b>${m === 'weak' ? `<small>${weak === 1 ? 'מילה אחת' : weak + ' מילים'}</small>` : starRow(stars(sc))}</button>`; };
+  const tsc = lr[bid + ':test'];
   return `<button class="back" data-act="go" data-v="${isHS() ? 'bagrut' : 'band'}" data-bid="${isHS() ? '' : 3}">${I.arrow}<span>${isHS() ? 'הבגרות שלי' : 'Band 3'}</span></button>
-  <section class="block"><span class="eyebrow">רשימה למבחן</span><h1 class="h1 en" dir="ltr">${esc(B.name)}</h1><p class="muted">${B.words.length} מילים · ${B.sets.length} סטים</p></section>
-  <section class="block card bsum"><div class="bsum-n"><b>${done}<small>/${B.sets.length}</small></b><span>סטים הושלמו</span></div><div class="bsum-n"><b>${kn}<small>/${B.words.length}</small></b><span>מילים בשליטה</span></div>
-    <div class="bsum-b">${cur >= 0 ? `<button class="btn" data-act="bset" data-b="${bid}" data-i="${cur}">${done || r[cur] != null ? 'להמשיך' : 'להתחיל'}: סט ${cur + 1}</button>` : '<span class="chip ok">כל הסטים הושלמו!</span>'}</div></section>
-  <section class="block"><h2 class="h2">תרגול לקראת המבחן</h2><div class="bm-list">
-    ${row('def', 'Aa', 'הגדרה באנגלית ← המילה')}${row('cloze', '___', 'מילה אחת מתאימה')}${row('mean', 'א↔A', 'תרגום והתאמה')}${row('mix', '✦', 'כל סוגי השאלות')}${weak ? row('weak', '!', weak + ' מילים') : ''}${row('test', '✓', '30 שאלות מכל הרשימה')}
-  </div></section>
-  <section class="block bcat" style="--cc:#6E4FB0"><h2 class="bc-h"><span>הסטים</span><small>${B.words.length} מילים</small></h2><div class="bgrid">${B.sets.map((ws, i) => { const sc = r[i], st = sc == null ? '' : sc >= 0.8 ? 'ok' : 'lr'; return `<button class="bset ${i === cur ? 'cur' : ''} ${st}" data-act="bset" data-b="${bid}" data-i="${i}"><span class="bs-top"><span class="bs-n">סט ${i + 1}</span>${st === 'ok' ? `<span class="bs-ok">${I.check}</span>` : i === cur ? '<span class="bs-now">עכשיו</span>' : ''}</span><span class="bs-w en">${esc(ws.slice(0, 3).map(w => w.en).join(' · '))}</span><span class="bs-bar"><i style="width:${Math.round((sc || 0) * 100)}%"></i></span><span class="bs-f">${ws.length} מילים${sc != null ? ` · ${Math.round(sc * 100)}%` : ''}</span></button>`; }).join('')}</div></section>`;
+  <section class="block card lh"><div class="lh-top"><div><span class="eyebrow">רשימה למבחן</span><h1 class="h1 en" dir="ltr">${esc(B.name.replace('Band 3 · ', ''))}</h1><small class="muted">Band 3 · ${B.words.length} מילים</small></div>
+    <div class="lh-ring" style="--p:${Math.round(pct * 100)}"><b class="en">${kn}</b><small>מילים</small></div></div>
+    <div class="lh-bar"><span style="width:${Math.max(2, pct * 100)}%"></span>${[25, 50, 75, 100].map(x => `<i class="${pct * 100 >= x ? 'got' : ''}" style="inset-inline-start:${x}%">${pct * 100 >= x ? '🍿' : '🎁'}</i>`).join('')}</div>
+    <p class="lh-msg">${!kn ? 'כל מילה שתלמדי מקרבת אותך לפרס הראשון 🎁' : next ? `עוד <b>${need}</b> מילים לפרס הבא!` : 'כל הרשימה בשליטה! את מוכנה למבחן 🏆'}</p>
+    ${cur >= 0 ? `<button class="btn big-btn" data-act="bset" data-b="${bid}" data-i="${cur}">${I.play}<span>${done || r[cur] != null ? 'ממשיכים' : 'מתחילים'}: סט ${cur + 1}</span></button>` : ''}</section>
+  <section class="block"><h2 class="h2">🎮 ספריית משחקים</h2><div class="gl">${G.map(tile).join('')}
+    <button class="gl-t gl-test" data-act="lpr" data-b="${bid}" data-m="test"><span class="gl-ic" aria-hidden="true">🏆</span><span class="gl-tx"><b>מבחן על כל הרשימה</b><small>30 שאלות${tsc != null ? ` · השיא שלך ${Math.round(tsc * 100)}%` : ''}</small></span>${starRow(stars(tsc))}</button></div></section>
+  <section class="block"><h2 class="h2">🍿 מסלול הסטים <small class="muted">${done}/${B.sets.length}</small></h2><div class="sp">${B.sets.map((ws, i) => { const sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="סט ${i + 1}"><span class="sp-c">${st === 'ok' ? '★' : i + 1}</span>${st === 'ok' ? starRow(stars(sc)) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}${(i + 1) % 5 === 0 ? '<span class="sp-gift" aria-hidden="true">' + (st === 'ok' ? '🏅' : '🎁') + '</span>' : ''}</button>`; }).join('')}</div></section>`;
 };
-const listRows = () => BLX.map(B => { const kn = B.words.filter(bKnown).length; return `<div class="bm-row"><span class="bm-ic en">${B.name.split('· ')[1].replace('List ', '')}</span><div><b class="en" dir="ltr">${esc(B.name)}</b><small>${B.words.length} מילים · ${kn} בשליטה</small></div><button class="btn sm" data-act="go" data-v="blist" data-bid="${B.id}">לתרגול</button></div>`; }).join('');
+const listRows = () => `<div class="lr-g">${BLX.map((B, j) => { const kn = B.words.filter(bKnown).length, p = kn / B.words.length; return `<button class="lr-c gl-${['pb3', 'pb1', 'pb2', 'pb4'][j % 4]}" data-act="go" data-v="blist" data-bid="${B.id}"><span class="lr-l en">${B.name.split('List ')[1]}</span><b class="en" dir="ltr">${esc(B.name.replace('Band 3 · ', ''))}</b><span class="lr-b"><i style="width:${Math.max(3, p * 100)}%"></i></span><small>${kn}/${B.words.length} מילים</small></button>`; }).join('')}</div>`;
 VIEWS.bcards = () => {
   if (V.done) return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="${V.bid > 3 ? 'blist' : 'band'}" data-bid="${V.bid}" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(1)}<small>${BB(V.bid).name} · ${esc(bSetName(BB(V.bid), V.si))}</small></div></div>
   <section class="block"><div class="card qcard allknown"><div class="ak-ic" aria-hidden="true">🍿</div><h2 class="h2">כל המילים בסט מוכרות לך!</h2><p class="muted">אין צורך לתרגל אותן עכשיו. הן יחזרו מדי פעם בחזרות.</p>
@@ -14214,7 +14257,7 @@ VIEWS.bagrut = () => {
       : `<div class="bm-row"><span class="bm-ic">🚫</span><div><b>אין מילון בשאלון הזה</b><small>מנחשים מילים מההקשר, ונעזרים ב־Glossary שבשאלון</small></div></div>`}
     ${M.wr ? [M.wr.task, M.wr2].filter(Boolean).map((id, j) => `<div class="bm-row"><span class="bm-ic">${PEN_IC}</span><div><b>חיבור דעה ${j + 1} · <bdi dir="ltr">${M.wr.words}</bdi> מילים</b><small class="en" dir="ltr">${esc(BWR[id].prompt.split('?')[0])}?</small></div>${r.wr[id] && r.wr[id].n >= BWR[id].min * 0.8 ? '<span class="chip ok">✓</span>' : ''}<button class="btn sm soft" data-act="bwr" data-id="${id}">לכתיבה</button></div>`).join('') : ''}
   </div></section>
-  ${BLX.length ? `<section class="block"><h2 class="h2">רשימות מילים למבחן</h2><div class="bm-list">${listRows()}</div></section>` : ''}
+  ${BLX.length ? `<section class="block"><h2 class="h2">רשימות מילים למבחן</h2>${listRows()}</section>` : ''}
   <section class="block"><h2 class="h2">שאלון לדוגמה</h2><div class="bm-list">${M.texts.map(id => { const T = BTXM[id]; return `<div class="bm-row"><span class="bm-ic">${I.book}</span><div><b class="en">${esc(T.title)}</b><small>${esc(T.he)} · ${T.paras.length} פסקאות · ${T.qs.length} שאלות</small></div>${pctChip(r.t[id])}<button class="btn sm" data-act="btext" data-id="${id}">התחילי</button></div>`; }).join('')}
     ${m === 'E' ? `<div class="bm-row"><span class="bm-ic en">Aa</span><div><b>חלק ב׳: אוצר מילים</b><small>5 שאלות · 3 מתוך 6 בכל שאלה</small></div>${pctChip(r.qt.voc)}<button class="btn sm" data-act="bqt" data-k="voc">התחילי</button></div>` : ''}</div>
     <p class="muted small">בנוסף לשאלון: בחינה בעל פה וציון שנתי, לפי בית הספר.</p></section>`;
