@@ -84,19 +84,16 @@ p{margin:0}
 .avatar.sm{width:28px;height:28px;font-size:.85rem}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;background:var(--plum);color:var(--on-plum);font-weight:600;transition:transform .12s,background .15s}
-.btn:hover{background:var(--plum-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;background:var(--plum);color:var(--on-plum);font-weight:600;transition:transform .12s,background .15s}@media (hover:hover){.btn:hover{background:var(--plum-2)}}
 .btn:active{transform:scale(.97)}
 .btn svg{width:20px;height:20px}
 .btn.sm{min-height:38px;padding:7px 16px;font-size:.92rem}
-.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--lav-2)}
-.btn.ghost:hover{background:var(--lav)}
+.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--lav-2)}@media (hover:hover){.btn.ghost:hover{background:var(--lav)}}
 .btn.soft{background:var(--lav);color:var(--plum)}
 .btn.light{background:var(--on-plum);color:var(--plum)}
 .btn.ghost-l{background:transparent;color:var(--on-plum);border:1.5px solid color-mix(in srgb,var(--on-plum) 45%,transparent)}
 .btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
-.btn.danger-solid{background:var(--bad);color:var(--surface)}
-.btn.danger-solid:hover{background:color-mix(in srgb,var(--bad) 85%,var(--ink))}
+.btn.danger-solid{background:var(--bad);color:var(--surface)}@media (hover:hover){.btn.danger-solid:hover{background:color-mix(in srgb,var(--bad) 85%,var(--ink))}}
 .big-btn{min-height:54px;font-size:1.08rem}
 .btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btns.end{justify-content:flex-start}
@@ -128,7 +125,7 @@ p{margin:0}
 .hello-mark span:nth-child(2n){background:var(--lav);color:var(--plum)}
 .plist{display:flex;flex-direction:column;gap:10px}
 .prow{display:flex;gap:8px;align-items:stretch}.prow .pcard{flex:1;min-width:0}
-.ptrash{flex:none;width:52px;display:grid;place-items:center;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:#B23F6A;cursor:pointer;box-shadow:var(--shadow)}.ptrash svg{width:22px;height:22px}.ptrash:hover{background:#FBE2EB}
+.ptrash{flex:none;width:52px;display:grid;place-items:center;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:#B23F6A;cursor:pointer;box-shadow:var(--shadow)}.ptrash svg{width:22px;height:22px}@media (hover:hover){.ptrash:hover{background:#FBE2EB}}
 .pcard{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);text-align:start;box-shadow:var(--shadow)}
 .pcard svg{width:20px;height:20px;color:var(--muted);flex:none}
 .pc-main{display:flex;flex-direction:column;flex:1;min-width:0}
@@ -195,8 +192,7 @@ p{margin:0}
 
 /* phonics */
 .ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.ucard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;box-shadow:var(--shadow);transition:transform .12s}
-.ucard:hover{transform:translateY(-2px)}
+.ucard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;box-shadow:var(--shadow);transition:transform .12s}@media (hover:hover){.ucard:hover{transform:translateY(-2px)}}
 .u-pat{font-size:1.65rem;font-weight:600;color:var(--plum);line-height:1.1;display:flex;align-items:baseline;gap:6px}
 .u-pat small{font-size:.85rem;color:var(--muted);font-weight:500}
 .u-ex{font-size:1.05rem}
@@ -276,16 +272,14 @@ mark.hl{background:var(--pink);color:var(--rose);border-radius:.18em;padding:0 .
 .opts.en-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opts.en-opts:has(.opt:nth-child(3):last-child){grid-template-columns:1fr}
 .opt{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-height:58px;font-size:1.08rem;font-weight:500;text-align:center;transition:border-color .15s,background .15s,transform .1s;word-break:break-word}
-.opt .oe{font-size:1.3rem}
-.opt:hover:not([disabled]){border-color:var(--lav-2);background:var(--lav)}
+.opt .oe{font-size:1.3rem}@media (hover:hover){.opt:hover:not([disabled]){border-color:var(--lav-2);background:var(--lav)}}
 .opt:active:not([disabled]){transform:scale(.98)}
 .opt.right{border-color:var(--good);background:var(--good-bg);color:var(--good)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
 .opt.dim{opacity:.5}
 .opt[disabled]{cursor:default}
 .dkrow{display:flex;justify-content:center}
-.dk{color:var(--muted);font-size:.9rem;padding:8px 14px;border-radius:999px}
-.dk:hover{background:var(--sunk)}
+.dk{color:var(--muted);font-size:.9rem;padding:8px 14px;border-radius:999px}@media (hover:hover){.dk:hover{background:var(--sunk)}}
 .aopts{display:flex;flex-direction:column;gap:10px}
 .aopt{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:8px 10px}
 .aopt.right{border-color:var(--good);background:var(--good-bg)}
@@ -353,8 +347,7 @@ mark.hl{background:var(--pink);color:var(--rose);border-radius:.18em;padding:0 .
 
 /* games */
 .gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.game{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:4px;text-align:start;box-shadow:var(--shadow);position:relative;transition:transform .12s}
-.game:hover{transform:translateY(-2px)}
+.game{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:4px;text-align:start;box-shadow:var(--shadow);position:relative;transition:transform .12s}@media (hover:hover){.game:hover{transform:translateY(-2px)}}
 .g-num{position:absolute;inset-inline-end:14px;top:10px;font-size:1.6rem;font-weight:600;color:var(--lav-2)}
 .game b{font-size:1.05rem}
 .g-en{font-size:.82rem;color:var(--plum)}
@@ -374,8 +367,7 @@ i.lg.ac{background:var(--pink)}
 .r-title{font-family:var(--f-en);font-size:1.3rem;margin:0 0 10px;font-weight:600;color:var(--plum)}
 .r-body{font-family:var(--f-en);font-size:1.18rem;line-height:2}
 .r-he{display:block;font-family:var(--f-he);font-size:.95rem;color:var(--muted);text-align:right;margin:2px 0 8px;line-height:1.5}
-.tok{font-family:var(--f-en);font-size:inherit;border-radius:5px;padding:0 1px;line-height:1.5}
-.tok:hover{background:var(--lav)}
+.tok{font-family:var(--f-en);font-size:inherit;border-radius:5px;padding:0 1px;line-height:1.5}@media (hover:hover){.tok:hover{background:var(--lav)}}
 .tok.sw{box-shadow:inset 0 -3px 0 var(--lav-2)}
 .tok.ac{background:var(--pink);color:var(--rose);padding:0 3px}
 .tr-btn{vertical-align:middle}
@@ -427,14 +419,13 @@ i.lg.ac{background:var(--pink)}
 .pat-ex .spk{width:32px;height:32px}
 .dw{display:flex;flex-direction:column;gap:6px;padding:8px;font-size:1rem;min-height:0}
 .dw-say{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 4px;border-radius:10px;font-size:1.35rem}
-.dw-say svg{width:20px;height:20px;color:var(--plum);flex:none}
-.dw-say:hover{background:var(--lav)}
+.dw-say svg{width:20px;height:20px;color:var(--plum);flex:none}@media (hover:hover){.dw-say:hover{background:var(--lav)}}
 .dw-pick{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px;border-radius:999px;background:var(--sunk);color:var(--muted);font-size:.85rem;font-weight:500}
 .dw-pick svg{width:16px;height:16px}
 .dw.sel .dw-pick{background:var(--plum);color:var(--on-plum)}
 .dw .dw-pick[disabled]{opacity:.7;cursor:default}
 .mt{display:flex;align-items:center;justify-content:center;gap:8px}
-.mt-spk{display:inline-grid;place-items:center;color:var(--plum);opacity:.8;width:30px;height:30px;margin:-6px;border-radius:50%;cursor:pointer}.mt-spk:hover{background:var(--lav-1,#EFE9FA);opacity:1}.mt-spk svg{width:16px;height:16px}
+.mt-spk{display:inline-grid;place-items:center;color:var(--plum);opacity:.8;width:30px;height:30px;margin:-6px;border-radius:50%;cursor:pointer}@media (hover:hover){.mt-spk:hover{background:var(--lav-1,#EFE9FA);opacity:1}}.mt-spk svg{width:16px;height:16px}
 .ex-w{border:0;cursor:pointer}
 .ex-w .spk{width:34px;height:34px}
 .wl-en{font-size:1.15rem;min-width:6.5rem;text-align:left}
@@ -442,8 +433,7 @@ i.lg.ac{background:var(--pink)}
 /* dictionary */
 .dchoose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:560px){.dchoose{grid-template-columns:1fr}}
-.dopt{background:var(--plum);color:var(--on-plum);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;box-shadow:var(--shadow);transition:transform .12s}
-.dopt:hover{transform:translateY(-2px)}
+.dopt{background:var(--plum);color:var(--on-plum);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;box-shadow:var(--shadow);transition:transform .12s}@media (hover:hover){.dopt:hover{transform:translateY(-2px)}}
 .dopt.alt{background:var(--pink);color:var(--rose)}
 .dopt b{font-size:1.15rem}
 .dopt small{opacity:.88}
@@ -615,8 +605,7 @@ i.lg.ac{background:var(--pink)}
 .allknown{gap:10px}.ak-ic{font-size:2.6rem}
 .he-also{font-size:.78rem;color:#6B5E7A;text-align:center;max-width:85%}
 .rv-chip{display:block;width:max-content;margin:0 auto 6px;padding:2px 10px;border-radius:99px;background:var(--mint-1,#DDF3EA);color:var(--mint-ink,#1E6B4F);font-size:.75rem;font-weight:600}
-.clz-s .ctok{border-bottom:2px dotted var(--lav-2);border-radius:3px;cursor:pointer}
-.clz-s .ctok:hover,.clz-s .ctok:focus-visible{background:var(--lav-1,#EFE9FA)}
+.clz-s .ctok{border-bottom:2px dotted var(--lav-2);border-radius:3px;cursor:pointer}@media (hover:hover){.clz-s .ctok:hover,.clz-s .ctok:focus-visible{background:var(--lav-1,#EFE9FA)}}
 .clz-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
 .opt.gone{opacity:.28;text-decoration:line-through;pointer-events:none}
 .tok.fw.picked{background:var(--plum);color:var(--on-plum)}
@@ -744,7 +733,7 @@ i.lg.ac{background:var(--pink)}
 /* v25: path without labels, mascot, tooltips */
 .pn-tip{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);background:var(--ink);color:var(--bg);font:500 .8rem/1.3 var(--f-he);padding:6px 10px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:4}
 .pn-tip .en{font-weight:600}
-@media (hover:hover){.pnode:hover .pn-tip{opacity:1;transform:translate(-50%,0)}}
+@media (hover:hover){@media (hover:hover){.pnode:hover .pn-tip{opacity:1;transform:translate(-50%,0)}}}
 .pnode:focus-visible .pn-tip{opacity:1;transform:translate(-50%,0)}
 .pmascot{position:absolute;width:58px;height:58px;z-index:3;pointer-events:none;filter:drop-shadow(0 5px 4px rgba(40,20,60,.18))}
 .pmascot .owl{width:58px;height:58px}
@@ -773,12 +762,10 @@ i.lg.ac{background:var(--pink)}
 .jump-l{list-style:none;padding:0;margin:14px auto;display:grid;gap:10px;max-width:420px;text-align:start}.jump-l li{display:flex;gap:10px;align-items:baseline;background:var(--surface);border-radius:12px;padding:10px 12px}.jump-l b{flex:0 0 52px;color:var(--pl,#68489A);font-size:1.1rem;text-align:center}
 /* games: icon tiles + level sheet */
 .gtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
-.gtile{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:var(--shadow);transition:transform .12s}
-.gtile:hover{transform:translateY(-2px)}
+.gtile{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:var(--shadow);transition:transform .12s}@media (hover:hover){.gtile:hover{transform:translateY(-2px)}}
 .gtile:active{transform:scale(.97)}
 .gt-ic{width:72px;height:72px;display:grid;place-items:center}
-.gt-ic svg{width:72px;height:72px}
-.gtile:hover .gt-ic{animation:hop .5s ease}
+.gt-ic svg{width:72px;height:72px}@media (hover:hover){.gtile:hover .gt-ic{animation:hop .5s ease}}
 .gtile b{font-size:1rem;text-align:center;line-height:1.25}
 .gt-lv{display:flex;gap:5px}
 .gt-lv i{width:9px;height:9px;border-radius:50%;background:var(--line)}
@@ -874,8 +861,7 @@ button:disabled{pointer-events:none}
 .flip{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
 /* v26 */
 button.dk{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 22px 10px 18px;border-radius:999px;border:2px dashed var(--plum);background:var(--lav);color:var(--plum);font-size:1.05rem;font-weight:600}
-button.dk::before{content:"?";width:28px;height:28px;border-radius:50%;background:var(--plum);color:var(--on-plum);display:grid;place-items:center;font:700 1rem var(--f-en);flex:none}
-button.dk:hover{background:var(--lav-2)}
+button.dk::before{content:"?";width:28px;height:28px;border-radius:50%;background:var(--plum);color:var(--on-plum);display:grid;place-items:center;font:700 1rem var(--f-en);flex:none}@media (hover:hover){button.dk:hover{background:var(--lav-2)}}
 .dkrow{margin-top:4px}
 .aopts{flex-direction:column;gap:10px}
 .aopt{padding:10px 14px;gap:12px;justify-content:space-between}
@@ -895,8 +881,7 @@ button.dk:hover{background:var(--lav-2)}
 .ah-s i svg{width:20px;height:20px}
 .ah-arr{color:var(--muted);font-size:1.2rem}
 .apick{width:54px;height:54px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--good);color:#FFFFFF;box-shadow:0 0 0 5px var(--good-bg),0 4px 0 color-mix(in srgb,var(--good) 60%,#000000);transition:transform .12s}
-.apick svg{width:28px;height:28px}
-.apick:hover{transform:scale(1.08)}
+.apick svg{width:28px;height:28px}@media (hover:hover){.apick:hover{transform:scale(1.08)}}
 .apick:active{transform:translateY(2px)}
 .diagstart{align-items:center;text-align:center;gap:18px;padding-block:34px}
 .diagstart .big-btn{min-width:220px}
@@ -918,8 +903,7 @@ button.dk:hover{background:var(--lav-2)}
 .book{display:flex;flex-direction:column;gap:4px;text-align:start;min-width:0}
 .cover{position:relative;display:block;aspect-ratio:4/5;border-radius:4px 12px 12px 4px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.06),0 10px 18px -6px rgba(62,40,96,.35);transition:transform .18s}
 .cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(to right,rgba(0,0,0,.18),rgba(255,255,255,.15) 60%,transparent);z-index:1}
-.cv-art{width:100%;height:100%;display:block}
-.book:hover .cover{transform:translateY(-4px) rotate(-1deg)}
+.cv-art{width:100%;height:100%;display:block}@media (hover:hover){.book:hover .cover{transform:translateY(-4px) rotate(-1deg)}}
 .book:active .cover{transform:scale(.97)}
 .bk-t{font-size:.95rem;font-weight:600;line-height:1.25;direction:ltr;text-align:left;margin-top:6px}
 .bk-he{color:var(--muted);line-height:1.3}
@@ -955,8 +939,7 @@ button.dk.chosen{background:var(--plum);color:var(--on-plum);border-style:solid;
 .withctx .fb .oe{font-size:1rem}
 /* dictionary steps */
 .dsteps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.dstep{position:relative;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:18px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:var(--shadow);text-align:center;transition:transform .12s}
-.dstep:hover{transform:translateY(-2px)}
+.dstep{position:relative;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:18px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:var(--shadow);text-align:center;transition:transform .12s}@media (hover:hover){.dstep:hover{transform:translateY(-2px)}}
 .dstep b{font-size:1rem;line-height:1.25}
 .ds-ic{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--warn-bg);color:var(--warn);font:700 1.05rem var(--f-en)}
 .ds-ic svg{width:30px;height:30px}
@@ -1013,7 +996,7 @@ button.dk.chosen{background:var(--plum);color:var(--on-plum);border-style:solid;
 .swatches{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.swatches .sw{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 0 0 1px var(--line)}.swatches .sw.on{border-color:var(--surface);box-shadow:0 0 0 3px var(--ink)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.ccard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 14px 12px;border-radius:16px;border:1px solid var(--line);background:var(--surface);text-align:start;cursor:pointer;overflow:hidden;font:inherit;color:inherit}.ccard .cc-bar{position:absolute;inset:0 0 auto;height:8px;background:var(--cc)}.ccard b{font-size:1.05rem}.ccard small{color:var(--muted)}
 .cvhead{position:relative;padding-top:14px}.cvhead .cvbar{display:block;height:8px;border-radius:8px;background:var(--cc);margin-bottom:10px}
-.spick{border:2px solid var(--line);border-radius:12px;margin:8px 0;background:var(--surface)}.spick-h .link{white-space:nowrap}.spick-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}.spick ul{list-style:none;margin:0;padding:4px 0;max-height:260px;overflow:auto}.spick li label{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer}.spick li label:hover{background:var(--lav)}.spick input{width:20px;height:20px;accent-color:var(--plum)}.spick small{margin-inline-start:auto}
+.spick{border:2px solid var(--line);border-radius:12px;margin:8px 0;background:var(--surface)}.spick-h .link{white-space:nowrap}.spick-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}.spick ul{list-style:none;margin:0;padding:4px 0;max-height:260px;overflow:auto}.spick li label{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer}@media (hover:hover){.spick li label:hover{background:var(--lav)}}.spick input{width:20px;height:20px;accent-color:var(--plum)}.spick small{margin-inline-start:auto}
 .trbox input{width:100%;font-size:1.25rem;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--f-en)}.trbox input:focus{outline:none;border-color:var(--plum)}
 .vgoal{display:flex;gap:16px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:14px 16px;box-shadow:var(--shadow)}
 .vgoal.todo{border-color:var(--pink);animation:vgp 2.4s ease-in-out infinite}@keyframes vgp{50%{box-shadow:0 0 0 6px rgba(224,90,122,.12)}}
@@ -1073,18 +1056,18 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .sp-cat .sp-n.cur .sp-c{background:var(--cc);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--cc) 18%,transparent)}
 .bcat .bc-h{flex-wrap:wrap}
 
-.lr-all{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:22px;background:var(--surface);border:2px dashed var(--lav-2);text-align:start;transition:transform .15s}.lr-all:hover{transform:translateY(-2px)}
+.lr-all{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:22px;background:var(--surface);border:2px dashed var(--lav-2);text-align:start;transition:transform .15s}@media (hover:hover){.lr-all:hover{transform:translateY(-2px)}}
 .lr-all>span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0}.lr-all small{color:var(--muted)}.lr-all .gl-ic{width:46px;height:46px;font-size:1.5rem;background:var(--pb4)}.lr-go{font-size:1.6rem;color:var(--plum)}
 .bm-one{align-self:flex-start;background:var(--lav);color:var(--plum);font-weight:600;padding:6px 14px;border-radius:999px}
 .pushc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:22px;background:var(--pb4);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent)}.pushc-ic{width:46px;height:46px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:1.5rem;flex:none}.pushc-t{display:flex;flex-direction:column;flex:1;min-width:180px}.pushc-t small{color:var(--muted)}
+.sent-he{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:-4px}.sent-he .he-tr{font-size:1.05rem;color:var(--muted);margin:0}
 .bag-note{background:var(--bad-bg);color:var(--bad);border-radius:14px;padding:10px 14px;font-size:.92rem}
 .bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.bk-c{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;border:0;color:var(--ink);text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}.bk-c:hover{transform:translateY(-3px) rotate(-.6deg)}
+.bk-c{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;border:0;color:var(--ink);text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}@media (hover:hover){.bk-c:hover{transform:translateY(-3px) rotate(-.6deg)}}
 .bk-cv{width:62px;height:78px;flex:none;border-radius:8px 14px 14px 8px;background:var(--surface);display:grid;place-items:center;font-size:2rem;box-shadow:inset 5px 0 0 color-mix(in srgb,var(--ink) 9%,transparent)}
 .bk-tx{display:flex;flex-direction:column;gap:2px;min-width:0}.bk-tx small{color:var(--muted)}
 .gtiles .gtile{border:0;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
-.gtiles .gtile:nth-child(5n+1){background:var(--pb3)}.gtiles .gtile:nth-child(5n+2){background:var(--pb1)}.gtiles .gtile:nth-child(5n+3){background:var(--pb2)}.gtiles .gtile:nth-child(5n+4){background:var(--pb4)}.gtiles .gtile:nth-child(5n){background:var(--pink)}
-.gtiles .gtile:hover{transform:translateY(-3px) rotate(-1deg)}
+.gtiles .gtile:nth-child(5n+1){background:var(--pb3)}.gtiles .gtile:nth-child(5n+2){background:var(--pb1)}.gtiles .gtile:nth-child(5n+3){background:var(--pb2)}.gtiles .gtile:nth-child(5n+4){background:var(--pb4)}.gtiles .gtile:nth-child(5n){background:var(--pink)}@media (hover:hover){.gtiles .gtile:hover{transform:translateY(-3px) rotate(-1deg)}}
 .gtiles .gt-lv i{background:color-mix(in srgb,var(--ink) 14%,transparent)}.gtiles .gt-lv i.on{background:#E9A800}
 
 .lh{gap:14px}.lh-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -1094,11 +1077,9 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .lh-bar i{position:absolute;top:50%;transform:translate(50%,-50%);font-style:normal;font-size:1.3rem}.lh-bar i.got{animation:bob 1.6s ease-in-out infinite}
 .lh-msg{text-align:center;color:var(--plum);font-weight:500}.lh .btn{align-self:center}
 .gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.gl-t{position:relative;border-radius:22px;padding:16px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:0;color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}
-.gl-t:hover{transform:translateY(-3px) rotate(-1deg)}.gl-t:active{transform:translateY(1px)}
+.gl-t{position:relative;border-radius:22px;padding:16px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:0;color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}@media (hover:hover){.gl-t:hover{transform:translateY(-3px) rotate(-1deg)}}.gl-t:active{transform:translateY(1px)}
 .gl-t b{font-size:1rem;line-height:1.25}.gl-t small{color:var(--muted)}
-.gl-ic{width:58px;height:58px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:1.9rem;flex:none;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 6%,transparent)}
-.gl-t:hover .gl-ic{animation:bob .8s ease-in-out infinite}
+.gl-ic{width:58px;height:58px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:1.9rem;flex:none;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 6%,transparent)}@media (hover:hover){.gl-t:hover .gl-ic{animation:bob .8s ease-in-out infinite}}
 .gl-pb1{background:var(--pb1)}.gl-pb2{background:var(--pb2)}.gl-pb3{background:var(--pb3)}.gl-pb4{background:var(--pb4)}.gl-pk{background:var(--pink)}
 .gl-test{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;padding:14px 16px;background:linear-gradient(120deg,var(--plum),var(--rose));color:var(--on-plum);text-align:start}
 .gl-test .gl-tx{display:flex;flex-direction:column;flex:1;min-width:0}.gl-test small{color:color-mix(in srgb,var(--on-plum) 80%,transparent)}
@@ -1108,8 +1089,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 @media (min-width:620px){.sp{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .sp-n{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
 .sp-n:nth-child(even){transform:translateY(14px)}
-.sp-c{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-en);font-weight:600;font-size:1.15rem;background:var(--surface);border:2.5px dashed var(--lav-2);color:var(--muted);transition:transform .15s}
-.sp-n:hover .sp-c{transform:scale(1.08)}
+.sp-c{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-en);font-weight:600;font-size:1.15rem;background:var(--surface);border:2.5px dashed var(--lav-2);color:var(--muted);transition:transform .15s}@media (hover:hover){.sp-n:hover .sp-c{transform:scale(1.08)}}
 .sp-n small{font-size:.72rem;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sp-n.ok .sp-c{background:var(--good-bg);border:2.5px solid var(--good);color:#E9A800;font-size:1.5rem}
 .sp-n.lr .sp-c{background:var(--pink);border:2.5px solid var(--rose);color:var(--rose)}
@@ -1117,8 +1097,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .sp-now{color:var(--plum)!important;font-weight:600}
 .sp-gift{position:absolute;top:-8px;inset-inline-end:4px;font-size:1.05rem}
 .lr-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.lr-c{border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;border:0;color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}
-.lr-c:hover{transform:translateY(-3px)}
+.lr-c{border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;border:0;color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}@media (hover:hover){.lr-c:hover{transform:translateY(-3px)}}
 .lr-l{width:40px;height:40px;border-radius:12px;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:1.3rem;color:var(--plum)}
 .lr-b{align-self:stretch;height:8px;border-radius:99px;background:color-mix(in srgb,var(--surface) 70%,transparent);overflow:hidden}.lr-b i{display:block;height:100%;background:var(--plum);border-radius:99px}
 .lr-c small{color:var(--muted)}
@@ -1246,8 +1225,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .bonus{font-weight:600;color:var(--warn);background:var(--warn-bg);padding:6px 14px;border-radius:999px}
 .g-ic{position:absolute;inset-inline-end:12px;top:12px;width:46px;height:46px}
 .g-ic svg{width:100%;height:100%}
-.game{padding-inline-end:68px;min-height:120px}
-.game:hover .g-ic{animation:hop .5s ease}
+.game{padding-inline-end:68px;min-height:120px}@media (hover:hover){.game:hover .g-ic{animation:hop .5s ease}}
 .confetti{position:fixed;left:50%;top:42%;width:0;height:0;pointer-events:none;z-index:70}
 .confetti i{position:absolute;width:9px;height:12px;border-radius:2px;animation:conf 1.4s cubic-bezier(.15,.7,.4,1) forwards}
 .confetti i.heart{width:10px;height:10px;transform:rotate(45deg);border-radius:0 50% 50% 50%}
@@ -11268,6 +11246,899 @@ function sentLvText(plain) {
   let mx = 0; toks.forEach((t, i) => { if (/^[A-Z]/.test(t) && !/^(I|I'm|I'll|I've|I'd)$/.test(t) && plain.trim().indexOf(t) !== 0 && i > 0) return; mx = Math.max(mx, wLv(t)); });
   return mx;
 }
+/* Hebrew translation of each example sentence, shown under the sentence after answering */
+const SENT_HE_RAW = {
+  LA: `addition|הספרייה החדשה היא תוספת נהדרת לבית הספר שלנו.
+advance|רופאים עשו התקדמות גדולה במאבק בסרטן.
+advanced|הטלפון הזה משתמש בטכנולוגיה מתקדמת מאוד.
+advertising|חברות מוציאות הרבה כסף על פרסום בטלוויזיה.
+among other things|במחנה למדנו, בין היתר, איך להדליק מדורה.
+analysis|המדענים עשו ניתוח של המים בנהר.
+appear|הוא נראה עייף. אולי הוא לא ישן טוב.
+approach|למורה שלנו יש גישה חדשה ללימוד דקדוק.
+as|כשהלכתי הביתה, התחיל לרדת גשם.
+at least|כדאי לשתות לפחות שש כוסות מים ביום.
+average|ביום ממוצע אני מקדישה שעתיים לשיעורי בית.
+be responsible for|דן אחראי להאכיל את הכלב כל בוקר.
+before|במילון, "apple" בא לפני "banana".
+besides|חוץ מאנגלית, היא מדברת גם צרפתית וערבית.
+can|החורף בצפון יכול להיות קר מאוד.
+challenge|התלמיד ערער על דעתו של המורה בכיתה.
+chance|אל תיקח סיכון. חבוש קסדה כשאתה רוכב על אופניים.
+change|החולצה עלתה 80 שקלים. שילמתי 100, אז קיבלתי 20 שקלים עודף.
+characteristic|טוב לב הוא התכונה הכי טובה שלה.
+claim|הוא טוען שראה עב"ם, אבל אף אחד לא מאמין לו.
+come first|אצל אמא שלי, המשפחה תמיד באה ראשונה.
+common|לטום ולי יש הרבה במשותף. שנינו אוהבים מוזיקה.
+complicated|ההוראות היו כל כך מסובכות שאף אחד לא הבין אותן.
+concern|המאמר הזה עוסק בבעיית הזיהום בערים.
+conditions|העובדים שם חיים בתנאים גרועים מאוד.
+conduct|התלמידים ערכו ניסוי במעבדה.
+consequence|איחור כל יום יכול לגרום להשלכות רציניות.
+considerable|היא הקדישה זמן ניכר לפרויקט שלה.
+cope|קשה להתמודד עם כל כך הרבה שיעורי בית.
+critic|מבקר הקולנוע כתב שהסרט היה משעמם.
+current|מי ראש הממשלה הנוכחי של ישראל?
+decrease|מספר התלמידים בכיתה ירד מ־40 ל־30.
+delayed|הטיסה שלנו התעכבה בגלל הסערה.
+deliberately|הוא שבר את החלון בכוונה. זו לא הייתה תאונה.
+demonstrate|המורה הדגימה איך משתמשים במחשב החדש.
+design|אני מאוד אוהבת את העיצוב של המטבח החדש שלך.
+destruction|המלחמה גרמה הרס נורא בעיר.
+development|הייתה התפתחות מעניינת בסיפור אתמול.
+disagreement|הייתה מחלוקת בין שני השחקנים.
+disaster|השיטפון היה אסון נורא לכפר.
+discovery|גילוי של כוכב לכת חדש הפתיע את המדענים.
+dislike|אני לא אוהבת אנשים שמתנהגים בגסות למלצרים.
+do|אני באמת אוהבת אותך, גם כשאני כועסת.
+doubt|אני בספק אם הוא יבוא. הוא תמיד מאחר.
+drop|המחירים ירדו ב־20% אחרי החג.
+educate|הורים צריכים לחנך את ילדיהם לכבד אחרים.
+efficient|המכונה החדשה הזאת מהירה ויעילה.
+emphasis|בית הספר שלנו שם דגש גדול על קריאה.
+enjoyable|היה לנו טיול מהנה מאוד לאילת.
+essay|לשיעורי בית, כתבו חיבור על החבר/ה הכי טוב/ה שלכם.
+essentially|שתי התוכניות הן למעשה אותו דבר.
+even if|אני אלך לים מחר גם אם ירד גשם.
+even though|למרות שהוא היה חולה, הוא הלך לבית הספר.
+event|החתונה הייתה האירוע הגדול של השנה.
+exactly|"אז את חושבת שכדאי לצאת מוקדם?" "בדיוק!"
+except that|המלון היה מצוין, חוץ מזה שהחדר היה קטן.
+exist|את חושבת שחייזרים באמת קיימים?
+extraordinary|יש לה קול יוצא דופן. כולם עוצרים להקשיב.
+feature|המצלמה היא התכונה הכי טובה של הטלפון הזה.
+feedback|המורה נתנה לי משוב טוב על החיבור שלי.
+figure|היא מתעמלת כל יום כדי לשמור על הגזרה.
+financial|לחברה היו בעיות כספיות והיא נסגרה.
+findings|ממצאי המחקר מראים ששינה עוזרת לזיכרון.
+flexible|שעות העבודה שלי גמישות, אז אני יכולה להתחיל ב־10.
+flood|אחרי הגשם הכבד היה שיטפון בעיר.
+flu|שכבתי במיטה שבוע עם שפעת.
+focus on|כבי את הטלפון והתמקדי בשיעורי הבית.
+focus|מוקד השיעור היה זמן עבר.
+frequent|יש אוטובוסים תכופים לתל אביב, כל 10 דקות.
+fresh|בואו נתחיל מחדש מחר עם רעיונות טריים.
+frighten|הרעש החזק הפחיד את התינוק.
+from|החנות פתוחה מ־9 עד 5.
+gain|הוא עלה חמישה קילו בחופשה.
+generate|אפשר להשתמש ברוח כדי לייצר חשמל.
+guidance|תלמידים צעירים צריכים הכוונה כשהם בוחרים מקצוע.
+hopefully|אני מקווה שמחר יהיה מזג אוויר נעים.
+ideal|החדר השקט הזה אידיאלי ללמידה.
+illness|הוא החסיר חודש לימודים בגלל מחלה קשה.
+illustrate|המורה השתמשה במפה כדי להמחיש את הנקודה שלה.
+image|התמונות בטלוויזיה הראו את הנזק מהסערה.
+in|היא יצאה מהחדר בבכי.
+in terms of|מבחינת מחיר, הטלפון הזה הוא הבחירה הכי טובה.
+in actual fact|הוא נראה חזק מאוד, אבל למעשה הוא חולה לעתים קרובות.
+in connection with|המשטרה רוצה לדבר איתו בקשר לשוד.
+in that case|"יורד גשם." "אם כך, בואו נישאר בבית."
+in the meantime|ארוחת הערב תהיה מוכנה בעוד שעה. בינתיים, תכיני שיעורי בית.
+initial|התוכנית הראשונית שלי הייתה ללמוד רפואה, אבל שיניתי את דעתי.
+instruction|התלמידים מקבלים לימוד באנגלית ארבע פעמים בשבוע.
+intelligence|דולפינים ידועים בתבונה שלהם.
+interest|תחומי העניין העיקריים שלי הם מוזיקה וספורט.
+introduce|בית הספר הנהיג כלל חדש: אין טלפונים בכיתה.
+invest|ההורים שלי השקיעו את הכסף שלהם בעסק חדש.
+investigate|המשטרה חוקרת את התאונה.
+just about|כמעט סיימתי את שיעורי הבית.
+keep on|הוא המשיך לדבר גם כשהמורה ביקשה ממנו להפסיק.
+kind of|אני די עייפה. אני חושבת שאלך לישון.
+knowledge|יש לה ידע טוב בהיסטוריה.
+lack|חסר לו ביטחון והוא אף פעם לא מדבר בכיתה.
+landscape|הנוף בצפון ירוק ויפה.
+likely|סביר שירד גשם מחר. קחי מטרייה.
+limited|יש לנו זמן מוגבל, אז בואו נתחיל עכשיו.
+little|יש מעט תקווה שימצאו את הכלב האבוד.
+look at|הרופא בדק את הרגל שלי ואמר שהיא שבורה.
+low|המחירים בחנות הזאת נמוכים מאוד.
+material|אני צריכה עוד חומר לפרויקט שלי על אפריקה.
+mean|החברות שלך חשובה לי מאוד.
+means|האוטובוס הוא אמצעי התחבורה הזול ביותר.
+measure|הממשלה נקטה צעדים כדי לעצור את הנגיף.
+mention|היא לא הזכירה את החבר החדש שלה.
+miss|פספסתי את האוטובוס, אז איחרתי.
+misunderstand|סליחה, לא הבנתי אותך נכון. חשבתי שאמרת יום שני.
+more or less|הנסיעה לוקחת שלוש שעות, פחות או יותר.
+must|את בטח עייפה אחרי נסיעה כל כך ארוכה.
+naturally|כמובן, הייתי לחוצה לפני המבחן.
+nature|זה לא באופי שלה להיות גסת רוח.
+necessarily|בגדים יקרים הם לא בהכרח טובים יותר.
+nevertheless|המבחן היה קשה. אף על פי כן, היא עברה אותו.
+not at all|"אכפת לך אם אשב כאן?" "בכלל לא."
+not only|היא לא רק חכמה אלא גם נחמדה מאוד.
+notice|בית הספר נסגר בהודעה של יום אחד בלבד מראש.
+objective|מטרת השיעור היא ללמוד מילים חדשות.
+occasional|אני שותה כוס קפה מדי פעם, אבל בדרך כלל תה.
+official|אנגלית היא שפה רשמית בהודו.
+on the one hand|מצד אחד, העיר מרגשת; מצד שני, היא רועשת מאוד.
+once|ברגע שתסיימי את שיעורי הבית, תוכלי לצאת.
+others|היי נחמדה לאחרים, והם יהיו נחמדים אלייך.
+otherwise|מהרי, אחרת נפספס את האוטובוס.
+out of date|המפה הזאת לא עדכנית. הכביש החדש לא מופיע בה.
+participate|כל התלמידים השתתפו בהצגה של בית הספר.
+particular|יש ספר מסוים שאת רוצה לקרוא?
+past|בשבועות האחרונים ירד הרבה גשם.
+perform|התלמידים הצליחו היטב במבחן.
+personality|יש לה אישיות חמה וידידותית.
+personally|באופן אישי, אני חושבת שהסרט היה ארוך מדי.
+planet|כדור הארץ הוא כוכב הלכת השלישי מהשמש.
+planning|הטיול דורש הרבה תכנון.
+plant|שתלנו עצים בגינת בית הספר.
+point of view|מנקודת המבט שלי, התוכנית טובה.
+policy|לבית הספר יש מדיניות קפדנית לגבי טלפונים.
+pollution|זיהום אוויר הוא בעיה גדולה בערים גדולות.
+popular|יש אמונה נפוצה שלחתולים יש תשע נשמות.
+population|אוכלוסיית ישראל היא כעשרה מיליון איש.
+prevent|שטיפת ידיים יכולה למנוע מחלות.
+priority|העדיפות הראשונה שלי היא המשפחה שלי.
+private|היא לומדת בבית ספר פרטי שההורים שלה משלמים עליו.
+produce|הוא הפיק תוכנית טלוויזיה על בעלי חיים.
+profession|הוראה היא מקצוע קשה אבל חשוב.
+professor|הדודה שלי היא פרופסור באוניברסיטת תל אביב.
+proof|אין הוכחה שהוא לקח את הכסף.
+proposed|הכביש החדש המוצע יחצה את הפארק.
+protest|אלפי אנשים הצטרפו להפגנה נגד החוק החדש.
+provided that|את יכולה לשאול את המכונית שלי, בתנאי שתנהגי בזהירות.
+psychology|היא לומדת פסיכולוגיה כי היא רוצה לעזור לאנשים.
+public|רוב הילדים בישראל לומדים בבתי ספר ציבוריים.
+purpose|מה מטרת הביקור שלך?
+quality|סבלנות היא תכונה חשובה למורה.
+question (v)|המשטרה חקרה את הנהג אחרי התאונה.
+question (n)|השאלה האמיתית היא מאיפה נשיג את הכסף.
+questionnaire|בבקשה מלאי את השאלון הזה על בית הספר שלך.
+react|איך ההורים שלך הגיבו לחדשות?
+reasonable|האוכל שם טוב והמחירים סבירים.
+recommend|אני ממליצה על הספר הזה. הוא נהדר!
+recycle|אנחנו ממחזרים בקבוקים ונייר בבית.
+regard|אני רואה בה את החברה הכי טובה שלי.
+region|כמעט אף פעם לא יורד שלג באזור הזה.
+regular|הקפה הרגיל שלי הוא שחור בלי סוכר.
+relevant|בבקשה שאלו רק שאלות שקשורות לשיעור.
+reliable|המכונית הישנה שלי אמינה מאוד. היא אף פעם לא מתקלקלת.
+rely on|את תמיד יכולה לסמוך עליי שאעזור לך.
+request|המורה הסכימה לבקשה שלי לקבל עוד זמן.
+research|מחקרים מראים שפעילות גופנית טובה למוח.
+result|מה הייתה התוצאה של המשחק? ניצחנו?
+review|הסרט קיבל ביקורות מצוינות בעיתונים.
+revise|קראי שוב את החיבור שלך ותקני אותו לפני שאת מגישה.
+risk|עישון מגביר את הסיכון למחלות לב.
+run out of|נגמר לנו החלב, אז הלכתי לחנות.
+rural|החיים באזורים כפריים שקטים ואיטיים.
+salary|מורים בישראל רוצים משכורת גבוהה יותר.
+sample|האחות לקחה דגימת דם.
+seldom|אנחנו כמעט אף פעם לא הולכים לקולנוע. זה יקר מדי.
+sense|הגיוני לחסוך כסף לעתיד.
+set up|הם הקימו חברה חדשה בשנה שעברה.
+significant|הייתה עלייה משמעותית במחירים השנה.
+skilled|אנחנו צריכים עובדים מיומנים שיודעים לבנות בתים.
+slight|יש לי כאב ראש קל. זה לא נורא.
+specialist|אבא שלי הלך למומחה ללב.
+specific|יש לך שאלה מסוימת, או רק שאלות כלליות?
+still|ירד גשם. בכל זאת, יצאנו לטיול.
+structure|מבנה החיבור ברור: פתיחה, גוף, סיום.
+study|מחקר חדש מראה שבני נוער צריכים יותר שינה.
+supposed|אתם אמורים ללבוש תלבושת אחידה בבית הספר.
+surface|עלים צפו על פני המים.
+take advantage of|נצלי את המבצע וקני נעליים עכשיו.
+thanks to|בזכות העזרה שלך עברתי את המבחן.
+theory|התאוריה של דרווין מסבירה איך בעלי חיים משתנים עם הזמן.
+throw away|אל תזרקו בקבוקי פלסטיק. מחזרו אותם!
+transport|התחבורה הציבורית בעיר זולה ומהירה.
+trash|בבקשה הוציאי את הזבל לפח.
+treatment|כל אחד ראוי ליחס הוגן.
+unfortunately|לרוע המזל, ירד גשם כל שבוע החופשה שלנו.
+unhealthy|לאכול מזון מהיר כל יום זה לא בריא.
+unique|טביעות האצבע של כל אדם ייחודיות.
+united|המדינה הייתה מאוחדת אחרי המלחמה.
+universe|יש מיליארדי כוכבים ביקום.
+unknown|הסיבה לשריפה עדיין לא ידועה.
+unlike|שלא כמו אחותה, מאיה אוהבת ספורט.
+unlikely|לא סביר שירד שלג בתל אביב.
+urban|רוב האנשים היום גרים באזורים עירוניים.
+vary|המחירים נעים בין 10 ל־50 שקלים.
+view|לדעתי, שיעורי הבית צריכים להיות קצרים יותר.
+visible|ההר נראה מהחלון שלנו.
+vision|המנהיג שיתף את החזון שלו לעתיד טוב יותר.
+volume|כמות התנועה גבוהה מאוד בבוקר.
+whom|האיש שפגשת אתמול הוא הדוד שלי.
+wildlife|הפארק מגן על חיות הבר באזור.
+within|הפיצה תגיע תוך 30 דקות.
+worthwhile|התנדבות היא פעילות ששווה את המאמץ.
+would|היא אמרה שהיא תתקשר אליי אחר כך.`,
+  LB: `above|קראו את הטקסט הנ"ל וענו על השאלות.
+account|הוא נתן תיאור מלא של מה שקרה במסיבה.
+acquire|היא רכשה אנגלית טובה מצפייה בסרטים.
+age|אנחנו חיים בעידן המחשבים.
+agriculture|אנשים רבים בכפר עובדים בחקלאות.
+all of a sudden|ישבנו בפארק כשלפתע התחיל לרדת גשם.
+altogether|יש בכיתה 30 תלמידים בסך הכל.
+anxious|היא הייתה לחוצה לפני מבחן הנהיגה.
+apparent|היה ברור שהוא לא אומר את האמת.
+appropriate|ג'ינס לא מתאים לחתונה.
+atmosphere|במסיבה הייתה אווירה חמה ושמחה.
+automatically|הדלת נפתחת אוטומטית כשמתקרבים אליה.
+bad|אל תשתי את החלב. הוא התקלקל.
+be in charge|מי אחראי על הטיול השנתי?
+be situated|המלון ממוקם ליד הים.
+behind|הייתי חולה שבוע, אז עכשיו אני מפגרת במתמטיקה.
+believe in|אני מאמינה בעבודה קשה. היא תמיד משתלמת.
+blame|אל תטילי עליי את האשמה. זו לא הייתה אשמתי.
+block|עץ שנפל חסם את הכביש.
+brilliant|היא תלמידה מבריקה. היא תמיד מקבלת 100.
+bring up|סבתא שלי גידלה שישה ילדים.
+calculate|חשבו כמה כסף אנחנו צריכים לטיול.
+clothing|הביאו ביגוד חם. קר בהרים.
+competitive|ספורט הוא תחרותי מאוד. כולם רוצים לנצח.
+contemporary|אני אוהבת אמנות עכשווית יותר מציורים ישנים.
+contest|היא זכתה בפרס הראשון בתחרות שירה.
+continent|אפריקה היא יבשת ענקית.
+copy|קניתי עותק של ספר הארי פוטר החדש.
+criterion|מחיר הוא לא הקריטריון היחיד כשקונים טלפון.
+cut down|הרופא אמר לו להפחית סוכר.
+decade|ההורים שלי גרים כאן כבר עשור.
+declare|המדינה הכריזה על עצמאות ב־1948.
+degree|יש לה תואר בביולוגיה מהאוניברסיטה.
+deliver|הדוור מביא מכתבים כל בוקר.
+demanding|להיות אחות זו עבודה תובענית מאוד.
+detect|המכונה יכולה לזהות מתכת בתיקים.
+determine|תוצאות המבחן יקבעו לאיזו כיתה תלכי.
+differ|אנחנו לא מסכימים על הרבה דברים, אבל אנחנו עדיין חברים.
+differ from|המחירים שונים מחנות לחנות.
+disappointed|התאכזבתי שלא קיבלתי את העבודה.
+divide|אם מחלקים 10 ב־2, מקבלים 5.
+domestic|יש טיסות פנים זולות מתל אביב לאילת.
+done|סיימת את שיעורי הבית? בואי נצא.
+double|מחיר הכרטיס הוכפל. הוא היה 50 ועכשיו הוא 100.
+economical|המכונית הקטנה הזאת חסכונית מאוד. היא צורכת מעט דלק.
+editor|עורך העיתון מחליט מה יודפס.
+either way|אפשר לנסוע באוטובוס או ברכבת. כך או כך, נאחר.
+element|אמון הוא מרכיב חשוב בכל חברות.
+emerge|השמש הופיעה מאחורי העננים.
+emotion|היא בכתה מרוב התרגשות בחתונה של בתה.
+exception|כולם באו למסיבה, חוץ מדן.
+exchange|אפשר להחליף את החולצה הזאת במידה גדולה יותר?
+expected|מזג האוויר הצפוי למחר הוא שמשי.
+expedition|הם יצאו למסע אל הקוטב הצפוני.
+expense|מכונית היא הוצאה גדולה.
+export|ישראל מייצאת תפוזים לאירופה.
+expression|"Break a leg" הוא ביטוי שפירושו "בהצלחה".
+extend|בית הספר האריך את הטיול ביומיים.
+extreme|יש בעלי חיים שיכולים לחיות בקור קיצוני.
+further|תל אביב רחוקה מכאן יותר מחיפה.
+fed up|נמאס לי מהגשם. אני רוצה קיץ!
+fetch|בבקשה תביאי לי כוס מים מהמטבח.
+final|הקבוצה שלנו הגיעה לגמר התחרות.
+fit|הוא רץ כל יום כדי לשמור על כושר.
+generation|לדור של סבא וסבתא שלי לא היו סמארטפונים.
+genuine|זה יהלום אמיתי או זיוף?
+get rid of|הגיע הזמן להיפטר מהנעליים הישנות האלה.
+get wrong|אני תמיד טועה בשם שלו. זה דן או דני?
+get worse|אם לא תלכי לרופא, השיעול שלך יחמיר.
+give away|היא נתנה את כל הצעצועים הישנים שלה לילדים עניים.
+go out|את רוצה לצאת הערב? אפשר לראות סרט.
+hidden|האוצר היה חבוי מתחת לעץ.
+highlight|הדוח מדגיש את הצורך ביותר מורים.
+historian|היסטוריון חוקר אירועים מהעבר.
+historic|האדם הראשון על הירח היה רגע היסטורי.
+identical|התאומים לובשים בגדים זהים.
+immigration|העלייה לישראל גדלה בשנות התשעים.
+import|ישראל מייבאת מכוניות מיפן.
+impress|היא הרשימה את כולם בקול היפה שלה.
+impression|הוא עשה רושם טוב בראיון העבודה.
+incredible|הנוף מההר היה מדהים.
+indoors|יורד גשם. בואו נשחק בבית.
+infection|הרופא נתן לי תרופה לדלקת באוזן.
+input|תודה על התרומה שלך. הרעיונות שלך באמת עזרו.
+inside|הוא חייך, אבל בפנים הוא היה עצוב מאוד.
+interaction|יש הרבה אינטראקציה בין התלמידים בכיתה הזאת.
+interpret|היא מתרגמת מעברית לערבית בבית החולים.
+interrupt|בבקשה אל תפריעו לי כשאני מדברת.
+involvement|המעורבות של ההורים בבית הספר עוזרת לילדים.
+issue|זיהום הוא נושא חשוב היום.
+it looks like|נראה שעומד לרדת גשם.
+jam|היינו תקועים בפקק שעה.
+journalist|העיתונאי כתב כתבה על הבחירות.
+judgment|אני סומכת על שיקול הדעת שלך. את תמיד בוחרת נכון.
+just as good|הטלפון הזול טוב בדיוק כמו היקר.
+justice|העם רוצה צדק לקורבנות.
+keen|היא מאוד אוהבת לרקוד.
+keep|סליחה שאיחרתי. "מה עיכב אותך?"
+kit|בכל מכונית צריכה להיות ערכת עזרה ראשונה.
+learn|שחקנים צריכים לשנן את הטקסט שלהם.
+lecture|הפרופסור נתן הרצאה על ההיסטוריה של רומא.
+light|נרות האירו את החדר החשוך.
+living|במה את מתפרנסת? אני מורה.
+logical|חייבת להיות סיבה הגיונית להתנהגות שלו.
+look forward to|אני מחכה בקוצר רוח לחופש הגדול.
+lower|בבקשה הנמיכי את הקול. התינוק ישן.
+make sense|הסיפור שלו לא הגיוני. אני לא מאמינה לו.
+make up|היא לא באמת ראתה רוח רפאים. היא המציאה את זה.
+make up your mind|אני לא מצליחה להחליט. לקנות את האדום או את הכחול?
+mend|אתה יכול לתקן את החור בחולצה שלי?
+mixture|העוגה היא תערובת של קמח, ביצים וסוכר.
+monthly|אנחנו משלמים תשלום חודשי לחדר הכושר.
+mystery|איך הכסף נעלם, זו עדיין תעלומה.
+name|המשטרה עוד לא פרסמה את שם הנהג.
+native|אנגלית היא שפת האם שלו.
+neither … nor|לא דן ולא רון באו לשיעור.
+nightmare|היה לי סיוט על נחש גדול.
+nonsense|אלה שטויות! חתולים לא יכולים לעוף.
+not believe a word|הוא אומר שהיה חולה, אבל אני לא מאמינה לאף מילה.
+not until|את לא יכולה לצאת עד שתסיימי את שיעורי הבית.
+occupation|בבקשה כתבו את שמכם ואת המקצוע שלכם בטופס.
+occupy|משחקי מחשב ממלאים את רוב הזמן הפנוי שלו.
+oil|ערב הסעודית מוכרת הרבה נפט.
+on the whole|בסך הכל, הטיול היה נהדר.
+open|ראש העיר פתח את הספרייה החדשה.
+operate|הרופאים נאלצו לנתח את הברך שלו.
+organ|הלב הוא איבר חשוב.
+organization|ארגון טוב הוא המפתח למסיבה מוצלחת.
+outstanding|היא קיבלה פרס על העבודה המצוינת שלה.
+part-time|יש לו עבודה במשרה חלקית בבית קפה אחרי הלימודים.
+patient|תהיי סבלנית. האוטובוס יגיע בקרוב.
+peculiar|יש ריח מוזר במטבח.
+place|היא זכתה במקום הראשון במרוץ.
+point (n)|ברגע הזה, כולם התחילו לצחוק.
+point (v)|אל תצביעו על אנשים. זה לא מנומס.
+position|אני במצב קשה. הבטחתי לעזור לשניהם.
+potential|יש לה פוטנציאל להיות זמרת מעולה.
+preference|יש לך העדפה, תה או קפה?
+present|המנהלת העניקה את הפרסים לזוכים.
+pressure|יש הרבה לחץ על התלמידים לפני מבחנים.
+prime|הבטיחות היא הדאגה העיקרית שלנו.
+principal|המנהלת דיברה עם כל התלמידים.
+promote|היא עבדה קשה וקודמה לתפקיד מנהלת.
+put up with|אני לא יכולה לסבול את הרעש הזה יותר!
+reach|אני לא מגיעה למדף העליון. אתה יכול לעזור לי?
+reason|הוא לא מוכן לשמוע בקול ההיגיון.
+record|האחות רשמה את המשקל והגובה שלי.
+reflect|ההרים השתקפו באגם.
+register|צריך להירשם לקורס לפני יום ראשון.
+regret|אני מצטערת שאמרתי את הדברים האלה לחברה שלי.
+relate|אני לא מצליחה להזדהות עם אנשים ששונאים בעלי חיים.
+relax|אחרי העבודה אני אוהבת להירגע על הספה.
+remark|הוא העיר הערה מצחיקה על הכובע שלי.
+remote|הם גרים בכפר נידח בהרים.
+replace|אנחנו צריכים להחליף את החלון השבור.
+rescue|הכבאים הצילו את המשפחה מהשריפה.
+respect|ילדים צריכים לכבד את המורים שלהם.
+retire|סבא שלי יצא לפנסיה בגיל 67.
+right|זה לא נכון לקחת דברים שהם לא שלך.
+role|להורים יש תפקיד חשוב בחינוך הילד.
+room|יש מקום לעוד אדם אחד במכונית?
+rough|את יכולה לתת לי מושג כללי לגבי המחיר?
+rule (n)|זה כלל של בית הספר: אין טלפונים בכיתה.
+rule (v)|המלך שלט במדינה ארבעים שנה.
+run|הדודה שלי מנהלת מאפייה קטנה.
+rush|אל תמהרי. יש לנו המון זמן.
+satisfy|שום דבר לא מספק אותו. הוא תמיד מתלונן.
+scale|השריפה גרמה נזק בהיקף עצום.
+scene|הסצנה האחרונה בסרט הייתה עצובה מאוד.
+schedule|מה יש לך בלוח הזמנים היום?
+sensitive|היא רגישה מאוד. היא בוכה בקלות.
+service|אחי עשה את השירות הצבאי שלו בצפון.
+set|בית הספר מתחיל בשעה קבועה כל יום.
+setting|הסיפור מתרחש בעיירה קטנה באיטליה.
+shortly|הרופא יקבל אותך בקרוב.
+shut down|המפעל נסגר בשנה שעברה.
+similarity|יש דמיון רב בין שתי האחיות.
+slow down|תאט! אתה נוסע מהר מדי.
+so-called|החטיף ה"בריא" כביכול היה מלא סוכר.
+society|היא הצטרפה לחוג הדרמה של בית הספר.
+sooner or later|אל תדאגי. במוקדם או במאוחר תמצאי עבודה.
+spectacular|הזיקוקים היו מרהיבים.
+speech|הנשיא נשא נאום בטלוויזיה.
+spoil|הגשם הרס לנו את הפיקניק.
+start off|בואו נתחיל עם משחק קצר.
+style|אני אוהבת את הסגנון שלה. היא תמיד נראית נהדר.
+sum up|בסוף השיעור המורה סיכמה את הנקודות העיקריות.
+summary|כתבו סיכום קצר של הסיפור.
+support|אני אוהדת את מכבי חיפה. אני הולכת לכל משחק.
+survive|רק שלושה אנשים שרדו את התרסקות המטוס.
+take into account|כדאי להביא בחשבון שהחנויות נסגרות מוקדם ביום שישי.
+take part|עשרים תלמידים ישתתפו בתחרות.
+take place|החתונה תתקיים ביוני.
+take the opportunity|אני רוצה לנצל את ההזדמנות כדי להודות להוריי.
+take seriously|כדאי שתתייחסי לבריאות שלך ברצינות.
+take responsibility for|הוא לקח אחריות על הטעות וביקש סליחה.
+the headlines|הבחירות היו בכל הכותרות.
+the heart of|המלון נמצא בלב העיר.
+the main thing|העיקר שאף אחד לא נפגע.
+the reality of|המציאות של החיים בצבא קשה.
+theme|אהבה היא הנושא המרכזי של השיר.
+to|החנות פתוחה מ־8 עד 6.
+to start with|קודם כל, אנחנו צריכים למצוא מקום לגור בו.
+treasure|הפיראטים קברו את האוצר שלהם באי.
+try|זה קשה, אבל תנסי.
+turn|חכו לתור שלכם. אל תדחפו.
+uncomfortable|הנעליים האלה לא נוחות. הן מכאיבות לי ברגליים.
+underneath|מצאתי את המפתחות שלי מתחת לספה.
+understand|אני מבינה איך את מרגישה. גם אני הייתי עצובה כשהכלב שלי מת.
+undo|אני לא מצליחה לפתוח את הכפתור הזה.
+unemployed|הוא מובטל כבר שישה חודשים.
+unexpected|הייתה לנו ביקור לא צפוי מהדוד שלי.
+up-to-date|האתר הזה נותן חדשות עדכניות.
+urgent|בבקשה תחזרי אליי. זה דחוף.
+use up|גמרנו את כל החלב. בואו נקנה עוד.
+virtual reality|עם משקפי מציאות מדומה מרגישים כאילו נמצאים בחלל.
+vowel|a, e, i, o ו־u הן אותיות תנועה.
+waste|אל תבזבזו מים. סגרו את הברז.
+wealth|הוא עשה את העושר שלו מנפט.
+welcome|אני מקבלת בברכה את הרעיונות שלכם. בבקשה שתפו אותם.
+wherever|שבו איפה שאתם רוצים.`,
+  LC: `on your own|בנית את הדגם הזה לגמרי לבד?
+any minute now|תתכוננו. האורחים יגיעו בכל רגע.
+in your twenties|ההורים שלי הכירו כשהם היו בשנות העשרים לחייהם.
+absorb|ספוג סופג מים.
+access|לתלמידים יש גישה לספרייה כל היום.
+ambition|השאיפה שלה היא להיות רופאה.
+annoy|זה ממש מעצבן אותי כשאנשים מאחרים.
+argue|יש אנשים שטוענים ששיעורי בית לא מועילים.
+as a matter of fact|"את מכירה את דן?" "למען האמת, הוא בן הדוד שלי."
+ashamed|התביישתי בהתנהגות הרעה שלי.
+aside|בבקשה זוזו הצידה ותנו לרופא לעבור.
+assure|אני מבטיחה לך שהכל יהיה בסדר.
+at its best|העיר במיטבה באביב.
+attraction|הכותל המערבי הוא אטרקציה תיירותית גדולה.
+awareness|אנחנו צריכים יותר מודעות לסכנות העישון.
+barely|הייתי כל כך עייפה שבקושי הצלחתי לפקוח את העיניים.
+barrier|המשטרה הציבה מחסום לרוחב הכביש.
+be about to|מהרו! הרכבת עומדת לצאת.
+be out of|נגמר לנו הלחם. את יכולה לקנות?
+beat|אני אוהבת את הקצב של השיר הזה. הוא גורם לי לרקוד.
+bend|כופפו את הברכיים כשאתם מרימים דברים כבדים.
+biology|בביולוגיה לומדים על צמחים ובעלי חיים.
+bitter|הקפה הזה מר מדי. תוסיפי סוכר.
+bold|זו הייתה החלטה נועזת לעזוב את העבודה ולטייל.
+bother|המוזיקה מפריעה לך? אני יכולה לכבות אותה.
+bottom|הספרים נמצאים על המדף התחתון.
+breeze|רוח קלה וקרירה נשבה מהים.
+brilliant|היא לבשה שמלה באדום בוהק.
+can tell|אני רואה שאת עייפה. את מפהקת כל הזמן.
+capacity|באצטדיון יש מקום ל־30,000 איש.
+cash|הלכתי לבנק לפדות צ'ק.
+capture|המשטרה תפסה את הגנב.
+casual|בימי שישי אנחנו לובשים בגדים יומיומיים לעבודה.
+ceremony|טקס הסיום היה מרגש מאוד.
+chairperson|יושבת הראש פתחה את הישיבה.
+chase|הכלב רדף אחרי החתול עד שטיפס על עץ.
+cheat|הוא העתיק במבחן ונתפס.
+classic|"קזבלנקה" הוא סרט קלאסי.
+clinic|יש לי תור במרפאת העיניים.
+coach|המאמן אמר לשחקנים לרוץ מהר יותר.
+collector|הדוד שלי אספן בולים.
+correspond|אני מתכתבת עם חברה לעט בקנדה.
+costume|איזו תחפושת את לובשת לפורים?
+courage|צריך אומץ כדי להגיד סליחה.
+cover|שלושה ערוצי טלוויזיה סיקרו את הסיפור.
+cure|עדיין אין תרופה להצטננות.
+cyberbullying|בריונות ברשת יכולה לכאוב כמו מכות.
+cycle|אני רוכבת על אופניים לבית הספר כל יום.
+deaf|הוא חירש, אז אנחנו מדברים בשפת הסימנים.
+debt|הוא בחובות. הוא חייב לבנק הרבה כסף.
+decorate|קישטנו את הכיתה לקראת המסיבה.
+dedicate|היא הקדישה את הספר לאמא שלה.
+departure|היציאה שלנו בשש בבוקר.
+deposit|צריך לשלם פיקדון כששוכרים דירה.
+deserve|עבדת קשה. מגיעה לך מנוחה.
+destination|אילת היא יעד פופולרי לחופשה.
+direct|סטיבן ספילברג ביים את הסרט הזה.
+disabled|יש מקום חניה לאנשים עם מוגבלות.
+dispute|יש מחלוקת בין שתי המדינות על הגבול.
+distinguish|את מצליחה להבחין בין התאומים?
+disturb|בבקשה אל תפריעו לי. אני לומדת.
+do a good job|עשית עבודה מצוינת בפרויקט הזה!
+dozen|קניתי תריסר ביצים.
+draft|זו רק הטיוטה הראשונה של החיבור שלי.
+dramatic|הייתה עלייה דרמטית במחירים.
+earth|שתלו את הזרעים באדמה.
+earthquake|רעידת האדמה הרסה בניינים רבים.
+elderly|אנחנו עוזרים לאישה קשישה בקניות שלה.
+enter|הקלידי את הסיסמה שלך ולחצי על אישור.
+episode|ראית את הפרק האחרון של הסדרה?
+equal|שתיים ועוד שתיים שווה ארבע.
+escape|הבריחה של האסיר הייתה בחדשות.
+fare|מחיר הנסיעה באוטובוס הוא שישה שקלים.
+fire|הבוס פיטר אותו כי הוא תמיד איחר.
+firm|המיטה הזאת קשה מדי. אני אוהבת מיטות רכות.
+float|עץ צף על המים.
+fold|קפלו את הדף לשניים.
+follow|סליחה, אני לא מצליחה לעקוב. את יכולה להסביר שוב?
+for the sake of|הוא הפסיק לעשן למען הילדים שלו.
+formal|צריך ללבוש בגדים רשמיים לארוחת הערב.
+former|הנשיא לשעבר ביקר בבית הספר שלנו.
+fortune|הוא עשה הון ממכירת טלפונים.
+free|אתן חופשיות לבחור כל ספר שאתן רוצות.
+free will|הוא התגייס לצבא מרצונו החופשי.
+frozen|אנחנו אוכלים ירקות קפואים בחורף.
+generous|הדוד שלי נדיב מאוד. הוא נותן לנו מתנות יפות.
+get|את יכולה לענות לטלפון? אני במקלחת.
+get in touch|צרי איתי קשר כשתגיעי.
+give in|הוא ביקש וביקש עד שאמא שלו נכנעה.
+give up|אבא שלי הפסיק לעשן בשנה שעברה.
+go ahead|"אפשר לשאול שאלה?" "בטח, קדימה."
+grab|הוא חטף את התיק שלי וברח.
+grateful|אני אסירת תודה על העזרה שלך.
+hardware|חומרת המחשב ישנה, אבל היא עובדת.
+headquarters|מטה החברה נמצא בתל אביב.
+here you are|"אפשר לקבל את המלח?" "הנה, בבקשה."
+hold up|סליחה שאיחרתי. נתקעתי בפקק.
+honesty|אני אוהבת את הכנות שלו. הוא תמיד אומר את האמת.
+idiom|"It's raining cats and dogs" הוא ניב.
+in turn|התלמידים קראו את השיר בזה אחר זה.
+incident|הייתה תקרית קטנה במשחק, אבל אף אחד לא נפגע.
+laugh|יש לה צחוק רועש.
+layer|הייתה שכבה דקה של אבק על השולחן.
+leave behind|השארתי את הטלפון שלי בבית הספר.
+let out|תוציאי את החתול. הוא רוצה לצאת החוצה.
+let in|אל תכניסי אף אחד כשאני לא בבית.
+light|הדליקו את הנרות על העוגה.
+lightly|הוא נגע קלות בזרוע שלי.
+liquid|מים וחלב הם נוזלים.
+lively|השוק הוא מקום תוסס, מלא צבעים ורעש.
+load|העמוד נטען. בבקשה המתיני.
+loan|הוא לקח הלוואה מהבנק כדי לקנות מכונית.
+log in|התחברי עם השם והסיסמה שלך.
+log off|אל תשכחי להתנתק כשאת מסיימת.
+lonely|הוא הרגיש בודד בעיר החדשה.
+look|היא נתנה בי מבט כועס.
+lose patience|המורה איבדה את הסבלנות לכיתה הרועשת.
+maker|טויוטה היא יצרנית מכוניות מפורסמת.
+mark|יש כתם מלוכלך על החולצה שלך.
+marvelous|היה לנו זמן נפלא בפריז.
+mayor|ראש העיר פתח את הפארק החדש.
+melt|הגלידה נמסה בשמש.
+membership|חברות בחדר הכושר עולה 200 שקלים בחודש.
+message|המסר של הסרט הוא שהמשפחה חשובה.
+might as well|האוטובוס מאחר. כבר עדיף שנלך ברגל.
+miss|אחרי שתי החטאות, הוא סוף סוף הבקיע גול.
+modest|הוא צנוע מאוד. הוא אף פעם לא מדבר על ההצלחה שלו.
+mood|היא במצב רוח טוב היום.
+name|למסעדה יש שם טוב בעיר.
+off|הכל ב־20% הנחה השבוע.
+offense|נהיגה בלי רישיון היא עבירה.
+once in a while|אנחנו הולכים לקולנוע מדי פעם.
+or so|זה ייקח שעה בערך.
+organic|אנחנו קונים ירקות אורגניים.
+pace|לכו בקצב שלכם.
+partner|היא פתחה עסק עם שותף.
+pause|אחרי הפסקה קצרה, הוא ענה.
+peaceful|הכפר שקט ושליו.
+plot|העלילה של הסרט הייתה קשה למעקב.
+position|הוא משחק בעמדת השוער.
+pour|קחי מטרייה. יורד גשם חזק.
+powder|הוסיפו את האבקה לחלב.
+preposition|"in", "on" ו־"at" הן מילות יחס.
+pride|היא הביטה בבנה בגאווה.
+punish|המורה העניש אותו על חוצפה.
+quarrel|הילדים רבו על הצעצוע.
+quit|היא עזבה את העבודה והלכה ללמוד.
+race|אנשים מכל הגזעים חיים בעיר הזאת.
+raw|אפשר לאכול גזר לא מבושל.
+reassure|הרופא הרגיע אותי שזה לא משהו רציני.
+remain calm|נסו להישאר רגועים במבחן.
+reserve|הזמנתי שולחן לארבעה במסעדה.
+server|האתר לא עובד כי השרת הפסיק לעבוד.
+shame|חבל שאת לא יכולה לבוא למסיבה.
+shaming|ביוש ברשת יכול לפגוע בצעירים.
+shelter|מצאנו מחסה מהגשם מתחת לעץ.
+show up|רק חצי מהתלמידים הגיעו למסיבה.
+side|אף פעם לא ראיתי את הצד הזה שלך.
+sign|חתמו את שמכם בתחתית הדף.
+signal|הנהג עצר ברמזור האדום.
+sink|הסירה פגעה בסלע וטבעה.
+slip|זהירות. אל תחליקי על הרצפה הרטובה.
+smart|הוא ילד חכם. הוא לומד מהר.
+smooth|העור של התינוק כל כך חלק.
+so did we|"הם נסעו לאילת בקיץ שעבר." "גם אנחנו!"
+some kind of|הייתה איזושהי בעיה במכונית.
+somewhere around|היא בת ארבעים בערך.
+sound angry|את נשמעת כועסת. מה קרה?
+speak about|המרצה דיבר על שינויי האקלים.
+special offer|יש מבצע: קונים אחד ומקבלים אחד חינם.
+speed|הוא נהג במהירות גבוהה.
+spill|אופס! שפכתי את הקפה שלי על השולחן.
+spirit|המורל של הקבוצה היה גבוה אחרי הניצחון.
+spread|האש התפשטה מהר ביער.
+stay|תיהנו מהשהייה בירושלים!
+strengthen|פעילות גופנית מחזקת את השרירים.
+strike|המורים שובתים. אין היום לימודים.
+strong|יש ביניהם חברות חזקה.
+struggle|היא התקשתה לסחוב את הקופסה הכבדה.
+subway|נסענו ברכבת התחתית לסנטרל פארק.
+suffer from|אנשים רבים סובלים מכאבי ראש.
+super|היה לנו זמן נהדר בים.
+swear|אני נשבעת שלא לקחתי את הטלפון שלך!
+suspect|המשטרה חושדת שהוא לקח את הכסף.
+switch|איפה מתג האור?
+symbol|היונה היא סמל לשלום.
+table|הסתכלו בטבלה בעמוד 20.
+take pride in|היא גאה בעבודה שלה.
+take someone's place|כשהמורה הייתה חולה, הגברת כהן החליפה אותה.
+tear|זהירות, אל תקרעי את הדף.
+term|קראו את התנאים לפני שאתם חותמים.
+terminal|הטיסה שלנו יוצאת מטרמינל 3.
+that kind of thing|אני אוהבת מוזיקה, אמנות, דברים כאלה.
+that's it|שני קפה? זהו? שום דבר נוסף?
+the following day|הגענו ביום שני, ולמחרת הלכנו לים.
+thief|הגנב לקח את התיק שלי.
+tight|הג'ינס האלה צמודים מדי.
+tip|הנה טיפ: קראו את השאלות לפני הטקסט.
+tired of|נמאס לי לאכול פיצה כל יום.
+tiring|זה היה יום ארוך ומעייף.
+touch|הרגשתי נגיעה קלה בכתף.
+tough|זה היה מבחן קשה. אף אחד לא סיים.
+trade|הוא נגר במקצועו.
+transfer|היא עברה לבית ספר חדש השנה.
+tribe|השבט חי עמוק ביער.
+trick|הקוסם הראה לנו טריק בקלפים.
+turn into|הזחל הפך לפרפר.
+underline|הדוח מדגיש את הצורך ביותר רופאים.
+union|איגוד המורים דרש משכורות גבוהות יותר.
+use|השימוש בטלפונים אסור בכיתה.
+via|טסנו לניו יורק דרך לונדון.
+victim|נפגעי התאונה הובאו לבית החולים.
+warm|חממו את הידיים ליד האש.
+weakness|שוקולד הוא החולשה שלי.
+wear out|הנעליים שלי נשחקו אחרי שנה.
+weather forecast|תחזית מזג האוויר אומרת שמחר ירד גשם.
+weigh|שקלו את הקמח לפני שאתם מוסיפים אותו.
+weird|יש לו כמה רעיונות מוזרים.
+whatever|את יכולה לאכול כל מה שאת רוצה.
+Who cares?|"החולצה שלך מלוכלכת." "למי אכפת? זה רק אנחנו."
+wise|סבתא שלי אישה חכמה.
+wrap|היא עטפה את המתנה בנייר ורוד.
+Yours sincerely|בכבוד רב, דן לוי
+will|יש לה רצון חזק לנצח.`,
+  LD: `a little|אני קצת עייפה, אבל אני בסדר.
+aggressive|הכלב תוקפני. אל תיגעו בו.
+air force|בן הדוד שלי טייס בחיל האוויר.
+alarm|אזעקת האש צלצלה וכולם יצאו מהבניין.
+all is well|הרופא אמר שהכל בסדר עם התינוק.
+all over the place|היו צעצועים בכל מקום.
+ambassador|שגריר ישראל בצרפת נשא נאום.
+arrow|עקבו אחרי החצים אל היציאה.
+artistic|היא אמנותית מאוד. היא מציירת יפה.
+at fault|הנהג שפגע במכונית היה האשם.
+bank|עשינו פיקניק על גדת הנהר.
+bank account|אני מפקידה את המשכורת שלי בחשבון הבנק.
+bargain|רק 20 שקלים לנעליים האלה? איזו מציאה!
+base|החיילים חזרו לבסיס.
+bay|הסירות נמצאות במפרץ.
+be expecting|אחותי בהיריון ותלד במאי.
+believe it or not|תאמינו או לא, אף פעם לא ראיתי את הים.
+bell|פעמון בית הספר מצלצל בשעה 8.
+bench|ישבנו על ספסל בפארק.
+blow up|החיילים פוצצו את הגשר.
+boiled|אני אוכלת ביצה קשה כל בוקר.
+brake|הנהג בלם פתאום כדי לעצור את המכונית.
+branch|לבנק יש סניף בכל עיר.
+brick|הבית בנוי מלבנים אדומות.
+bucket|מלאו את הדלי במים.
+bug|יש חרק בסלט שלי!
+bull|השור רץ לאורך השדה.
+bunch|הוא נתן לה זר פרחים.
+burst into tears|כשהיא שמעה את החדשות, היא פרצה בבכי.
+bury|הכלב קבר עצם בגינה.
+butcher|הקצב מוכר בשר ועוף.
+cab|לקחנו מונית לשדה התעופה.
+cabin|גרנו בבקתה קטנה ביער.
+catalog|בחרתי ספה מקטלוג הרהיטים.
+cave|עטלפים גרים במערה.
+certificate|תקבלו תעודה בסוף הקורס.
+charge|אני צריכה להטעין את הטלפון. הסוללה חלשה.
+check in|נרשמנו במלון בשלוש אחר הצהריים.
+Cheers!|לחיים! יום הולדת שמח!
+cold|היא הייתה קרה מאוד אליי. היא אפילו לא אמרה שלום.
+collar|לכלב יש קולר אדום עם השם שלו.
+crash|המכונית התנגשה בעץ.
+cross|סמנו איקס ליד התשובות השגויות.
+customs|עברנו במכס בשדה התעופה.
+date|הוא הזמין אותה לדייט.
+deck|ישבנו על סיפון האונייה והסתכלנו על הים.
+defeat|הקבוצה שלנו ניצחה את האלופה 3–1.
+devil|בסיפור, השטן רוצה לגנוב את נשמות האנשים.
+diagram|התרשים מראה איך הלב עובד.
+difficult|השכן שלי אדם קשה. הוא מתלונן על הכל.
+dishonest|זה לא הוגן להעתיק שיעורי בית של מישהו אחר.
+disk|שמרו את הקובץ על הדיסק.
+divorce|הגירושים שלהם היו קשים לילדים.
+Don't ask me!|"איפה המפתחות?" "אל תשאל אותי! לא לקחתי אותם."
+Don't ask!|"איך היה המבחן?" "אל תשאל!"
+dreadful|מזג האוויר היה נורא. ירד גשם כל השבוע.
+drink|הוא לא שותה אלכוהול, אז הוא יכול להסיע אותנו הביתה.
+drive|שמרו את הקובץ בכונן C.
+drop|טיפת גשם נפלה לי על האף.
+drunk|הוא היה שיכור, אז החבר שלו הסיע אותו הביתה.
+elbow|נתקלתי עם המרפק בשולחן.
+engagement|הם הודיעו על האירוסין שלהם בשבוע שעבר.
+explode|הפצצה התפוצצה ברחוב.
+fall in love|הם התאהבו ממבט ראשון.
+fasten|בבקשה הדקו את חגורות הבטיחות.
+fly|יש זבוב במרק שלי!
+folk|רקדנו לצלילי מוזיקה ישראלית עממית.
+fool|אל תהיה טיפש! תחבוש קסדה.
+for fun|הלכנו לים סתם בשביל הכיף.
+force|כוח המשטרה הגיע מהר.
+forehead|הוא ניגב את הזיעה מהמצח.
+forgetful|סבא שלי נעשה שכחן.
+garage|לקחתי את המכונית למוסך לתיקון.
+gate|הטיסה שלנו עולה בשער 12.
+gentleman|הוא ג'נטלמן אמיתי. הוא תמיד פותח את הדלת לאחרים.
+get away with|הוא העתיק במבחן ויצא מזה בלי עונש.
+get in|תיכנסי למכונית. אנחנו מאחרים!
+ghost|אתם מאמינים ברוחות רפאים?
+giant|פילים הם ענקים בין בעלי החיים.
+grow tired|אחרי ההליכה הארוכה הילדים התעייפו.
+hang around|בני נוער מסתובבים בקניון אחרי הלימודים.
+hang out|אני אוהבת לבלות עם החברים שלי בסופי שבוע.
+harbor|האוניות נמצאות בנמל.
+heaven|היא מאמינה שאנשים טובים הולכים לגן עדן.
+heel|הנעליים החדשות שלי מכאיבות לי בעקב.
+hell|המלחמה הייתה גיהנום בשביל החיילים.
+horror|היא הסתכלה באימה כשהמכונית התרסקה.
+hunt|אריות צדים בעלי חיים אחרים למזון.
+hurry up|מהרו! האוטובוס יוצא.
+hut|החקלאי גר בצריף קטן.
+immoral|לשקר לאנשים חולים זה לא מוסרי.
+in tears|היא חזרה הביתה בוכה.
+initial|כתבו את ראשי התיבות שלכם בתחתית: ד.ל. בשביל דן לוי.
+insult|הוא העליב אותי כשקרא לי טיפשה.
+insurance|ביטוח רכב יקר מאוד.
+iron|גהץ את החולצה שלך לפני המסיבה.
+jog|היא רצה ריצה קלה בפארק כל בוקר.
+jump|הרעש החזק הקפיץ אותי.
+jury|חבר המושבעים החליט שהוא אשם.
+knit|סבתא שלי סרגה לי סוודר חם.
+laser|הרופא השתמש בלייזר כדי לתקן לי את העיניים.
+lead|הקבוצה שלנו מובילה עם 3 נקודות.
+learning|ללמוד שפה לוקח זמן.
+lightning|ברק פגע בעץ.
+literary|היא זכתה בפרס ספרותי על הרומן שלה.
+loaf|תקנה כיכר לחם בדרך הביתה.
+loose|השן שלי מתנדנדת. היא עומדת ליפול.
+madam|"אפשר לעזור לך, גברתי?" שאל המלצר.
+magnificent|הארמון מפואר.
+make|רצנו ובקושי הספקנו את הרכבת.
+marriage|יש להם נישואים מאושרים.
+mask|הוא חבש מסכה במסיבת פורים.
+mate|הוא הלך לים עם החברים שלו.
+mess|החדר שלך בלגן! תסדר אותו.
+mineral water|אפשר לקבל בקבוק מים מינרליים?
+mix up|אני תמיד מבלבלת בין התאומים. הם נראים אותו דבר.
+monster|הילדים פחדו מהמפלצת בסרט.
+moral|מוסר ההשכל של הסיפור: אל תשקרו.
+naked|התינוק התרוצץ ערום אחרי האמבטיה.
+nasty|זה היה דבר מרושע להגיד.
+navy|הוא שירת בחיל הים שלוש שנים.
+neat|החדר שלה תמיד מסודר ונקי.
+next door|החברה הכי טובה שלי גרה בבית ליד.
+not believe your eyes|כשראיתי את הפרס, לא האמנתי למראה עיניי.
+nut|סנאים אוכלים אגוזים.
+on a diet|לא בשבילי עוגה, תודה. אני בדיאטה.
+on board|היו 200 אנשים על המטוס.
+on display|הציורים שלה מוצגים במוזיאון.
+on duty|הרופא התורן הלילה הוא ד"ר כהן.
+orchestra|התזמורת ניגנה מוצרט.
+pack|הוא קנה חבילת מסטיקים.
+painful|הזריקה הייתה כואבת.
+pale|את נראית חיוורת. את חולה?
+passage|מסדרון ארוך מוביל למטבח.
+pavement|לכו על המדרכה, לא על הכביש.
+peak|פסגת ההר הייתה מכוסה שלג.
+penalty|הקנס על חנייה כאן הוא 250 שקלים.
+pill|קחו כדור אחד אחרי כל ארוחה.
+pin|השתמשו בסיכה כדי לחבר את הדפים.
+pity|חבל שאת לא יכולה לבוא.
+pray|הם מתפללים בבית הכנסת כל שבת.
+pregnant|היא בהיריון עם הילד השני שלה.
+priest|הכומר דיבר בכנסייה.
+propose|הוא הציע לה נישואים על חוף הים.
+pump|השתמשו במשאבה כדי להכניס אוויר לצמיג.
+queue|היה תור ארוך בבנק.
+racket|תביאי את מחבט הטניס שלך.
+rainbow|אחרי הגשם ראינו קשת בענן.
+range|הכרמל הוא רכס הרים.
+refund|החולצה הייתה קרועה, אז ביקשתי החזר כספי.
+regards|תמסרי ד"ש להורים שלך.
+republic|צרפת היא רפובליקה.
+resort|שהינו באתר נופש על חוף הים באילת.
+rob|שני גברים שדדו את הבנק.
+romantic|הייתה להם ארוחת ערב רומנטית ליד הים.
+rope|קשרו את הסירה בחבל.
+rub out|מחקו את התשובה השגויה וכתבו אותה שוב.
+rubber|הצמיגים עשויים מגומי.
+rubbish|שימו את הזבל בפח.
+rude|זה לא מנומס לדבר עם פה מלא.
+scandal|השר נאלץ לעזוב בגלל שערורייה.
+scratch|החתול שרט לי את הזרוע.
+sculpture|יש פסל גדול באמצע הכיכר.
+see off|הלכנו לשדה התעופה להיפרד ממנו.
+selfish|אל תהיי אנוכית. תחלקי את הממתקים שלך.
+separate|ההורים שלה נפרדו כשהיא הייתה בת עשר.
+shade|בואו נשב בצל. חם מדי.
+shake your head|כששאלתי, היא רק הנידה בראשה.
+shave|אבא שלי מתגלח כל בוקר.
+shore|הלכנו לאורך החוף.
+show around|תני לי לעשות לך סיור בבית הספר.
+shut up|שתוק! אני מנסה לישון.
+sidewalk|ילדים, תישארו על המדרכה!
+sigh|היא נאנחה ואמרה, "אני כל כך עייפה."
+silk|היא לבשה שמלת משי.
+sit up straight|שבו זקוף! אל תישענו על השולחן.
+slave|העבדים עבדו בשדות בלי תשלום.
+sleeve|לחולצה הזאת יש שרוולים קצרים.
+sore|כואב לי הגרון.
+split up|דן ומאיה נפרדו אחרי שנתיים ביחד.
+sportsman|הוא ספורטאי מעולה. הוא משחק שלושה ענפי ספורט.
+spot|זיהיתי את החבר שלי בתוך הקהל.
+spy|המרגל שלח מידע סודי למדינה שלו.
+squeeze|סחטו את הלימון לתוך התה.
+stare|זה לא מנומס לבהות באנשים.
+stay over|אפשר לישון הלילה אצל נועה?
+stay up|נשארנו ערים עד שתיים בלילה וראינו סרטים.
+steep|הדרך במעלה הגבעה תלולה מאוד.
+step back|בבקשה צעדו אחורה מהקצה.
+step on|זהירות לא לדרוך על הזכוכית.
+stick|הכלב החזיר את המקל.
+strangely enough|באופן מוזר, לא הייתי עייפה אחרי הנסיעה הארוכה.
+stream|חצינו נחל קטן.
+stretch|מתחו את הידיים לפני שאתם רצים.
+strict|המורה שלנו קפדנית מאוד. אסור לדבר בכיתה!
+string|קשרו את הקופסה בחוט.
+stripe|בדגל יש פסים כחולים.
+suit|הצבע הזה ממש מחמיא לך.
+swear|אל תקלל! זה לא יפה.
+sweep|טאטאו את הרצפה אחרי ארוחת הערב.
+sword|האביר החזיק חרב.
+tail|הכלב כשכש בזנב שלו.
+take a risk|אל תיקחו סיכון. חגרו את חגורת הבטיחות.
+take out|הוא הזמין אותה לארוחת ערב.
+tap|סגרו את הברז. אל תבזבזו מים.
+temple|המקדש העתיק נהרס.
+territory|החתול מגן על הטריטוריה שלו.
+terror|האנשים ברחו באימה.
+tie up|הם קשרו את הסירה.
+tournament|בית הספר שלנו זכה בטורניר השחמט.
+track|הרצים רצו מסביב למסלול.
+tragedy|התאונה הייתה טרגדיה נוראה.
+triangle|למשולש יש שלוש צלעות.
+tube|שפופרת משחת שיניים עולה 10 שקלים.
+undressed|התינוק היה לא לבוש לקראת האמבטיה.
+unpack|פרקנו את התיקים שלנו במלון.
+van|הם העבירו את כל הרהיטים בטנדר.
+verse|בואו נשיר שוב את הבית הראשון.
+weapon|רובים וסכינים הם כלי נשק.
+web|העכביש נמצא בקורים שלו.
+wheat|לחם עשוי מחיטה.`,
+};
+let SENT_HE = null;
+function sentHe(w) {
+  if (!SENT_HE) { SENT_HE = {}; Object.entries(SENT_HE_RAW).forEach(([k, raw]) => raw.split('\n').forEach(l => { const j = l.indexOf('|'); if (j > 0) SENT_HE[k + '|' + l.slice(0, j)] = l.slice(j + 1); })); }
+  const g = w.lb ? 'L' + BLIST_RAW[w.lb - 4].id : String(w.b);
+  return SENT_HE[g + '|' + w.en] || '';
+}
 function qBand(w, type, setW) {
   if (type === 'cloze' && !w.mark) type = 'ctxmean';
   /* readers (and every Band 2–3 word) skip "hear it, pick it": a definition question instead */
@@ -11291,6 +12162,7 @@ function qBand(w, type, setW) {
     q = mcq({ prompt: 'השלימי את המשפט', sent: bSent(w, 'gap'), opts: uniq([w.mark, ...ds].map(fx)).map(enOpt), correct: fx(w.mark), reveal: bSent(w), rec: [{ k: w.k, s: 'ctx' }] });
   } else { const hs = w.hs || w.he; q = mcq({ prompt: 'מה פירוש המילה המסומנת במשפט?', sent: bSent(w), audio: w.plain, autoplay: false, opts: [hs, ...bDist(w, 3, 'he', setW).map(x => (x.hs || x.he).split(';')[0].trim())].map(heOpt), correct: hs, rec: [{ k: w.k, s: 'ctx' }] }); }
   q.word = w.say; q.variant = () => qBand(w, rnd(B_TYPES.filter(t => t !== type)), setW);
+  if (type === 'cloze' || type === 'ctxmean') { q.sentHe = sentHe(w); q.sentSay = w.plain; }
   return q;
 }
 function bandMatch(ws) { return { t: 'match', pairs: ws.map(w => ({ en: w.en, he: w.hs || w.he, k: w.k })), L: shuf(ws.map((_, i) => i)), R: shuf(ws.map((_, i) => i)), done: [], miss: [], selL: null, rec: [] }; }
@@ -13053,7 +13925,9 @@ function qView(q, o) {
   if (q.flash && !q.answered) h += `<button class="link small" data-act="reflash">הראי שוב</button>`;
   if (q.bigHe) h += `<div class="big-he">${esc(q.bigHe)}</div>`;
   const clz = q.prompt === 'השלימי את המשפט' && !o.diag, tapS = q.sent && !o.diag && (clz || /במשפט|להגדרה/.test(q.prompt));
-  if (q.sent) h += `<div class="sent-q ${tapS ? 'clz-s' : ''}">${tapS ? tapSent(q.sent) : q.sent}</div>`;
+  const full = q.answered && q.reveal && q.sent && q.sentHe != null;
+  if (q.sent) h += `<div class="sent-q ${tapS && !full ? 'clz-s' : ''}">${full ? q.reveal : tapS ? tapSent(q.sent) : q.sent}</div>`;
+  if (q.answered && q.sentHe) h += `<div class="sent-he">${q.sentSay ? spk(q.sentSay, 'השמעת המשפט') : ''}<p class="he-tr">${esc(q.sentHe)}</p></div>`;
   if (tapS && !q.answered) h += `<div class="clz-tools"><span class="muted small">לחצי על מילה לתרגום</span>${clz && !(q.hid || []).length && q.opts.length > 2 ? `<button class="btn sm soft" data-act="clzhint">💡 רמז</button>` : ''}</div>`;
   if (q.audio && !q.listen) h += `<div class="audrow sm">${spk(q.audio)}${spkSlow(q.audio)}</div>`;
   if (q.speed && !q.answered) h += `<div class="timer" id="timer">0.0 שנ׳</div>`;
@@ -13111,7 +13985,7 @@ function feedback(q) {
   let f = q.ok ? `<div class="fb good" role="status">${I.check}<b>${rnd(PRAISE)}</b><span class="gain">+${(Q && Q.gain) || 1}${I.star}</span>${q.combo >= 3 ? `<span class="combo">${I.flame}רצף ${q.combo}!</span>` : ''}${q.speed ? `<small>${((now() - Q.t0) / 1000).toFixed(1)} שנ׳</small>` : ''}</div>`
     : `<div class="fb bad" role="status"><b>${q.sel === -1 ? 'זה בסדר לא לדעת.' : 'כמעט.'}</b> <span>התשובה הנכונה: ${correct}</span></div>`;
   let extra = '';
-  if (q.reveal) extra += `<div class="reveal">${q.reveal}${q.word ? spk(q.word) : ''}</div>`;
+  if (q.reveal && !(q.sent && q.sentHe != null)) extra += `<div class="reveal">${q.reveal}${q.word ? spk(q.word) : ''}</div>`;
   if (q.revealHe && !q.ok) extra += `<p class="he-tr">${esc(q.revealHe)}</p>`;
   if (!q.ok && q.ruleTip && u) extra += `<div class="ruletip"><b>תזכורת: ${en(u.name)}</b> ${esc(u.he)}</div>`;
   if (q.model && q.ok) extra += `<div class="model-box"><span class="eyebrow">תשובה קצרה וממוקדת</span><p class="en" dir="ltr">${esc(q.model)}</p></div>`;
