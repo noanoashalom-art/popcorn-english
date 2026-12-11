@@ -7,6 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 12h18l-2 17H9z' fill='%23E86A92'/%3E%3Ccircle cx='11' cy='10' r='5' fill='%23FFF6DF'/%3E%3Ccircle cx='21' cy='10' r='5' fill='%23FFF6DF'/%3E%3Ccircle cx='16' cy='7' r='5' fill='%23FFF6DF'/%3E%3C/svg%3E">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.POPCORN_CLOUD = { url: 'https://fstvghnkdgtmliqjyxpg.supabase.co', key: 'sb_publishable_Lcthaqsm9ROOzn1nLtE6zw_rNktwNPp' };</script>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Popcorn English">
 <title>קריאה אקדמית</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1075,6 +1076,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .lr-all{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:22px;background:var(--surface);border:2px dashed var(--lav-2);text-align:start;transition:transform .15s}.lr-all:hover{transform:translateY(-2px)}
 .lr-all>span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0}.lr-all small{color:var(--muted)}.lr-all .gl-ic{width:46px;height:46px;font-size:1.5rem;background:var(--pb4)}.lr-go{font-size:1.6rem;color:var(--plum)}
 .bm-one{align-self:flex-start;background:var(--lav);color:var(--plum);font-weight:600;padding:6px 14px;border-radius:999px}
+.pushc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:22px;background:var(--pb4);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent)}.pushc-ic{width:46px;height:46px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:1.5rem;flex:none}.pushc-t{display:flex;flex-direction:column;flex:1;min-width:180px}.pushc-t small{color:var(--muted)}
 .bag-note{background:var(--bad-bg);color:var(--bad);border-radius:14px;padding:10px 14px;font-size:.92rem}
 .bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .bk-c{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;border:0;color:var(--ink);text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}.bk-c:hover{transform:translateY(-3px) rotate(-.6deg)}
@@ -1764,6 +1766,52 @@ function load() {
   if (!DB || !DB.profiles) DB = { profiles: {}, cur: null };
 }
 const wkId = () => Math.floor((now() / 864e5 + 4) / 7);
+
+/* ===================== LOCK-SCREEN WORDS (web push · standalone site only) ===================== */
+const PUSH = {
+  pub: 'BOCHBJWLTuHEYFTLWVPf99qq9LJDvy6EdZ6nfeIhXSUu2Z2Of6uwBeJetsI2N9zHOxcX3XzybuInIFWBrraonT0',
+  ok() { return !!(CLOUD.on && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window); },
+  ios() { return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); },
+  app() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; },
+  needHome() { return this.ios() && !this.app(); },
+  on() { return !!(P && P.push && P.push.on && this.ok() && Notification.permission === 'granted'); },
+  key() { const b = this.pub.replace(/-/g, '+').replace(/_/g, '/'), r = atob(b + '='.repeat((4 - b.length % 4) % 4)); return Uint8Array.from(r, c => c.charCodeAt(0)); },
+  async reg() { return navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready); },
+  /* words she still needs: "don't know" first, then shaky and due ones, then the rest of her current set */
+  words() {
+    const out = [], seen = new Set(), add = w => { if (w && !seen.has(w.k) && out.length < 30) { seen.add(w.k); out.push(w); } };
+    Object.keys(P.dk || {}).filter(k => k.startsWith('b:') && !known(k)).map(BW).forEach(add);
+    Object.keys(P.items || {}).filter(k => k.startsWith('b:') && shaky(k)).map(BW).forEach(add);
+    dueKeys().filter(k => k.startsWith('b:')).map(BW).forEach(add);
+    const bid = P.bandAt || bandLevel().b, si = bCurSet(bid); if (si >= 0) BB(bid).sets[si].filter(w => !known(w.k)).forEach(add);
+    return out.map(w => ({ en: w.en, he: (w.hs || w.he).split(/;\s*/)[0], ex: (w.plain || '').slice(0, 140), u: './' }));
+  },
+  async sync(force) {
+    if (!this.on()) return; const t = now(); if (!force && P.push.at && t - P.push.at < 10 * 60e3) return;
+    try { const r = await this.reg(); let sub = await r.pushManager.getSubscription(); if (!sub) sub = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: this.key() });
+      await CLOUD.rpc('push_save', { p_sub: sub.toJSON(), p_words: this.words() }); P.push.at = t; P.push.err = 0; } catch (e) { P.push.err = 1; }
+  },
+  async enable() {
+    if (this.needHome()) { SHEET = 'pushhelp'; render(); return; }
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') { toast('צריך לאשר התראות כדי לקבל מילים'); return; }
+      P.push = { on: true }; await this.sync(true); save(); render();
+      toast(P.push.err ? 'לא הצלחתי להתחבר. נסי שוב בעוד רגע' : 'מעולה! מילים יופיעו במסך הנעילה 🍿');
+    } catch (e) { toast('הדפדפן הזה לא תומך בהתראות'); }
+  },
+  async disable() {
+    try { const r = await navigator.serviceWorker.getRegistration(); const sub = r && await r.pushManager.getSubscription(); if (sub) { await CLOUD.rpc('push_remove', { p_endpoint: sub.endpoint }).catch(() => { }); await sub.unsubscribe(); } } catch (e) { }
+    P.push = { on: false }; save(); render(); toast('המילים במסך הנעילה כבויות');
+  }
+};
+function pushCard(inSheet) {
+  if (!PUSH.ok() && !(CLOUD.on && PUSH.ios())) return '';
+  const on = PUSH.on();
+  if (!inSheet && (on || (P.push && P.push.hide))) return '';
+  return `<section class="block"><div class="pushc"><span class="pushc-ic" aria-hidden="true">🔔</span><div class="pushc-t"><b>מילים על מסך הנעילה</b><small>${on ? 'פועל · 3 מילים ביום מהסט שלך, לא בשבת' : 'כמה מילים ביום מהסט שלך, ישר למסך הנעילה. לא בשבת.'}</small></div>
+    ${on ? `<button class="btn sm ghost" data-act="pushoff">לכבות</button>` : `<button class="btn sm" data-act="pushon">להפעיל</button>${inSheet ? '' : `<button class="link small" data-act="pushhide">לא עכשיו</button>`}`}</div></section>`;
+}
 /* ===================== CLOUD (standalone site: Supabase, nickname + 4-digit code) ===================== */
 const CFG = (typeof window !== 'undefined' && window.POPCORN_CLOUD) || null;
 const CLOUD = {
@@ -1805,7 +1853,7 @@ function cloudEnter(data, token, name) {
 function save() {
   if (P) { P.last = now(); const w = wkId(); if (!P.wk || P.wk.id !== w) P.wk = { id: w, base: P.stars || 0 }; DB.profiles[P.id] = P; DB.cur = P.id; }
   try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { memOnly = true; }
-  if (P) { lbQueue(); CLOUD.queue(); }
+  if (P) { lbQueue(); CLOUD.queue(); if (P.push && P.push.on) PUSH.sync(); }
 }
 function freshUnits() { const u = {}; UNITS.forEach(x => u[x.id] = { st: 'nt', diag: null, lesson: false, lvl: 1, log: [], streak: 0, wr: 0, rf: 0, score: null }); return u; }
 function newProfile(name) {
@@ -12877,7 +12925,7 @@ VIEWS.home = () => {
   const skills = Object.keys(SK_NAMES).map(k => [k, skillPct(k)]);
   const st = streak();
   return `<section class="block greet"><div class="greet-row"><div class="greet-txt"><h1 class="h1">היי ${esc(P.name)}</h1><p class="muted">${st > 1 ? `${I.flame}${st} ימים ברצף · ` : ''}${Math.round(pr.all * 100)}%</p></div><div class="starbank">${I.star}<b>${P.stars || 0}</b><small>כוכבים</small></div></div>${bar(pr.all, 'thick')}</section>
-  ${genderCard()}${isHS() ? bagHome() : ''}${vocabCard()}
+  ${genderCard()}${isHS() ? bagHome() : ''}${vocabCard()}${pushCard()}
   ${vocabNudge()}
   <section class="block path-wrap"><div class="path-top"><h2 class="h2">${PIC.route}<span>המסלול שלי</span></h2><span class="ptb"><button class="btn sm ghost" data-act="nodictb" aria-pressed="${P.noDict ? 'true' : 'false'}">${P.noDict ? 'עם אסטרטגיות מילון' : 'ללא אסטרטגיות מילון'}</button>${dkKeys().length ? `<button class="btn sm soft" data-act="dkall">חזרה: לא ידעתי · ${dkKeys().length}</button>` : ''}${due ? `<button class="btn sm soft" data-act="mixed">חזרה יומית</button>` : ''}</span></div>${pathHtml()}</section>
   ${asgCard()}<section class="block">${lbMini()}</section>
@@ -12906,6 +12954,7 @@ function profSheet() {
   <div class="ps-g"><span>פנייה אלייך</span><div class="seg g-keep" role="tablist">${[['f', gLbl()[0]], ['m', gLbl()[1]]].map(([k, l]) => `<button role="tab" aria-selected="${(P.gender || 'f') === k}" class="${(P.gender || 'f') === k ? 'on' : ''}" data-act="gset" data-g="${k}">${l}</button>`).join('')}</div></div>
   <label class="ps-tog"><input type="checkbox" data-act="nophon" ${P.noPhon ? 'checked' : ''}><span>לדלג על תרגולי הקריאה (צלילים ודפוסים)</span></label>
   <label class="ps-tog"><input type="checkbox" data-act="nodict" ${P.noDict ? 'checked' : ''}><span>להסתיר את אסטרטגיות המילונית</span></label>
+  ${pushCard(true)}
   <div class="bgpick"><b>רקע</b><div class="bgsw">${BGS.map(([k, n, c]) => `<button data-act="bgset" data-k="${k}" title="${n}" aria-label="רקע ${n}" aria-pressed="${(P.bg || 'cream') === k}" style="background:${c}"></button>`).join('')}</div></div>
     <div class="btns wrapb"><button class="btn ghost" data-act="rn-ask">שינוי כינוי</button><button class="btn ghost" data-act="switch">החלפת סטודנטית</button><button class="btn ghost" data-act="rediag">בוחן פתיחה מחדש</button><button class="btn ghost" data-act="reset-ask">איפוס ההתקדמות</button><button class="btn danger-solid" data-act="del-ask">מחיקת החשבון</button></div>
     ${V.rn ? `<div class="confirm rnbox"><label class="lbl" for="rnname">כינוי חדש</label><input id="rnname" maxlength="24" value="${esc(P.name)}" autocomplete="off"><div class="btns"><button class="btn" data-act="rn-yes">${V.busy ? 'שומרת…' : 'שמירה'}</button><button class="btn ghost" data-act="rn-no">ביטול</button></div></div>` : ''}
@@ -15099,6 +15148,9 @@ VIEWS.lb = () => {
   ${!LB.shared && !CLOUD.on ? `<p class="note center">${LB.loading ? 'טוען…' : 'מוצגות סטודנטיות מהמכשיר הזה'}</p>` : ''}</section>`;
 };
 function sheetView() {
+  if (SHEET === 'pushhelp') return `<div class="sheet-bg" data-act="sheet-close"></div><div class="sheet" role="dialog" aria-label="הוספה למסך הבית"><h2 class="h2">🔔 קודם מוסיפים את האתר למסך הבית</h2>
+    <ol class="check5"><li>לוחצים על כפתור השיתוף <b>⬆️</b> בתחתית ספארי.</li><li>בוחרים <b>"הוספה למסך הבית"</b>.</li><li>פותחים את האפליקציה מהאייקון החדש 🍿 ולוחצים שוב <b>"להפעיל"</b>.</li></ol>
+    <button class="btn" data-act="sheet-close">הבנתי</button></div>`;
   return `<div class="sheet-bg" data-act="sheet-close"></div><div class="sheet" role="dialog" aria-label="מילה"><div class="sheet-w">${en(SHEET.w)}</div><div class="audrow center">${spk(SHEET.w, 'השמעה', 'lg')}${spkSlow(SHEET.w)}</div>
     <p class="he-mean">${SHEET.he ? esc(SHEET.he) : '<span class="muted">אין תרגום שמור למילה הזאת. נסי לנחש מההקשר.</span>'}</p><button class="btn ghost" data-act="sheet-close">סגירה</button></div>`;
 }
@@ -15353,6 +15405,9 @@ const ACT = {
   btab: el => { P.bandAt = +el.dataset.b; save(); V = { name: 'band', bid: +el.dataset.b }; render(); },
   bset: el => startBandSet(+el.dataset.b, +el.dataset.i),
   lpr: el => startListPractice(+el.dataset.b, el.dataset.m),
+  pushon: () => PUSH.enable(),
+  pushoff: () => PUSH.disable(),
+  pushhide: () => { P.push = Object.assign(P.push || {}, { hide: true }); save(); render(); },
   bdue: el => startBandReview(+el.dataset.b, 'due'),
   bquick: el => startBandReview(+el.dataset.b, 'quick'),
   bflip: () => { V.flip = !V.flip; const f = document.querySelector('.popflip'); if (f) { f.classList.toggle('on', V.flip); f.setAttribute('aria-pressed', V.flip ? 'true' : 'false'); } else render(); },
@@ -15492,6 +15547,7 @@ function cardNext() {
 
 function boot() {
   load(); TTS.init();
+  if (PUSH.ok()) PUSH.reg().then(() => { if (P) PUSH.sync(true); }).catch(() => { });
   try { SLOW = localStorage.getItem(KEY + '-slow') === '1'; SFX.on = localStorage.getItem(KEY + '-sfx') !== '0'; } catch (e) { }
   document.addEventListener('click', e => {
     LASTXY = { x: e.clientX, y: e.clientY };
