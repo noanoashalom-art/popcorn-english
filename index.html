@@ -1061,6 +1061,19 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .bm-one{align-self:flex-start;background:var(--lav);color:var(--plum);font-weight:600;padding:6px 14px;border-radius:999px}
 .pushc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:22px;background:var(--pb4);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent)}.pushc-ic{width:46px;height:46px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:1.5rem;flex:none}.pushc-t{display:flex;flex-direction:column;flex:1;min-width:180px}.pushc-t small{color:var(--muted)}
 .sent-he{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:-4px}.sent-he .he-tr{font-size:1.05rem;color:var(--muted);margin:0}
+
+.pp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.pp-steps{grid-template-columns:1fr}}
+.pp-step{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border-radius:18px;border:0;color:var(--ink);text-decoration:none;text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
+.pp-step b{width:26px;height:26px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:.85rem}.pp-step span{font-weight:600}.pp-step small{color:var(--muted)}
+.qs-chips{display:flex;flex-wrap:wrap;gap:8px}.chip-b{padding:8px 14px;border-radius:999px;background:var(--surface);border:1.5px solid var(--lav-2);font-size:.9rem}.chip-b.on{background:var(--plum);color:var(--on-plum);border-color:var(--plum)}
+.qs-box{display:flex;flex-direction:column;gap:6px;background:var(--pb4);border:0}.qs-in{text-align:start;margin-top:4px}
+.pp-score{display:flex;flex-direction:column;gap:10px}.pp-score label{display:flex;justify-content:space-between;align-items:center;gap:10px}.pp-in{display:flex;align-items:center;gap:6px}.pp-in input{width:70px;min-height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:center;font:inherit;font-size:1.05rem}
+.pp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pp-c{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 8%,transparent);transition:transform .15s}
+.pp-ic{font-size:1.6rem}.pp-tx{display:flex;flex-direction:column;min-width:0}.pp-tx small{color:var(--muted)}
+.bw-plan{display:flex;flex-direction:column;gap:8px}.bw-p{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px}.bw-p small{color:var(--muted)}
+.bw-rub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media (max-width:520px){.bw-rub{grid-template-columns:1fr}}.bw-rub div{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}.bw-rub small{color:var(--muted)}
 .bag-note{background:var(--bad-bg);color:var(--bad);border-radius:14px;padding:10px 14px;font-size:.92rem}
 .bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .bk-c{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;border:0;color:var(--ink);text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}@media (hover:hover){.bk-c:hover{transform:translateY(-3px) rotate(-.6deg)}}
@@ -15159,6 +15172,7 @@ function qView(q, o) {
   if (q.answered && q.sentHe) h += `<div class="sent-he">${q.sentSay ? spk(q.sentSay, 'השמעת המשפט') : ''}<p class="he-tr">${esc(q.sentHe)}</p></div>`;
   if (tapS && !q.answered) h += `<div class="clz-tools"><span class="muted small">לחצי על מילה לתרגום</span>${clz && !(q.hid || []).length && q.opts.length > 2 ? `<button class="btn sm soft" data-act="clzhint">💡 רמז</button>` : ''}</div>`;
   if (q.audio && !q.listen) h += `<div class="audrow sm">${spk(q.audio)}${spkSlow(q.audio)}</div>`;
+  if (q.strat && !q.answered) h += `<div class="clz-tools"><button class="btn sm soft" data-act="qstrat">🧭 איך עונים על השאלה הזאת?</button></div>${q.showStrat ? stratBox(q) : ''}`;
   if (q.speed && !q.answered) h += `<div class="timer" id="timer">0.0 שנ׳</div>`;
   if (q.help || (q.kw && q.kw.length && !q.showKw)) h += `<div class="qtools">${qTopBtns(q)}</div>`;
   h += `</div>`;
@@ -15266,6 +15280,7 @@ VIEWS.band = () => {
   <section class="block"><div class="btabs" role="tablist">${BANDS.map(x => `<button role="tab" aria-selected="${x.id === bid}" class="${x.id === bid ? 'on' : ''}" data-act="btab" data-b="${x.id}"><b class="en">${x.name}</b><small>${x.he} · ${x.words.length} מילים</small></button>`).join('')}</div></section>
   <section class="block card bsum"><div class="bsum-n"><b>${done}<small>/${B.sets.length}</small></b><span>סטים הושלמו</span></div><div class="bsum-n"><b>${kn}<small>/${B.words.length}</small></b><span>מילים בשליטה</span></div>
     <div class="bsum-b">${cur >= 0 ? `<button class="btn" data-act="bset" data-b="${bid}" data-i="${cur}">${done || r[cur] != null ? 'להמשיך' : 'להתחיל'}: ${esc(bSetName(B, cur))}</button>` : '<span class="chip ok">כל הסטים הושלמו!</span>'}${due ? `<button class="btn soft" data-act="bdue" data-b="${bid}">חזרה · ${due}</button>` : ''}${Object.keys(r).length ? `<button class="btn ghost" data-act="bquick" data-b="${bid}">בוחן מהיר</button>` : ''}</div></section>
+  ${isHS() && BLX.length && BMOD[bagMod()].bands.includes(3) && bid === 3 ? `<section class="block"><h2 class="h2">📚 רשימות מילים למבחן</h2>${listRows()}</section>` : ''}
   ${B.cats.map(c => { const u = catUI(c.name); return `<section class="block bcat" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span><small>${c.sets.reduce((a, i) => a + B.sets[i].length, 0)} מילים</small></h2><div class="sp sp-cat">${c.sets.map(i => { const ws = B.sets[i], sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="${esc(c.name)} סט ${ws.n}"><span class="sp-c">${st === 'ok' ? '★' : ws.n}</span>${st === 'ok' ? glStars(sc) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}</button>`; }).join('')}</div></section>`; }).join('')}`;
 };
 VIEWS.blist = () => {
@@ -15726,17 +15741,18 @@ function levelNodes(k) {
   const ck = k + (P && P.noPhon ? 'n' : '') + (P && P.noDict ? 'd' : '') + (isHS() ? 'h' + (P.yl || 3) + bagMod() : '');
   if (PCACHE[ck]) return PCACHE[ck];
   const L = LV[k], ph = P && P.noPhon ? [] : STAGES[k].map(id => ({ t: 'pl', id })), oth = [];
-  for (let i = 0; i < 3; i++) { if (L.sight[i] != null) oth.push({ t: 'sg', id: L.sight[i] }); if (L.dict[i] != null && !(P && P.noDict)) oth.push({ t: 'dc', id: L.dict[i] }); if (L.acad[i] != null && hsAcad()) oth.push({ t: 'ac', id: L.acad[i] }); if (L.wr[i] != null) oth.push({ t: 'wr', id: L.wr[i] }); }
+  const HM = isHS() ? BMOD[bagMod()] : null; /* high school: only what her questionnaire needs */
+  for (let i = 0; i < 3; i++) { if (L.sight[i] != null && !(HM && (P.yl || 3) >= 4)) oth.push({ t: 'sg', id: L.sight[i] }); if (L.dict[i] != null && !(P && P.noDict) && !(HM && !HM.dict)) oth.push({ t: 'dc', id: L.dict[i] }); if (L.acad[i] != null && hsAcad() && !HM) oth.push({ t: 'ac', id: L.acad[i] }); if (L.wr[i] != null && !(HM && !HM.wr)) oth.push({ t: 'wr', id: L.wr[i] }); }
   if (isHS()) { const per = hsAcad() ? 3 : 4, tot = oth.length + per; for (let j = 0; j < per; j++) oth.splice(Math.min(oth.length, Math.floor(j * tot / per)), 0, { t: 'bd', id: k * per + j }); }
   const content = []; let pi = 0, oi = 0;
   while (pi < ph.length || oi < oth.length) { if (pi < ph.length) content.push(ph[pi++]); if (oi < oth.length) content.push(oth[oi++]); }
   const out = P && P.noPhon ? [] : [{ t: 'stage', id: k }]; let c = 0, m = 0, pc = 0, r = 0;
   content.forEach(n => { out.push(n); if (n.t === 'pl' && ++pc % 2 === 0 && (k > 0 || pc > 2)) out.push({ t: 'rv', id: r++ }); if (++c % 4 === 0 && c < content.length) out.push({ t: 'mix', id: m++ }); });
-  L.read.forEach(id => out.push({ t: 'rd', id }));
+  if (!HM) L.read.forEach(id => out.push({ t: 'rd', id }));
   if (L.strat) out.push({ t: 'st', id: 0 });
-  if (hsAcad()) (L.pas || []).forEach(id => out.push({ t: 'ps', id }));
-  (L.wt || []).forEach(id => out.push({ t: 'wt', id }));
-  if (isHS() && k >= 2) bagFlow()[k - 2].forEach(id => out.push({ t: 'bg', id }));
+  if (hsAcad() && !HM) (L.pas || []).forEach(id => out.push({ t: 'ps', id }));
+  if (!HM) (L.wt || []).forEach(id => out.push({ t: 'wt', id }));
+  if (HM) bagFlow()[k].forEach(id => out.push({ t: 'bg', id }));
   out.push({ t: 'mix', id: m++ }); out.push({ t: 'boss', id: 0 });
   return (PCACHE[ck] = out.map((n, i) => ({ ...n, k, i, key: `${k}:${n.t}:${n.id}` })));
 }
@@ -16383,6 +16399,12 @@ function openOk(acc, v) {
 }
 const roman = n => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][n - 1] || n;
 const bagPas = T => ({ id: 'bag-' + T.id, title: T.title, paras: T.paras, g: T.g || {} });
+const STOPW = new Set('the a an of to in on at for and or is are was were be by with from that this these those which who what when why how does did do according paragraph line give one two answer answers sentence complete writer article text people it its they their them he she his her you your can could would should will about as than not more most into'.split(' '));
+const stratKw = q => uniq(String(q || '').replace(/["“”(),.?!:;—–-]/g, ' ').split(/\s+/).filter(w => w.length > 3 && !STOPW.has(w.toLowerCase()) && !/^[IVX]+$/.test(w))).slice(0, 3);
+function stratBox(q) {
+  const S = q.strat, steps = QSTRAT[S.k] || QSTRAT.mc;
+  return `<div class="card qs-box qs-in"><b>🧭 ${QSN[S.k] || ''}</b><ol class="check5">${S.p ? `<li>התשובה נמצאת בפסקה <b class="en">${roman(S.p)}</b>. קראי אותה שוב.</li>` : ''}${S.kw.length ? `<li>חפשי בפסקה את המילים: ${S.kw.map(w => `<b class="en" dir="ltr">${esc(w)}</b>`).join(' · ')}</li>` : ''}${steps.map(t => `<li>${t}</li>`).join('')}</ol></div>`;
+}
 function bagQ(T, it, i) {
   const head = `<span class="qhead"><span class="parchip en">Paragraph ${roman(it.p)}</span><span class="tpchip">${BQT[it.k].n}</span></span>`, qen = `<span class="qen en">${esc(it.q)}</span>`;
   let q;
@@ -16390,7 +16412,7 @@ function bagQ(T, it, i) {
   else if (it.k === 'open' || it.k === 'complete') q = { t: 'open', prompt: `${head}${qen}`, stem: it.k === 'complete' ? it.stem : 'ANSWER: ___', acc: it.acc, ansText: it.k === 'complete' ? it.stem.replace(' ___ .', '').replace('___', '').trim() + ' ' + it.ans : it.ans };
   else { q = mcq({ prompt: `${head}${qen}`, opts: it.o.map(enOpt), correct: it.o[0] }); q.ansText = it.o[0]; }
   const Pa = bagPas(T);
-  Object.assign(q, { p: it.p, why: it.why ? '“' + it.why + '”' : null, optAudio: false, rec: [{ s: 'ctx' }], bk: it.k,
+  Object.assign(q, { strat: { k: it.k, p: it.p, kw: stratKw(it.q) }, p: it.p, why: it.why ? '“' + it.why + '”' : null, optAudio: false, rec: [{ s: 'ctx' }], bk: it.k,
     onAns: ok => { const r = bagRec(); (r.k = r.k || {})[it.k] = r.k[it.k] || []; r.k[it.k].push(ok ? 1 : 0); if (r.k[it.k].length > 12) r.k[it.k].shift(); } });
   q.ctxFn = () => (T.gloss ? `<div class="bgloss" dir="ltr"><b>GLOSSARY</b>${T.gloss.map(([e, h]) => `<span><i class="en">${esc(e)}</i> = ${esc(h)}</span>`).join('')}</div>` : '') + passageHtml(Pa, { focus: it.p, roman: true });
   return q;
@@ -16445,7 +16467,7 @@ VIEWS.bqt = () => {
 const wcount = s => (String(s || '').trim().match(/[A-Za-z0-9’']+/g) || []).length;
 VIEWS.bwrite = () => {
   const W = BWR[V.id], r = bagRec(), txt = (r.wr[V.id] && r.wr[V.id].txt) || '', n = wcount(txt);
-  return `<button class="back" data-act="go" data-v="bagrut">${I.arrow}<span>הבגרות שלי</span></button>
+  return `<button class="back" data-act="go" data-v="write">${I.arrow}<span>כתיבה לבגרות</span></button>
   <section class="block card"><span class="eyebrow">חיבור דעה · ${W.min}–${W.max} מילים</span><p class="en wprompt" dir="ltr">${esc(W.prompt)}</p>
     <ol class="check5 bwplan"><li>פתיחה: העמדה שלך <span class="en">In my opinion…</span></li><li>סיבה 1 <span class="en">First, … because …</span></li><li>סיבה 2 + דוגמה <span class="en">Second, … For example, …</span></li><li>סיכום <span class="en">To sum up, …</span></li></ol>
     <textarea id="bwin" class="en" dir="ltr" lang="en" rows="9" spellcheck="true" placeholder="Write here…">${esc(txt)}</textarea>
@@ -16460,14 +16482,101 @@ function bvocView(q) {
   <div class="bv-defs">${q.defs.map(([n, d], j) => { const s = q.sel[j], c = done ? (s === n ? 'right' : 'wrong') : j === q.cur ? 'cur' : ''; return `<button class="bv-def ${c}" data-act="bvdef" data-j="${j}" ${done ? 'disabled' : ''}><span class="bv-box">${s || ''}</span><span class="en">${esc(d)}</span>${done && s !== n ? `<small class="good">${n}</small>` : ''}</button>`; }).join('')}</div></div>
   ${done ? feedback(q) : `<div class="btns end"><button class="btn" data-act="bvcheck" ${q.sel.every(x => x) ? '' : 'disabled'}>בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
 }
+/* ===================== BAGRUT-CENTRED HIGH-SCHOOL TRACK ===================== */
+/* real past papers: official Ministry of Education PDFs (opened in a new tab) + an answer sheet in the app */
+const MEYDA = 'https://meyda.education.gov.il/sheeloney_bagrut/pitronot_bagrut/';
+const PAPERS_RAW = {
+  A: ['2026/8|1000-1130', '2026/6|1330-1500', '2026/1|1300-1415', '2025/8|1000-1115', '2025/6|1300-1415', '2025/1|1300-1415', '2024/8|1000-1130', '2024/6|1330-1500', '2024/1|1330-1500'],
+  C: ['2026/8|1230-1415', '2026/6|1130-1315', '2026/1|1200-1330', '2025/8|1230-1400', '2025/6|1200-1330', '2025/1|1200-1330', '2024/8|1230-1415', '2024/6|1200-1345', '2024/1|1130-1315'],
+  E: ['2026/8|1000-1130', '2026/6|1100-1230', '2026/1|1100-1215', '2025/8|1000-1115', '2025/6|1100-1215', '2025/1|1100-1215', '2024/8|1000-1130', '2024/6|1100-1230', '2024/1|1100-1230'],
+  G: ['2026/8|1230-1430', '2026/6|1400-1600', '2026/1|1400-1545', '2025/8|1230-1415', '2025/6|1430-1615', '2025/1|1400-1545', '2024/8|1230-1430', '2024/6|1430-1630', '2024/1|1400-1600']
+};
+const SESS = { 1: 'חורף', 6: 'קיץ', 8: 'קיץ מועד ב׳' };
+const papersOf = m => (PAPERS_RAW[m] || []).map(s => { const [ym, t] = s.split('|'), [y, mo] = ym.split('/'), code = BMOD[m].code;
+  return { id: m + ':' + ym, y: +y, mo: +mo, label: SESS[mo] + ' ' + y, exam: `${MEYDA}${ym}/${code}-7-HEB-${t}.pdf`, key: m === 'G' && ym === '2024/1' ? 'https://meyda.education.gov.il/files/Pop/0files/english/Chativa-Elyona/Bagrut/AK16582GWin24.pdf' : `${MEYDA}${ym}/pitron-${code}-00-HEB.pdf` }; });
+const ARCHIVE_URL = 'https://pop.education.gov.il/tchumey_daat/english/chativa-elyona/bagrut-exam/bagrut-archives';
+/* exam minutes per module */
+const BMIN = { A: 75, C: 90, E: 75, G: 105 };
+/* what to do with each question type (shown on every real-paper sheet and on every practice question) */
+const QSTRAT = {
+  mc: ['קראי את השאלה ואת 4 התשובות לפני שחוזרים לטקסט.', 'מצאי בפסקה את המשפט שמדבר על אותו דבר.', 'פסלי תשובות: נכונה רק בחלקה = לא נכונה.', 'תשובה שחוזרת על מילים מהטקסט היא לא תמיד הנכונה. בדקי את המשמעות.'],
+  open: ['מילת השאלה אומרת מה מחפשים: Who אדם · When זמן · Why סיבה · How דרך.', 'מצאי את המשפט בפסקה שעונה על השאלה.', 'אפשר להעתיק מהטקסט, אבל רק את החלק שעונה.', 'כתבי תשובה קצרה. בלי מידע מיותר.'],
+  complete: ['קראי את תחילת המשפט שכבר כתוב.', 'מצאי בטקסט את אותו רעיון.', 'השלימי כך שהמשפט יהיה נכון דקדוקית.', 'קראי את כל המשפט מההתחלה בסוף.'],
+  two: ['סמני בדיוק שתיים. לא שלוש.', 'בדקי כל משפט מול הפסקה: כתוב בטקסט? כן או לא.', 'היזהרי ממשפט שנכון בעולם אבל לא כתוב בטקסט.'],
+  voc: ['קראי את ההגדרה וחשבי איזה סוג מילה מתאים: שם עצם, פועל או תואר.', 'התחילי מהמילים שאת בטוחה בהן.', 'אחרי שבחרת, קראי את ההגדרה עם המילה ובדקי שזה מסתדר.'],
+  quote: ['חפשי את המשפט המדויק בטקסט והעתיקי אותו כמו שהוא.', 'העתיקי רק את המילים שעונות, לא את כל הפסקה.'],
+  write: ['קראי את המשימה פעמיים וסמני מה בדיוק מבקשים.', 'תכנני לפני שכותבים: עמדה, 2 סיבות, דוגמה, סיכום.', 'ספרי מילים. היעד כתוב במשימה.', 'השאירי 5 דקות לבדיקה: זמנים, s בגוף שלישי, כתיב.']
+};
+const QSN = { mc: 'שאלת בחירה (i–iv)', open: 'שאלה פתוחה', complete: 'השלמת משפט', two: 'שתי תשובות נכונות', voc: 'אוצר מילים: מילה להגדרה', quote: 'ציטוט מהטקסט', write: 'כתיבה' };
+const modQT = m => [...BMOD[m].qt, ...(m === 'A' || m === 'C' ? ['quote'] : []), ...(BMOD[m].wr ? ['write'] : [])];
+const ppRec = () => { const r = bagRec(); return r.pp || (r.pp = {}); };
+
+VIEWS.bpaper = () => {
+  const m = bagMod(), M = BMOD[m], Pp = papersOf(m).find(x => x.id === (V.u || V.id)); if (!Pp) return '';
+  const rec = ppRec()[Pp.id] || {}, parts = M.parts;
+  const t0 = V.t0, left = t0 ? Math.max(0, BMIN[m] * 60e3 - (now() - t0)) : BMIN[m] * 60e3, mm = Math.floor(left / 60e3), ss = Math.floor(left / 1000) % 60;
+  return `<button class="back" data-act="go" data-v="bagrut">${I.arrow}<span>קריאה לבגרות</span></button>
+  <section class="block card pp-head"><span class="eyebrow">שאלון אמיתי · ${M.he} · <span class="en">Module ${m}</span></span><h1 class="h1">${Pp.label}</h1>
+    <div class="pp-steps"><a class="pp-step gl-pb3" href="${Pp.exam}" target="_blank" rel="noopener"><b>1</b><span>📄 פתיחת השאלון</span><small>PDF של משרד החינוך</small></a>
+      <button class="pp-step gl-pb4" data-act="pptimer"><b>2</b><span>⏱ ${t0 ? `<span id="pptime" class="en">${mm}:${String(ss).padStart(2, '0')}</span>` : 'הפעלת שעון'}</span><small>${BMIN[m]} דקות, כמו בבחינה</small></button>
+      <a class="pp-step gl-pb1" href="${Pp.key}" target="_blank" rel="noopener"><b>3</b><span>✅ הצעה לפתרון</span><small>בודקים רק בסוף</small></a></div>
+    <p class="muted small">${M.dict ? '📖 מותר מילון.' : '🚫 בלי מילון.'} כותבים את התשובות על דף או בשאלון המודפס.</p></section>
+  <section class="block"><h2 class="h2">🧭 נתקעת? איך עונים על השאלה</h2><p class="muted small">בחרי את סוג השאלה שמולך:</p>
+    <div class="qs-chips">${modQT(m).map(k => `<button class="chip-b ${V.qs === k ? 'on' : ''}" data-act="ppqs" data-k="${k}">${QSN[k]}</button>`).join('')}</div>
+    ${V.qs ? `<div class="card qs-box"><b>${QSN[V.qs]}</b><ol class="check5">${QSTRAT[V.qs].map(t => `<li>${t}</li>`).join('')}</ol></div>` : ''}</section>
+  <section class="block card"><h2 class="h2">🏁 הציון שלי</h2><p class="muted small">אחרי הבדיקה מול ההצעה לפתרון, כתבי כמה נקודות קיבלת בכל פרק:</p>
+    <div class="pp-score">${parts.map(([n, pts], j) => `<label><span>${n}</span><span class="pp-in"><input type="number" min="0" max="${pts}" inputmode="numeric" id="pp${j}" value="${rec.s && rec.s[j] != null ? rec.s[j] : ''}"><small>/ ${pts}</small></span></label>`).join('')}</div>
+    <div class="btns"><button class="btn" data-act="ppsave" data-id="${Pp.id}">שמירת הציון</button>${rec.g != null ? `<span class="chip ${rec.g >= 55 ? 'ok' : 'lr'}">הציון שלך: ${rec.g}</span>` : ''}</div></section>`;
+};
+
+/* the reading-for-Bagrut page (replaces the separate Bagrut page) */
+VIEWS.bagrut = () => {
+  const m = bagMod(), M = BMOD[m], r = bagRec(), pr = ppRec();
+  return `<section class="block"><span class="eyebrow">${M.he} · <span class="en">Module ${m}</span> · ${M.time} · ${M.dict ? 'מילון מותר' : 'בלי מילון'}</span><h1 class="h1">קריאה לבגרות</h1></section>
+  <section class="block"><h2 class="h2">🎯 סוגי השאלות בשאלון שלך</h2><p class="muted small">תרגול לפי סוג שאלה, עם אסטרטגיה לכל שאלה.</p><div class="gl">${M.qt.map((k, j) => `<button class="gl-t gl-${GLC[j % GLC.length]}" data-act="bqt" data-k="${k}"><span class="gl-ic" aria-hidden="true">${BQE[k] || '⭐'}</span><b>${BQT[k].n}</b><small class="en" dir="ltr">${BQT[k].en}</small>${glStars(r.qt[k])}</button>`).join('')}</div></section>
+  <section class="block"><h2 class="h2">📝 שאלונים לתרגול באפליקציה</h2><p class="muted small">באותו מבנה, אורך ורמה של השאלון האמיתי.</p><div class="bk">${M.texts.map((id, j) => { const T = BTXM[id]; return `<button class="bk-c gl-${GLC[(j + 1) % GLC.length]}" data-act="btext" data-id="${id}"><span class="bk-cv" aria-hidden="true">${BKE[j % BKE.length]}</span><span class="bk-tx"><b class="en" dir="ltr">${esc(T.title)}</b><small>${T.paras.length} פסקאות · ${T.qs.length} שאלות</small>${glStars(r.t[id])}</span></button>`; }).join('')}
+    ${m === 'E' ? `<button class="bk-c gl-pk" data-act="bqt" data-k="voc"><span class="bk-cv" aria-hidden="true">🧩</span><span class="bk-tx"><b>חלק ב׳: אוצר מילים</b><small>5 שאלות · 3 מתוך 6 בכל שאלה</small>${glStars(r.qt.voc)}</span></button>` : ''}</div></section>
+  <section class="block"><h2 class="h2">🏆 שאלוני בגרות אמיתיים</h2><p class="muted small">השאלון נפתח מאתר משרד החינוך. כאן: שעון, אסטרטגיות, וציון.</p><div class="pp-list">${papersOf(m).map(Pp => { const g = (pr[Pp.id] || {}).g; return `<button class="pp-c" data-act="go" data-v="bpaper" data-u="${Pp.id}"><span class="pp-ic" aria-hidden="true">${g != null ? (g >= 85 ? '🥇' : g >= 55 ? '✅' : '📈') : '📄'}</span><span class="pp-tx"><b>${Pp.label}</b><small>${g != null ? 'הציון שלך: ' + g : 'עוד לא נפתר'}</small></span></button>`; }).join('')}</div>
+    <a class="lr-all" href="${ARCHIVE_URL}" target="_blank" rel="noopener"><span class="gl-ic" aria-hidden="true">🗂️</span><span><b>כל השאלונים הקודמים</b><small>ארכיון משרד החינוך</small></span><span class="lr-go" aria-hidden="true">‹</span></a></section>`;
+};
+
+/* writing page for the Bagrut level (only for questionnaires with writing) */
+const BWPLAN = {
+  C: { words: '70–90', paras: [['פתיחה', 'משפט אחד: העמדה שלך', 'In my opinion, …'], ['גוף', 'שתי סיבות, ולכל סיבה הסבר או דוגמה קצרה', 'First, … Second, … For example, …'], ['סיום', 'משפט אחד שחוזר על העמדה', 'To sum up, …']] },
+  G: { words: '120–140', paras: [['פתיחה', 'הצגת הנושא והעמדה שלך', 'Nowadays, … In my opinion, …'], ['פסקה 1', 'סיבה ראשונה + הסבר + דוגמה', 'First of all, … For instance, …'], ['פסקה 2', 'סיבה שנייה + הסבר', 'Moreover, … As a result, …'], ['פסקה 3', 'הצד השני ומענה לו', 'Some people believe … However, …'], ['סיום', 'סיכום העמדה', 'In conclusion, …']] }
+};
+const BWRUB = [['תוכן', 'עונה בדיוק על המשימה, עמדה ברורה, סיבות עם הסבר'], ['ארגון', 'פסקאות, מילות קישור, פתיחה וסיום'], ['שפה', 'אוצר מילים מגוון, זמנים נכונים, משפטים שלמים']];
+function bagWriteView() {
+  const m = bagMod(), M = BMOD[m], Pl = BWPLAN[m], r = bagRec(), ids = Object.keys(BWR).filter(k => k[0] === m.toLowerCase());
+  return `<section class="block"><span class="eyebrow">${M.he} · <span class="en">Module ${m}</span></span><h1 class="h1">כתיבה לבגרות</h1><p class="muted">חיבור דעה של <bdi dir="ltr">${Pl.words}</bdi> מילים.</p></section>
+  <section class="block"><h2 class="h2">🧱 המבנה שנדרש ברמה שלך</h2><div class="bw-plan">${Pl.paras.map(([n, d, e], j) => `<div class="bw-p gl-${GLC[j % GLC.length]}"><b>${n}</b><span>${d}</span><small class="en" dir="ltr">${e}</small></div>`).join('')}</div></section>
+  <section class="block"><h2 class="h2">✅ על מה בודקים</h2><div class="bw-rub">${BWRUB.map(([n, d]) => `<div><b>${n}</b><small>${d}</small></div>`).join('')}</div></section>
+  <section class="block"><h2 class="h2">✍️ משימות בסגנון הבגרות</h2><div class="gl">${ids.map((id, j) => { const ok = r.wr[id] && r.wr[id].n >= BWR[id].min * 0.8; return `<button class="gl-t gl-${GLC[j % GLC.length]}" data-act="bwr" data-id="${id}"><span class="gl-ic" aria-hidden="true">${ok ? '✅' : '📝'}</span><b>משימה ${j + 1}</b><small class="en" dir="ltr">${esc(BWR[id].prompt.split('?')[0])}?</small></button>`; }).join('')}</div></section>
+  <section class="block"><h2 class="h2">🏆 משימות כתיבה מבגרויות קודמות</h2><p class="muted small">משימת הכתיבה נמצאת בסוף כל שאלון אמיתי. כתבי, ספרי מילים, ובדקי מול ההצעה לפתרון.</p>
+    <div class="pp-list">${papersOf(m).slice(0, 6).map(Pp => `<a class="pp-c" href="${Pp.exam}" target="_blank" rel="noopener"><span class="pp-ic" aria-hidden="true">📄</span><span class="pp-tx"><b>${Pp.label}</b><small>פתיחת השאלון</small></span></a>`).join('')}</div></section>`;
+}
+BWR.c3 = { prompt: 'Should students be allowed to use their phones during breaks at school? Write 70–90 words explaining your opinion.', min: 70, max: 90,
+  model: 'In my opinion, students should be allowed to use their phones during breaks. First, the break is free time, and students need to relax after a long lesson. Many of them like to listen to music or send a message to their parents. Second, phones can be useful. For example, students can check the bus times or find information for a project. However, they should not use them in class. To sum up, I think phones are fine during breaks if students use them wisely.' };
+BWR.c4 = { prompt: 'Is it a good idea for teenagers to have a part-time job? Write 70–90 words explaining your opinion.', min: 70, max: 90,
+  model: 'I think it is a good idea for teenagers to have a part-time job. First, a job teaches young people to be responsible. They must come on time and work hard, just like adults. Second, they earn their own money, so they learn how to save it and spend it carefully. For example, a student can save money for a trip or a new phone. Of course, school must come first. In conclusion, a few hours of work a week can help teenagers grow up.' };
+BWR.g3 = { prompt: 'Some people say that young people should do a year of volunteering after high school. Do you agree? Write a composition of 120–140 words explaining your opinion.', min: 120, max: 140,
+  model: 'Nowadays, many young people finish high school and go straight to the army or to work. In my opinion, a year of volunteering after school is an excellent idea. First of all, volunteering helps the community. Young volunteers can help children with their homework, visit lonely elderly people or work in hospitals. Moreover, volunteers learn important skills such as responsibility, patience and teamwork, which will help them later in life. For instance, a volunteer who works with children learns how to explain things clearly. Some people believe that this year is a waste of time and that young people should start studying or working earlier. However, one year is short, and the experience gives them a clearer idea of what they want to do. In conclusion, I believe a year of volunteering benefits both the volunteers and society.' };
+BWR.g4 = { prompt: 'Should schools teach students how to manage money? Write a composition of 120–140 words explaining your opinion.', min: 120, max: 140,
+  model: 'Many adults have problems with money because nobody ever taught them how to manage it. In my opinion, schools should teach students this important skill. First of all, every person needs to understand money in order to live independently. Students should learn how to plan a budget, how to save and how to avoid debt. Moreover, these lessons can be practical and interesting. For instance, students can plan the budget for a class trip or compare prices online. Some people claim that parents, not schools, should teach children about money. However, not all parents have the knowledge or the time to do this, so school is the only place where every student can learn it. In conclusion, I strongly believe that money management lessons would prepare students for real life.' };
+
 /* the path walks the current questionnaire: question types (levels 3–4), then the writing task and sample papers (level 5) */
-function bagFlow() { const M = BMOD[bagMod()], q = M.qt.map(k => 'q:' + k), h = Math.ceil(q.length / 2); return [q.slice(0, h), q.slice(h), [...(M.wr ? ['w:' + M.wr.task] : []), ...M.texts.slice(0, 2).map(id => 't:' + id)]]; }
-function bagNodeDone(id) { const [a, b] = id.split(':'), r = bagRec(); return a === 'q' ? (r.qt[b] || 0) >= 0.6 : a === 't' ? (r.t[b] || 0) >= 0.6 : !!(r.wr[b] && r.wr[b].n >= BWR[b].min * 0.8); }
-function bagNodeTitle(id) { const [a, b] = id.split(':'); return a === 'q' ? BQT[b].n : a === 't' ? 'שאלון לדוגמה: ' + BTXM[b].title : 'חיבור דעה · ' + BWR[b].max + '–' + BWR[b].min + ' מילים'; }
-function bagNodeDesc(id) { const [a, b] = id.split(':'); return a === 'q' ? 'איך עונים על סוג השאלה הזה בבגרות, ותרגול קצר. 60% ומעלה, והצעד הושלם.' : a === 't' ? `קטע ושאלות בדיוק כמו ב${BMOD[BTXM[b].m].he}. 60% ומעלה, והצעד הושלם.` : 'כותבים חיבור באורך של הבגרות, עם תבנית ודוגמה.'; }
-const bagTag = id => { const [a, b] = id.split(':'); return a === 'q' ? 'bagq:' + b : a === 't' ? 'bagt:' + b : 'bagw:' + b; };
-function bagStart(id) { const [a, b] = id.split(':'); if (a === 'q') go('bqt', { k: b }); else if (a === 't') startBagText(b); else go('bwrite', { id: b }); }
-const bagHome = () => { const m = bagMod(), M = BMOD[m]; return `<section class="block"><button class="card bhome" data-act="go" data-v="bagrut"><span class="bm-ic">${PIC.trophy}</span><span><b>הבגרות שלי: ${M.he}</b><small>${M.time} · ${M.dict ? 'מילון מותר' : 'בלי מילון'} · ${M.parts.map(p => p[0]).join(' + ')}</small></span>${I.arrow}</button></section>`; };
+function bagFlow() {
+  const m = bagMod(), M = BMOD[m], q = M.qt.map(k => 'q:' + k), t = M.texts.map(id => 't:' + id), w = M.wr ? Object.keys(BWR).filter(k => k[0] === m.toLowerCase()).map(id => 'w:' + id) : [], p = papersOf(m).slice(0, 6).map(x => 'p:' + x.id);
+  const seq = [...q.slice(0, 2), ...q.slice(2), t[0], w[0], t[1], p[0], w[1], t[2], p[1], w[2], t[3], p[2], w[3], p[3], p[4], p[5]].filter(Boolean);
+  const cut = [0, 2, Math.max(3, q.length + 1), Math.max(6, q.length + 4), Math.max(10, q.length + 8), seq.length];
+  return [0, 1, 2, 3, 4].map(j => seq.slice(cut[j], j === 4 ? seq.length : cut[j + 1]));
+}
+function bagNodeDone(id) { const [a, b] = id.split(/:(.*)/s), r = bagRec(); if (a === 'p') return ppRec()[b] != null; return a === 'q' ? (r.qt[b] || 0) >= 0.6 : a === 't' ? (r.t[b] || 0) >= 0.6 : !!(r.wr[b] && r.wr[b].n >= BWR[b].min * 0.8); }
+function bagNodeTitle(id) { const [a, b] = id.split(/:(.*)/s); if (a === 'p') { const x = papersOf(bagMod()).find(y => y.id === b); return 'בגרות אמיתית: ' + (x ? x.label : ''); } return a === 'q' ? BQT[b].n : a === 't' ? 'שאלון לדוגמה: ' + BTXM[b].title : 'חיבור דעה · ' + BWR[b].min + '–' + BWR[b].max + ' מילים'; }
+function bagNodeDesc(id) { const [a, b] = id.split(/:(.*)/s); if (a === 'p') return 'שאלון אמיתי מאתר משרד החינוך, עם שעון כמו בבחינה ואסטרטגיה לכל סוג שאלה. בסוף בודקים מול ההצעה לפתרון ושומרים ציון.'; return a === 'q' ? 'איך עונים על סוג השאלה הזה בבגרות, ותרגול קצר. 60% ומעלה, והצעד הושלם.' : a === 't' ? `קטע ושאלות בדיוק כמו ב${BMOD[BTXM[b].m].he}. 60% ומעלה, והצעד הושלם.` : 'כותבים חיבור באורך של הבגרות, עם תבנית ודוגמה.'; }
+const bagTag = id => { const [a, b] = id.split(/:(.*)/s); if (a === 'p') return 'bagp:' + b; return a === 'q' ? 'bagq:' + b : a === 't' ? 'bagt:' + b : 'bagw:' + b; };
+function bagStart(id) { const [a, b] = id.split(/:(.*)/s); if (a === 'p') go('bpaper', { u: b }); else if (a === 'q') go('bqt', { k: b }); else if (a === 't') startBagText(b); else go('bwrite', { id: b }); }
+const bagHome = () => bagCountHtml([bagMod()]);
 function openView(q) {
   return `<div class="card qcard"><p class="prompt">${q.prompt}</p>${q.spell ? `<p class="sp-hint en" dir="ltr" aria-label="רמז: האות הראשונה">${esc(q.hint)}</p>` : ''}</div>
     <div class="trbox opbox"><label class="en op-stem" dir="ltr" for="opin">${esc(q.stem.split('___')[0])}</label><input id="opin" class="en" dir="ltr" lang="en" autocomplete="off" spellcheck="false" value="${esc(q.typed || '')}" ${q.answered ? 'disabled' : ''}><span class="en op-stem" dir="ltr">${esc((q.stem.split('___')[1] || '').trim())}</span></div>
@@ -16721,6 +16830,7 @@ const wDictCard = () => P && P.noDict ? '' : `<section class="block card wdict">
   <div class="btns"><button class="btn sm" data-act="go" data-v="dict">${DICT_ICON}<span>מיומנויות מילון</span></button><a class="btn sm ghost" href="https://www.morfix.co.il" target="_blank" rel="noopener">מורפיקס</a></div></div></section>`;
 const wTile = (n, id, name, st, act, sub) => `<button class="dstep ${st ? 'done' : ''}" data-act="${act}" data-id="${id}"><span class="ds-n en">${st ? I.check : n}</span><span class="ds-ic wr-ic en">${sub}</span><b>${esc(name)}</b></button>`;
 VIEWS.write = () => {
+  if (isHS() && BMOD[bagMod()].wr) return bagWriteView();
   const W = ensureWrite();
   return `<section class="block"><h1 class="h1">כתיבה</h1><p class="muted">במבחן יש משימת כתיבה קצרה. כאן מתכוננות לה צעד אחר צעד.</p></section>
   ${wDictCard()}
@@ -16877,7 +16987,8 @@ function render(top) {
   const showNav = P && P.diag.done && !FOCUS.includes(V.name);
   if (P && P.bg) document.body.dataset.bg = P.bg; else delete document.body.dataset.bg;
   nav.hidden = !showNav; document.body.classList.toggle('has-nav', !!showNav);
-  if (showNav) nav.innerHTML = NAV.filter(([v]) => !(v === 'dict' && P.noDict)).map(x => x[0] === 'acad' && !hsAcad() ? ['band', 'אוצר מילים', I.cap] : x[0] === 'sight' && isHS() ? ['bagrut', 'בגרות', PIC.trophy] : x).map(([v, l, ic]) => `<button data-act="go" data-v="${v}" class="${V.name === v || (v === 'phon' && V.name === 'unit') || (v === 'band' && V.name === 'bcards') || (v === 'bagrut' && ['bqt', 'bwrite'].includes(V.name)) || (v === 'read' && (V.name === 'text' || V.name === 'passage' || V.name === 'strat')) || (v === 'dict' && (V.name === 'dlesson' || V.name === 'dtech')) || (v === 'write' && (V.name === 'wrule' || V.name === 'wtask')) ? 'on' : ''}">${ic}<span>${l}</span></button>`).join('');
+  const NAVX = !showNav ? [] : isHS() ? (() => { const M = BMOD[bagMod()]; return [['home', 'מסלול', PIC.route], ['band', 'אוצר מילים', I.cards], ['bagrut', 'קריאה לבגרות', I.book], ...(M.wr ? [['write', 'כתיבה', PEN_IC]] : []), ...(M.dict && !P.noDict ? [['dict', 'מילון', DICT_ICON]] : []), ['games', 'משחקים', I.play]]; })() : NAV.filter(([v]) => !(v === 'dict' && P.noDict)).map(x => x[0] === 'acad' && !hsAcad() ? ['band', 'אוצר מילים', I.cap] : x);
+  if (showNav) nav.innerHTML = NAVX.map(([v, l, ic]) => `<button data-act="go" data-v="${v}" class="${V.name === v || (v === 'phon' && V.name === 'unit') || (v === 'band' && V.name === 'bcards') || (v === 'bagrut' && ['bqt', 'bpaper'].includes(V.name)) || (v === 'write' && V.name === 'bwrite') || (v === 'band' && V.name === 'blist') || (v === 'read' && (V.name === 'text' || V.name === 'passage' || V.name === 'strat')) || (v === 'dict' && (V.name === 'dlesson' || V.name === 'dtech')) || (v === 'write' && (V.name === 'wrule' || V.name === 'wtask')) ? 'on' : ''}">${ic}<span>${l}</span></button>`).join('');
   gApply(app); if (showNav) gApply(nav);
   if (top) window.scrollTo(0, 0);
   if (V.name === 'quiz' && Q && Q.q && Q.q.p) { const box = document.querySelector('.ctx .reading'), el = document.getElementById('pp' + Q.q.p); if (box && el) box.scrollTop = el.offsetTop - 8; }
@@ -17508,6 +17619,10 @@ const ACT = {
   btab: el => { P.bandAt = +el.dataset.b; save(); V = { name: 'band', bid: +el.dataset.b }; render(); },
   bset: el => startBandSet(+el.dataset.b, +el.dataset.i),
   lpr: el => startListPractice(+el.dataset.b, el.dataset.m),
+  pptimer: () => { V.t0 = V.t0 ? null : now(); render(); },
+  ppqs: el => { V.qs = V.qs === el.dataset.k ? null : el.dataset.k; render(); },
+  ppsave: el => { const M = BMOD[bagMod()], vals = M.parts.map((_, j) => { const x = document.getElementById('pp' + j); return x && x.value !== '' ? Math.max(0, Math.min(M.parts[j][1], +x.value)) : null; }); if (vals.some(v => v == null)) { toast('מלאי את הנקודות בכל פרק'); return; } ppRec()[el.dataset.id] = { s: vals, g: vals.reduce((a, b) => a + b, 0), at: now() }; save(); render(); toast('נשמר! 🍿'); },
+  qstrat: () => { Q.q.showStrat = !Q.q.showStrat; render(); },
   pushon: () => PUSH.enable(),
   pushoff: () => PUSH.disable(),
   pushhide: () => { P.push = Object.assign(P.push || {}, { hide: true }); save(); render(); },
@@ -17650,6 +17765,7 @@ function cardNext() {
 
 function boot() {
   load(); TTS.init();
+  setInterval(() => { if (V && V.name === 'bpaper' && V.t0) { const el = document.getElementById('pptime'); if (el) { const m = bagMod(), left = Math.max(0, BMIN[m] * 60e3 - (now() - V.t0)); el.textContent = Math.floor(left / 60e3) + ':' + String(Math.floor(left / 1000) % 60).padStart(2, '0'); if (!left) { V.t0 = null; toast('הזמן נגמר ⏱'); render(); } } } }, 1000);
   if (PUSH.ok()) PUSH.reg().then(() => { if (P) PUSH.sync(true); }).catch(() => { });
   try { SLOW = localStorage.getItem(KEY + '-slow') === '1'; SFX.on = localStorage.getItem(KEY + '-sfx') !== '0'; } catch (e) { }
   document.addEventListener('click', e => {
