@@ -1425,7 +1425,7 @@ const AC_RAW = [
   ['affect','להשפיע על','Noise can affect learning.','רעש יכול להשפיע על הלמידה.','v'],
   ['influence','השפעה (גם: להשפיע)','Friends influence our choices.','חברים משפיעים על הבחירות שלנו.','v'],
   ['due to','עקב','The class was canceled due to the rain.','השיעור בוטל עקב הגשם.','c'],
-  ['because of','בגלל','Many people are tired because of work.','הרבה אנשים עייפים בגלל העבודה.','c'],
+  ['because of','בגלל ה־','Many people are tired because of work.','הרבה אנשים עייפים בגלל העבודה.','c'],
   ['therefore','לכן','The test is hard. Therefore, we must study.','המבחן קשה. לכן אנחנו חייבות ללמוד.','c'],
   ['so that','כדי ש-','She wrote notes so that she could remember.','היא כתבה הערות כדי שתוכל לזכור.','c']]],
  ['השוואה וניגוד',[
@@ -2079,7 +2079,7 @@ function heOk(means, v) {
   const ms = String(means).split(/[;,/]|\s-\s/).map(heNorm).filter(m => m.length > 0);
   const vv = heNorm(v); if (!vv) return false;
   const parts = [vv, ...String(v).split(/[;,/.\n]|\s(?:או)\s/).map(heNorm).filter(Boolean)];
-  const eq = (a, b) => a === b || (b.length > 3 && lev(a, b) <= 1) || a.replace(/^[והלבמש]/, '') === b || b.replace(/^[והלבמש]/, '') === a;
+  const eq = (a, b) => a === b || a.replace(/ ה$/, '') === b.replace(/ ה$/, '') || (b.length > 3 && lev(a, b) <= 1) || a.replace(/^[והלבמש]/, '') === b || b.replace(/^[והלבמש]/, '') === a;
   return ms.some(m => parts.some(p => eq(p, m) || (' ' + p + ' ').includes(' ' + m + ' ') || m.split(' ').every(w => p.split(' ').some(x => eq(x, w)))));
 }
 function qSight(wo, type) {
@@ -2235,7 +2235,7 @@ bag|תיק|My books are in my *bag*.|bread;milk;sky
 be|להיות|I want to *be* a doctor.|go;eat;sleep
 beautiful|יפה|What a *beautiful* flower!|angry;hungry;thirsty
 because|כי, בגלל ש־|I am tired *because* I worked.|or;than;as
-because of|בגלל|We stayed home *because of* the rain.|instead;in front of;next to
+because of|בגלל ה־|We stayed home *because of* the rain.|instead;in front of;next to
 bed|מיטה|I go to *bed* at eleven.|bus;milk;bread
 before|לפני|Wash your hands *before* you eat.|behind;above;under
 begin|להתחיל|The class will *begin* at nine.|eat;sleep;cry
