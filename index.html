@@ -1114,6 +1114,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .glist .gcard{text-align:start}.glist .g-top b{text-align:start}.sp-cat .gl-st{font-size:.68rem}
 .gc-f{display:flex;justify-content:space-between;align-items:center;gap:8px}.gc-f small{color:var(--muted)}
 .glist .gcard .bar{background:color-mix(in srgb,var(--surface) 75%,transparent)}
+.rv-mean{display:inline-flex;align-items:center;gap:8px;font-size:1.25rem}.rv-mean b{font-size:1.5rem}
 .bag-note{background:var(--bad-bg);color:var(--bad);border-radius:14px;padding:10px 14px;font-size:.92rem}
 .bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .bk-c{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;border:0;color:var(--ink);text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}@media (hover:hover){.bk-c:hover{transform:translateY(-3px) rotate(-.6deg)}}
@@ -2037,7 +2038,7 @@ function qSight(wo, type) {
   else if (type === 'reverse') {
     const ds = similar(W, 12, okPool(SIGHT_WORDS, 30), 20).filter(x => !overlap(wo.he, SMAP[x].he)).slice(0, 3);
     q = mcq({ prompt: 'איזו מילה פירושה:', bigHe: wo.he, opts: [W, ...ds].map(enOpt), correct: W, rec: [{ k, s: 'sight' }, { k: 'm:' + W }] });
-  } else if (type === 'flash') q = mcq({ prompt: 'המילה תופיע לרגע ותיעלם. איזו מילה ראית?', big: en(W), bigLen: W.length, flash: true, opts: [W, ...similar(W, 3, okPool(SIGHT_WORDS, 30), 6)].map(enOpt), correct: W, rec: [{ k, s: 'sight' }] });
+  } else if (type === 'flash') q = mcq({ prompt: 'המילה תופיע לרגע ותיעלם. איזו מילה ראית?', big: en(W), bigLen: W.length, flash: true, opts: [W, ...similar(W, 3, okPool(SIGHT_WORDS, 30), 6)].map(enOpt), correct: W, rec: [{ k, s: 'sight' }], reveal: `<span class="rv-mean"><b class="en" dir="ltr">${esc(W)}</b> = ${esc(wo.he)}</span>` });
   else { const opts = shuf([W, ...similar(W, 2, okPool(SIGHT_WORDS, 30), 6, true)]); q = { t: 'aud', prompt: 'קראי את המילה. איזו הקלטה מתאימה לה?', big: en(W), bigLen: W.length, opts, ans: opts.indexOf(W), heard: [], rec: [{ k, s: 'pron' }] }; }
   q.word = W; q.variant = () => qSight(wo, rnd(SIGHT_TYPES.filter(t => t !== type)));
   return q;
