@@ -1901,7 +1901,7 @@ function cloudEnter(data, token, name) {
 function save() {
   if (P) { P.last = now(); const w = wkId(); if (!P.wk || P.wk.id !== w) P.wk = { id: w, base: P.stars || 0 }; DB.profiles[P.id] = P; DB.cur = P.id; }
   try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { memOnly = true; }
-  if (P) { lbQueue(); CLOUD.queue(); if (P.push && P.push.on) PUSH.sync(); }
+  if (P) { lbQueue(); CLOUD.queue(); }
 }
 function freshUnits() { const u = {}; UNITS.forEach(x => u[x.id] = { st: 'nt', diag: null, lesson: false, lvl: 1, log: [], streak: 0, wr: 0, rf: 0, score: null }); return u; }
 function newProfile(name) {
@@ -18731,7 +18731,7 @@ VIEWS.home = () => {
   const skills = Object.keys(SK_NAMES).map(k => [k, skillPct(k)]);
   const st = streak();
   return `<section class="block greet"><div class="greet-row"><div class="greet-txt"><h1 class="h1">היי ${esc(P.name)}</h1><p class="muted">${st > 1 ? `${I.flame}${st} ימים ברצף · ` : ''}${Math.round(pr.all * 100)}%</p></div><div class="starbank">${I.star}<b>${P.stars || 0}</b><small>כוכבים</small></div></div>${bar(pr.all, 'thick')}</section>
-  ${genderCard()}${isHS() ? bagHome() : ''}${vocabCard()}${pushCard()}
+  ${genderCard()}${isHS() ? bagHome() : ''}${vocabCard()}
   ${vocabNudge()}
   <section class="block path-wrap"><div class="path-top"><h2 class="h2">${PIC.route}<span>המסלול שלי</span></h2><span class="ptb"><button class="btn sm ghost" data-act="nodictb" aria-pressed="${P.noDict ? 'true' : 'false'}">${P.noDict ? 'עם אסטרטגיות מילון' : 'ללא אסטרטגיות מילון'}</button><button class="btn sm ghost" data-act="nophonb" aria-pressed="${P.noPhon ? 'true' : 'false'}">${P.noPhon ? 'עם תרגולי קריאה' : 'ללא תרגולי קריאה'}</button>${dkKeys().length ? `<button class="btn sm soft" data-act="dkall">חזרה: לא ידעתי · ${dkKeys().length}</button>` : ''}${due ? `<button class="btn sm soft" data-act="mixed">חזרה יומית</button>` : ''}</span></div>${pathHtml()}</section>
   ${asgCard()}<section class="block">${lbMini()}</section>
@@ -18760,7 +18760,7 @@ function profSheet() {
   <div class="ps-g"><span>פנייה אלייך</span><div class="seg g-keep" role="tablist">${[['f', gLbl()[0]], ['m', gLbl()[1]]].map(([k, l]) => `<button role="tab" aria-selected="${(P.gender || 'f') === k}" class="${(P.gender || 'f') === k ? 'on' : ''}" data-act="gset" data-g="${k}">${l}</button>`).join('')}</div></div>
   <label class="ps-tog"><input type="checkbox" data-act="nophon" ${P.noPhon ? 'checked' : ''}><span>לדלג על תרגולי הקריאה (צלילים ודפוסים)</span></label>
   <label class="ps-tog"><input type="checkbox" data-act="nodict" ${P.noDict ? 'checked' : ''}><span>להסתיר את אסטרטגיות המילונית</span></label>
-  ${pushCard(true)}
+
   <div class="bgpick"><b>רקע</b><div class="bgsw">${BGS.map(([k, n, c]) => `<button data-act="bgset" data-k="${k}" title="${n}" aria-label="רקע ${n}" aria-pressed="${(P.bg || 'cream') === k}" style="background:${c}"></button>`).join('')}</div></div>
     <div class="btns wrapb"><button class="btn ghost" data-act="rn-ask">שינוי כינוי</button><button class="btn ghost" data-act="switch">החלפת סטודנטית</button><button class="btn ghost" data-act="rediag">בוחן פתיחה מחדש</button><button class="btn ghost" data-act="reset-ask">איפוס ההתקדמות</button><button class="btn danger-solid" data-act="del-ask">מחיקת החשבון</button></div>
     ${V.rn ? `<div class="confirm rnbox"><label class="lbl" for="rnname">כינוי חדש</label><input id="rnname" maxlength="24" value="${esc(P.name)}" autocomplete="off"><div class="btns"><button class="btn" data-act="rn-yes">${V.busy ? 'שומרת…' : 'שמירה'}</button><button class="btn ghost" data-act="rn-no">ביטול</button></div></div>` : ''}
@@ -20702,7 +20702,7 @@ function render(top) {
   const head = `<header class="top"><div class="brand">${V.name === 'diagintro' || V.name === 'profiles' || !P ? '' : `<span class="logo">${POPLOGO}</span>`}<span class="brand-t"><b class="en">Popcorn English</b><small>${isHS() ? 'קריאה באנגלית' : 'קריאה אקדמית'}</small></span></div><div class="top-r">${P ? `${V.name === 'quiz' ? `<span class="starchip" title="הכוכבים שלך">${I.star}<b>${P.stars || 0}</b></span>` : `<button class="starchip" data-act="go" data-v="lb" title="לוח המובילות">${I.star}<b>${P.stars || 0}</b></button>`}<button class="slowt ${SLOW ? 'on' : ''}" data-act="slow" aria-pressed="${SLOW}">${SLOW ? I.check : TURTLE}<span>שמיעה איטית</span></button><button class="who" data-act="prof" title="הפרופיל שלי" aria-label="הפרופיל שלי"><span class="avatar sm" aria-hidden="true">${esc(P.name.trim()[0] || '?')}</span><span class="who-n">${esc(P.name)}</span></button>` : ''}${cloudBadge()}<button class="helpbtn" data-act="help" aria-label="עזרה">?</button></div></header>`;
   let main;
   try { main = (P || V.name === 'profiles' || V.name === 'teacher' ? (VIEWS[V.name] || VIEWS.home)() : VIEWS.profiles()); }
-  catch (e) { console.error(e); main = `<section class="block card"><p>משהו השתבש בתצוגה. חזרי לדף הבית.</p><button class="btn" data-act="go" data-v="home">לדף הבית</button></section>`; }
+  catch (e) { console.error(e); main = `<section class="block card"><p>משהו השתבש בתצוגה. חזרי לדף הבית.</p><p class="muted small" dir="ltr" style="font-size:.7em;opacity:.6">${esc(String(V && V.name) + ': ' + (e && e.message || e))}</p><button class="btn" data-act="go" data-v="home">לדף הבית</button></section>`; }
   app.innerHTML = head + `<main class="wrap">${heSemi(main)}</main><footer class="credit"><span class="cr-logo">${POPLOGO}</span><span class="en" dir="ltr">Noa Shalom, English Instructor</span><b class="en" dir="ltr">Popcorn English</b></footer>` + (SHEET ? sheetView() : '') + (NS ? nodeSheet() : '') + (GS && P ? gameSheet() : '') + (HELP ? helpSheet() : '') + (PROF && P ? profSheet() : '');
   const showNav = P && P.diag.done && !FOCUS.includes(V.name);
   if (P && P.bg) document.body.dataset.bg = P.bg; else delete document.body.dataset.bg;
@@ -21488,7 +21488,8 @@ function cardNext() {
 function boot() {
   load(); TTS.init();
   setInterval(() => { if (V && V.name === 'bpaper' && V.t0) { const el = document.getElementById('pptime'); if (el) { const m = bagMod(), left = Math.max(0, BMIN[m] * 60e3 - (now() - V.t0)); el.textContent = Math.floor(left / 60e3) + ':' + String(Math.floor(left / 1000) % 60).padStart(2, '0'); if (!left) { V.t0 = null; toast('הזמן נגמר ⏱'); render(); } } } }, 1000);
-  if (PUSH.ok()) PUSH.reg().then(() => { if (P) PUSH.sync(true); }).catch(() => { });
+  /* lock-screen words were removed (Dec 2026): drop any old push subscription and service worker */
+  try { if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => { try { r.pushManager && r.pushManager.getSubscription().then(sb => sb && sb.unsubscribe()).catch(() => { }); } catch (e) { } r.unregister(); })).catch(() => { }); } catch (e) { }
   try { SLOW = localStorage.getItem(KEY + '-slow') === '1'; SFX.on = localStorage.getItem(KEY + '-sfx') !== '0'; } catch (e) { }
   document.addEventListener('click', e => {
     LASTXY = { x: e.clientX, y: e.clientY };
