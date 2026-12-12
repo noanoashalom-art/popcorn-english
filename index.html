@@ -1347,6 +1347,15 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .stg.lk{padding:6px 12px}.stg.lk .stg-c{width:30px;height:30px;font-size:.8em}.stg.lk .stg-ht b{font-size:.95em}.stgs{gap:8px}
 .g-pre{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#E8B93C 16%,var(--surface,#fff));border:1.5px dashed #E8B93C}
 .g-one{background:#C0567F;color:#fff;border-radius:6px;padding:0 5px}.g-onew{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#C0567F 12%,var(--surface,#fff));border:1.5px solid #C0567F;font-size:.92em}
+.st-text{line-height:2.1;font-size:1.12rem;text-align:left}.st-w,.st-x{all:unset;cursor:pointer;border-radius:6px;padding:0 1px}
+.st-w.on,.tok.st-on{background:#FFE58A;color:#2b1d00;box-shadow:0 0 0 3px #FFE58A,0 0 14px 2px rgba(255,200,40,.75);font-weight:700}
+.st-trs{display:flex;flex-direction:column;gap:8px}.st-tr{display:grid;grid-template-columns:minmax(70px,auto) minmax(0,1fr);gap:4px 10px;align-items:center}.st-tr small{grid-column:2;color:var(--muted)}.st-tr.ok input{border-color:#2E8B6E}.st-tr.no input{border-color:#C0567F}
+.st-in{width:100%;min-width:0;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.st-q{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.st-opts{display:flex;flex-direction:column;gap:6px}.st-opts .opt{text-align:left}
+.st-peek summary{cursor:pointer;color:var(--plum,#6B4E9B);font-weight:700}.st-peek div{line-height:1.9;margin-top:8px;text-align:left}
+.st-bonus{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px;border-radius:14px;border:2px dashed #E8B93C;background:color-mix(in srgb,#E8B93C 12%,var(--surface,#fff));color:var(--ink);font:inherit;cursor:pointer;text-align:start}
+.st-bonus>span:first-child{font-size:1.5em}.st-bonus span:nth-child(2){display:flex;flex-direction:column;flex:1}.st-bonus small{color:var(--muted)}.st-new{background:#C0567F;color:#fff;border-radius:99px;padding:2px 10px;font-size:.8em;font-weight:800}.st-done{color:#2E8B6E;font-weight:800;font-size:1.2em}
+.card.st-text,.st-peek div{display:block}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -19168,7 +19177,7 @@ function bStageView(B, bid, r, cur) {
     return `<div class="bcats">${cs.map(c => { const u = catUI(c.name); return `<section class="block bcat ${c.sets.length > 2 ? 'bc-wide' : ''}" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span></h2><div class="sp sp-cat">${c.sets.map(i => { const ws = B.sets[i], sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="${esc(c.name)} סט ${ws.n}"><span class="sp-c">${st === 'ok' ? '★' : ws.n}</span>${st === 'ok' ? glStars(sc) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}</button>`; }).join('')}</div></section>`; }).join('')}</div>`; };
   const stage = g => { const d = bStgDone(g, r), c = g.i === curSt, lk = curSt >= 0 && g.i > curSt, gd = g.sets.filter(i => (r[i] || 0) >= 0.8).length, show = c || (d && open[g.i]);
     const head = `<div class="stg-h"><span class="stg-c">${d ? '🏅' : lk ? '🔒' : g.n}</span><span class="stg-ht"><b>שלב ${g.n}</b>${(() => { const n = g.sets.reduce((a, i) => a + B.sets[i].filter(bKnown).length, 0); return n ? `<small>${n} מילים נלמדו</small>` : ''; })()}</span>${c ? '<span class="chip">עכשיו</span>' : d ? `<span class="stg-tg">${open[g.i] ? 'סגירה' : 'פתיחה'}</span>` : ''}</div>${c ? `<div class="stg-bar"><i style="width:${Math.round(100 * gd / g.sets.length)}%"></i></div>` : ''}`;
-    return `<section class="stg ${d ? 'ok' : c ? 'cur' : 'lk'}">${d ? `<button class="stg-hb" data-act="bstg" data-i="${g.i}" aria-expanded="${!!open[g.i]}">${head}</button>` : head}${lk && g.i === curSt + 1 ? '<p class="muted small stg-lk">ייפתח כשתסיימי את השלב הקודם</p>' : ''}${show ? catCards(g) : ''}</section>`; };
+    return `<section class="stg ${d ? 'ok' : c ? 'cur' : 'lk'}">${d ? `<button class="stg-hb" data-act="bstg" data-i="${g.i}" aria-expanded="${!!open[g.i]}">${head}</button>` : head}${d && (STEXT[bid] || [])[g.i] ? (() => { const sv = (P.stx || {})[stxKey(bid, g.i)]; return `<button class="st-bonus" data-act="stopen" data-b="${bid}" data-gi="${g.i}"><span aria-hidden="true">📖</span><span><b>טקסט בונוס</b><small>${sv != null ? 'נקרא · ' + Math.round(sv * 5) + '/5' : 'קריאה קצרה עם מילים מהשלב · +' + STX_PTS + ' ⭐'}</small></span>${sv != null ? '<span class="st-done">✓</span>' : '<span class="st-new">חדש</span>'}</button>`; })() : ''}${lk && g.i === curSt + 1 ? '<p class="muted small stg-lk">ייפתח כשתסיימי את השלב הקודם</p>' : ''}${show ? catCards(g) : ''}</section>`; };
   return party + [...new Set(SG.map(g => g.sec))].map(sec => { const gs = SG.filter(g => g.sec === sec), sd = gs.filter(g => bStgDone(g, r)).length;
     return `${sec ? `<h2 class="h2 bsec"><b class="en" dir="ltr">${esc(sec)}</b> ${(() => { const n = gs.reduce((a, g) => a + g.sets.reduce((b, i) => b + B.sets[i].filter(bKnown).length, 0), 0); return n ? `<small class="muted">${n} מילים נלמדו</small>` : ''; })()}</h2>` : ''}<div class="stgs">${gs.map(stage).join('')}</div>`; }).join('');
 }
@@ -20522,6 +20531,58 @@ VIEWS.bguide = () => {
   return head + (cur.k === 'title' ? '' : text) + body;
 };
 
+/* ===================== STAGE BONUS TEXTS (after a finished vocabulary stage) ===================== */
+/* [[word]] or [[stage word|as written]] marks the stage's words inside the text */
+const STEXT = { 1: [
+  { title: 'Lily\'s Busy Morning', text: 'Hi! [[I\'m a girl]], and my name is Lily. My [[mom]] and [[dad]] are in the kitchen. [[Mom]] has [[milk]] and an [[egg]]. [[She]] wants to [[mix]] [[them]] for a cake. My little brother is a happy [[kid]]. [[He]] puts my [[hat]] in a [[box]]! Today I have a [[test]], so I take my [[bag]], a [[pen]] and a [[pencil]]. My [[friend]] Ben is at the door. "Are [[you]] OK?" [[he]] asks [[me]]. "Yes, [[I feel well]]!" After school, [[we]] go home. I [[rest]] on my [[bed]] and [[sleep]].',
+    qs: [['Who is in the kitchen?', ['Mom and Dad', 'Lily and Ben', 'The little brother'], 0], ['What does Mom want to mix?', ['Milk and an egg', 'A hat and a box', 'A pen and a pencil'], 0], ['Where does the little brother put the hat?', ['On the bed', 'In a box', 'In the bag'], 1], ['Why does Lily take a pen and a pencil?', ['She has a test.', 'She wants to draw.', 'Ben wants them.'], 0], ['What does Lily do after school?', ['She makes a cake.', 'She rests and sleeps.', 'She goes to Ben\'s house.'], 1]] },
+  { title: 'Where Is Max?', text: '[[I live in …|I live in]] a small house [[next to]] a [[big]] park. My [[pet]] is a [[dog]], Max. [[Today]] the [[sun]] is [[hot]], so we [[go]] to the park. Max can [[run]] very [[fast]]! [[Then]] Max sees a [[red]] ball [[on]] the grass and runs after it. Oh no! Max is [[lost]]! I am [[sad]]. I look [[in front of]] the [[bus stop]] and [[next]] to the trees. [[In a minute]], I hear "Woof!" Max is [[at]] the [[top]] of a hill, with a [[cat]]! I am so [[glad]]. We [[come back]] and play [[all the time]]. It is the [[best]] day!',
+    qs: [['Where does the girl live?', ['Next to a big park', 'At a camp', 'On a bus'], 0], ['What is Max?', ['A cat', 'A dog', 'A ball'], 1], ['Why does Max run away?', ['He sees a red ball.', 'He is hungry.', 'It is cold.'], 0], ['How does the girl feel when Max is lost?', ['Glad', 'Sad', 'Hot'], 1], ['Where is Max at the end?', ['At the bus stop', 'On top of a hill', 'In the house'], 1]] },
+  { title: 'A Birthday at the Pool', text: '"[[Hello]], Sara! [[Happy birthday!]] [[How old are you?]]" asks Tom. "I\'m ten! [[Thank you]]!" says Sara. "[[I have …|I have]] a gift for you." "Wow, [[thank you]]!" "[[You\'re welcome]]. [[Are you ready?]] [[Let\'s go]] to the pool!" At the pool, they [[swim]] and [[talk]]. "[[Let\'s play …|Let\'s play]] with the ball!" says Sara. Tom throws the ball, and it [[hit|hits]] Sara. "Oh, [[I\'m sorry]]!" "[[It doesn\'t matter]]. [[No problem!]]" Then Sara\'s mom says, "[[Stop]]! [[Sit down]], kids. Let\'s [[take a picture]]!" "Can you [[send]] me the picture?" asks Tom. "[[Of course]]!" At the end, Tom says, "[[Goodbye]], Sara! [[See you later]]!"',
+    qs: [['Why does Tom say "Happy birthday"?', ['It is Sara\'s birthday.', 'It is Tom\'s birthday.', 'They are at school.'], 0], ['How old is Sara?', ['Eight', 'Ten', 'Twelve'], 1], ['What does Tom have for Sara?', ['A gift', 'A ball', 'A picture'], 0], ['Why does Tom say "I\'m sorry"?', ['The ball hits Sara.', 'He is late.', 'He can\'t swim.'], 0], ['What does Sara\'s mom want to do?', ['Swim in the pool', 'Take a picture', 'Go home'], 1]] },
+  { title: 'Grandpa\'s Story', text: '"Grandpa, [[tell a story]], please!" says Mia. "OK," says Grandpa. "[[Once upon a time]], a little girl found a box [[of]] [[six]] apples. \'Mom, [[what\'s this?]]\' she asked. \'[[It is a …|It is a]] [[gift]] for you!\' The girl gave [[half]] of the apples to her friends, [[so]] she had [[three]]. [[Then]] Dad gave her [[three]] more." "[[How many?|How many]] apples does she have now?" asks Grandpa. "Three [[plus]] three... six!" says Mia. "[[Well done!|Well done]]!" says Grandpa. "[[This is my …|This is my]] favorite story," says Mia, "[[but]] it is very short!"',
+    qs: [['Who tells the story?', ['Mia', 'Grandpa', 'Mom'], 1], ['What is in the box?', ['Six apples', 'Three pens', 'A cake'], 0], ['How many apples does the girl give to her friends?', ['All of them', 'Half of them', 'One'], 1], ['What does Mia answer?', ['Three', 'Six', 'Ten'], 1], ['What does Grandpa say when Mia answers?', ['Well done!', 'Take care!', 'What\'s the matter?'], 0]] }
+] };
+const STX_PTS = 30;
+const stxKey = (bid, gi) => bid + ':' + gi;
+function stxGrab() { if (!V.s) return; document.querySelectorAll('.st-in').forEach(i => { V.s.tr[i.dataset.k] = i.value; }); }
+function stxStageWords(bid, gi) { const B = BANDS[bid - 1], g = bStages(B)[gi]; return g ? g.sets.flatMap(i => B.sets[i]) : []; }
+function stxTokens(T, mode, marked) {
+  return T.text.split(/(\[\[[^\]]+\]\])/).map(seg => {
+    const m = seg.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/);
+    if (m) { const k = m[1], shown = m[2] || m[1], on = marked.includes(k.toLowerCase());
+      return mode === 'mark' ? `<button class="st-w ${on ? 'on' : ''}" data-act="stmark" data-k="${esc(k.toLowerCase())}">${esc(shown)}</button>` : `<button class="tok ctok ${on ? 'st-on' : ''}" data-act="tok" data-w="${esc(shown)}" data-he="${esc(clzHe(k) || clzHe(shown))}">${esc(shown)}</button>`; }
+    return esc(seg).replace(/&(?:quot|amp|lt|gt);|[A-Za-z]+(?:&#39;[A-Za-z]+)?/g, w => { if (w[0] === '&') return w; const t = w.replace(/&#39;/g, "'"); return mode === 'mark' ? `<button class="st-x" data-act="stmark" data-k="">${w}</button>` : `<button class="tok ctok" data-act="tok" data-w="${esc(t)}" data-he="${esc(clzHe(t))}">${w}</button>`; });
+  }).join('');
+}
+VIEWS.stext = () => {
+  const bid = V.bid, gi = V.gi, T = (STEXT[bid] || [])[gi]; if (!T) return '';
+  const S = V.s || (V.s = { step: 'mark', marked: [], tr: {}, chk: false, ans: [] }), B = BANDS[bid - 1], ws = stxStageWords(bid, gi);
+  const wOf = k => ws.find(w => w.en.toLowerCase() === k) || B.words.find(w => w.en.toLowerCase() === k);
+  const plain = T.text.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, a, b) => b || a);
+  const head = `<button class="back" data-act="go" data-v="band" data-bid="${bid}">${I.arrow}<span>${B.name}</span></button><section class="block"><span class="eyebrow">טקסט בונוס · שלב ${gi + 1} · +${STX_PTS} ⭐</span><h1 class="h1 en" dir="ltr">${esc(T.title)}</h1></section>`;
+  let body = '';
+  if (S.step === 'mark') {
+    const n = S.marked.length;
+    body = `<section class="block card g-step"><span class="g-lbl">משימה 1 · מילים מהשלב</span><p>לפני הקריאה: סמני לפחות 5 מילים שלמדת בשלב הזה. <b>${n}/5</b></p></section>
+      <section class="block card st-text en" dir="ltr">${stxTokens(T, 'mark', S.marked)}</section>
+      ${n ? `<section class="block card g-step"><span class="g-lbl">מה הפירוש? כתבי בעברית</span><div class="st-trs">${S.marked.map(k => { const w = wOf(k), v = S.tr[k] || '', ok = S.chk && w ? heOk(w.hs || w.he, v) : null;
+        return `<label class="st-tr ${ok === true ? 'ok' : ok === false ? 'no' : ''}"><span class="en" dir="ltr">${esc(w ? w.en : k)}</span><input dir="rtl" data-k="${esc(k)}" class="st-in" value="${esc(v)}" placeholder="תרגום…" autocomplete="off">${ok === false ? `<small>${esc((w.hs || w.he).replace(/;\s*/g, ', '))}</small>` : ok ? '<small>✓</small>' : ''}</label>`; }).join('')}</div>
+        <div class="btns center"><button class="btn soft" data-act="stchk">בדיקת התרגום</button>${n >= 5 ? '<button class="btn" data-act="stread">לקריאת הטקסט ←</button>' : ''}</div></section>` : ''}`;
+  } else if (S.step === 'read') {
+    body = `<section class="block card g-step"><span class="g-lbl">משימה 2 · קריאה</span><p>קראי את הטקסט. אפשר להקשיב, ולחצי על מילה לתרגום.</p><div class="audrow">${spk(plain, 'הקראת הטקסט', 'lg')}${spkSlow(plain)}</div></section>
+      <section class="block card st-text en" dir="ltr">${stxTokens(T, 'read', S.marked)}</section><div class="btns center"><button class="btn" data-act="stqs">לשאלות ←</button></div>`;
+  } else if (S.step === 'qs') {
+    body = `<section class="block card g-step"><span class="g-lbl">משימה 3 · שאלות</span>${T.qs.map(([q, opts, ans], i) => `<div class="st-q"><p class="en g-q" dir="ltr">${i + 1}. ${esc(q)}</p><div class="st-opts">${opts.map((o, j) => { const a = S.ans[i]; return `<button class="opt en ${a != null ? (j === ans ? 'right' : j === a ? 'wrong' : '') : ''}" dir="ltr" data-act="stans" data-i="${i}" data-j="${j}" ${a != null ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div></div>`).join('')}
+      <details class="st-peek"><summary>להציץ בטקסט</summary><div class="en" dir="ltr">${stxTokens(T, 'read', S.marked)}</div></details>
+      ${S.ans.filter(x => x != null).length === T.qs.length ? '<div class="btns center"><button class="btn" data-act="stdone">סיום</button></div>' : ''}</section>`;
+  } else {
+    const sc = T.qs.filter(([, , a], i) => S.ans[i] === a).length;
+    body = `<section class="block card g-step g-end"><span class="gp-ic" aria-hidden="true">🏅</span><h2 class="h2">${sc >= 3 ? 'Good job!' : 'כמעט!'}</h2><p><b>${sc}</b> מתוך ${T.qs.length} תשובות נכונות${S.pts ? ` · +${S.pts} ⭐` : ''}</p><div class="btns center"><button class="btn" data-act="go" data-v="band" data-bid="${bid}">חזרה לשלבים</button><button class="btn ghost" data-act="stagain">לקרוא שוב</button></div></section>`;
+  }
+  return head + body;
+};
+
 /* writing page for the Bagrut level (only for questionnaires with writing) */
 const BWPLAN = {
   C: { words: '70–90', paras: [['פתיחה', 'משפט אחד: העמדה שלך', 'In my opinion, …'], ['גוף', 'שתי סיבות, ולכל סיבה הסבר או דוגמה קצרה', 'First, … Second, … For example, …'], ['סיום', 'משפט אחד שחוזר על העמדה', 'To sum up, …']] },
@@ -21689,6 +21750,15 @@ const ACT = {
     const r = bagRec(); r.gd = r.gd || {}; },
   gagain: () => { V.st = 0; V.a = {}; render(); },
   gopen: el => go('bguide', { m: el.dataset.m, st: 0, a: {} }),
+  stopen: el => go('stext', { bid: +el.dataset.b, gi: +el.dataset.gi }),
+  stmark: el => { stxGrab(); const S = V.s, k = el.dataset.k; if (!k) { toast('המילה הזאת לא מהשלב. חפשי מילים שלמדת 🙂'); return; } const j = S.marked.indexOf(k); if (j >= 0) S.marked.splice(j, 1); else { S.marked.push(k); try { SFX.play('ok'); } catch (e) { } } S.chk = false; render(); },
+  stchk: () => { stxGrab(); V.s.chk = true; render(); },
+  stread: () => { stxGrab(); V.s.step = 'read'; render(); window.scrollTo({ top: 0 }); },
+  stqs: () => { V.s.step = 'qs'; render(); window.scrollTo({ top: 0 }); },
+  stans: el => { const S = V.s, i = +el.dataset.i, j = +el.dataset.j, T = STEXT[V.bid][V.gi]; if (S.ans[i] != null) return; S.ans[i] = j; try { SFX.play(j === T.qs[i][2] ? 'ok' : 'bad'); } catch (e) { } render(); },
+  stdone: () => { const S = V.s, T = STEXT[V.bid][V.gi], sc = T.qs.filter(([, , a], i) => S.ans[i] === a).length, key = stxKey(V.bid, V.gi); P.stx = P.stx || {};
+    const first = !P.stx[key]; if (first && sc >= 3) { S.pts = STX_PTS; P.stars = (P.stars || 0) + STX_PTS; } P.stx[key] = Math.max(P.stx[key] || 0, sc / T.qs.length); S.step = 'end'; save(); render(); window.scrollTo({ top: 0 }); if (sc >= 3) partyCard({ ic: '🏅', title: 'Good job!', sub: `קראת את הטקסט של שלב ${V.gi + 1}${S.pts ? ` · +${S.pts} ⭐` : ''}` }); },
+  stagain: () => { V.s = null; render(); window.scrollTo({ top: 0 }); },
   bqt: el => go('bqt', { k: el.dataset.k }),
   bqgo: el => { if (PN && PN.tag !== 'bagq:' + el.dataset.k) PN = null; startBagType(el.dataset.k); },
   btext: el => { PN = null; startBagText(el.dataset.id); },
