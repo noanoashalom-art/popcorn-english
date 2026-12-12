@@ -1345,6 +1345,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .card.bsum .bsum-n{min-width:0;flex-direction:row;align-items:baseline;gap:6px}.card.bsum .bsum-n b{font-size:1.25rem}.card.bsum .bsum-n span{font-size:.8rem}
 .card.bsum .bsum-b{grid-column:1/-1;justify-content:flex-start;gap:6px}.card.bsum .bsum-b .btn{padding:8px 14px;font-size:.9rem;min-height:0}
 .stg.lk{padding:6px 12px}.stg.lk .stg-c{width:30px;height:30px;font-size:.8em}.stg.lk .stg-ht b{font-size:.95em}.stgs{gap:8px}
+.g-pre{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#E8B93C 16%,var(--surface,#fff));border:1.5px dashed #E8B93C}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -20468,7 +20469,7 @@ const GTIP = {
   open: ['שאלה פתוחה', 'מצאי את המשפט בפסקה, וכתבי תשובה משלך.'],
   complete: ['השלמת משפט', 'המשפט כבר התחיל. המשיכי אותו כך שיתאים דקדוקית. אחרי because בא משפט מלא: נושא + פועל.']
 };
-const gSteps = G => [{ k: 'title' }, ...G.paras.flatMap((_, p) => [{ k: 'para', p }, ...G.qs.map((q, i) => [q, i]).filter(([q]) => q.p === p).map(([, i]) => ({ k: 'q', i }))]), ...G.qs.map((q, i) => [q, i]).filter(([q]) => q.p < 0).map(([, i]) => ({ k: 'q', i })), { k: 'end' }];
+const gSteps = G => [{ k: 'title' }, ...G.paras.flatMap((_, p) => { const qi = G.qs.map((q, i) => [q, i]).filter(([q]) => q.p === p).map(([, i]) => i); return [...(qi.length ? [{ k: 'preq', p }] : []), { k: 'para', p }, ...qi.map(i => ({ k: 'q', i }))]; }), ...G.qs.map((q, i) => [q, i]).filter(([q]) => q.p < 0).map(([, i]) => ({ k: 'q', i })), { k: 'end' }];
 function gCheck(q, v) {
   const t = String(v || '').trim(), lo = t.toLowerCase(), words = t.split(/\s+/).filter(Boolean).length;
   const items = q.t === 'open'
@@ -20494,8 +20495,13 @@ VIEWS.bguide = () => {
     body = `<section class="block card g-step"><span class="g-lbl">צעד 1 · הכותרת</span><h2 class="g-ttl en" dir="ltr">${esc(G.title)}</h2><p>לפני שקוראים: על מה לדעתך הטקסט?</p>
       <div class="opts">${G.predict.opts.map((o, j) => `<button class="opt ${a.sel === j ? (j === G.predict.ans ? 'right' : 'wrong') : ''}" data-act="gpred" data-j="${j}" ${a.sel != null ? 'disabled' : ''}><span class="en" dir="ltr">${esc(o)}</span></button>`).join('')}</div>
       ${a.sel != null ? `<div class="ruletip">${G.predict.tip}</div>${next('לקריאת הטקסט')}` : ''}</section>`;
+  } else if (cur.k === 'preq') {
+    const qs = G.qs.filter(q => q.p === cur.p);
+    body = `<section class="block card g-step"><span class="g-lbl">פסקה ${cur.p + 1} · קודם השאלה!</span><div class="ruletip g-tip"><b>אסטרטגיה:</b> לא מתחילים מהטקסט. קודם קוראים את השאלה ומבינים מה מחפשים, ורק אז קוראים את הפסקה.</div>
+      ${qs.map(q => `<p class="en g-q g-pre" dir="ltr">${esc(q.q)}</p>`).join('')}<p class="muted small">מה בדיוק שואלים? מי, למה, מה? זכרי את זה כשתקראי.</p>${next('עכשיו לפסקה')}</section>`;
   } else if (cur.k === 'para') {
-    body = `<section class="block card g-step"><span class="g-lbl">פסקה ${cur.p + 1} מתוך ${G.paras.length}</span><p>קראי את הפסקה המסומנת. מילים מהמילון הקטן מופיעות למטה.</p>${next('לשאלות')}</section>`;
+    const hasQ = G.qs.some(q => q.p === cur.p);
+    body = `<section class="block card g-step"><span class="g-lbl">פסקה ${cur.p + 1} מתוך ${G.paras.length}</span><p>${hasQ ? 'קראי את הפסקה המסומנת וחפשי בה את התשובה לשאלה.' : 'קראי את הפסקה המסומנת.'} מילים מהמילון הקטן מופיעות למטה.</p>${next(hasQ ? 'לענות על השאלה' : 'הלאה')}</section>`;
   } else if (cur.k === 'q') {
     const q = G.qs[cur.i], a = A[cur.i] || (A[cur.i] = { x: [] }), [tn, td] = GTIP[q.t];
     const qn = G.qs.indexOf(q) + 1;
