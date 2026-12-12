@@ -16544,7 +16544,7 @@ VIEWS.bpaper = () => {
   const m = bagMod(), M = BMOD[m], Pp = papersOf(m).find(x => x.id === (V.u || V.id)); if (!Pp) return '';
   const rec = ppRec()[Pp.id] || {}, parts = M.parts;
   const t0 = V.t0, left = t0 ? Math.max(0, BMIN[m] * 60e3 - (now() - t0)) : BMIN[m] * 60e3, mm = Math.floor(left / 60e3), ss = Math.floor(left / 1000) % 60;
-  return `<button class="back" data-act="go" data-v="bagrut">${I.arrow}<span>קריאה לבגרות</span></button>
+  return `<button class="back" data-act="go" data-v="bagrut">${I.arrow}<span>שאלוני בגרות</span></button>
   <section class="block card pp-head"><span class="eyebrow">שאלון אמיתי · ${M.he} · <span class="en">Module ${m}</span></span><h1 class="h1">${Pp.label}</h1>
     <div class="pp-steps"><a class="pp-step gl-pb3" href="${Pp.exam}" target="_blank" rel="noopener"><b>1</b><span>📄 פתיחת השאלון</span><small>PDF של משרד החינוך</small></a>
       <button class="pp-step gl-pb4" data-act="pptimer"><b>2</b><span>⏱ ${t0 ? `<span id="pptime" class="en">${mm}:${String(ss).padStart(2, '0')}</span>` : 'הפעלת שעון'}</span><small>${BMIN[m]} דקות, כמו בבחינה</small></button>
@@ -16561,7 +16561,7 @@ VIEWS.bpaper = () => {
 /* the reading-for-Bagrut page (replaces the separate Bagrut page) */
 VIEWS.bagrut = () => {
   const m = bagMod(), M = BMOD[m], r = bagRec(), pr = ppRec();
-  return `<section class="block"><span class="eyebrow">${M.he} · <span class="en">Module ${m}</span> · ${M.time} · ${M.dict ? 'מילון מותר' : 'בלי מילון'}</span><h1 class="h1">קריאה לבגרות</h1></section>
+  return `<section class="block"><span class="eyebrow">${M.he} · <span class="en">Module ${m}</span> · ${M.time} · ${M.dict ? 'מילון מותר' : 'בלי מילון'}</span><h1 class="h1">שאלוני בגרות</h1></section>
   <section class="block"><h2 class="h2">🎯 סוגי השאלות בשאלון שלך</h2><p class="muted small">תרגול לפי סוג שאלה, עם אסטרטגיה לכל שאלה.</p><div class="gl">${M.qt.map((k, j) => `<button class="gl-t gl-${GLC[j % GLC.length]}" data-act="bqt" data-k="${k}"><span class="gl-ic" aria-hidden="true">${BQE[k] || '⭐'}</span><b>${BQT[k].n}</b><small class="en" dir="ltr">${BQT[k].en}</small>${glStars(r.qt[k])}</button>`).join('')}</div></section>
   <section class="block"><h2 class="h2">📝 שאלונים לתרגול באפליקציה</h2><p class="muted small">באותו מבנה, אורך ורמה של השאלון האמיתי.</p><div class="bk">${M.texts.map((id, j) => { const T = BTXM[id]; return `<button class="bk-c gl-${GLC[(j + 1) % GLC.length]}" data-act="btext" data-id="${id}"><span class="bk-cv" aria-hidden="true">${BKE[j % BKE.length]}</span><span class="bk-tx"><b class="en" dir="ltr">${esc(T.title)}</b><small>${T.paras.length} פסקאות · ${T.qs.length} שאלות</small>${glStars(r.t[id])}</span></button>`; }).join('')}
     ${m === 'E' ? `<button class="bk-c gl-pk" data-act="bqt" data-k="voc"><span class="bk-cv" aria-hidden="true">🧩</span><span class="bk-tx"><b>חלק ב׳: אוצר מילים</b><small>5 שאלות · 3 מתוך 6 בכל שאלה</small>${glStars(r.qt.voc)}</span></button>` : ''}</div></section>
@@ -17016,7 +17016,7 @@ function render(top) {
   const showNav = P && P.diag.done && !FOCUS.includes(V.name);
   if (P && P.bg) document.body.dataset.bg = P.bg; else delete document.body.dataset.bg;
   nav.hidden = !showNav; document.body.classList.toggle('has-nav', !!showNav);
-  const NAVX = !showNav ? [] : isHS() ? (() => { const M = BMOD[bagMod()]; return [['home', 'מסלול', PIC.route], ['band', 'אוצר מילים', I.cards], ['bagrut', 'קריאה לבגרות', I.book], ...(M.wr ? [['write', 'כתיבה', PEN_IC]] : []), ...(M.dict && !P.noDict ? [['dict', 'מילון', DICT_ICON]] : []), ['games', 'משחקים', I.play]]; })() : NAV.filter(([v]) => !(v === 'dict' && P.noDict)).map(x => x[0] === 'acad' && !hsAcad() ? ['band', 'אוצר מילים', I.cap] : x);
+  const NAVX = !showNav ? [] : isHS() ? (() => { const M = BMOD[bagMod()]; return [['home', 'מסלול', PIC.route], ['band', 'אוצר מילים', I.cards], ['bagrut', 'שאלוני בגרות', I.book], ...(M.wr ? [['write', 'כתיבה', PEN_IC]] : []), ...(M.dict && !P.noDict ? [['dict', 'מילון', DICT_ICON]] : []), ['games', 'משחקים', I.play]]; })() : NAV.filter(([v]) => !(v === 'dict' && P.noDict)).map(x => x[0] === 'acad' && !hsAcad() ? ['band', 'אוצר מילים', I.cap] : x);
   if (showNav) nav.innerHTML = NAVX.map(([v, l, ic]) => `<button data-act="go" data-v="${v}" class="${V.name === v || (v === 'phon' && V.name === 'unit') || (v === 'band' && V.name === 'bcards') || (v === 'bagrut' && ['bqt', 'bpaper'].includes(V.name)) || (v === 'write' && V.name === 'bwrite') || (v === 'band' && V.name === 'blist') || (v === 'read' && (V.name === 'text' || V.name === 'passage' || V.name === 'strat')) || (v === 'dict' && (V.name === 'dlesson' || V.name === 'dtech')) || (v === 'write' && (V.name === 'wrule' || V.name === 'wtask')) ? 'on' : ''}">${ic}<span>${l}</span></button>`).join('');
   gApply(app); if (showNav) gApply(nav);
   if (top) window.scrollTo(0, 0);
