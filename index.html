@@ -1329,6 +1329,18 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .bv-lbl{font-size:.85em;font-weight:800;color:var(--muted);text-align:right}
 .bv-sec-w .bv-it{border-color:color-mix(in srgb,#7B5EA7 35%,var(--line));color:var(--plum,#6B4E9B);font-weight:700}.bv-sec-w .bv-it b{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--plum,#6B4E9B);color:var(--surface,#fff);font-size:.85em;margin-inline-end:4px}
 .bv-sec-d .bv-def{border-color:color-mix(in srgb,#2E8B6E 30%,var(--line))}.bv-sec-d .bv-box{border-color:#2E8B6E;color:var(--plum,#6B4E9B)}
+.g-prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}.g-prog i{display:block;height:100%;background:linear-gradient(90deg,#7B5EA7,#C0567F);transition:width .3s}
+.g-text{max-height:46vh;overflow:auto;text-align:left}.g-ttl{text-align:center;margin:0 0 10px;font-size:1.35rem}.g-par{position:relative;padding:8px 10px 8px 34px;border-radius:12px;line-height:1.7;margin:0 0 6px;opacity:.55}.g-par.now{opacity:1;background:color-mix(in srgb,#7B5EA7 8%,var(--surface,#fff))}
+.g-pn{position:absolute;left:8px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--lav);color:var(--plum,#6B4E9B);font-size:.75em;font-weight:800;display:grid;place-items:center}
+.g-ev{background:#FFE58A;color:#2b1d00;border-radius:4px;padding:0 2px}.g-gloss{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85em;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:6px}.g-gloss b{color:var(--ink)}
+.g-step{display:flex;flex-direction:column;gap:10px}.g-lbl{font-size:.8em;font-weight:800;color:var(--plum,#6B4E9B)}.g-tip{margin:0}.g-q,.g-stem{font-size:1.1rem;font-weight:700;margin:4px 0;text-align:left}.g-blank{display:inline-block;min-width:3em;border-bottom:2px solid var(--plum,#6B4E9B);margin-left:4px}
+.g-mc{display:flex;flex-direction:column;gap:8px}.g-opt{display:flex;gap:8px;align-items:stretch}.g-x{flex:none;width:44px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;font-size:1.1em;cursor:pointer}
+.g-o{flex:1;text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.g-opt.x .g-x{background:#C0567F;border-color:#C0567F;color:#fff}.g-opt.x .g-o{text-decoration:line-through;opacity:.45}.g-opt.right .g-o{border-color:#2E8B6E;background:color-mix(in srgb,#2E8B6E 14%,var(--surface,#fff))}.g-opt.wrong .g-o{border-color:#C0567F}
+.g-in{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);text-align:left}
+.g-ck{display:flex;flex-direction:column;gap:4px;font-size:.88em;color:var(--muted)}.g-ck .ok{color:#2E8B6E;font-weight:700}.g-ck .no{color:#C0567F;font-weight:700}
+.g-end{align-items:center;text-align:center}.g-card{width:100%}
+@media (hover:hover){.g-x:hover{border-color:#C0567F;color:#C0567F}.g-o:hover{border-color:var(--plum,#6B4E9B)}}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -20417,11 +20429,90 @@ VIEWS.bpaper = () => {
 VIEWS.bagrut = () => {
   const m = bagMod(), M = BMOD[m], r = bagRec(), pr = ppRec();
   return `<section class="block"><span class="eyebrow">${M.he} · <span class="en">Module ${m}</span> · ${M.time} · ${M.dict ? 'מילון מותר' : 'בלי מילון'}</span><h1 class="h1">שאלוני בגרות</h1></section>
-  <section class="block"><h2 class="h2">🎯 סוגי השאלות בשאלון שלך</h2><p class="muted small">תרגול לפי סוג שאלה, עם אסטרטגיה לכל שאלה.</p><div class="gl">${M.qt.map((k, j) => `<button class="gl-t gl-${GLC[j % GLC.length]}" data-act="bqt" data-k="${k}"><span class="gl-ic" aria-hidden="true">${BQE[k] || '⭐'}</span><b>${BQT[k].n}</b><small class="en" dir="ltr">${BQT[k].en}</small>${glStars(r.qt[k])}</button>`).join('')}</div></section>
+  ${GUIDE[m] ? `<section class="block"><h2 class="h2">🧭 תרגול מודרך על טקסט</h2><p class="muted small">טקסט אחד מההתחלה עד הסוף: כותרת, קריאה לפי פסקאות, ושאלות לפי סדר הטקסט.</p><button class="bk-c gl-pb g-card" data-act="gopen" data-m="${m}"><span class="bk-cv" aria-hidden="true">🧭</span><span class="bk-tx"><b class="en" dir="ltr">${esc(GUIDE[m].title)}</b><small>טקסט 1 · הדרכה מלאה · ${GUIDE[m].qs.length} שאלות</small>${glStars((r.gd || {})[GUIDE[m].id])}</span></button></section>` : `  <section class="block"><h2 class="h2">🎯 סוגי השאלות בשאלון שלך</h2><p class="muted small">תרגול לפי סוג שאלה, עם אסטרטגיה לכל שאלה.</p><div class="gl">${M.qt.map((k, j) => `<button class="gl-t gl-${GLC[j % GLC.length]}" data-act="bqt" data-k="${k}"><span class="gl-ic" aria-hidden="true">${BQE[k] || '⭐'}</span><b>${BQT[k].n}</b><small class="en" dir="ltr">${BQT[k].en}</small>${glStars(r.qt[k])}</button>`).join('')}</div></section>`}
   <section class="block"><h2 class="h2">📝 שאלונים לתרגול באפליקציה</h2><p class="muted small">באותו מבנה, אורך ורמה של השאלון האמיתי.</p><div class="bk">${M.texts.map((id, j) => { const T = BTXM[id]; return `<button class="bk-c gl-${GLC[(j + 1) % GLC.length]}" data-act="btext" data-id="${id}"><span class="bk-cv" aria-hidden="true">${BKE[j % BKE.length]}</span><span class="bk-tx"><b class="en" dir="ltr">${esc(T.title)}</b><small>${T.paras.length} פסקאות · ${T.qs.length} שאלות</small>${glStars(r.t[id])}</span></button>`; }).join('')}
     ${m === 'E' ? `<button class="bk-c gl-pk" data-act="bqt" data-k="voc"><span class="bk-cv" aria-hidden="true">🧩</span><span class="bk-tx"><b>חלק ב׳: אוצר מילים</b><small>5 שאלות · 3 מתוך 6 בכל שאלה</small>${glStars(r.qt.voc)}</span></button>` : ''}</div></section>
   <section class="block"><h2 class="h2">🏆 שאלוני בגרות אמיתיים</h2><p class="muted small">השאלון נפתח מאתר משרד החינוך. כאן: שעון, אסטרטגיות, וציון.</p><div class="pp-list">${papersOf(m).map(Pp => { const g = (pr[Pp.id] || {}).g; return `<button class="pp-c" data-act="go" data-v="bpaper" data-u="${Pp.id}"><span class="pp-ic" aria-hidden="true">${g != null ? (g >= 85 ? '🥇' : g >= 55 ? '✅' : '📈') : '📄'}</span><span class="pp-tx"><b>${Pp.label}</b><small>${g != null ? 'הציון שלך: ' + g : 'עוד לא נפתר'}</small></span></button>`; }).join('')}</div>
     <a class="lr-all" href="${ARCHIVE_URL}" target="_blank" rel="noopener"><span class="gl-ic" aria-hidden="true">🗂️</span><span><b>כל השאלונים הקודמים</b><small>ארכיון משרד החינוך</small></span><span class="lr-go" aria-hidden="true">‹</span></a></section>`;
+};
+
+/* ===================== GUIDED TEXT PRACTICE (one text, start to end, in text order) ===================== */
+const GUIDE = {
+  E: { id: 'e1', title: 'One Bottle at a Time',
+    gloss: [['rubbish', 'זבל, אשפה'], ['volunteers', 'מתנדבים'], ['coast', 'קו החוף'], ['spread', 'התפשט']],
+    paras: [
+      'Every summer, thousands of families spend their weekends on Israel\'s beaches. They swim, play ball and enjoy the sun. But when they go home, many of them leave something behind: plastic bottles, bags and food packages. According to one study, more than 80 percent of the waste on Israeli beaches is plastic.',
+      'Maya Levi, a 16-year-old student from Ashdod, decided she could not ignore the problem any longer. "I used to swim in the sea every morning," she explains. "One day I counted the bottles I saw in the water. I stopped at fifty." That evening, Maya wrote a post on social media and invited her friends to clean the beach with her the next Friday.',
+      'Only four friends came to the first clean-up. Together they collected twelve bags of rubbish in two hours. Maya posted photos of the bags, and the photos spread quickly. Two months later, more than three hundred volunteers were joining the group every Friday, among them parents, soldiers and even a few tourists.',
+      'The group soon understood that cleaning was not enough. "If we clean today, the beach is dirty again next week," says Maya. So the volunteers began visiting schools to teach younger children about plastic. They also asked the local beach cafés to stop selling drinks in plastic bottles. At first, some café owners refused, because glass and paper cost more. However, after customers began asking for change, most of them agreed.',
+      'Today, Maya\'s group has its own website and works on eleven beaches along the coast. Maya is proud, but she knows the work is not over. "Plastic stays in the sea for hundreds of years," she says. "Each of us can make a difference, one bottle at a time."'],
+    predict: { opts: ['People who clean the beach little by little', 'How to make plastic bottles', 'A shop that sells cold drinks'], ans: 0,
+      tip: 'הכותרת מרמזת: "בקבוק אחד בכל פעם" = לאט לאט, צעד אחר צעד. כנראה מדובר במישהו שאוסף בקבוקים.' },
+    qs: [
+      { p: 0, t: 'mc', q: 'What do we learn from paragraph 1?', opts: ['Most families do not like the beach.', 'Most of the waste on Israeli beaches is plastic.', 'The beaches are cleaned every summer.', 'Families take their bottles home.'], ans: 1, ev: 'more than 80 percent of the waste on Israeli beaches is plastic' },
+      { p: 1, t: 'open', q: 'What made Maya decide to do something? Give ONE detail.', keys: ['count', 'fifty', '50', 'bottles'], model: 'She counted fifty bottles in the sea.', ev: 'One day I counted the bottles I saw in the water. I stopped at fifty.' },
+      { p: 2, t: 'complete', q: 'The photos of the bags helped the group because ______', keys: ['spread', 'joined', 'join', 'volunteer', 'three hundred', '300', 'many people'], model: 'they spread quickly and many people joined the group.', ev: 'the photos spread quickly' },
+      { p: 2, t: 'mc', q: 'Who joined the group two months later?', opts: ['Only students from Maya\'s school.', 'Parents, soldiers and some tourists.', 'Only Maya\'s family.', 'The owners of the beach cafés.'], ans: 1, ev: 'among them parents, soldiers and even a few tourists' },
+      { p: 3, t: 'open', q: 'Why did some café owners refuse at first?', keys: ['cost', 'expensive', 'money', 'price'], model: 'Because glass and paper cost more.', ev: 'because glass and paper cost more' },
+      { p: 3, t: 'mc', q: 'The word "However" in paragraph 4 shows ______.', opts: ['an example', 'a result', 'a contrast', 'a reason'], ans: 2, ev: 'However' },
+      { p: 4, t: 'complete', q: 'Maya knows that the work is not over because ______', keys: ['hundreds', 'years', 'stays', 'stay'], model: 'plastic stays in the sea for hundreds of years.', ev: 'Plastic stays in the sea for hundreds of years' },
+      { p: -1, t: 'mc', q: 'What is the main purpose of the text?', opts: ['To tell the story of a teenager who started a beach-cleaning group.', 'To explain how plastic is made.', 'To advertise beach cafés in Ashdod.', 'To describe a family vacation.'], ans: 0, ev: '' }
+    ] }
+};
+const GTIP = {
+  mc: ['שיטת ✓/✗', 'קודם פוסלים: סמני ✗ על כל תשובה שבטוח לא נכונה. רק אחר כך בוחרים מבין מה שנשאר.'],
+  open: ['שאלה פתוחה', 'מצאי את המשפט בפסקה, וכתבי תשובה משלך.'],
+  complete: ['השלמת משפט', 'המשפט כבר התחיל. המשיכי אותו כך שיתאים דקדוקית. אחרי because בא משפט מלא: נושא + פועל.']
+};
+const gSteps = G => [{ k: 'title' }, ...G.paras.flatMap((_, p) => [{ k: 'para', p }, ...G.qs.map((q, i) => [q, i]).filter(([q]) => q.p === p).map(([, i]) => ({ k: 'q', i }))]), ...G.qs.map((q, i) => [q, i]).filter(([q]) => q.p < 0).map(([, i]) => ({ k: 'q', i })), { k: 'end' }];
+function gCheck(q, v) {
+  const t = String(v || '').trim(), lo = t.toLowerCase(), words = t.split(/\s+/).filter(Boolean).length;
+  const items = q.t === 'open'
+    ? [['אות גדולה בהתחלה', /^[A-Z]/.test(t)], ['תשובה במשפט, לא מילה אחת', words >= 3], ['נקודה בסוף', /[.!]$/.test(t)]]
+    : [['ממשיכה את המשפט (לפחות 3 מילים)', words >= 3], ['נקודה בסוף', /[.!]$/.test(t)]];
+  return { items, ok: q.keys.some(k => lo.includes(k)) };
+}
+function gHl(text, ev) { const e = esc(text); if (!ev) return e; const x = esc(ev), j = e.indexOf(x); return j < 0 ? e : e.slice(0, j) + '<mark class="g-ev">' + x + '</mark>' + e.slice(j + x.length); }
+VIEWS.bguide = () => {
+  const m = V.m || bagMod(), G = GUIDE[m]; if (!G) return '';
+  const S = gSteps(G), st = Math.min(V.st || 0, S.length - 1), cur = S[st], A = V.a || (V.a = {});
+  const nq = G.qs.length, done = Object.keys(A).filter(k => A[k].fin).length;
+  const prog = `<div class="g-prog"><i style="width:${Math.round(100 * st / (S.length - 1))}%"></i></div>`;
+  const head = `<button class="back" data-act="go" data-v="bagrut">${I.arrow}<span>שאלוני בגרות</span></button><section class="block"><span class="eyebrow">תרגול מודרך · <span class="en">Module ${m}</span></span>${prog}</section>`;
+  const lastP = Math.max(-1, ...S.slice(0, st + 1).filter(x => x.k === 'para').map(x => x.p));
+  const evOf = p => { const q = cur.k === 'q' && A[cur.i] && A[cur.i].fin ? G.qs[cur.i] : null; return q && (q.p === p || q.p < 0) ? q.ev : ''; };
+  const text = lastP < 0 ? '' : `<section class="block card g-text" dir="ltr"><h2 class="g-ttl en">${esc(G.title)}</h2>${G.paras.slice(0, lastP + 1).map((t, p) => `<p class="en g-par ${p === lastP && cur.k === 'para' ? 'now' : ''} ${cur.k === 'q' && G.qs[cur.i].p === p ? 'now' : ''}"><span class="g-pn">${p + 1}</span>${gHl(t, evOf(p))}</p>`).join('')}
+    <div class="g-gloss" dir="rtl"><b>Glossary</b>${G.gloss.map(([e, h]) => `<span><bdi class="en" dir="ltr">${e}</bdi> = ${h}</span>`).join('')}</div></section>`;
+  const next = (lbl = 'הלאה') => `<div class="btns center"><button class="btn" data-act="gnext">${lbl} ←</button></div>`;
+  let body = '';
+  if (cur.k === 'title') {
+    const a = A.t || {};
+    body = `<section class="block card g-step"><span class="g-lbl">צעד 1 · הכותרת</span><h2 class="g-ttl en" dir="ltr">${esc(G.title)}</h2><p>לפני שקוראים: על מה לדעתך הטקסט?</p>
+      <div class="opts">${G.predict.opts.map((o, j) => `<button class="opt ${a.sel === j ? (j === G.predict.ans ? 'right' : 'wrong') : ''}" data-act="gpred" data-j="${j}" ${a.sel != null ? 'disabled' : ''}><span class="en" dir="ltr">${esc(o)}</span></button>`).join('')}</div>
+      ${a.sel != null ? `<div class="ruletip">${G.predict.tip}</div>${next('לקריאת הטקסט')}` : ''}</section>`;
+  } else if (cur.k === 'para') {
+    body = `<section class="block card g-step"><span class="g-lbl">פסקה ${cur.p + 1} מתוך ${G.paras.length}</span><p>קראי את הפסקה המסומנת. מילים מהמילון הקטן מופיעות למטה.</p>${next('לשאלות')}</section>`;
+  } else if (cur.k === 'q') {
+    const q = G.qs[cur.i], a = A[cur.i] || (A[cur.i] = { x: [] }), [tn, td] = GTIP[q.t];
+    const qn = G.qs.indexOf(q) + 1;
+    let inner = '';
+    if (q.t === 'mc') {
+      inner = `<div class="g-mc">${q.opts.map((o, j) => { const st2 = a.fin ? (j === q.ans ? 'right' : j === a.sel ? 'wrong' : '') : ''; const xd = a.x.includes(j);
+        return `<div class="g-opt ${xd ? 'x' : ''} ${st2}"><button class="g-x" data-act="gx" data-j="${j}" aria-label="פסילה" ${a.fin ? 'disabled' : ''}>✗</button><button class="g-o en" dir="ltr" data-act="gsel" data-j="${j}" ${a.fin || xd ? 'disabled' : ''}>${'abcd'[j]}. ${esc(o)}</button></div>`; }).join('')}</div>
+        ${!a.fin && !a.x.length ? '<p class="muted small">קודם סמני ✗ ליד תשובה אחת לפחות שבטוח לא נכונה.</p>' : ''}`;
+    } else {
+      const ck = a.fin ? gCheck(q, a.v) : null;
+      inner = `${q.t === 'complete' ? `<p class="en g-stem" dir="ltr">${esc(q.q.replace('______', ''))}<span class="g-blank">…</span></p>` : ''}<textarea id="gin" class="en g-in" dir="ltr" rows="2" ${a.fin ? 'disabled' : ''} placeholder="${q.t === 'open' ? 'Answer: ' : '…'}">${esc(a.v || '')}</textarea>
+        <div class="g-ck">${(ck ? ck.items : (q.t === 'open' ? [['אות גדולה בהתחלה'], ['תשובה במשפט, לא מילה אחת'], ['הדקדוק מתאים לשאלה (Why ← Because)'], ['נקודה בסוף']] : [['ממשיכה את המשפט כך שיתאים דקדוקית'], ['נקודה בסוף']])).map(([t, ok]) => `<span class="${ok === undefined ? '' : ok ? 'ok' : 'no'}">${ok === undefined ? '☐' : ok ? '✓' : '✗'} ${t}</span>`).join('')}</div>
+        ${a.fin ? `<div class="fb ${ck.ok ? 'good' : 'bad'}"><b>${ck.ok ? 'יפה!' : 'כמעט.'}</b> <span>תשובה לדוגמה: <bdi class="en" dir="ltr">${esc(q.t === 'complete' ? q.q.replace('______', q.model) : q.model)}</bdi></span></div>` : `<div class="btns end"><button class="btn" data-act="gcheck">בדיקה</button></div>`}`;
+    }
+    const fb = q.t === 'mc' && a.fin ? `<div class="fb ${a.sel === q.ans ? 'good' : 'bad'}"><b>${a.sel === q.ans ? 'נכון!' : 'כמעט.'}</b> <span>${q.ev ? 'התשובה מסומנת בטקסט.' : 'התשובה הנכונה: ' + 'abcd'[q.ans]}</span></div>` : '';
+    body = `<section class="block card g-step"><span class="g-lbl">שאלה ${qn} מתוך ${nq} · ${tn}</span><div class="ruletip g-tip"><b>${tn}:</b> ${td}</div>${q.t !== 'complete' ? `<p class="en g-q" dir="ltr">${esc(q.q)}</p>` : ''}${inner}${fb}${a.fin ? next() : ''}</section>`;
+  } else {
+    const sc = G.qs.filter((q, i) => A[i] && A[i].ok).length; { const r = bagRec(); r.gd = r.gd || {}; if (r.gd[G.id] == null || sc / nq > r.gd[G.id]) { r.gd[G.id] = sc / nq; save(); } }
+    body = `<section class="block card g-step g-end"><span class="gp-ic" aria-hidden="true">🍿</span><h2 class="h2">סיימת את הטקסט!</h2><p><b>${sc}</b> מתוך ${nq} תשובות נכונות.</p><p class="muted small">בפעם הבאה: טקסט חדש עם פחות עזרה.</p><div class="btns center"><button class="btn" data-act="go" data-v="bagrut">חזרה לשאלוני בגרות</button><button class="btn ghost" data-act="gagain">לנסות שוב</button></div></section>`;
+  }
+  return head + (cur.k === 'title' ? '' : text) + body;
 };
 
 /* writing page for the Bagrut level (only for questionnaires with writing) */
@@ -21579,6 +21670,18 @@ const ACT = {
   fcheck: () => { const q = Q.q; if (q.t === 'find' && q.sel) answerCustom(q.find.includes(q.sel)); },
   fdk: () => { const q = Q.q; dkAdd(dkKey(q)); if (q.t === 'find') q.sel = null; answerCustom(false); },
   bmod: el => { P.bmod = el.dataset.m; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); save(); render(); },
+  gpred: el => { V.a.t = { sel: +el.dataset.j }; render(); },
+  gnext: () => { V.st = (V.st || 0) + 1; render(); window.scrollTo({ top: 0 }); const n = document.querySelector('.g-text .g-par.now'); if (n) n.scrollIntoView({ block: 'nearest' }); },
+  gx: el => { const G = GUIDE[V.m], S = gSteps(G), q = G.qs[S[V.st].i], a = V.a[S[V.st].i], j = +el.dataset.j; if (a.fin) return;
+    if (a.x.includes(j)) a.x = a.x.filter(x => x !== j); else if (j === q.ans) { toast('רגע! את התשובה הזאת אי אפשר לפסול. חפשי אותה בטקסט 🔍'); return; } else a.x.push(j); render(); },
+  gsel: el => { const G = GUIDE[V.m], S = gSteps(G), i = S[V.st].i, q = G.qs[i], a = V.a[i], j = +el.dataset.j; if (a.fin) return;
+    if (!a.x.length) { toast('קודם פוסלים: סמני ✗ ליד תשובה שבטוח לא נכונה'); return; }
+    a.sel = j; a.fin = true; a.ok = j === q.ans; try { SFX.play(a.ok ? 'ok' : 'no'); } catch (e) { } render(); },
+  gcheck: () => { const G = GUIDE[V.m], S = gSteps(G), i = S[V.st].i, q = G.qs[i], a = V.a[i], el = document.getElementById('gin'), v = el ? el.value.trim() : ''; if (!v) { toast('כתבי תשובה קודם'); return; }
+    a.v = v; a.fin = true; a.ok = gCheck(q, v).ok; if (V.st + 1 >= S.length - 1) { } render();
+    const r = bagRec(); r.gd = r.gd || {}; },
+  gagain: () => { V.st = 0; V.a = {}; render(); },
+  gopen: el => go('bguide', { m: el.dataset.m, st: 0, a: {} }),
   bqt: el => go('bqt', { k: el.dataset.k }),
   bqgo: el => { if (PN && PN.tag !== 'bagq:' + el.dataset.k) PN = null; startBagType(el.dataset.k); },
   btext: el => { PN = null; startBagText(el.dataset.id); },
