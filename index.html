@@ -2030,6 +2030,18 @@ function qPhon(u, type, wo, lvl = 2, o = {}) {
   if (!o.plain) q.variant = () => { const t = phonTypes(u, lvl).filter(x => x !== type); const ws = unitWords(u, lvl).filter(x => x.w !== W); return qPhon(u, rnd(t.length ? t : [type]), rnd(ws.length ? ws : [wo]), lvl); };
   return q;
 }
+/* type the meaning in Hebrew: any one meaning is enough; several are fine with any separator */
+function qHeType(word, he, rec) {
+  return { t: 'open', heType: true, means: he, prompt: `<span class="qhead"><span class="tpchip">מה הפירוש?</span></span>כתבי בעברית את הפירוש של המילה<span class="big-he en" dir="ltr">${esc(word)}</span><small class="muted">מספיק פירוש אחד</small>`, stem: '___', ansText: he, word, audio: word, autoplay: false, rec: rec || [], noScore: false };
+}
+const heNorm = t => String(t || '').replace(/[\u0591-\u05C7]/g, '').replace(/\([^)]*\)/g, ' ').replace(/[^\u05D0-\u05EAa-zA-Z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+function heOk(means, v) {
+  const ms = String(means).split(/[;,/]|\s-\s/).map(heNorm).filter(m => m.length > 1);
+  const vv = heNorm(v); if (!vv) return false;
+  const parts = [vv, ...String(v).split(/[;,/.\n]|\s(?:או)\s/).map(heNorm).filter(Boolean)];
+  const eq = (a, b) => a === b || (b.length > 3 && lev(a, b) <= 1) || a.replace(/^[והלבמש]/, '') === b || b.replace(/^[והלבמש]/, '') === a;
+  return ms.some(m => parts.some(p => eq(p, m) || (' ' + p + ' ').includes(' ' + m + ' ') || m.split(' ').every(w => p.split(' ').some(x => eq(x, w)))));
+}
 function qSight(wo, type) {
   const W = wo.w, k = 's:' + W; let q;
   if ((type === 'listen' || type === 'say') && isReader()) type = rnd(['meaning', 'reverse']);
@@ -2038,7 +2050,7 @@ function qSight(wo, type) {
   else if (type === 'reverse') {
     const ds = similar(W, 12, okPool(SIGHT_WORDS, 30), 20).filter(x => !overlap(wo.he, SMAP[x].he)).slice(0, 3);
     q = mcq({ prompt: 'איזו מילה פירושה:', bigHe: wo.he, opts: [W, ...ds].map(enOpt), correct: W, rec: [{ k, s: 'sight' }, { k: 'm:' + W }] });
-  } else if (type === 'flash') q = mcq({ prompt: 'המילה תופיע לרגע ותיעלם. איזו מילה ראית?', big: en(W), bigLen: W.length, flash: true, opts: [W, ...similar(W, 3, okPool(SIGHT_WORDS, 30), 6)].map(enOpt), correct: W, rec: [{ k, s: 'sight' }], reveal: `<span class="rv-mean"><b class="en" dir="ltr">${esc(W)}</b> = ${esc(wo.he)}</span>` });
+  } else if (type === 'flash') q = mcq({ prompt: 'המילה תופיע לרגע ותיעלם. איזו מילה ראית?', big: en(W), bigLen: W.length, flash: true, opts: [W, ...similar(W, 3, okPool(SIGHT_WORDS, 30), 6)].map(enOpt), correct: W, rec: [{ k, s: 'sight' }], after: () => qHeType(W, wo.he, [{ k, s: 'sight' }]) });
   else { const opts = shuf([W, ...similar(W, 2, okPool(SIGHT_WORDS, 30), 6, true)]); q = { t: 'aud', prompt: 'קראי את המילה. איזו הקלטה מתאימה לה?', big: en(W), bigLen: W.length, opts, ans: opts.indexOf(W), heard: [], rec: [{ k, s: 'pron' }] }; }
   q.word = W; q.variant = () => qSight(wo, rnd(SIGHT_TYPES.filter(t => t !== type)));
   return q;
@@ -14414,7 +14426,7 @@ function arraySrc(qs) {
 }
 function startQuiz(src, o) { Q = { src, o, q: null, n: 0, ok: 0, times: [], newMast: [], rid: now() }; V = { name: 'quiz' }; nextQ(); }
 function nextQ() {
-  const q = Q.src.next();
+  const pq = Q.q, q = pq && pq.after && pq.answered && pq.ok && !pq._afterDone ? (pq._afterDone = true, pq.after()) : Q.src.next();
   if (!q) return finishQuiz();
   clearTimeout(AUTO); Q.q = q; q.answered = false; q._auto = false; q._hold = false; q.sel = (q.t === 'multi' || q.t === 'pick') ? [] : q.t === 'bvoc' ? q.defs.map(() => null) : null; if (q.t === 'bvoc') q.cur = 0; Q.t0 = now(); if (q.t !== 'info' && !q.rv) Q.n++;
   render(true);
@@ -16620,8 +16632,8 @@ function bagStart(id) { const [a, b] = id.split(/:(.*)/s); if (a === 'p') go('bp
 const bagHome = () => bagCountHtml([bagMod()]);
 function openView(q) {
   return `<div class="card qcard"><p class="prompt">${q.prompt}</p>${q.spell ? `<p class="sp-hint en" dir="ltr" aria-label="רמז: האות הראשונה">${esc(q.hint)}</p>` : ''}</div>
-    <div class="trbox opbox"><label class="en op-stem" dir="ltr" for="opin">${esc(q.stem.split('___')[0])}</label><input id="opin" class="en" dir="ltr" lang="en" autocomplete="off" spellcheck="false" value="${esc(q.typed || '')}" ${q.answered ? 'disabled' : ''}><span class="en op-stem" dir="ltr">${esc((q.stem.split('___')[1] || '').trim())}</span></div>
-    ${q.answered ? feedback(q) + (q.ok || q.spell ? '' : `<div class="btns end"><button class="link small" data-act="opfix">התשובה שלי אומרת את אותו הדבר</button></div>`) : `<div class="btns end"><button class="btn" data-act="opcheck">בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
+    <div class="trbox opbox"><label class="en op-stem" dir="ltr" for="opin">${esc(q.stem.split('___')[0])}</label><input id="opin" ${q.heType ? 'dir="rtl" lang="he" placeholder="כתבי כאן את הפירוש"' : 'class="en" dir="ltr" lang="en"'} autocomplete="off" spellcheck="false" value="${esc(q.typed || '')}" ${q.answered ? 'disabled' : ''}><span class="en op-stem" dir="ltr">${esc((q.stem.split('___')[1] || '').trim())}</span></div>
+    ${q.answered ? feedback(q) + (q.heType ? `<div class="reveal"><span class="rv-mean"><b class="en" dir="ltr">${esc(q.word)}</b> = ${esc(q.means)}</span>${spk(q.word)}</div>` : '') + (q.ok || q.spell || q.heType ? '' : `<div class="btns end"><button class="link small" data-act="opfix">התשובה שלי אומרת את אותו הדבר</button></div>`) : `<div class="btns end"><button class="btn" data-act="opcheck">בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
 }
 
 /* more sample papers */
@@ -17736,7 +17748,7 @@ const ACT = {
   bwr: el => go('bwrite', { id: el.dataset.id }),
   bwsave: () => { const el = document.getElementById('bwin'), t = el ? el.value : ''; const r = bagRec(); r.wr[V.id] = { txt: t, n: wcount(t), t: now() }; if (PN && PN.tag === 'bagw:' + V.id && wcount(t) >= BWR[V.id].min * 0.8) { markNode(PN.key); PN = null; } save(); toast('נשמר'); render(); },
   bwmodel: () => { const el = document.getElementById('bwin'); if (el) { bagRec().wr[V.id] = { txt: el.value, n: wcount(el.value), t: now() }; save(); } V.model = !V.model; render(); },
-  opcheck: () => { const q = Q && Q.q; if (!q || q.t !== 'open' || q.answered) return; const el = document.getElementById('opin'), v = (el && el.value || '').trim(); if (!v) { if (el) el.focus(); return; } q.typed = v; answerCustom(q.spell ? spellOk(q.target, v) : openOk(q.acc, v)); },
+  opcheck: () => { const q = Q && Q.q; if (!q || q.t !== 'open' || q.answered) return; const el = document.getElementById('opin'), v = (el && el.value || '').trim(); if (!v) { if (el) el.focus(); return; } q.typed = v; answerCustom(q.spell ? spellOk(q.target, v) : q.heType ? heOk(q.means, v) : openOk(q.acc, v)); },
   opfix: () => { const q = Q && Q.q; if (!q || q.ok) return; q.ok = true; Q.ok++; save(); render(); },
   bvpick: el => { const q = Q.q; if (q.answered) return; const n = +el.dataset.n, j = q.sel.indexOf(n); if (j >= 0) q.sel[j] = null; else { q.sel[q.cur] = n; const nx = q.sel.findIndex(x => !x); q.cur = nx < 0 ? q.cur : nx; } render(); },
   bvdef: el => { const q = Q.q; if (q.answered) return; q.cur = +el.dataset.j; render(); },
