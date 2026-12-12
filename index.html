@@ -1103,6 +1103,17 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .sp-cat .sp-c{position:relative;z-index:1;background:var(--surface)}
 .sp-cat .sp-n.cur .sp-c{width:58px;height:58px}
 .sp-cat .sp-n.cur::before{top:27px}
+
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.glist .gcard{border:0;border-radius:22px;color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}
+.glist .gcard.cur{outline:2.5px solid var(--plum);outline-offset:2px}
+@media (hover:hover){.glist .gcard:hover{transform:translateY(-3px) rotate(-.5deg)}}
+.glist .g-top{display:flex;align-items:center;gap:10px}.glist .g-top b{flex:1}
+.gc-ic{width:42px;height:42px;font-size:1.35rem}
+.glist .g-words{color:var(--muted)}
+.glist .gcard{text-align:start}.glist .g-top b{text-align:start}.sp-cat .gl-st{font-size:.68rem}
+.gc-f{display:flex;justify-content:space-between;align-items:center;gap:8px}.gc-f small{color:var(--muted)}
+.glist .gcard .bar{background:color-mix(in srgb,var(--surface) 75%,transparent)}
 .bag-note{background:var(--bad-bg);color:var(--bad);border-radius:14px;padding:10px 14px;font-size:.92rem}
 .bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .bk-c{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;border:0;color:var(--ink);text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}@media (hover:hover){.bk-c:hover{transform:translateY(-3px) rotate(-.6deg)}}
@@ -15332,7 +15343,7 @@ VIEWS.blist = () => {
     ${cur >= 0 ? `<button class="btn big-btn" data-act="bset" data-b="${bid}" data-i="${cur}">${I.play}<span>${done || r[cur] != null ? 'ממשיכים' : 'מתחילים'}: סט ${cur + 1}</span></button>` : ''}</section>
   <section class="block"><h2 class="h2">🎮 ספריית משחקים</h2><div class="gl">${G.map(tile).join('')}
     <button class="gl-t gl-test" data-act="lpr" data-b="${bid}" data-m="test"><span class="gl-ic" aria-hidden="true">🏆</span><span class="gl-tx"><b>מבחן על כל הרשימה</b><small>30 שאלות${tsc != null ? ` · השיא שלך ${Math.round(tsc * 100)}%` : ''}</small></span>${starRow(stars(tsc))}</button></div></section>
-  <section class="block"><h2 class="h2">🍿 מסלול הסטים <small class="muted">${done}/${B.sets.length}</small></h2><div class="sp">${B.sets.map((ws, i) => { const sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="סט ${i + 1}"><span class="sp-c">${st === 'ok' ? '★' : i + 1}</span>${st === 'ok' ? starRow(stars(sc)) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}${(i + 1) % 5 === 0 ? '<span class="sp-gift" aria-hidden="true">' + (st === 'ok' ? '🏅' : '🎁') + '</span>' : ''}</button>`; }).join('')}</div></section>`;
+  <section class="block"><h2 class="h2">🍿 מסלול הסטים <small class="muted">${done}/${B.sets.length}</small></h2><div class="bcats">${[...Array(Math.ceil(B.sets.length / 5)).keys()].map(g => { const ids = [...Array(5).keys()].map(j => g * 5 + j).filter(i => i < B.sets.length), dn = ids.filter(i => (r[i] || 0) >= 0.8).length; return `<section class="block bcat" style="--cc:${['#7B5EA7', '#C0567F', '#3F7FBF', '#2E8B6E', '#C98A2B'][g % 5]}"><h2 class="bc-h"><span class="bc-ic">${dn === ids.length ? '🏅' : '🎁'}</span><span>סטים <bdi dir="ltr">${ids[0] + 1}–${ids[ids.length - 1] + 1}</bdi></span><small>${dn}/${ids.length}</small></h2><div class="sp sp-cat">${ids.map(i => { const ws = B.sets[i], sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="סט ${i + 1}"><span class="sp-c">${st === 'ok' ? '★' : i + 1}</span>${st === 'ok' ? starRow(stars(sc)) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}</button>`; }).join('')}</div></section>`; }).join('')}</div></section>`;
 };
 const listRows = () => `<div class="lr-g">${BLX.map((B, j) => { const kn = B.words.filter(bKnown).length, p = kn / B.words.length; return `<button class="lr-c gl-${['pb3', 'pb1', 'pb2', 'pb4'][j % 4]}" data-act="go" data-v="blist" data-bid="${B.id}"><span class="lr-l en">${B.name.split('List ')[1]}</span><b class="en" dir="ltr">${esc(B.name.replace('Band 3 · ', ''))}</b><span class="lr-b"><i style="width:${Math.max(3, p * 100)}%"></i></span><small>${kn}/${B.words.length} מילים</small></button>`; }).join('')}</div>`;
 VIEWS.bcards = () => {
@@ -15353,7 +15364,7 @@ VIEWS.sight = () => {
   return `<section class="block bentry-w"><h2 class="h2">רשימות מילים של משרד החינוך</h2><p class="muted small">לפי נושאים: פירוש, משפטים, שמיעה והתאמה</p><div class="btiles">${BANDS.map(bandTile).join('')}</div></section>
   <section class="block"><h1 class="h1">מילים קטנות וחשובות</h1></section>
   ${due ? `<section class="block card row-card"><div><b>${due} מילים לחזרה</b></div><button class="btn sm" data-act="sdue">חזרה</button></section>` : ''}
-  <section class="block"><div class="glist">${SG.map(g => { const k = g.words.filter(w => known('s:' + w.w)).length; return `<button class="gcard ${g.i === cur ? 'cur' : ''}" data-act="sg" data-i="${g.i}"><div class="g-top"><b>${esc(g.name)}</b>${g.i === cur ? '<span class="chip lr">עכשיו</span>' : k === g.words.length ? '<span class="chip ok">שולטת</span>' : ''}</div><div class="g-words en" dir="ltr">${g.words.slice(0, 6).map(w => esc(w.w)).join(' · ')}…</div>${bar(k / g.words.length)}<small>${k}/${g.words.length}</small></button>`; }).join('')}</div></section>`;
+  <section class="block"><div class="glist">${SG.map(g => { const k = g.words.filter(w => known('s:' + w.w)).length; return `<button class="gcard gl-${GLC[g.i % GLC.length]} ${g.i === cur ? 'cur' : ''}" data-act="sg" data-i="${g.i}"><div class="g-top"><span class="gl-ic gc-ic" aria-hidden="true">${['🔤', '🫧', '👀', '👥', '❓', '⏰', '📍', '🔗', '✨', '🧩'][g.i % 10]}</span><b>${esc(g.name)}</b>${g.i === cur ? '<span class="chip lr">עכשיו</span>' : k === g.words.length ? '<span class="chip ok">שולטת</span>' : ''}</div><div class="g-words en" dir="ltr">${g.words.slice(0, 6).map(w => esc(w.w)).join(' · ')}…</div>${bar(k / g.words.length)}<div class="gc-f"><small>${k}/${g.words.length} מילים</small>${glStars(k ? k / g.words.length : null)}</div></button>`; }).join('')}</div></section>`;
 };
 VIEWS.cards = () => {
   if (V.done) return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="sight" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(1)}<small>${esc(SG[V.g].name)}</small></div></div>
@@ -15371,7 +15382,7 @@ VIEWS.acad = () => {
   const cur = curAcad(), due = dueKeys().filter(k => k.startsWith('a:')).length;
   return `<section class="block"><h1 class="h1">אוצר מילים אקדמי</h1></section>
   ${due ? `<section class="block card row-card"><div><b>${due} ביטויים לחזרה</b></div><button class="btn sm" data-act="adue">חזרה</button></section>` : ''}
-  <section class="block"><div class="glist">${AC.map(c => { const k = c.items.filter(a => known('a:' + a.id)).length; return `<button class="gcard ${c.ci === cur ? 'cur' : ''}" data-act="ac" data-i="${c.ci}"><div class="g-top"><b>${esc(c.name)}</b>${c.ci === cur ? '<span class="chip lr">עכשיו</span>' : k === c.items.length ? '<span class="chip ok">שולטת</span>' : ''}</div><div class="g-words en" dir="ltr">${c.items.slice(0, 4).map(a => esc(a.en)).join(' · ')}…</div>${bar(k / c.items.length)}<small>${k}/${c.items.length}</small></button>`; }).join('')}</div></section>`;
+  <section class="block"><div class="glist">${AC.map(c => { const k = c.items.filter(a => known('a:' + a.id)).length; return `<button class="gcard gl-${GLC[c.ci % GLC.length]} ${c.ci === cur ? 'cur' : ''}" data-act="ac" data-i="${c.ci}"><div class="g-top"><span class="gl-ic gc-ic" aria-hidden="true">${['📖', '❓', '🔁', '⚖️', '🔬', '✍️', '➡️', '📊', '💡'][c.ci % 9]}</span><b>${esc(c.name)}</b>${c.ci === cur ? '<span class="chip lr">עכשיו</span>' : k === c.items.length ? '<span class="chip ok">שולטת</span>' : ''}</div><div class="g-words en" dir="ltr">${c.items.slice(0, 4).map(a => esc(a.en)).join(' · ')}…</div>${bar(k / c.items.length)}<div class="gc-f"><small>${k}/${c.items.length} מילים</small>${glStars(k ? k / c.items.length : null)}</div></button>`; }).join('')}</div></section>`;
 };
 VIEWS.aclearn = () => {
   const a = AMAP[V.list[V.i]];
