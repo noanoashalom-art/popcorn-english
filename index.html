@@ -1323,6 +1323,12 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .goal-party.gp-big{background:rgba(40,25,70,.45)}.goal-party.gp-big .gp-card{padding:34px 30px;max-width:min(92vw,380px);text-align:center;background:linear-gradient(160deg,color-mix(in srgb,#E8B93C 22%,var(--surface,#fff)),var(--surface,#fff) 60%);border:3px solid #E8B93C}
 .goal-party.gp-big .gp-ic{font-size:4.2rem;animation:gpBounce 1.2s ease-in-out infinite}.goal-party.gp-big b.en{font-size:2.8rem}.gp-card .gp-band{display:block;font-size:1.3rem;color:var(--ink);margin:4px 0}.goal-party .btns{margin-top:12px}
 @keyframes gpBounce{50%{transform:translateY(-8px) rotate(-6deg)}}
+.bv-wrap{gap:22px}.bv-sec{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px}
+.bv-sec-w{background:color-mix(in srgb,#7B5EA7 12%,var(--surface,#fff));border:1.5px solid color-mix(in srgb,#7B5EA7 30%,var(--line))}
+.bv-sec-d{background:color-mix(in srgb,#2E8B6E 10%,var(--surface,#fff));border:1.5px solid color-mix(in srgb,#2E8B6E 28%,var(--line))}
+.bv-lbl{font-size:.85em;font-weight:800;color:var(--muted);text-align:right}
+.bv-sec-w .bv-it{border-color:color-mix(in srgb,#7B5EA7 35%,var(--line));color:var(--plum,#6B4E9B);font-weight:700}.bv-sec-w .bv-it b{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--plum,#6B4E9B);color:var(--surface,#fff);font-size:.85em;margin-inline-end:4px}
+.bv-sec-d .bv-def{border-color:color-mix(in srgb,#2E8B6E 30%,var(--line))}.bv-sec-d .bv-box{border-color:#2E8B6E;color:var(--plum,#6B4E9B)}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -20356,8 +20362,8 @@ VIEWS.bwrite = () => {
 function bvocView(q) {
   const done = q.answered;
   return `<div class="card qcard">${q.keys ? '' : '<span class="qhead"><span class="tpchip en">Part II · Lexical knowledge</span></span>'}<p class="prompt">${q.prompt}</p></div>
-  <div class="bv-wrap" dir="ltr"><ol class="bv-items en">${q.items.map((w, i) => `<li><button class="bv-it ${q.sel.includes(i + 1) ? 'used' : ''}" data-act="bvpick" data-n="${i + 1}" ${done ? 'disabled' : ''}><b>${i + 1}</b> ${esc(w)}</button></li>`).join('')}</ol>
-  <div class="bv-defs">${q.defs.map(([n, d], j) => { const s = q.sel[j], c = done ? (s === n ? 'right' : 'wrong') : j === q.cur ? 'cur' : ''; return `<button class="bv-def ${c}" data-act="bvdef" data-j="${j}" ${done ? 'disabled' : ''}><span class="bv-box">${s || ''}</span><span class="en">${esc(d)}</span>${done && s !== n ? `<small class="good">${n}</small>` : ''}</button>`; }).join('')}</div></div>
+  <div class="bv-wrap" dir="ltr"><div class="bv-sec bv-sec-w"><span class="bv-lbl" dir="rtl">מילים</span><ol class="bv-items en">${q.items.map((w, i) => `<li><button class="bv-it ${q.sel.includes(i + 1) ? 'used' : ''}" data-act="bvpick" data-n="${i + 1}" ${done ? 'disabled' : ''}><b>${i + 1}</b> ${esc(w)}</button></li>`).join('')}</ol></div>
+  <div class="bv-sec bv-sec-d"><span class="bv-lbl" dir="rtl">הגדרות · בחרי מספר מילה לכל הגדרה</span><div class="bv-defs">${q.defs.map(([n, d], j) => { const s = q.sel[j], c = done ? (s === n ? 'right' : 'wrong') : j === q.cur ? 'cur' : ''; return `<button class="bv-def ${c}" data-act="bvdef" data-j="${j}" ${done ? 'disabled' : ''}><span class="bv-box">${s || ''}</span><span class="en">${esc(d)}</span>${done && s !== n ? `<small class="good">${n}</small>` : ''}</button>`; }).join('')}</div></div></div>
   ${done ? feedback(q) : `<div class="btns end"><button class="btn" data-act="bvcheck" ${q.sel.every(x => x) ? '' : 'disabled'}>בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
 }
 /* ===================== BAGRUT-CENTRED HIGH-SCHOOL TRACK ===================== */
