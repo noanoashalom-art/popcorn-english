@@ -14402,6 +14402,9 @@ to sum up|*To sum up*, exercise is good for the body and mind.|First of all;For 
 in other words|He is not rich. *In other words*, he has little money.|For example;At first;By the way
 moreover|The flat is cheap. *Moreover*, it is near the sea.|However;But;Although
 this means that|He is a vegetarian. *This means that* he doesn't eat meat.|This bread is;This milk is;This water is`.split('\n').forEach(l => { const [w, ex, d] = l.split('|'); CLZ[w.toLowerCase()] = { ex, d: d.split(';') }; });
+const CLZHE_RAW = '';
+let CLZHE = null;
+const clzSentHe = w => { if (!CLZHE) { CLZHE = {}; CLZHE_RAW.split('\n').forEach(l => { const j = l.indexOf('|'); if (j > 0) CLZHE[l.slice(0, j).toLowerCase()] = l.slice(j + 1); }); } return CLZHE[String(w).toLowerCase()] || ''; };
 function qClz(word, he, k) {
   const c = CLZ[word.toLowerCase()]; if (!c) return null;
   const m = (c.ex.match(/\*([^*]+)\*/) || [])[1]; if (!m) return null;
@@ -14409,7 +14412,7 @@ function qClz(word, he, k) {
   const cap = /^[A-Z]/.test(m) && !PROPER.test(m), fx = t => PROPER.test(t) ? t : cap ? t[0].toUpperCase() + t.slice(1) : t.replace(/^[A-Z](?=[a-z])/, x => x.toLowerCase());
   const parts = c.ex.split(/(\*[^*]+\*)/), sent = g => `<span class="en" dir="ltr" lang="en">${parts.map(p => p[0] === '*' ? (g ? '<span class="gap">_____</span>' : `<mark class="hl">${esc(p.slice(1, -1))}</mark>`) : esc(p)).join('')}</span>`;
   const q = mcq({ prompt: 'השלימי את המשפט', sent: sent(true), opts: uniq([m, ...c.d].map(fx)).map(enOpt), correct: fx(m), reveal: sent(false), rec: k ? [{ k, s: 'ctx' }] : [{ s: 'ctx' }] });
-  q.word = word; q.variant = null; return q;
+  q.word = word; q.variant = null; q.sentSay = c.ex.replace(/\*/g, ''); q.sentHe = clzSentHe(word); return q;
 }
 function setExtras(items, nCloze = 3) {
   const out = [], withHe = items.filter(x => x.en && x.he);
@@ -14418,12 +14421,21 @@ function setExtras(items, nCloze = 3) {
   return out;
 }
 /* every word practice also brings back a few words learned earlier (due ones first), spread through the quiz; they don't count toward the set's score */
+/* where a review word comes from, shown on the "חזרה" chip */
+function rvFrom(k) {
+  const p = k.split(':');
+  if (p[0] === 'b') { const B = BB(+p[1]), w = B && B.words[+p[2]]; return w ? (B.list ? B.name.replace('Band 3 · ', '') : B.name) + ' · ' + bSetName(B, w.set) : ''; }
+  if (p[0] === 's') { const g = SG.find(g => g.words.some(w => w.w === p[1])); return g ? 'מילים קטנות · ' + g.name : 'מילים קטנות'; }
+  if (p[0] === 'a') { const c = AC.find(c => c.items.some(a => a.id === p[1])); return c ? 'אוצר אקדמי · ' + c.name : 'אוצר אקדמי'; }
+  if (p[0] === 'm') return 'מילים מהטקסטים';
+  return '';
+}
 function reviewQs(curKeys, n = 3) {
   const cur = new Set(curKeys), t = now(), ok = k => /^(s|a|b|m):/.test(k) && !cur.has(k) && P.items[k] && P.items[k].b >= 1;
   const pool = Object.keys(P.items || {}).filter(ok); if (!pool.length) return [];
   const due = pool.filter(k => P.items[k].d <= t).sort((a, b) => P.items[a].b - P.items[b].b), weak = shuf(pool.filter(k => !due.includes(k) && !known(k))), rest = shuf(pool.filter(k => !due.includes(k) && known(k)));
   const out = []; let sp = false;
-  for (const k of [...due.slice(0, 2), ...weak, ...rest]) { if (out.length >= n) break; let q = null; try { const bw = k[0] === 'b' ? BW(k) : null; if (bw && !sp && P.items[k].b >= 2 && (bw.b >= 2 || isReader()) && Math.random() < .6) { q = qSpell(bw); if (q && q.spell) sp = true; } if (!q) q = qFromKey(k); } catch (e) { } if (!q || q.t === 'match') continue; q.rv = true; q.variant = null; out.push(q); }
+  for (const k of [...due.slice(0, 2), ...weak, ...rest]) { if (out.length >= n) break; let q = null; try { const bw = k[0] === 'b' ? BW(k) : null; if (bw && !sp && P.items[k].b >= 2 && (bw.b >= 2 || isReader()) && Math.random() < .6) { q = qSpell(bw); if (q && q.spell) sp = true; } if (!q) q = qFromKey(k); } catch (e) { } if (!q || q.t === 'match') continue; q.rv = true; q.rvFrom = rvFrom(k); q.variant = null; out.push(q); }
   return out;
 }
 const withReview = (qs, curKeys, n) => { const r = reviewQs(curKeys, n); if (!r.length) return qs; const a = [...qs], step = Math.max(2, Math.floor(a.length / (r.length + 1))); r.forEach((q, i) => a.splice(Math.min(a.length, step * (i + 1) + i), 0, q)); return a; };
@@ -15230,15 +15242,16 @@ function tapSent(html) {
 }
 function qView(q, o) {
   const tq = q.t !== 'aud' && !q.big && !q.bigHe && !q.listen && !q.audio && !q.speed;
-  let h = `<div class="card qcard ${tq ? 'tq' : ''}">${tq ? '<span class="tq-badge" aria-hidden="true">?</span>' : ''}${q.rv ? '<span class="rv-chip">חזרה</span>' : ''}<p class="prompt">${q.prompt}</p>`;
+  let h = `<div class="card qcard ${tq ? 'tq' : ''}">${tq ? '<span class="tq-badge" aria-hidden="true">?</span>' : ''}${q.rv ? `<span class="rv-chip">חזרה${q.rvFrom ? ' · ' + esc(q.rvFrom) : ''}</span>` : ''}<p class="prompt">${q.prompt}</p>`;
   if (q.listen) h += `<div class="listen-pad"><button class="spk xl" data-act="say" data-t="${esc(q.audio)}" aria-label="השמעה">${I.spk}</button>${spkSlow(q.audio)}</div>`;
   if (q.big) h += `<div class="${bigCls('x'.repeat(q.bigLen || 6))} ${q.flash ? 'flash' : ''}" ${q.flash ? 'id="flashw"' : ''}>${q.big}</div>`;
   if (q.flash && !q.answered) h += `<button class="link small" data-act="reflash">הראי שוב</button>`;
   if (q.bigHe) h += `<div class="big-he">${esc(q.bigHe)}</div>`;
   const clz = q.prompt === 'השלימי את המשפט' && !o.diag, tapS = q.sent && !o.diag && (clz || /במשפט|להגדרה/.test(q.prompt));
-  const full = q.answered && q.reveal && q.sent && q.sentHe != null;
+  const full = !!(q.answered && q.reveal && q.sent); const sHe = q.sentHe || q.revealHe || '';
   if (q.sent) h += `<div class="sent-q ${tapS && !full ? 'clz-s' : ''}">${full ? q.reveal : tapS ? tapSent(q.sent) : q.sent}</div>`;
-  if (q.answered && q.sentHe) h += `<div class="sent-he">${q.sentSay ? spk(q.sentSay, 'השמעת המשפט') : ''}<p class="he-tr">${esc(q.sentHe)}</p></div>`;
+  if (full) h += `<div class="sent-he">${q.sentSay ? spk(q.sentSay, 'השמעת המשפט') : ''}${sHe ? `<p class="he-tr">${esc(sHe)}</p>` : ''}</div>`;
+  else if (q.answered && q.sentHe) h += `<div class="sent-he">${q.sentSay ? spk(q.sentSay, 'השמעת המשפט') : ''}<p class="he-tr">${esc(q.sentHe)}</p></div>`;
   if (tapS && !q.answered) h += `<div class="clz-tools"><span class="muted small">לחצי על מילה לתרגום</span>${clz && !(q.hid || []).length && q.opts.length > 2 ? `<button class="btn sm soft" data-act="clzhint">💡 רמז</button>` : ''}</div>`;
   if (q.audio && !q.listen) h += `<div class="audrow sm">${spk(q.audio)}${spkSlow(q.audio)}</div>`;
   if (q.answered && (q.listen || q.flash)) h += meanTop(q);
@@ -15298,8 +15311,8 @@ function feedback(q) {
   let f = q.ok ? `<div class="fb good" role="status">${I.check}<b>${rnd(PRAISE)}</b><span class="gain">+${(Q && Q.gain) || 1}${I.star}</span>${q.combo >= 3 ? `<span class="combo">${I.flame}רצף ${q.combo}!</span>` : ''}${q.speed ? `<small>${((now() - Q.t0) / 1000).toFixed(1)} שנ׳</small>` : ''}</div>`
     : `<div class="fb bad" role="status"><b>${q.sel === -1 ? 'זה בסדר לא לדעת.' : 'כמעט.'}</b> <span>התשובה הנכונה: ${correct}</span></div>`;
   let extra = '';
-  if (q.reveal && !(q.sent && q.sentHe != null)) extra += `<div class="reveal">${q.reveal}${q.word ? spk(q.word) : ''}</div>`;
-  if (q.revealHe && !q.ok) extra += `<p class="he-tr">${esc(q.revealHe)}</p>`;
+  if (q.reveal && !q.sent) extra += `<div class="reveal">${q.reveal}${q.word ? spk(q.word) : ''}</div>`;
+  if (q.revealHe && !q.ok && !q.sent) extra += `<p class="he-tr">${esc(q.revealHe)}</p>`;
   if (!q.ok && q.ruleTip && u) extra += `<div class="ruletip"><b>תזכורת: ${en(u.name)}</b> ${esc(u.he)}</div>`;
   if (q.model && q.ok) extra += `<div class="model-box"><span class="eyebrow">תשובה קצרה וממוקדת</span><p class="en" dir="ltr">${esc(q.model)}</p></div>`;
   if (q.t === 'pick' && q.valid.length > q.need) extra += `<p class="muted small">גם תשובות אחרות מהפסקה נכונות. מספיק לכתוב ${q.need}.</p>`;
