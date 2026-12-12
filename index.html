@@ -13493,13 +13493,14 @@ function bandSetQs(bid, si, focus) {
   const r1 = shuf(ws).map(w => qBand(w, 'meaning', all));
   const r2 = shuf(ws).map(w => qBand(w, ctxOk(w) ? (Math.random() < 0.5 ? 'ctxmean' : 'cloze') : 'reverse', all));
   const r3 = pick(ws, 5).map(w => qBand(w, bid >= 2 && w.def ? 'def' : (ctxOk(w) ? 'cloze' : 'reverse'), all));
-  const r4 = [];
+  /* near the end: she writes the meaning herself (any one meaning is enough) */
+  const r4 = shuf(ws).slice(0, part ? ws.length : 5).map(w => qHeType(w.en, w.hs || w.he, [{ k: w.k, s: 'mean' }]));
   const out = [...r1];
   if (ws.length >= 3) out.push(bandMatch(shuf(ws).slice(0, 6)));
   out.push(...r2);
   if (bid >= 2) { const dm = bandDefMatch(all, ws); if (dm) out.push(dm); }
-  out.push(...r3, ...r4);
-  return withReview(out, all.map(w => w.k), ws.length <= 3 ? 4 : 3);
+  out.push(...r3);
+  return [...withReview(out, all.map(w => w.k), ws.length <= 3 ? 4 : 3), ...r4];
 }
 function startBandSet(bid, si) { if (bid <= 3) P.bandAt = bid; P.bandDay = today(); V = { name: 'bcards', bid, si, i: 0, flip: false, again: [] }; render(true); }
 function startBandQuiz(bid, si, focus) {
@@ -14761,7 +14762,8 @@ function sightQuiz(gi, words) {
   const ws = words.map(w => SMAP[w]); const types = shuf(SIGHT_TYPES); const qs = [];
   const n = Math.min(10, Math.max(6, ws.length));
   for (let i = 0; i < n; i++) qs.push(qSight(ws[i % ws.length], types[i % types.length]));
-  startQuiz(arraySrc(withReview(mixIn(shuf(qs), setExtras(ws.map(w => ({ en: w.w, he: w.he, k: 's:' + w.w })), 3)), ws.map(w => 's:' + w.w), 2)), { kind: 'sight', area: 'sight', title: 'מילים קטנות וחשובות: ' + SG[gi].name, tag: 'sight:' + gi, back: { name: 'sight' }, again: () => startSightGroup(gi) });
+  const typed = shuf(ws).slice(0, 4).map(w => qHeType(w.w, w.he, [{ k: 's:' + w.w, s: 'sight' }]));
+  startQuiz(arraySrc([...withReview(mixIn(shuf(qs), setExtras(ws.map(w => ({ en: w.w, he: w.he, k: 's:' + w.w })), 3)), ws.map(w => 's:' + w.w), 2), ...typed]), { kind: 'sight', area: 'sight', title: 'מילים קטנות וחשובות: ' + SG[gi].name, tag: 'sight:' + gi, back: { name: 'sight' }, again: () => startSightGroup(gi) });
 }
 function startAcad(ci) {
   const c = AC[ci]; let list = c.items.filter(a => !known('a:' + a.id));
