@@ -17047,13 +17047,15 @@ const trackCard = () => {
   return '';
 };
 const genderCard = () => { const t = trackCard(); if (t) return t; const [f, m] = gLbl(); return P && !P.gender ? `<section class="block"><div class="card gcard g-keep"><b>איך לפנות אלייך?</b><div class="btns center"><button class="btn" data-act="gset" data-g="f">${f}</button><button class="btn" data-act="gset" data-g="m">${m}</button></div><p class="muted small">אפשר לשנות בכל רגע בהגדרות הפרופיל.</p></div></section>` : ''; };
+/* Hebrew meanings are shown with commas, never semicolons */
+const heSemi = h => String(h).replace(/([\u05D0-\u05EA)\-'"׳״])\s*;\s*(?=[\u05D0-\u05EA(])/g, '$1, ');
 function render(top) {
   const app = document.getElementById('app'), nav = document.getElementById('nav');
   const head = `<header class="top"><div class="brand">${V.name === 'diagintro' || V.name === 'profiles' || !P ? '' : `<span class="logo">${POPLOGO}</span>`}<span class="brand-t"><b class="en">Popcorn English</b><small>${isHS() ? 'קריאה באנגלית' : 'קריאה אקדמית'}</small></span></div><div class="top-r">${P ? `${V.name === 'quiz' ? `<span class="starchip" title="הכוכבים שלך">${I.star}<b>${P.stars || 0}</b></span>` : `<button class="starchip" data-act="go" data-v="lb" title="לוח המובילות">${I.star}<b>${P.stars || 0}</b></button>`}<button class="slowt ${SLOW ? 'on' : ''}" data-act="slow" aria-pressed="${SLOW}">${SLOW ? I.check : TURTLE}<span>שמיעה איטית</span></button><button class="who" data-act="prof" title="הפרופיל שלי" aria-label="הפרופיל שלי"><span class="avatar sm" aria-hidden="true">${esc(P.name.trim()[0] || '?')}</span><span class="who-n">${esc(P.name)}</span></button>` : ''}${cloudBadge()}<button class="helpbtn" data-act="help" aria-label="עזרה">?</button></div></header>`;
   let main;
   try { main = (P || V.name === 'profiles' || V.name === 'teacher' ? (VIEWS[V.name] || VIEWS.home)() : VIEWS.profiles()); }
   catch (e) { console.error(e); main = `<section class="block card"><p>משהו השתבש בתצוגה. חזרי לדף הבית.</p><button class="btn" data-act="go" data-v="home">לדף הבית</button></section>`; }
-  app.innerHTML = head + `<main class="wrap">${main}</main><footer class="credit"><span class="cr-logo">${POPLOGO}</span><span class="en" dir="ltr">Noa Shalom, English Instructor</span><b class="en" dir="ltr">Popcorn English</b></footer>` + (SHEET ? sheetView() : '') + (NS ? nodeSheet() : '') + (GS && P ? gameSheet() : '') + (HELP ? helpSheet() : '') + (PROF && P ? profSheet() : '');
+  app.innerHTML = head + `<main class="wrap">${heSemi(main)}</main><footer class="credit"><span class="cr-logo">${POPLOGO}</span><span class="en" dir="ltr">Noa Shalom, English Instructor</span><b class="en" dir="ltr">Popcorn English</b></footer>` + (SHEET ? sheetView() : '') + (NS ? nodeSheet() : '') + (GS && P ? gameSheet() : '') + (HELP ? helpSheet() : '') + (PROF && P ? profSheet() : '');
   const showNav = P && P.diag.done && !FOCUS.includes(V.name);
   if (P && P.bg) document.body.dataset.bg = P.bg; else delete document.body.dataset.bg;
   nav.hidden = !showNav; document.body.classList.toggle('has-nav', !!showNav);
@@ -17861,7 +17863,7 @@ function boot() {
     }
     if (e.target && e.target.dataset && e.target.dataset.wcin) { const [id, i] = e.target.dataset.wcin.split(':'); wcState(id).self[i] = e.target.value; }
     if (e.target && e.target.id === 'bwin') { const W = BWR[V.id], n = wcount(e.target.value), c = document.getElementById('bwc'); if (c) { c.textContent = n + ' מילים · היעד ' + W.min + '–' + W.max; c.classList.toggle('ok', n >= W.min && n <= W.max); } }
-    if (e.target && e.target.id === 'dsearch') { const box = document.getElementById('dsug'); if (box) box.innerHTML = dsug(e.target.value).map(k => `<button class="chipbtn en" data-act="dpickw" data-w="${k}">${k}</button>`).join(''); }
+    if (e.target && e.target.id === 'dsearch') { const box = document.getElementById('dsug'); if (box) box.innerHTML = heSemi(dsug(e.target.value).map(k => `<button class="chipbtn en" data-act="dpickw" data-w="${k}">${k}</button>`).join('')); }
   });
   document.addEventListener('change', async e => {
     if (e.target && e.target.id === 'tmove') { const id = e.target.dataset.id, c = e.target.value || null; try { await CLOUD.rpc('t_set_class', { p_key: TCH.key, p_id: id, p_class: c }); const r = TCH.rows.find(x => x.id === id); if (r) r.class_id = c; TCH.classes = await CLOUD.rpc('t_classes', { p_key: TCH.key }) || []; toast('הכיתה עודכנה'); } catch (er) { toast('העדכון נכשל'); } render(); return; }
