@@ -1312,6 +1312,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .stg .bcats{grid-template-columns:repeat(auto-fill,minmax(min(100%,135px),1fr));gap:8px}.stg .bcat{padding:12px 10px 8px}.stg .bc-h{font-size:.95rem}.stg .bc-h{flex-direction:column;align-items:flex-start;gap:4px}
 .vgoal-w{position:relative}.vg-x{position:absolute;top:8px;inset-inline-end:8px;z-index:2;width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;display:grid;place-items:center}@media (hover:hover){.vg-x:hover{background:var(--line);color:var(--ink)}}
 .stg .bcat.bc-wide{grid-column:1/-1}.stg .bcat.bc-wide .bc-h{flex-direction:row;align-items:center}
+.wnote{display:flex;flex-direction:column;gap:6px;text-align:start}.wn-r{display:flex;gap:10px;align-items:baseline}.wn-r bdi{font-weight:800;min-width:3.2em;color:var(--plum,#6B4E9B)}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -2779,7 +2780,7 @@ I'm sorry|אני מצטער/ת, סליחה|*I'm sorry*. I broke your pencil.|I'm
 in|ב־, בתוך|The milk is *in* the fridge.|at;of;to
 it|זה, זאת (לדבר או לבעל חיים)|I have a ball. *It* is red.|he;she;they
 It is a …|זה/זאת…|*It is a* cat, not a dog.|This is my;Who has;Show me
-its|שלו/שלה (לדבר או לבעל חיים)|The dog is hungry. Give it *its* food.|her;their;them
+its|של זה, שלו/שלה (לדבר או לבעל חיים)|The dog is hungry. Give it *its* food.|her;their;them
 That's not fair|זה לא הוגן|He got two cakes and I got one. *That's not fair*!|No problem;Well done;Take care
 let|לתת, להרשות|Mom, please *let* me play outside.|hit;stop;spend
 Let's go|בוא/י נלך|It's late. *Let's go* home.|Let's play;Take care;Sit down
@@ -18980,11 +18981,15 @@ function trackHop() {
     an.onfinish = () => { SFX.play('land'); const d = document.querySelectorAll('.dt-dot')[i]; if (d) { const r = d.getBoundingClientRect(); confetti(16, false, r.left + r.width / 2, r.top); } const o = m.querySelector('.owl'); if (o) o.classList.add('cheer'); };
   }
 }
+/* short notes for words that are easy to confuse (shown after answering and on the word card) */
+const WNOTE = (() => { const row = (en, he) => `<div class="wn-r"><bdi class="en" dir="ltr">${en}</bdi><span>${he}</span></div>`;
+  const n = `<b>שימי לב לגרש:</b>${row('its', 'בלי גרש = של זה (שלו/שלה לדבר או לבעל חיים)')}${row("it's", 'עם גרש = קיצור של <bdi dir="ltr">it is</bdi> (זה…)')}`; return { its: n, it: n }; })();
 function feedback(q) {
   const u = q.unit ? UM[q.unit] : null; const correct = q.ansText ? en(q.ansText) : q.t === 'aud' ? en(q.opts[q.ans]) : q.opts[q.ans].html;
   let f = q.ok ? `<div class="fb good" role="status">${I.check}<b>${rnd(PRAISE)}</b><span class="gain">+${(Q && Q.gain) || 1}${I.star}</span>${q.combo >= 3 ? `<span class="combo">${I.flame}רצף ${q.combo}!</span>` : ''}${q.speed ? `<small>${((now() - Q.t0) / 1000).toFixed(1)} שנ׳</small>` : ''}</div>`
     : `<div class="fb bad" role="status"><b>${q.sel === -1 ? 'זה בסדר לא לדעת.' : 'כמעט.'}</b> <span>התשובה הנכונה: ${correct}</span></div>`;
   let extra = '';
+  { const wn = WNOTE[String(q.word || q.audio || '').toLowerCase()]; if (wn) extra += `<div class="ruletip wnote">${wn}</div>`; }
   if (q.reveal && !q.sent) extra += `<div class="reveal">${q.reveal}${q.word ? spk(q.word) : ''}</div>`;
   if (q.revealHe && !q.ok && !q.sent) extra += `<p class="he-tr">${esc(q.revealHe)}</p>`;
   if (!q.ok && q.ruleTip && u) extra += `<div class="ruletip"><b>תזכורת: ${en(u.name)}</b> ${esc(u.he)}</div>`;
@@ -19096,7 +19101,7 @@ VIEWS.bcards = () => {
   return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="${V.bid > 3 ? 'blist' : 'band'}" data-bid="${V.bid}" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(V.i / deck.length)}<small>${BX.name} · ${esc(bSetName(BX, V.si))} · מילה ${V.i + 1}/${deck.length}</small></div></div>
   <section class="block"><div class="bcard">
     <div class="bc-top"><div class="pf-wrap"><button class="popflip ${V.flip ? 'on' : ''}" data-act="bflip" aria-pressed="${V.flip ? 'true' : 'false'}" aria-label="הפכי את הפופקורן לפירוש"><span class="pf-in"><span class="popword pf-f"><span class="big en" dir="ltr" style="--L:${Math.max(6, w.en.length / 2.3, ...w.en.split(/[\s\/]+/).map(x => x.length + 0.5 * (x.match(/[mwMW]/g) || []).length))}">${esc(w.en)}</span><span class="pf-hint" aria-hidden="true">↻</span></span><span class="popword pf-b bc-mean"><span class="bc-emo" aria-hidden="true">${(!w.lb && BEMO[w.en.toLowerCase()]) || catUI(BX.sets[V.si].cat).ic}</span><span class="he-mean">${esc(w.hs || w.he)}</span>${w.hs ? `<span class="he-also">${esc(w.he.split(/;\s*/).filter(x => x.trim() && !w.hs.includes(x.trim())).join(' · '))}</span>` : ''}</span></span></button></div><div class="audrow center">${spk(w.say, 'השמעה', 'lg')}${spkSlow(w.say)}</div></div>
-    <div class="bc-ex"><span class="eyebrow">במשפט</span><p>${bSent(w)}</p>${spk(w.plain, 'השמעת המשפט')}</div>${w.fam ? `<div class="bc-fam"><span class="eyebrow">משפחת המילה</span><p>${w.fam.split(/;\s*/).map(f => { const j = f.search(/[\u0590-\u05FF]/), e = (j < 0 ? f : f.slice(0, j)).trim(), h = j < 0 ? '' : f.slice(j).trim(); return `<span class="fam1"><bdi class="en" dir="ltr">${esc(e)}</bdi>${h ? ' · ' + esc(h) : ''}</span>`; }).join('')}</p></div>` : ''}
+    <div class="bc-ex"><span class="eyebrow">במשפט</span><p>${bSent(w)}</p>${spk(w.plain, 'השמעת המשפט')}</div>${!w.lb && WNOTE[w.en.toLowerCase()] ? `<div class="ruletip wnote">${WNOTE[w.en.toLowerCase()]}</div>` : ''}${w.fam ? `<div class="bc-fam"><span class="eyebrow">משפחת המילה</span><p>${w.fam.split(/;\s*/).map(f => { const j = f.search(/[\u0590-\u05FF]/), e = (j < 0 ? f : f.slice(0, j)).trim(), h = j < 0 ? '' : f.slice(j).trim(); return `<span class="fam1"><bdi class="en" dir="ltr">${esc(e)}</bdi>${h ? ' · ' + esc(h) : ''}</span>`; }).join('')}</p></div>` : ''}
   </div>
   <div class="btns center"><button class="btn" data-act="bknow">${I.check}<span>יודעת</span></button><button class="btn ghost" data-act="bdk">לא יודעת</button></div>
   <p class="center"><button class="link small" data-act="bskip">דילוג לתרגול</button></p></section>`;
