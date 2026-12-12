@@ -1288,6 +1288,19 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 @keyframes conf{0%{transform:translate(0,0) rotate(0);opacity:1}45%{transform:translate(calc(var(--x)*.7),var(--y)) rotate(calc(var(--r)*.5));opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 340px)) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .bsec{margin:22px 4px 10px;display:flex;align-items:baseline;gap:10px}.bsec b{font-size:1.25em;color:var(--pl,#7B5EA7)}
+.stg-path{display:flex;flex-wrap:wrap;gap:10px 6px;padding:4px 2px 12px}
+.stg-n{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;cursor:pointer;font:inherit;color:var(--muted);min-width:56px;padding:2px}
+.stg-c{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.05em;background:var(--surface);border:2px solid var(--line);color:var(--ink)}
+.stg-n.ok .stg-c{background:var(--mint,#E2F4EC);border-color:#2E8B6E}.stg-n.cur .stg-c{background:var(--plum,#6B4E9B);border-color:var(--plum,#6B4E9B);color:var(--surface,#fff);box-shadow:0 0 0 5px rgba(123,94,167,.18)}
+.stg-n.lk .stg-c{opacity:.55;font-size:.9em}.stg-n.on .stg-c{outline:3px solid var(--plum,#6B4E9B);outline-offset:3px}.stg-n small{font-size:.75em}.stg-n.cur small{color:var(--plum,#6B4E9B);font-weight:700}
+.stg-card{display:flex;flex-direction:column;gap:10px}.stg-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.stg-top .h2{margin:0}
+.stg-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.stg-bar i{display:block;height:100%;background:linear-gradient(90deg,#7B5EA7,#C0567F);border-radius:99px;transition:width .4s}
+.stg-sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.stg-s{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:start}
+.stg-s .bc-ic{color:var(--cc)}.stg-sn{display:flex;flex-direction:column;flex:1;min-width:0}.stg-sn small{color:var(--muted)}
+.stg-s.ok{border-color:#2E8B6E}.stg-s.cur{border-color:var(--plum,#6B4E9B);background:var(--lav)}
+.stg-party{display:flex;align-items:center;gap:12px;font-size:1.05em}.stg-party>span{font-size:2em}.stg-party div{display:flex;flex-direction:column}
+@media (hover:hover){.stg-n:hover .stg-c{border-color:var(--plum,#6B4E9B)}.stg-s:hover{border-color:var(--cc)}}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -18952,17 +18965,41 @@ VIEWS.qdone = () => {
     <div class="btns center">${s.path ? `<button class="btn" data-act="back">המשך במסלול</button>${(!s.path.pass || s.path.retry) && o.again ? `<button class="btn ghost" data-act="again">${s.path.retry ? 'לתרגל שוב' : 'נסי שוב'}</button>` : ''}` : `${s.gUnlock ? `<button class="btn" data-act="glnext">לשלב ${s.gUnlock}</button>` : ''}${o.again ? `<button class="btn ${s.gUnlock ? 'ghost' : ''}" data-act="again">סבב נוסף</button>` : ''}<button class="btn ${o.again || s.gUnlock ? 'ghost' : ''}" data-act="back">המשך</button>`}</div></section>`;
 };
 
+/* ---- Band stages: ~5 sets (≈50 words) per stage, inside each section, so progress feels close ---- */
+function bStages(B) {
+  if (B._stg) return B._stg; const out = [];
+  [...new Set(B.sets.map(st => st.sec || ''))].forEach(sec => { const ids = B.sets.map((st, i) => i).filter(i => (B.sets[i].sec || '') === sec), k = Math.max(1, Math.round(ids.length / 5)); for (let j = 0; j < k; j++) out.push({ sec, sets: ids.slice(Math.round(j * ids.length / k), Math.round((j + 1) * ids.length / k)) }); });
+  out.forEach((g, i) => { g.i = i; g.n = i + 1; g.words = g.sets.reduce((a, x) => a + B.sets[x].length, 0); });
+  return (B._stg = out);
+}
+const bStgDone = (g, r) => g.sets.every(i => (r[i] || 0) >= 0.8);
+function bStageView(B, bid, r, cur) {
+  const SG = bStages(B), done = SG.filter(g => bStgDone(g, r)).length, curSt = SG.findIndex(g => !bStgDone(g, r));
+  const sel = V.stg != null && SG[V.stg] ? V.stg : (curSt < 0 ? SG.length - 1 : curSt), G = SG[sel];
+  P.bstg = P.bstg || {}; const prev = P.bstg[bid]; let party = '';
+  if (prev != null && done > prev) { const last = SG.filter(g => bStgDone(g, r)).pop(); party = `<section class="block card stg-party" role="status"><span aria-hidden="true">🎉</span><div><b>סיימת את שלב ${last.n}!</b><small>${curSt >= 0 ? `עכשיו שלב ${SG[curSt].n} מחכה לך` : 'סיימת את כל השלבים!'}</small></div></section>`; }
+  if (prev !== done) { P.bstg[bid] = done; save(); }
+  const gDone = G.sets.filter(i => (r[i] || 0) >= 0.8).length, ahead = curSt >= 0 && sel > curSt;
+  const card = `<section class="block card stg-card"><div class="stg-top"><h2 class="h2">שלב ${G.n}${G.sec ? ` <small class="en" dir="ltr">${esc(G.sec)}</small>` : ''}</h2><small class="muted">${G.words} מילים · ${gDone}/${G.sets.length} סטים</small></div>
+    <div class="stg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${G.sets.length}" aria-valuenow="${gDone}"><i style="width:${Math.round(100 * gDone / G.sets.length)}%"></i></div>
+    ${ahead ? `<p class="muted small">אפשר לקפוץ קדימה, אבל כדאי לסיים קודם את שלב ${SG[curSt].n}.</p>` : ''}
+    <div class="stg-sets">${G.sets.map(i => { const ws = B.sets[i], sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : '', u = catUI(ws.cat); return `<button class="stg-s ${st}" style="--cc:${u.col}" data-act="bset" data-b="${bid}" data-i="${i}"><span class="bc-ic">${u.ic}</span><span class="stg-sn"><b>${esc(ws.cat)}${ws.of > 1 ? ' ' + ws.n : ''}</b><small>${ws.length} מילים</small></span>${st === 'ok' ? glStars(sc) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : st === 'lr' ? '<small class="muted">התחלת</small>' : ''}</button>`; }).join('')}</div></section>`;
+  return party + [...new Set(SG.map(g => g.sec))].map(sec => { const gs = SG.filter(g => g.sec === sec), sd = gs.filter(g => bStgDone(g, r)).length;
+    return `${sec ? `<h2 class="h2 bsec"><b class="en" dir="ltr">${esc(sec)}</b> <small class="muted">${sd}/${gs.length} שלבים · ${gs.reduce((a, g) => a + g.words, 0)} מילים</small></h2>` : `<h2 class="h2 bsec"><b>השלבים</b> <small class="muted">${sd}/${gs.length}</small></h2>`}
+    <div class="stg-path">${gs.map(g => { const d = bStgDone(g, r), c = g.i === curSt, lk = curSt >= 0 && g.i > curSt; return `<button class="stg-n ${d ? 'ok' : c ? 'cur' : lk ? 'lk' : ''} ${g.i === sel ? 'on' : ''}" data-act="bstg" data-i="${g.i}" aria-label="שלב ${g.n}${d ? ' הושלם' : ''}" aria-pressed="${g.i === sel}"><span class="stg-c">${d ? '🏅' : lk ? '🔒' : g.n}</span><small>שלב ${g.n}</small></button>`; }).join('')}</div>
+    ${G.sec === sec ? card : ''}`; }).join('');
+}
 VIEWS.band = () => {
   const bid = V.bid || P.bandAt || 1, B = BANDS[bid - 1], cur = bCurSet(bid), r = bandRec()[bid] || {};
   const kn = B.words.filter(bKnown).length, done = B.sets.filter((_, i) => (r[i] || 0) >= 0.8).length;
   const due = dueKeys().filter(k => k.startsWith('b:' + bid + ':')).length;
   return `<button class="back" data-act="go" data-v="sight">${I.arrow}<span>מילים</span></button>
-  <section class="block"><h1 class="h1">אוצר מילים לפי רשימות</h1><p class="muted">המילים מחולקות לנושאים. בכל סט כ־10 מילים: פירוש, שימוש במשפט, שמיעה והתאמה. סט הושלם מ־80%.</p></section>
+  <section class="block"><h1 class="h1">אוצר מילים לפי רשימות</h1><p class="muted">המילים מחולקות לשלבים. בכל שלב כ־5 סטים, ובכל סט כ־10 מילים. סט הושלם מ־80%.</p></section>
   <section class="block"><div class="btabs" role="tablist">${BANDS.map(x => `<button role="tab" aria-selected="${x.id === bid}" class="${x.id === bid ? 'on' : ''}" data-act="btab" data-b="${x.id}"><b class="en">${x.name}</b><small>${x.he} · ${x.words.length} מילים</small></button>`).join('')}</div></section>
-  <section class="block card bsum"><div class="bsum-n"><b>${done}<small>/${B.sets.length}</small></b><span>סטים הושלמו</span></div><div class="bsum-n"><b>${kn}<small>/${B.words.length}</small></b><span>מילים בשליטה</span></div>
+  <section class="block card bsum"><div class="bsum-n"><b>${bStages(B).filter(x => bStgDone(x, r)).length}<small>/${bStages(B).length}</small></b><span>שלבים הושלמו</span></div><div class="bsum-n"><b>${kn}<small>/${B.words.length}</small></b><span>מילים בשליטה</span></div>
     <div class="bsum-b">${cur >= 0 ? `<button class="btn" data-act="bset" data-b="${bid}" data-i="${cur}">${done || r[cur] != null ? 'להמשיך' : 'להתחיל'}: ${esc(bSetName(B, cur))}</button>` : '<span class="chip ok">כל הסטים הושלמו!</span>'}${due ? `<button class="btn soft" data-act="bdue" data-b="${bid}">חזרה · ${due}</button>` : ''}${Object.keys(r).length ? `<button class="btn ghost" data-act="bquick" data-b="${bid}">בוחן מהיר</button>` : ''}</div></section>
   ${isHS() && BLX.length && BMOD[bagMod()].bands.includes(3) && bid === 3 ? `<section class="block"><h2 class="h2">📚 רשימות מילים למבחן</h2>${listRows()}</section>` : ''}
-  ${[...new Set(B.cats.map(c => c.sec))].map(sec => { const cs = B.cats.filter(c => c.sec === sec), nw = cs.reduce((a, c) => a + c.sets.reduce((b, i) => b + B.sets[i].length, 0), 0); return `${sec ? `<h2 class="h2 bsec"><b class="en" dir="ltr">${esc(sec)}</b> <small class="muted">${nw} מילים</small></h2>` : ''}<div class="bcats">${cs.map(c => { const u = catUI(c.name); return `<section class="block bcat" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span><small>${c.sets.reduce((a, i) => a + B.sets[i].length, 0)} מילים</small></h2><div class="sp sp-cat">${c.sets.map(i => { const ws = B.sets[i], sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="${esc(c.name)} סט ${ws.n}"><span class="sp-c">${st === 'ok' ? '★' : ws.n}</span>${st === 'ok' ? glStars(sc) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}</button>`; }).join('')}</div></section>`; }).join('')}</div>`; }).join('')}`;
+  ${bStageView(B, bid, r, cur)}`;
 };
 VIEWS.blist = () => {
   const bid = V.bid || 4, B = BB(bid); if (!B) return '';
@@ -21301,6 +21338,7 @@ const ACT = {
   vnlater: () => { P.vnudge = now() + 2 * 864e5; save(); render(); },
   bopen: el => { P.bandAt = +el.dataset.b; save(); V = { name: 'band', bid: +el.dataset.b }; render(true); },
   btab: el => { P.bandAt = +el.dataset.b; save(); V = { name: 'band', bid: +el.dataset.b }; render(); },
+  bstg: el => { V.stg = +el.dataset.i; render(); const c = document.querySelector('.stg-card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); },
   bset: el => startBandSet(+el.dataset.b, +el.dataset.i),
   lpr: el => startListPractice(+el.dataset.b, el.dataset.m),
   pptimer: () => { V.t0 = V.t0 ? null : now(); render(); },
