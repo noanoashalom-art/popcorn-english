@@ -1341,6 +1341,10 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .g-ck{display:flex;flex-direction:column;gap:4px;font-size:.88em;color:var(--muted)}.g-ck .ok{color:#2E8B6E;font-weight:700}.g-ck .no{color:#C0567F;font-weight:700}
 .g-end{align-items:center;text-align:center}.g-card{width:100%}
 @media (hover:hover){.g-x:hover{border-color:#C0567F;color:#C0567F}.g-o:hover{border-color:var(--plum,#6B4E9B)}}
+.card.bsum{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:8px 16px;padding:12px 14px}
+.card.bsum .bsum-n{min-width:0;flex-direction:row;align-items:baseline;gap:6px}.card.bsum .bsum-n b{font-size:1.25rem}.card.bsum .bsum-n span{font-size:.8rem}
+.card.bsum .bsum-b{grid-column:1/-1;justify-content:flex-start;gap:6px}.card.bsum .bsum-b .btn{padding:8px 14px;font-size:.9rem;min-height:0}
+.stg.lk{padding:6px 12px}.stg.lk .stg-c{width:30px;height:30px;font-size:.8em}.stg.lk .stg-ht b{font-size:.95em}.stgs{gap:8px}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -19162,7 +19166,7 @@ function bStageView(B, bid, r, cur) {
     return `<div class="bcats">${cs.map(c => { const u = catUI(c.name); return `<section class="block bcat ${c.sets.length > 2 ? 'bc-wide' : ''}" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span></h2><div class="sp sp-cat">${c.sets.map(i => { const ws = B.sets[i], sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="${esc(c.name)} סט ${ws.n}"><span class="sp-c">${st === 'ok' ? '★' : ws.n}</span>${st === 'ok' ? glStars(sc) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}</button>`; }).join('')}</div></section>`; }).join('')}</div>`; };
   const stage = g => { const d = bStgDone(g, r), c = g.i === curSt, lk = curSt >= 0 && g.i > curSt, gd = g.sets.filter(i => (r[i] || 0) >= 0.8).length, show = c || (d && open[g.i]);
     const head = `<div class="stg-h"><span class="stg-c">${d ? '🏅' : lk ? '🔒' : g.n}</span><span class="stg-ht"><b>שלב ${g.n}</b>${(() => { const n = g.sets.reduce((a, i) => a + B.sets[i].filter(bKnown).length, 0); return n ? `<small>${n} מילים נלמדו</small>` : ''; })()}</span>${c ? '<span class="chip">עכשיו</span>' : d ? `<span class="stg-tg">${open[g.i] ? 'סגירה' : 'פתיחה'}</span>` : ''}</div>${c ? `<div class="stg-bar"><i style="width:${Math.round(100 * gd / g.sets.length)}%"></i></div>` : ''}`;
-    return `<section class="stg ${d ? 'ok' : c ? 'cur' : 'lk'}">${d ? `<button class="stg-hb" data-act="bstg" data-i="${g.i}" aria-expanded="${!!open[g.i]}">${head}</button>` : head}${lk ? '<p class="muted small stg-lk">ייפתח כשתסיימי את השלב הקודם</p>' : ''}${show ? catCards(g) : ''}</section>`; };
+    return `<section class="stg ${d ? 'ok' : c ? 'cur' : 'lk'}">${d ? `<button class="stg-hb" data-act="bstg" data-i="${g.i}" aria-expanded="${!!open[g.i]}">${head}</button>` : head}${lk && g.i === curSt + 1 ? '<p class="muted small stg-lk">ייפתח כשתסיימי את השלב הקודם</p>' : ''}${show ? catCards(g) : ''}</section>`; };
   return party + [...new Set(SG.map(g => g.sec))].map(sec => { const gs = SG.filter(g => g.sec === sec), sd = gs.filter(g => bStgDone(g, r)).length;
     return `${sec ? `<h2 class="h2 bsec"><b class="en" dir="ltr">${esc(sec)}</b> ${(() => { const n = gs.reduce((a, g) => a + g.sets.reduce((b, i) => b + B.sets[i].filter(bKnown).length, 0), 0); return n ? `<small class="muted">${n} מילים נלמדו</small>` : ''; })()}</h2>` : ''}<div class="stgs">${gs.map(stage).join('')}</div>`; }).join('');
 }
