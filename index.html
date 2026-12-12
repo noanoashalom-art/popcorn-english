@@ -1287,6 +1287,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .confetti i.heart{width:10px;height:10px;transform:rotate(45deg);border-radius:0 50% 50% 50%}
 @keyframes conf{0%{transform:translate(0,0) rotate(0);opacity:1}45%{transform:translate(calc(var(--x)*.7),var(--y)) rotate(calc(var(--r)*.5));opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 340px)) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bsec{margin:22px 4px 10px;display:flex;align-items:baseline;gap:10px}.bsec b{font-size:1.25em;color:var(--pl,#7B5EA7)}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -2701,7 +2702,730 @@ Monday|יום שני|Sunday, *Monday*, Tuesday, Wednesday...|January;December;Su
 Friday|יום שישי|Thursday, *Friday*, Saturday.|January;December;Winter
 Saturday|שבת|Shabbat is on *Saturday*.|January;December;morning
 January|ינואר|*January* is the first month.|Monday;Sunday;Summer
-December|דצמבר|*December* is the last month.|Monday;Friday;Winter`, `ability|יכולת|She has the *ability* to learn fast.
+December|דצמבר|*December* is the last month.|Monday;Friday;Winter
+a/an|(מילית יידוע לא מסוימת) אחד, איזשהו|I have *a* dog and *an* apple.|the;some;this
+add|להוסיף|*Add* two and three. The answer is five.|cut;take;hide
+all the time|כל הזמן|My baby brother cries *all the time*.|at home;right now;once
+and|ו־, וגם|I like cats *and* dogs.|but;or;so
+Are you ready?|את/ה מוכן/ה?|We are going now. *Are you ready?*|How are you?;What is it?;Who has it?
+as|בתור, כ־|She works *as* a teacher.|at;of;in
+at|ב־ (זמן, מקום)|School starts *at* eight o'clock.|of;to;and
+at home|בבית|It's raining, so we are *at home*.|go away;all the time;bus stop
+bit|חתיכה קטנה, קצת|Can I have a *bit* of cake?|top;fact;camp
+both|שניהם, שתיהן|I have two sisters. *Both* are tall.|lot;bit;top
+bus stop|תחנת אוטובוס|We wait for the bus at the *bus stop*.|film star;desk;camp
+camp|מחנה, קייטנה|In the summer I go to *camp*.|desk;gift;pet
+desk|שולחן כתיבה|My books are on my *desk*.|camp;pet;fan
+Do you have …?|יש לך…?|*Do you have* a pen?|Do you know;Do you like;Who has
+Do you know …?|את/ה יודע/ת…? את/ה מכיר/ה…?|*Do you know* my sister?|Do you have;Do you like;Show me
+Do you like …?|את/ה אוהב/ת…?|*Do you like* pizza?|Do you have;Do you know;Who has
+egg|ביצה|I eat an *egg* for breakfast.|desk;fan;pet
+Excuse me please|סליחה בבקשה|*Excuse me please*, where is the bus stop?|Good luck;Well done;Take care
+fact|עובדה|It is a *fact* that fish live in water.|gift;bit;camp
+fan|מאוורר|It's hot. Turn on the *fan*.|desk;egg;net
+fifth|חמישי (במספר)|May is the *fifth* month of the year.|six;ten;three
+film star|כוכב/ת קולנוע|She is a famous *film star*.|bus stop;desk;pet
+Fine!|בסדר! טוב!|"Can we go now?" "*Fine!*"|Sorry;Help;Hello
+fun|כיף, הנאה|The party was a lot of *fun*.|fact;bit;top
+get up|לקום|I *get up* at seven every morning.|go away;sit down;wait for
+gift|מתנה|I got a *gift* for my birthday.|fact;desk;net
+go away|ללכת מכאן, להסתלק|*Go away*, dog! This is my sandwich.|get up;sit down;wait for
+go out/outside|לצאת (החוצה)|It's sunny. Let's *go outside*.|go away;get up;sit down
+Good luck!|בהצלחה!|You have a test today? *Good luck!*|Well done;Take care;Fine
+Happy birthday!|יום הולדת שמח!|You are ten today! *Happy birthday!*|Good luck;Well done;Take care
+Have a good day!|שיהיה לך יום טוב!|Bye, Mom! *Have a good day!*|Happy birthday;Good luck;Well done
+he|הוא|This is Dan. *He* is my friend.|she;they;we
+her|אותה; שלה|This is Maya. I like *her*.|him;them;us
+him|אותו|Dan is my brother. I love *him*.|her;them;us
+hit|להכות, לפגוע|Don't *hit* the dog!|let;stop;spend
+How are you?|מה שלומך?|"Hi, Noa! *How are you?*" "I'm fine."|How old are you;Where do you live;What is it
+How do you say …?|איך אומרים…?|*How do you say* "כלב" in English?|What color is;Do you know;Who has
+How many?|כמה? (לדברים שסופרים)|*How many* cats do you have?|How much;How old;What color
+How much?|כמה? (כמות, מחיר)|*How much* is this ball?|How many;How old;Who has
+How old are you?|בן/בת כמה את/ה?|"*How old are you?*" "I'm ten."|How are you;Where do you live;What is it
+I am/I'm ... (fine, sick, hungry, tired, thirsty, sad, happy …)|אני… (בסדר, חולה, רעב, עייף…)|*I'm* hungry. Can I have a sandwich?|I have;I like;I live in
+I am/I'm … years old|אני בן/בת… שנים|*I'm* ten *years old*.|I have;I like;I live in
+I feel well|אני מרגישה טוב|I was sick, but now *I feel well*.|I'm sorry;I'm ready;I have
+I have …|יש לי…|*I have* a cat and a dog.|I like;I live in;I'm ready
+I like … I don't like …|אני אוהב/ת… אני לא אוהב/ת…|*I like* apples, but *I don't like* bananas.|I have;I live in;I'm sorry
+I live in …|אני גר/ה ב…|*I live in* Haifa.|I have;I like;I'm ready
+I'm a boy/I'm a girl/He's a boy/She's a girl|אני ילד/ה; הוא ילד; היא ילדה|*She's a girl*. Her name is Maya.|I'm ready;I'm sorry;I have
+I'm ready|אני מוכן/ה|My bag is packed. *I'm ready*!|I'm sorry;I have;I live in
+I'm sorry|אני מצטער/ת, סליחה|*I'm sorry*. I broke your pencil.|I'm ready;I have;I like
+in|ב־, בתוך|The milk is *in* the fridge.|at;of;to
+it|זה, זאת (לדבר או לבעל חיים)|I have a ball. *It* is red.|he;she;they
+It is a/an …|זה/זאת…|*It is a* cat, not a dog.|This is my;Who has;Show me
+its|שלו/שלה (לדבר או לבעל חיים)|The dog is hungry. Give it *its* food.|her;their;them
+It's/That's not fair|זה לא הוגן|He got two cakes and I got one. *That's not fair*!|No problem;Well done;Take care
+let|לתת, להרשות|Mom, please *let* me play outside.|hit;stop;spend
+Let's go|בוא/י נלך|It's late. *Let's go* home.|Let's play;Take care;Sit down
+Let's play …|בוא/י נשחק…|*Let's play* football!|Let's go;Show me;Who has
+lost|אבוד, אבד|I can't find my keys. They are *lost*.|soft;mad;top
+lot|הרבה (a lot)|Thank you a *lot*!|bit;top;net
+mad|משוגע; כועס|You want to swim in the snow? Are you *mad*?|soft;lost;top
+My address is …|הכתובת שלי היא…|*My address is* 5 Herzl Street.|My name is;I live in;This is my
+My name is …|קוראים לי…|*My name is* Noa.|My address is;I live in;I have
+net|רשת, האינטרנט|I found the answer on the *net*.|fan;desk;pet
+no|לא|"Do you want tea?" "*No*, thank you."|yes;fine;plus
+no one|אף אחד|The room is empty. *No one* is here.|both;us;them
+No problem!|אין בעיה!|"Can you help me?" "*No problem!*"|Good luck;Well done;Happy birthday
+of|של|This is a picture *of* my family.|at;in;to
+pet|חיית מחמד|My *pet* is a small dog.|desk;camp;fan
+plus|ועוד (+)|Two *plus* two is four.|of;at;and
+rent|שכר דירה; לשכור|We *rent* a small flat.|hit;let;stop
+Say it again please|תגיד/י שוב בבקשה|I didn't hear you. *Say it again please*.|Show me;Tell a story;Sit down
+see you later|נתראה אחר כך|Bye, Dan! *See you later*!|Good luck;Take care;Well done
+Show me …|תראה/י לי…|*Show me* your new shoes!|Tell a story;Who has;Say it again
+six|שש, שישה|A week has *six* days of school in Israel.|ten;three;fifth
+soft|רך|The baby's hair is very *soft*.|mad;lost;top
+spend|להוציא (כסף); לבלות (זמן)|Don't *spend* all your money on candy!|rent;hit;stop
+stand|לעמוד|*Stand* in a line, please.|swim;let;hit
+stop|לעצור, להפסיק|*Stop*! The light is red.|stand;spend;swim
+swim|לשחות|Fish *swim* in the sea.|stand;hit;rent
+take a picture|לצלם תמונה|Smile! I want to *take a picture*.|tell a story;wait for;sit down
+Take care!|שמור/י על עצמך!|Bye, Grandma! *Take care!*|Good luck;Well done;No problem
+Tell a story|ספר/י סיפור|Dad, please *tell a story* before I sleep.|Show me;Say it again;Take a picture
+ten|עשר, עשרה|I have *ten* fingers.|six;three;fifth
+that|ההוא, ההיא|Look at *that* big bird!|the;it;its
+the|ה־ (מילית יידוע)|*The* sun is hot today.|a;that;its
+their|שלהם/שלהן|Dan and Maya love *their* cat.|them;they;its
+them|אותם/אותן|I love my parents. I call *them* every day.|they;their;us
+they|הם/הן|Dan and Maya are friends. *They* play together.|them;their;we
+This is a/an …|זה/זאת…|*This is an* apple.|It is my;Who has;Show me
+This is my …|זה ה… שלי|*This is my* brother, Dan.|It is a;Who has;Show me
+three|שלוש, שלושה|A triangle has *three* sides.|six;ten;fifth
+to|ל־, אל|I go *to* school every day.|of;at;in
+Today is … (weather: rainy, hot, cold, nice)|היום… (מזג אוויר: גשום, חם, קר, נעים)|*Today is* rainy. Take an umbrella.|This is my;It is a;My name is
+top|ראש, החלק העליון|The cat is on the *top* of the car.|bit;lot;fact
+us|אותנו, לנו|Come and play with *us*!|them;her;him
+wait for|לחכות ל־|We *wait for* the bus every morning.|get up;go away;sit down
+We like to …|אנחנו אוהבים ל…|*We like to* play in the park.|I have;Who has;Show me
+Well done!|כל הכבוד!|You got 100 on the test! *Well done!*|Good luck;Take care;No problem
+What (fruit / vegetable / sport) do you like?|איזה (פרי / ירק / ספורט) את/ה אוהב/ת?|*What fruit do you like?* I like apples.|Where do you live;How old are you;Who has it
+What color is your …?|באיזה צבע ה… שלך?|*What color is your* bag? It's blue.|How old are you;Where is the;Who has
+What is it?|מה זה?|There is a box on the table. *What is it?*|Who is this;Where is it;How are you
+What is this? What's this?|מה זה?|*What's this?* It's a pencil.|Who's this;Where's this;How's this
+What's (what is) your name?|מה השם שלך?|"*What's your name?*" "My name is Dan."|How old are you;Where do you live;How are you
+What's the matter?|מה קרה?|You are crying. *What's the matter?*|Who has it;How are you;What is it
+Where do you live?|איפה את/ה גר/ה?|"*Where do you live?*" "In Haifa."|How old are you;What's your name;How are you
+Where is the …? Where's the …|איפה ה…?|*Where is the* bus stop?|Who is the;What is the;How is the
+Who has …?|למי יש…?|*Who has* a red pencil?|Who is;What is;Where is
+Who is this? Who's this?|מי זה/זאת?|*Who's this?* It's my sister.|What's this;Where's this;How's this
+Yes, please|כן, בבקשה|"Do you want some cake?" "*Yes, please*."|No problem;Well done;Fine
+you|את/ה, אתם/אתן; אותך|I love *you*, Mom!|us;them;him
+sit down|לשבת|Please *sit down* on the chair.|get up;go away;wait for
+a lot/lots|הרבה|I have *a lot* of friends at school.|a bit;a few;no one
+a quarter to/a quarter past|רבע ל־ / רבע אחרי|It's *a quarter past* seven. Hurry up!|half past;o'clock;a lot
+adult|מבוגר|This movie is for *adults*, not for kids.|baby;uncle;farmer
+air|אוויר|Open the window. We need fresh *air*.|rain;wind;grass
+airplane/plane|מטוס|We flew to London in a big *plane*.|train;boat;horse
+alphabet|אלף־בית|There are 26 letters in the English *alphabet*.|verb;language;card
+ambulance|אמבולנס|The *ambulance* took him to the hospital.|train;boat;plane
+among|בין (הרבה)|The cat is hiding *among* the trees.|below;by;at
+anybody|מישהו (בשאלה); אף אחד (בשלילה)|Is *anybody* at home?|someone;everywhere;somewhere
+anything else|עוד משהו|Do you want *anything else* to drink?|the rest;a lot;anywhere
+anyway|בכל מקרה, בכל זאת|It was cold, but we went to the beach *anyway*.|anywhere;slowly;badly
+anywhere|בכל מקום; לשום מקום|I can't find my keys *anywhere*.|anyway;anybody;slowly
+apple|תפוח|An *apple* a day is good for you.|banana;potato;cake
+April|אפריל|Passover is usually in *April*.|August;June;March
+arm|זרוע, יד|He broke his *arm* playing football.|neck;nose;ear
+art|אמנות|I love *art*. I paint every day.|club;card;band
+August|אוגוסט|It is very hot in *August*.|April;June;May
+aunt/auntie|דודה|My *aunt* is my mother's sister.|uncle;wife;husband
+badly|רע, באופן גרוע|He sings *badly*. Please stop!|slowly;easily;anyway
+bake|לאפות|Let's *bake* a cake for Mom.|cook;choose;laugh
+ball|כדור|Throw me the *ball*!|bird;card;cup
+banana|בננה|Monkeys love to eat *bananas*.|apples;potatoes;eggs
+band|להקה|My brother plays the guitar in a *band*.|club;bank;group
+bank|בנק|I keep my money in the *bank*.|park;farm;zoo
+bath|אמבטיה|The baby takes a *bath* every evening.|seat;plate;floor
+be called|להיקרא, שמו|My dog *is called* Max.|is going;is lost;is mad
+beach|חוף ים|We play in the sand at the *beach*.|bank;office;village
+below|מתחת ל־|Write your name *below* the picture.|among;by;at
+bird|ציפור|A *bird* is singing in the tree.|fish;cow;sheep
+biscuit|ביסקוויט, עוגייה|I eat a *biscuit* with my tea.|salad;rice;salt
+blouse|חולצה (לאישה)|She is wearing a white *blouse*.|coat;jacket;shoe
+boat|סירה|We went on a *boat* on the lake.|train;plane;bus
+butter|חמאה|I put *butter* on my bread.|sugar;salt;rice
+by|ב־, באמצעות; ליד|I go to school *by* bus.|among;below;at
+bye|ביי, להתראות|*Bye*, Grandma! See you tomorrow.|hey;hi;sorry
+cake|עוגה|We eat chocolate *cake* on my birthday.|rice;salad;salt
+capital letter|אות גדולה|Start a sentence with a *capital letter*.|first name;fast food;the rest
+card|כרטיס, כרטיס ברכה|I wrote a birthday *card* for my friend.|cake;cup;clock
+care|לדאוג, אכפתיות; טיפול|Nurses *care* for sick people.|bake;cook;laugh
+cellphone|טלפון נייד|Turn off your *cellphone* in class.|clock;card;guitar
+chicken|תרנגולת, עוף|We have *chicken* and rice for dinner.|cow;sheep;horse
+choose|לבחור|You can *choose* one ice cream.|lose;win;bake
+cinema|קולנוע|Let's go to the *cinema* and see a movie.|hospital;bank;hotel
+city|עיר|Tel Aviv is a big *city*.|village;farm;river
+clever|חכם, פיקח|She is very *clever*. She knows all the answers.|fat;thin;heavy
+clock|שעון (קיר)|Look at the *clock*. It's three o'clock.|card;cup;plate
+clothes|בגדים|I need new *clothes* for the party.|shoes;cups;plates
+club|מועדון, חוג|I go to a dance *club* every Monday.|band;bank;park
+coat|מעיל|It's cold. Put on your *coat*.|blouse;shoe;card
+come from|להגיע מ־, להיות מ־|I *come from* Israel.|go down;live in;wait for
+conversation|שיחה|We had a long *conversation* on the phone.|alphabet;verb;language
+cook|לבשל|My dad likes to *cook* dinner.|bake;choose;laugh
+corner|פינה|The shop is on the *corner* of the street.|floor;line;table
+cow|פרה|We get milk from a *cow*.|horse;sheep;bird
+cup|כוס, ספל|Would you like a *cup* of tea?|plate;fork;knife
+customer|לקוח|The *customer* paid for the shoes.|waiter;driver;worker
+daddy|אבא|*Daddy*, can you read me a story?|uncle;husband;teacher
+dinner|ארוחת ערב|We eat *dinner* at seven o'clock.|lunch;salad;picnic
+document|מסמך|Please sign this *document*.|clock;card;plate
+dollar|דולר|This book costs ten *dollars*.|price;card;meal
+Don't forget …|אל תשכח/י…|*Don't forget* your lunch!|Don't worry;How about;Would you like
+don't worry|אל תדאג/י|*Don't worry*. Everything will be OK.|Don't forget;How about;Would you like
+driver|נהג|The bus *driver* stopped at the station.|waiter;farmer;singer
+ear|אוזן|I have a pain in my *ear*.|eye;arm;leg
+easily|בקלות|She won the race *easily*.|badly;slowly;anyway
+east|מזרח|The sun comes up in the *east*.|west;corner;top
+eight|שמונה|A spider has *eight* legs.|eleven;eighteen;eighty
+eighteen|שמונה עשרה|She is *eighteen* years old.|eighty;eight;eleven
+eighty|שמונים|My grandfather is *eighty* years old.|eighteen;eight;fifty
+eleven|אחת עשרה|A football team has *eleven* players.|seven;twelve;eight
+everywhere|בכל מקום|There are flowers *everywhere* in spring.|anywhere;somewhere;anyway
+eye|עין|She has blue *eyes*.|ears;arms;legs
+farm|חווה|There are cows and sheep on the *farm*.|bank;city;office
+farmer|חקלאי|The *farmer* grows vegetables.|waiter;driver;singer
+fast food|מזון מהיר|Pizza and burgers are *fast food*.|first name;capital letter;the rest
+fat|שמן|The cat is very *fat*. It eats a lot.|thin;clever;tired
+February|פברואר|*February* is a short month.|April;August;June
+fifteen|חמש עשרה|I am *fifteen* years old.|fifty;five;fourteen
+fifty|חמישים|There are *fifty* students in the hall.|fifteen;five;forty
+finger|אצבע|I have five *fingers* on each hand.|ears;eyes;teeth
+first name|שם פרטי|My *first name* is Noa.|capital letter;fast food;the rest
+fish|דג|A *fish* lives in water.|bird;cow;horse
+five|חמש|I have *five* fingers on my hand.|four;fifteen;fifty
+flat|דירה|We live in a small *flat* in the city.|farm;floor;park
+floor|רצפה; קומה|Don't put your bag on the *floor*.|table;seat;corner
+fork|מזלג|We eat salad with a *fork*.|cup;plate;card
+forty|ארבעים|My mother is *forty* years old.|fourteen;four;fifty
+four|ארבע|A dog has *four* legs.|five;fourteen;forty
+fourteen|ארבע עשרה|He is *fourteen* years old.|forty;four;fifteen
+fourth|רביעי (במספר)|We live on the *fourth* floor.|third;tenth;four
+friendly|ידידותי, חברותי|Our new neighbor is very *friendly*.|heavy;fat;rainy
+fruit|פרי, פירות|Apples and bananas are *fruit*.|meat;rice;salt
+garlic|שום|Put some *garlic* in the soup.|sugar;butter;juice
+go down|לרדת|*Go down* the stairs carefully.|come from;go shopping;wait for
+go shopping|ללכת לקניות|On Friday we *go shopping* at the market.|go down;come from;take a picture
+goal|שער (בספורט); גול|He kicked the ball into the *goal*.|line;floor;corner
+good afternoon / good night|צהריים טובים / לילה טוב|I'm going to sleep. *Good night*, Mom!|good luck;well done;take care
+grandchild|נכד, נכדה|My grandmother has ten *grandchildren*.|uncles;wives;parents
+grandfather|סבא|My *grandfather* is eighty years old.|uncle;husband;daddy
+grandmother|סבתא|My *grandmother* makes great cakes.|aunt;wife;waitress
+grandparent|סבא או סבתא|I visit my *grandparents* every Saturday.|uncles;parents;farmers
+grass|דשא|The children play on the green *grass*.|air;rain;wind
+gray|אפור|The sky is *gray*. It will rain soon.|pink;orange;sunny
+ground|אדמה, קרקע|The apple fell to the *ground*.|floor;corner;line
+group|קבוצה|Work in a *group* of four.|band;club;line
+guitar|גיטרה|He plays the *guitar* in a band.|clock;card;ball
+half past one / two / three, etc.|אחת וחצי / שתיים וחצי / שלוש וחצי וכו'|It's *half past* seven. Time for school!|a quarter to;o'clock;a lot
+heart|לב|Your *heart* works all the time.|ear;knee;neck
+heavy|כבד|This bag is too *heavy*. I can't carry it.|thin;friendly;sunny
+hers|שלה|This pen is not mine. It's *hers*.|his;ours;she
+hey|היי! (קריאה)|*Hey*! Wait for me!|bye;hi;sorry
+hi|היי, שלום|*Hi*, Dan! How are you?|bye;hey;sorry
+his|שלו|Dan lost *his* keys.|hers;ours;she
+holiday|חופשה; חג|We go to Eilat for the summer *holiday*.|homework;weekend;picnic
+homework|שיעורי בית|I do my *homework* after school.|holiday;lunch;picnic
+horse|סוס|She can ride a *horse*.|cow;sheep;monkey
+hospital|בית חולים|The doctor works in a *hospital*.|hotel;cinema;bank
+hotel|מלון|We stayed in a *hotel* by the sea.|hospital;office;zoo
+How about ...?|מה דעתך על…?|*How about* pizza for dinner?|Would you like;Don't forget;Don't worry
+husband|בעל|Her *husband* is a doctor.|wife;aunt;uncle
+Israel|ישראל|I live in *Israel*.|August;Tuesday;English
+jacket|ז'קט, מעיל קצר|Take a *jacket*. It's cold in the evening.|blouse;shoe;plate
+juice|מיץ|I drink orange *juice* every morning.|butter;rice;salt
+July|יולי|*July* is a summer month.|June;April;March
+June|יוני|School ends in *June*.|July;May;March
+king|מלך|The *king* lives in a big palace.|husband;farmer;waiter
+kitchen|מטבח|Mom is cooking in the *kitchen*.|bath;corner;office
+knee|ברך|I fell and hurt my *knee*.|nose;ear;eye
+knife|סכין|Cut the bread with a *knife*.|cup;plate;fork
+language|שפה|Hebrew is my first *language*.|alphabet;verb;letter
+laugh|לצחוק|The children *laugh* at the funny clown.|cook;bake;choose
+leg|רגל|A chicken has two *legs*.|arms;ears;eyes
+line|קו; שורה|Draw a *line* under the word.|corner;floor;goal
+live in/at|לגור ב־|We *live in* a small flat.|come from;go down;wait for
+lose|לאבד; להפסיד|Don't *lose* your keys!|choose;win;bake
+lunch|ארוחת צהריים|We eat *lunch* at school at noon.|dinner;salad;cake
+March|מרץ|Spring starts in *March*.|May;June;April
+May|מאי|*May* is the fifth month of the year.|March;July;June
+meal|ארוחה|Breakfast is the first *meal* of the day.|price;plate;picnic
+meat|בשר|Some people don't eat *meat*.|fruit;rice;juice
+Miss|מיס (פנייה לאישה לא נשואה / למורה)|Good morning, *Miss* Cohen!|Mr;king;uncle
+mobile|טלפון נייד|Call me on my *mobile*.|clock;card;guitar
+monkey|קוף|The *monkey* is eating a banana.|cow;horse;sheep
+neck|צוואר|A giraffe has a very long *neck*.|knee;nose;finger
+nine|תשע|A cat has *nine* lives.|nineteen;ninety;eight
+nineteen|תשע עשרה|She is *nineteen* years old.|ninety;nine;eighteen
+ninety|תשעים|My great-grandmother is *ninety*.|nineteen;nine;eighty
+noise|רעש|Please don't make *noise*. The baby is sleeping.|wind;rain;air
+nose|אף|I smell with my *nose*.|ear;eye;knee
+November|נובמבר|*November* comes after October.|December;September;October
+October|אוקטובר|The holidays are in *October* this year.|November;September;August
+office|משרד|My mother works in an *office*.|kitchen;farm;zoo
+Olympic Games|המשחקים האולימפיים|Athletes from all over the world come to the *Olympic Games*.|fast food;first name;capital letter
+on the left / on the right|משמאל / מימין|The bank is *on the left*, and the park is *on the right*.|on the top;in the corner;by bus
+one|אחת, אחד|I have *one* brother.|two;three;first
+orange|כתום; תפוז|A carrot is *orange*.|pink;gray;green
+ours|שלנו|This house is *ours*.|hers;his;theirs
+parent|הורה|My *parents* are teachers.|grandchildren;uncles;farmers
+park|פארק, גן ציבורי|The kids play in the *park*.|bank;office;hotel
+party|מסיבה|Come to my birthday *party*!|picnic;meal;office
+pass|לעבור (מבחן)|I studied hard, so I will *pass* the test.|lose;bake;laugh
+picnic|פיקניק|We had a *picnic* in the park.|party;homework;office
+pink|ורוד|She has a *pink* dress.|gray;orange;sunny
+pizza|פיצה|We ordered a *pizza* for dinner.|butter;salt;garlic
+plant|צמח|Water the *plant* every day.|clock;card;plate
+plate|צלחת|Put the cake on a *plate*.|cup;fork;knife
+player|שחקן|He is the best *player* in the team.|waiter;farmer;driver
+potato|תפוח אדמה|I like *potatoes* with my chicken.|apples;bananas;eggs
+present|מתנה|I got a *present* for my birthday.|price;plate;picnic
+price|מחיר|What is the *price* of this shirt?|dollar;card;meal
+put on/in/down|לשים על / ב־ / להניח|*Put* your books *on* the desk.|take;choose;lose
+rain|גשם|There is a lot of *rain* in winter.|air;grass;wind
+rainy|גשום|It's a *rainy* day. Take an umbrella.|sunny;windy;gray
+restaurant|מסעדה|We ate dinner at a *restaurant*.|hospital;office;station
+rice|אורז|We eat chicken and *rice*.|butter;salt;juice
+river|נהר|The Jordan is a *river* in Israel.|sea;beach;street
+salad|סלט|I make a *salad* with tomatoes and cucumbers.|cake;butter;juice
+salt|מלח|The soup needs some *salt*.|sugar;rice;juice
+sandwich|כריך|I take a *sandwich* to school.|salad;cake;meat
+sea|ים|We swim in the *sea* in summer.|river;street;park
+seat|מושב, מקום ישיבה|Please take a *seat*.|plate;floor;table
+September|ספטמבר|School starts in *September*.|November;October;December
+seven|שבע|There are *seven* days in a week.|seventeen;seventy;six
+seventeen|שבע עשרה|My sister is *seventeen*.|seventy;seven;sixteen
+seventy|שבעים|My grandmother is *seventy*.|seventeen;seven;sixty
+she|היא|This is Maya. *She* is my friend.|he;they;we
+sheep|כבשה, כבשים|The *sheep* are eating grass.|cows;horses;birds
+shoe|נעל|I need new *shoes*.|coats;blouses;cups
+shoulder|כתף|He carries his bag on his *shoulder*.|nose;finger;ear
+singer|זמר, זמרת|She is a famous *singer*.|driver;farmer;waiter
+sixteen|שש עשרה|He is *sixteen* years old.|sixty;six;seventeen
+sixty|שישים|There are *sixty* minutes in an hour.|sixteen;six;seventy
+slowly|לאט|Please speak *slowly*.|easily;badly;anyway
+someone|מישהו|*Someone* is at the door.|anybody;no one;everywhere
+somewhere|איפשהו|My keys are *somewhere* in the house.|anywhere;everywhere;anyway
+station|תחנה|Meet me at the train *station*.|office;hotel;kitchen
+stay|להישאר|It's raining. Let's *stay* at home.|lose;choose;travel
+store|חנות|I buy milk at the *store*.|office;station;farm
+street|רחוב|I live on Herzl *Street*.|river;sea;corner
+study|ללמוד|I *study* English at school.|stay;travel;cook
+sugar|סוכר|Do you want *sugar* in your tea?|salt;rice;garlic
+sunny|שמשי|It's a *sunny* day. Let's go to the beach.|rainy;windy;gray
+table|שולחן|Put the plates on the *table*.|floor;seat;corner
+teacher|מורה|My *teacher* helps me read.|waiter;farmer;driver
+tenth|עשירי (במספר)|October is the *tenth* month of the year.|third;fourth;ten
+the rest|השאר, היתר|I ate one cookie and gave *the rest* to my brother.|a lot;anything else;first name
+thin|רזה; דק|The cat is very *thin*. Give it food.|fat;heavy;clever
+third|שלישי (במספר)|March is the *third* month of the year.|fourth;tenth;three
+thirteen|שלוש עשרה|She is *thirteen* years old.|thirty;three;fourteen
+thirty|שלושים|There are *thirty* days in June.|thirteen;three;forty
+Thursday|יום חמישי|On *Thursday* I have English class.|Tuesday;Wednesday;weekend
+tired|עייף|I'm *tired*. I want to sleep.|heavy;sunny;friendly
+tooth|שן|I have a pain in my *tooth*.|knee;neck;nose
+train|רכבת|We go to Tel Aviv by *train*.|boat;plane;horse
+travel|לטייל, לנסוע|I love to *travel* to new places.|stay;study;lose
+Tuesday|יום שלישי|*Tuesday* comes after Monday.|Thursday;Wednesday;weekend
+twelve|שתים עשרה|There are *twelve* months in a year.|twenty;two;eleven
+twenty|עשרים|There are *twenty* students in my class.|twelve;two;thirty
+two|שתיים, שניים|I have *two* eyes.|one;twelve;twenty
+uncle|דוד|My *uncle* is my father's brother.|aunt;wife;husband
+vegetable|ירק|A tomato is a *vegetable*.|fruit;meat;cake
+verb|פועל (בדקדוק)|"Run" is a *verb*.|alphabet;language;letter
+village|כפר|My grandparents live in a small *village*.|city;office;station
+visit|לבקר|We *visit* Grandma every Saturday.|stay;travel;choose
+waiter|מלצר|The *waiter* brought us the food.|driver;farmer;singer
+waitress|מלצרית|The *waitress* gave us the menu.|singer;wife;aunt
+warm|חמים|Wear a *warm* coat in winter.|thin;heavy;rainy
+we|אנחנו|*We* are good friends.|they;she;he
+weather|מזג אוויר|The *weather* is nice today.|wind;rain;air
+Wednesday|יום רביעי|*Wednesday* is in the middle of the week.|Thursday;Tuesday;weekend
+weekend|סוף שבוע|What are you doing this *weekend*?|holiday;Tuesday;homework
+west|מערב|The sun goes down in the *west*.|east;corner;top
+wife|אישה, רעיה|His *wife* is a nurse.|husband;uncle;daddy
+win|לנצח; לזכות|I want to *win* the game.|lose;stay;bake
+wind|רוח|The *wind* is very strong today.|rain;grass;air
+windy|סוער, יש רוח|It's *windy*. Hold your hat!|sunny;rainy;warm
+wine|יין|They drink *wine* on Friday night.|juice;butter;salt
+winner|מנצח, זוכה|The *winner* gets a prize.|player;singer;worker
+worker|עובד|The factory has 100 *workers*.|winners;players;singers
+would like|הייתי רוצה|I *would like* a cup of tea, please.|would win;would lose;would stay
+Would you like …?|את/ה רוצה…? (בנימוס)|*Would you like* some cake?|How about;Don't forget;Don't worry
+zoo|גן חיות|We saw lions at the *zoo*.|farm;office;bank
+a bit|קצת|I'm *a bit* tired today.|a while;a lot;as usual
+a while|זמן מה|Wait *a while*. I'll be right back.|a bit;a lot;just now
+a.m.|לפני הצהריים (בשעות)|School starts at 8 *a.m.*|noon;lunchtime;o'clock
+account|חשבון (בנק)|I have a bank *account*.|accident;camera;folder
+act|לפעול; מעשה|We must *act* fast to help him.|advise;climb;feed
+advice|עצה|Can you give me some *advice*?|effort;decision;chance
+advise|לייעץ|The doctor *advised* me to rest.|collect;climb;fill
+against|נגד|Our team played *against* a strong team.|along;around;through
+all sorts of|כל מיני|The shop sells *all sorts of* toys.|as well as;except for;a while
+along|לאורך|We walked *along* the beach.|against;through;opposite
+anywhere else|בשום מקום אחר; בכל מקום אחר|I don't want to live *anywhere else*.|a while;as usual;the middle
+Arabic|ערבית|My neighbor speaks Hebrew and *Arabic*.|Hebrew;science;vocabulary
+around|מסביב ל־|We sat *around* the table.|along;against;through
+artist|אמן|The *artist* painted a beautiful picture.|pilot;nurse;reader
+as … as|… כמו…|Dan is *as* tall *as* his father.|so … that;too … to;both … and
+as usual|כרגיל|*As usual*, he was late.|a while;as well as;just now
+as well as|וגם, בנוסף ל־|She speaks French *as well as* English.|as usual;except for;instead
+asleep|ישן, רדום|The baby is *asleep*. Be quiet.|awake;empty;crazy
+bathroom|חדר אמבטיה|I brush my teeth in the *bathroom*.|bedroom;kitchen;hall
+be going to|עומד ל־ (עתיד)|It *is going to* rain. Take an umbrella.|is used to;is about;is happy
+beard|זקן (שיער)|My grandfather has a long white *beard*.|lip;finger;nose
+bedroom|חדר שינה|My *bedroom* is small but nice.|bathroom;kitchen;hall
+beer|בירה|My dad drinks a *beer* with his dinner.|cheese;jam;soup
+bicycle|אופניים|I ride my *bicycle* to school.|camera;doll;engine
+born/be born|נולד|I *was born* in 2015.|was dead;was asleep;was married
+bottom|תחתית|Write your name at the *bottom* of the page.|front;roof;field
+break your arm/leg|לשבור את היד/הרגל|Be careful! Don't *break your leg*!|lose your key;fill your cup;wash your hands
+bright|בהיר, מואר|The sun is very *bright* today.|deep;dead;lazy
+camera|מצלמה|Take a picture with my *camera*.|engine;keyboard;folder
+candy|ממתק, סוכריות|Don't eat too much *candy*.|cheese;soup;steak
+chance|הזדמנות; סיכוי|Give me one more *chance*!|advice;effort;reason
+cheese|גבינה|I like bread with *cheese*.|candy;beer;cream
+circle|עיגול|Draw a *circle* around the right answer.|square;line;star
+classmate|חבר לכיתה|Dan is my *classmate*. We sit together.|member;visitor;reader
+climb|לטפס|The cat can *climb* the tree.|collect;feed;fill
+cloud|ענן|There is a big dark *cloud* in the sky.|storm;wave;smoke
+clown|ליצן|The *clown* made the children laugh.|pilot;artist;nurse
+collect|לאסוף|I *collect* stamps from all over the world.|climb;feed;describe
+come along|לבוא (איתנו)|We're going to the park. Do you want to *come along*?|come in;come home;get down
+come home|לחזור הביתה|Dad *comes home* at six o'clock.|come in;come along;get on
+come in|להיכנס|The door is open. *Come in*!|come home;get off;hold on
+comfortable|נוח|This chair is very *comfortable*.|crazy;narrow;lazy
+company|חברה (עסק)|My mother works for a big *company*.|competition;department;member
+competition|תחרות|She won first prize in the *competition*.|company;decision;journey
+complete|להשלים; שלם|*Complete* the sentences with the right words.|contain;describe;climb
+contain|להכיל|This box *contains* old books.|complete;collect;describe
+cookie|עוגייה|Grandma baked chocolate *cookies*.|cheeses;onions;steaks
+correct|נכון|Your answer is *correct*. Well done!|empty;crazy;narrow
+countryside|כפר, אזור כפרי|We drove through the green *countryside*.|department;dining room;bathroom
+cover|לכסות; כיסוי|*Cover* the cake with a towel.|collect;climb;feed
+crazy|משוגע|You want to swim in winter? You're *crazy*!|comfortable;correct;famous
+cream|שמנת, קרם|I like strawberries with *cream*.|beer;onion;steak
+dance|לרקוד; ריקוד|Let's *dance* to the music!|climb;feed;fill
+dead|מת|The plant is *dead*. Nobody watered it.|asleep;bright;huge
+decision|החלטה|It was a hard *decision*.|difference;depth;effort
+deep|עמוק|The sea is very *deep* here.|wide;narrow;low
+department|מחלקה|He works in the sales *department*.|dining room;competition;countryside
+depth|עומק|The *depth* of the pool is two meters.|difference;decision;effort
+describe|לתאר|*Describe* your best friend.|contain;collect;climb
+die|למות|Plants *die* without water.|dance;feed;fill
+difference|הבדל|What is the *difference* between the two pictures?|decision;depth;chance
+dining room|פינת אוכל, חדר אוכל|We eat dinner in the *dining room*.|bathroom;bedroom;countryside
+direct|ישיר|Is there a *direct* bus to Haifa?|double;deep;dead
+do the cleaning/cooking|לנקות / לבשל (את עבודות הבית)|On Friday I *do the cleaning* at home.|have fun;make do;give out
+Do you mind …?|אכפת לך…? (בקשה מנומסת)|*Do you mind* closing the window?|I don't mind;Guess what;I mean
+doll|בובה|My little sister plays with her *doll*.|camera;folder;engine
+don't need to / needn't|לא צריך ל־|You *don't need to* bring food. We have a lot.|had better;plan to;remember to
+double|כפול|I'll have a *double* ice cream, please.|direct;empty;huge
+downstairs|למטה (בקומה למטה)|The kitchen is *downstairs*.|upstairs;outside;opposite
+drawing|ציור|Look at my *drawing* of a horse!|decision;depth;effort
+during|במהלך, בזמן|Don't talk *during* the test.|against;along;through
+earlier|קודם, מוקדם יותר|I saw her *earlier* today.|later;nearly;ever
+effort|מאמץ|Learning a language takes a lot of *effort*.|advice;chance;depth
+eighth|שמיני (במספר)|August is the *eighth* month of the year.|eighty;eighteen;quarter
+either|גם (בשלילה); אחד מהשניים|I don't like tea, and she doesn't *either*.|else;ever;yet
+elephant|פיל|An *elephant* has big ears.|rabbit;mouse;pig
+else|אחר, עוד|Do you want anything *else*?|either;ever;yet
+empty|ריק; לרוקן|The box is *empty*. There is nothing in it.|double;huge;wet
+engine|מנוע|The car *engine* is making a strange noise.|camera;keyboard;doll
+enjoy yourself|תהנה/י|Have a good time at the party! *Enjoy yourself*!|Guess what;Hold on;Hang on
+especially|במיוחד|I love fruit, *especially* apples.|exactly;fairly;nearly
+ever|אי פעם|Have you *ever* been to London?|either;else;yet
+exactly|בדיוק|It's *exactly* nine o'clock.|especially;fairly;probably
+exam|מבחן, בחינה|I have an English *exam* tomorrow.|quiz;form;folder
+excellent|מצוין|Your work is *excellent*!|lazy;narrow;empty
+except|חוץ מ־|Everyone came *except* Dan.|during;against;along
+except for|חוץ מ־|The shop is open every day *except for* Saturday.|as well as;all sorts of;instead
+explain|להסביר|Can you *explain* this word to me?|describe;complete;contain
+fail|להיכשל|If you don't study, you may *fail* the test.|feed;fill;follow
+fairly|די, למדי|The test was *fairly* easy.|exactly;especially;nearly
+famous|מפורסם|She is a *famous* singer.|lazy;empty;narrow
+feed|להאכיל|Don't forget to *feed* the cat.|fill;fail;follow
+feeling|הרגשה, תחושה|I have a strange *feeling* in my stomach.|effort;depth;difference
+field|שדה, מגרש|The cows are in the *field*.|hill;island;forest
+fill|למלא|*Fill* the glass with water.|feed;fail;follow
+final|סופי, אחרון; גמר|This is the *final* question.|double;direct;empty
+folder|תיקייה|Keep your papers in a *folder*.|camera;engine;doll
+follow|ללכת אחרי; לעקוב|*Follow* me. I know the way.|fill;feed;fail
+football|כדורגל|The boys play *football* in the park.|tennis;quiz;exam
+forest|יער|Many animals live in the *forest*.|field;island;hill
+form|טופס|Please fill in this *form*.|folder;exam;quiz
+front|חזית, קדימה|I sit in the *front* of the class.|bottom;roof;field
+gate|שער|Close the *gate* so the dog can't get out.|hall;roof;field
+get better|להבריא, להשתפר|I hope you *get better* soon.|get down;get off;get on
+get cancer/flu|לחלות בסרטן / שפעת|Wash your hands so you don't *get flu*.|get off;get on;get in
+get down|לרדת|*Get down* from the table!|get in;get better;get on
+get in|להיכנס (למכונית)|*Get in* the car. We're late!|get down;get off;get better
+get off|לרדת (מאוטובוס, רכבת)|*Get off* the bus at the next stop.|get on;get in;get better
+get on|לעלות (על אוטובוס, רכבת)|*Get on* the bus quickly.|get off;get down;get better
+give in|להגיש; להיכנע|Please *give in* your homework on Monday.|give out;hold on;hang on
+give out|לחלק|The teacher will *give out* the tests.|give in;get on;hang on
+glasses|משקפיים|I can't read without my *glasses*.|jeans;tights;keyboards
+good evening!|ערב טוב!|*Good evening!* Welcome to the show.|Guess what;Hold on;Hang on
+gram|גרם|I need 200 *grams* of cheese.|quarters;pairs;sets
+grill|לצלות על האש|Let's *grill* meat in the park.|feed;fill;pour
+Guess what!|נחש/י מה!|*Guess what!* I won the game!|Hold on;Hang on;I mean
+gun|אקדח, רובה|The police officer has a *gun*.|ring;mug;stamp
+half-price|חצי מחיר|Shoes are *half-price* today.|double;final;direct
+hall|מסדרון; אולם|Wait for me in the *hall*.|roof;field;gate
+hang on|רגע, חכה רגע|*Hang on*! I'm coming.|hold on;give in;get on
+happy to|שמח ל־|I'm *happy to* help you.|plan to;need to;remember to
+hate|לשנוא|I *hate* cold weather.|hold;fill;kick
+have fun / a nice time / a problem|ליהנות / לבלות יפה / שיש בעיה|We *have fun* at the beach.|make do;give in;get on
+Hebrew|עברית|I speak *Hebrew* at home.|Arabic;science;vocabulary
+helicopter|מסוק|The *helicopter* flew over the sea.|engine;railway;platform
+hill|גבעה|Our house is on top of a *hill*.|field;island;hole
+hold on|חכה רגע; להחזיק חזק|*Hold on*, I'll get my coat.|hang on;give out;get in
+hole|חור|There is a *hole* in my sock.|hill;field;roof
+homemaker|עקרת בית|My aunt is a *homemaker*. She takes care of the house.|pilot;nurse;artist
+however|אבל, עם זאת|It was raining. *However*, we went out.|instead;either;yet
+huge|ענק|An elephant is a *huge* animal.|narrow;lazy;wet
+I don't mind|לא אכפת לי, לא מפריע לי|"Tea or coffee?" "*I don't mind*."|I mean;Guess what;Hang on
+I mean|אני מתכוונת, כלומר|It's cold. *I mean*, really cold!|I don't mind;Guess what;Hold on
+had better|כדאי ש־|You *had better* hurry. The bus is coming.|need to;plan to;happy to
+ice|קרח|Put some *ice* in my drink.|oil;jam;soap
+ice cream|גלידה|I want a chocolate *ice cream*.|cream cheese;onion soup;jam
+imagine|לדמיין|*Imagine* you are a bird.|include;join;kick
+include|לכלול|The price *includes* breakfast.|imagine;join;kick
+information|מידע|I need *information* about the trip.|instructions;knowledge;vocabulary
+instead|במקום זאת|I don't like tea. I drink coffee *instead*.|however;either;yet
+instructions|הוראות|Read the *instructions* before you start.|information;knowledge;vocabulary
+Internet|אינטרנט|I found the answer on the *Internet*.|keyboard;screen;program
+island|אי|Cyprus is an *island*.|hill;field;forest
+itself|את עצמו/עצמה (לדבר או לבעל חיים)|The cat is cleaning *itself*.|theirs;yours;mine
+jam|ריבה|I eat bread with strawberry *jam*.|soap;oil;ice
+jeans|ג'ינס|She is wearing blue *jeans*.|glasses;tights;socks
+join|להצטרף|Do you want to *join* our club?|kick;kill;kiss
+journey|מסע, נסיעה|The *journey* to Eilat takes four hours.|knowledge;moment;reason
+jump|לקפוץ|The cat can *jump* onto the table.|join;kick;kiss
+just now|הרגע, לפני רגע|She called me *just now*.|a while;as usual;not bad
+key|מפתח|I can't open the door. Where is my *key*?|ring;mug;stamp
+keyboard|מקלדת|Type the words on the *keyboard*.|screen;camera;engine
+kick|לבעוט|*Kick* the ball into the goal!|kiss;join;jump
+kill|להרוג|Smoking can *kill* you.|kiss;kick;join
+kiss|לנשק; נשיקה|Mom gave me a *kiss* goodnight.|kick;smile;shower
+knowledge|ידע|Reading gives you a lot of *knowledge*.|information;instructions;journey
+later|מאוחר יותר, אחר כך|I'll call you *later*.|earlier;ever;yet
+lazy|עצלן|He is *lazy*. He never does his homework.|lovely;huge;narrow
+least|הכי פחות|This is the *least* expensive phone.|most;else;either
+leather|עור (חומר)|My bag is made of *leather*.|plastic;wood;soap
+left-hand|שמאלי, בצד שמאל|The bank is on the *left-hand* side of the street.|right-hand;upstairs;downstairs
+lip|שפה (בפה)|She has red *lips*.|beards;knees;necks
+list|רשימה|Make a shopping *list*.|form;quiz;folder
+listen!|תקשיב/י!|*Listen!* Someone is at the door.|Guess what;Hold on;I mean
+living room|סלון|We watch TV in the *living room*.|dining room;bathroom;hall
+look after|לשמור על, לטפל ב־|Can you *look after* my dog this weekend?|look for;get on;hold on
+love|לאהוב|I *love* my family.|hate;kick;kill
+lovely|נחמד, מקסים|What a *lovely* day!|lazy;narrow;noisy
+low|נמוך|The table is too *low* for me.|wide;deep;huge
+lunchtime|שעת ארוחת הצהריים|I'll see you at *lunchtime*.|noon;a.m.;moment
+magazine|מגזין, עיתון|I read a *magazine* about animals.|keyboard;folder;stamp
+make (someone) do|לגרום ל־, להכריח|Mom *makes* me *do* my homework.|plan to;need to;give in
+mark|ציון; לסמן|I got a good *mark* on the test.|quiz;form;list
+market|שוק|We buy fruit at the *market*.|museum;platform;railway
+married|נשוי|My sister is *married*. Her husband is a doctor.|asleep;lazy;dead
+medical|רפואי|He needs *medical* help.|normal;popular;pleasant
+member|חבר (בקבוצה, מועדון)|I'm a *member* of the chess club.|reader;visitor;runner
+million|מיליון|Israel has about ten *million* people.|thousand;quarter;gram
+mine|שלי|This book is *mine*.|yours;theirs;itself
+model|דגם|He built a *model* of a ship.|moment;member;mug
+moment|רגע|Wait a *moment*, please.|model;journey;reason
+mountain|הר|The Hermon is a high *mountain*.|island;field;hill
+mouse|עכבר|The cat is chasing a *mouse*.|rabbit;pig;snake
+Mr|מר (פנייה לגבר)|Good morning, *Mr* Levi!|Mrs;queen;nurse
+Mrs|גברת (פנייה לאישה נשואה)|*Mrs* Cohen is our new teacher.|Mr;king;pilot
+mug|ספל|I drink hot chocolate from a big *mug*.|ring;key;stamp
+museum|מוזיאון|We saw old pictures at the *museum*.|market;platform;railway
+must|חייב|You *must* wear a seat belt in the car.|would;should;either
+narrow|צר|The street is very *narrow*.|wide;deep;huge
+nature|טבע|I love walking in *nature*.|science;knowledge;peace
+nearly|כמעט|It's *nearly* ten o'clock.|exactly;especially;fairly
+need to|צריך ל־|I *need to* study for the test.|plan to;happy to;had better
+negative|שלילי|Don't be so *negative*. Try again!|positive;normal;perfect
+newspaper|עיתון|My grandfather reads the *newspaper* every morning.|keyboard;magazine;folder
+noisy|רועש|The classroom is very *noisy*.|lazy;lovely;narrow
+none|אף אחד, כלום|I had three cookies. Now I have *none*.|least;either;else
+noon|צהריים (12:00)|We eat lunch at *noon*.|a.m.;lunchtime;moment
+normal|רגיל, נורמלי|Today was a *normal* school day.|negative;perfect;popular
+north|צפון|Haifa is in the *north* of Israel.|south;front;bottom
+not bad|לא רע|"How was the test?" "*Not bad*."|not too;I mean;Hang on
+not too|לא יותר מדי|The tea is *not too* hot.|not bad;very much;as usual
+note|פתק|I left a *note* for Mom on the table.|list;mark;form
+notice|מודעה, שלט|Read the *notice* on the door.|note;mark;list
+nurse|אחות (רפואית)|The *nurse* gave me medicine.|pilot;artist;clown
+off|כבוי|The lights are *off*. Nobody is home.|on;through;along
+offer|להציע; הצעה|He *offered* to help me.|order;prefer;pack
+oil|שמן|Fry the eggs in *oil*.|jam;soap;ice
+one / two / three … o'clock|השעה אחת / שתיים / שלוש|It's three *o'clock*. Time to go home.|half past;a quarter;a.m.
+onion|בצל|*Onions* make me cry.|tomatoes;cookies;steaks
+online|מקוון, ברשת|I buy books *online*.|outside;upstairs;opposite
+opposite|מול; הפוך|The bank is *opposite* the park.|through;along;during
+order|להזמין (אוכל, מוצר)|Let's *order* a pizza.|offer;prefer;pour
+outside|בחוץ|The children are playing *outside*.|upstairs;downstairs;opposite
+pack|לארוז|*Pack* your bag for the trip.|pour;pull;pick
+paint|צבע; לצבוע|We *paint* the walls blue.|pack;pour;pull
+pair|זוג|I need a new *pair* of shoes.|set;gram;quarter
+peace|שלום|We all want *peace*.|war;nature;science
+perfect|מושלם|Your English is *perfect*!|normal;negative;popular
+phone|טלפון; לטלפן|I'll *phone* you tonight.|offer;order;remind
+photo|תמונה (צילום)|Look at this *photo* of my family.|drawing;model;stamp
+pick|לבחור; לקטוף|*Pick* a card, any card.|pack;pull;pour
+pig|חזיר|The *pig* lives on the farm.|rabbit;mouse;snake
+pilot|טייס|The *pilot* flies the plane.|nurse;artist;clown
+plan to|לתכנן ל־|We *plan to* visit Paris next year.|need to;happy to;had better
+plastic|פלסטיק|The toy is made of *plastic*.|leather;wood;soap
+platform|רציף|The train leaves from *platform* 2.|railway;market;museum
+pleasant|נעים|The weather is *pleasant* today.|noisy;lazy;narrow
+pocket|כיס|I keep my keys in my *pocket*.|mug;ring;stamp
+point|להצביע|*Point* to the right picture.|pick;pack;pull
+police|משטרה|Call the *police*!|pilot;nurse;queen
+police station|תחנת משטרה|The *police station* is next to the bank.|platform;railway;museum
+popular|פופולרי, אהוב|Football is a *popular* sport.|normal;negative;pleasant
+pour|למזוג, לשפוך|*Pour* the milk into the cup.|pack;pick;pull
+prefer|להעדיף|I *prefer* tea to coffee.|order;offer;remind
+prepare|להכין|Mom *prepares* lunch for us.|prefer;remind;repeat
+president|נשיא|The *president* gave a speech.|queen;pilot;member
+pretty|יפה, חמודה|She is wearing a *pretty* dress.|lazy;noisy;narrow
+prize|פרס|She won first *prize*.|pair;quiz;set
+probably|כנראה|It will *probably* rain tomorrow.|exactly;nearly;especially
+program|תוכנית (טלוויזיה, רדיו)|I watch a funny *program* on TV.|platform;quiz;railway
+pull|למשוך|*Pull* the door to open it.|push;pick;pour
+put away|להחזיר למקום, לסדר|*Put away* your toys.|put out;take off;give out
+put out|לכבות (אש)|The firefighters *put out* the fire.|put away;take off;give in
+quarter|רבע|I ate a *quarter* of the pizza.|pair;gram;set
+queen|מלכה|The *queen* lives in a palace.|president;pilot;nurse
+quiz|חידון, בוחן קצר|We have a short *quiz* in English today.|prize;pair;set
+rabbit|ארנב|The *rabbit* eats carrots.|pig;snake;mouse
+railway|מסילת רכבת|The *railway* goes from Haifa to Tel Aviv.|platform;market;museum
+raincoat|מעיל גשם|Wear a *raincoat*. It's raining.|suitcase;skirt;shirt
+raise|להרים|*Raise* your hand if you know the answer.|pour;pack;pull
+reader|קורא|She is a fast *reader*.|runner;member;visitor
+reason|סיבה|What is the *reason* you are late?|result;moment;journey
+refrigerator|מקרר|Put the milk in the *refrigerator*.|stove;shower;toilet
+relationship|קשר, מערכת יחסים|They have a good *relationship*.|competition;department;decision
+remember to|לזכור ל־|*Remember to* lock the door.|plan to;need to;happy to
+remind|להזכיר|Please *remind* me to call Grandma.|repeat;prefer;order
+repeat|לחזור על|Please *repeat* the word.|remind;prefer;order
+report card|תעודה (בית ספר)|I got a good *report card* this year.|police station;living room;swimming pool
+result|תוצאה|What was the *result* of the game?|reason;moment;journey
+ride|לרכוב|I *ride* my bike to the park.|raise;repeat;remind
+right-hand|ימני, בצד ימין|Write on the *right-hand* page.|left-hand;upstairs;downstairs
+ring|טבעת|She wears a gold *ring*.|mug;key;stamp
+roof|גג|There is a cat on the *roof*.|bottom;front;hall
+ruler|סרגל|Draw a line with a *ruler*.|folder;keyboard;stamp
+runner|רץ|She is a fast *runner*.|reader;member;visitor
+safe|בטוח, מוגן|The children are *safe* at home.|strange;sweet;wet
+same|אותו, זהה|We have the *same* shoes!|several;whole;strange
+save|לחסוך; להציל|I *save* money to buy a bike.|sell;steal;throw
+science|מדעים|In *science* we learn about plants.|Hebrew;Arabic;vocabulary
+screen|מסך|Don't sit too close to the *screen*.|keyboard;stove;roof
+sell|למכור|They *sell* fruit at the market.|save;steal;throw
+set|ערכה, סט|I got a new *set* of pencils.|pair;quarter;gram
+several|כמה, אחדים|I have read this book *several* times.|same;whole;none
+shirt|חולצה|He is wearing a white *shirt*.|skirt;sock;suit
+shop|חנות|I buy bread at the *shop*.|stove;stairs;space
+should|כדאי, צריך|You *should* go to bed early.|must;would;either
+shower|מקלחת; להתקלח|I take a *shower* every morning.|stove;toilet;roof
+since|מאז|I have lived here *since* 2020.|till;through;during
+skirt|חצאית|She is wearing a long *skirt*.|shirt;sock;suit
+smoke|עשן|There is *smoke* coming from the kitchen!|snow;storm;soap
+snack|חטיף|I eat a *snack* after school.|steak;soup;stamp
+snake|נחש|A *snake* has no legs.|rabbit;pig;mouse
+snow|שלג|There is *snow* on Mount Hermon.|smoke;storm;soap
+soap|סבון|Wash your hands with *soap*.|soup;oil;jam
+sock|גרב|I can't find my other *sock*.|skirt;shirt;suit
+sound|צליל, קול|I heard a strange *sound*.|smoke;space;speaker
+soup|מרק|Hot *soup* is good in winter.|soap;steak;snack
+south|דרום|Eilat is in the *south* of Israel.|north;front;bottom
+space|חלל; מקום|There is no *space* for my bag.|sound;smoke;storm
+spare time|זמן פנוי|In my *spare time* I read books.|report card;swimming pool;living room
+speaker|רמקול; דובר|The music comes from the *speaker*.|screen;stove;sound
+spoon|כף|Eat the soup with a *spoon*.|mug;ring;stamp
+square|ריבוע|A *square* has four sides.|circle;star;line
+stairs|מדרגות|Go up the *stairs* to the second floor.|roof;hall;space
+stamp|בול|Put a *stamp* on the letter.|mug;ring;key
+star|כוכב|I can see a bright *star* in the sky.|cloud;storm;circle
+steak|סטייק|Dad likes *steak* with potatoes.|snack;soup;cheese
+steal|לגנוב|Someone tried to *steal* my bike.|sell;save;throw
+step|צעד|Take one *step* forward.|stamp;stairs;space
+storm|סערה|The *storm* broke many trees.|smoke;snow;cloud
+stove|כיריים, תנור|The soup is on the *stove*.|shower;screen;stairs
+strange|מוזר|What a *strange* noise!|sweet;safe;wide
+subject|מקצוע (בית ספר); נושא|Math is my favorite *subject*.|science;stamp;space
+suit|חליפה|He wears a *suit* to work.|skirt;sock;shirt
+suitcase|מזוודה|Pack your *suitcase* for the trip.|raincoat;umbrella;stove
+supermarket|סופרמרקט|We buy food at the *supermarket*.|museum;platform;university
+surname|שם משפחה|My *surname* is Cohen.|subject;speaker;stamp
+surprise|הפתעה|We made a *surprise* party for Mom.|subject;storm;space
+sweet|מתוק|This cake is very *sweet*.|strange;wet;wide
+swimming pool|בריכת שחייה|We swim in the *swimming pool* in summer.|report card;living room;police station
+take away|לקחת (משם)|Please *take away* the empty plates.|take off;put out;give in
+take off|להוריד, לפשוט (בגד)|*Take off* your shoes before you come in.|take away;put out;give out
+task|משימה|Your *task* is to read the text.|subject;ticket;stamp
+taxi|מונית|We took a *taxi* to the airport.|platform;railway;stove
+tennis|טניס|I play *tennis* on Mondays.|football;quiz;science
+text|הודעת טקסט; לשלוח הודעה|*Text* me when you get home.|phone;order;remind
+thank|להודות|I want to *thank* you for your help.|text;remind;offer
+the cold|הקור|I don't like *the cold*. I love summer.|the past;the moon;the news
+the future|העתיד|In *the future*, I want to be a doctor.|the past;the present;the truth
+the ground floor|קומת הקרקע|The shop is on *the ground floor*.|the middle;the moon;the past
+the middle|האמצע|Stand in *the middle* of the circle.|the cold;the news;the past
+the moon|הירח|I can see *the moon* tonight.|the news;the cold;the truth
+the news|החדשות|Dad watches *the news* every evening.|the moon;the truth;the cold
+the past|העבר|In *the past*, people didn't have phones.|the future;the present;the news
+the present|ההווה|Live in *the present*, not in the past.|the future;the moon;the news
+the truth|האמת|Always tell *the truth*.|the news;the past;the cold
+the whole of|כל ה־|I read *the whole of* the book in one day.|the middle of;the news of;the truth of
+theirs|שלהם/שלהן|This car isn't ours. It's *theirs*.|mine;yours;itself
+thirsty|צמא|I'm *thirsty*. Can I have some water?|tidy;wet;strange
+thousand|אלף|There are a *thousand* people at the concert.|million;quarter;gram
+through|דרך, מבעד|We walked *through* the park.|till;since;opposite
+throw|לזרוק|*Throw* the ball to me!|steal;sell;save
+ticket|כרטיס|I bought a *ticket* for the train.|stamp;task;subject
+tidy|מסודר; לסדר|Keep your room *tidy*.|thirsty;wet;strange
+tights|גרביונים|She wears black *tights* in winter.|jeans;glasses;socks
+till|עד|The shop is open *till* six.|since;through;during
+toilet|שירותים, אסלה|Where is the *toilet*, please?|stove;shower;roof
+tomato|עגבנייה|I put *tomatoes* in the salad.|onions;cookies;steaks
+toothbrush|מברשת שיניים|I need a new *toothbrush*.|umbrella;suitcase;raincoat
+toy|צעצוע|The baby is playing with a *toy*.|ticket;stamp;task
+turn off / turn on|לכבות / להדליק|*Turn off* the light when you leave.|take off;put away;give out
+twice|פעמיים|I brush my teeth *twice* a day.|once;several;nearly
+twin|תאום|My sister and I are *twins*.|members;visitors;runners
+type|סוג|What *type* of music do you like?|task;ticket;toy
+umbrella|מטרייה|Take an *umbrella*. It's raining.|suitcase;raincoat;toothbrush
+unhappy|לא שמח, עצוב|He is *unhappy* because he lost the game.|unusual;useful;tidy
+university|אוניברסיטה|My sister studies at the *university*.|supermarket;museum;platform
+unusual|לא רגיל, יוצא דופן|Snow in Tel Aviv is very *unusual*.|unhappy;useful;normal
+upstairs|למעלה (בקומה למעלה)|My bedroom is *upstairs*.|downstairs;outside;opposite
+useful|שימושי, מועיל|A dictionary is very *useful*.|unusual;unhappy;strange
+very much|מאוד, הרבה|Thank you *very much*!|not too;not bad;a while
+visitor|מבקר, אורח|The museum has many *visitors*.|readers;runners;members
+vocabulary|אוצר מילים|Reading helps you learn new *vocabulary*.|science;knowledge;information
+wait a minute/moment|חכה רגע|*Wait a minute*! I'm coming.|Guess what;I mean;Listen
+wake up|להתעורר; להעיר|I *wake up* at seven every day.|wash up;take off;put away
+war|מלחמה|Many people died in the *war*.|peace;storm;nature
+wash up|לשטוף כלים|After dinner, I *wash up*.|wake up;put out;give in
+wave|גל|A big *wave* hit the beach.|storm;cloud;star
+wet|רטוב|My shoes are *wet* from the rain.|thirsty;tidy;wide
+whole|שלם, כל|I ate the *whole* pizza!|same;several;none
+wide|רחב|The river is very *wide*.|narrow;low;deep
+wood|עץ (חומר)|The table is made of *wood*.|plastic;leather;soap
+worry|לדאוג|Don't *worry*. Everything is OK.|wake;wash;throw
+would|(צורה מנומסת / תנאי)|*Would* you help me, please?|should;must;either
+write down|לרשום|*Write down* the new words.|wake up;wash up;take away
+writing|כתיבה; כתב|Her *writing* is very clear.|reader;subject;vocabulary
+yet|עדיין (בשלילה ובשאלה)|I haven't finished my homework *yet*.|either;else;ever
+yogurt|יוגורט|I eat *yogurt* with fruit.|steak;onion;soup
+yours|שלך|Is this pen *yours*?|mine;theirs;itself
+zero|אפס|Ten minus ten is *zero*.|none;least;quarter`, `ability|יכולת|She has the *ability* to learn fast.
 able|מסוגל|Are you *able* to come tomorrow?
 absent|נעדר|Two students were *absent* today.
 absolutely|בהחלט, לגמרי|You are *absolutely* right.
@@ -5942,7 +6666,7 @@ yours=👉
 zero=0️⃣
 also=➕
 morning=🌄`.split('\n').forEach(l => { const j = l.indexOf('='); if (j > 0) BEMO[l.slice(0, j).toLowerCase()] = l.slice(j + 1); });
-const BAND_CATS = [`אנשים ומשפחה|baby;boy;girl;man;woman;child;children;kid;family;father;mother;dad;mom;parents;brother;sister;son;daughter;friend;neighbor;person;people;doctor;student;pupil;name;age;how old;birthday;life
+const BAND1_OLD_CATS = `אנשים ומשפחה|baby;boy;girl;man;woman;child;children;kid;family;father;mother;dad;mom;parents;brother;sister;son;daughter;friend;neighbor;person;people;doctor;student;pupil;name;age;how old;birthday;life
 גוף ובריאות|body;head;face;eyes;ears;mouth;hair;hand;foot;sick;hungry;strong;tall;young;old;rest;sleep;lie down;cry;smile
 בבית|home;picture;house;room;door;window;wall;bed;chair;box;bag;bottle;glass;garden;light;key;telephone;television;radio;computer;clean;wash;hang;wear;dress;hat;put;keep;open;close;closed;shut;mix;cut
 אוכל ושתייה|food;bread;milk;coffee;tea;water;chocolate;breakfast;supper;eat;drink;hungry;full;a bit of;piece;cheap;expensive;buy;pay;cost;money;how much
@@ -5956,7 +6680,52 @@ const BAND_CATS = [`אנשים ומשפחה|baby;boy;girl;man;woman;child;childr
 תקשורת ודיבור|say;go on;all right;tell;talk;speak;ask;ask for;answer;call;shout;send;hello;goodbye;please;thank you;sorry;excuse me;welcome;you're welcome;well done;OK;yes;no problem;of course;by the way;take care;dear;what a pity;it doesn't matter;what's the matter;let's;news;story;music;song;movie;film;game;sport;meeting
 מילות שאלה וקישור|what;when;where;which;who;why;how;how many;how much;if;because;because of;but;or;so;than;also;too;as well;and;then;just;only;maybe;perhaps;really;very;in fact;not;once upon a time;going to;will;can;well
 כמויות ומספרים|all;any;some;many;much;more;most;less;a few;a lot of;enough;too much;every;each;half;hundred;number;almost;at least;another;other;extra;own;part;nothing;something;anything;everything;nobody;no-one;somebody;anyone;everyone;everybody;thing;kind;kind of
-עוד מילים שימושיות|me;my;myself;our;ourselves;your;this;these;those;there is;together;alone;about;for;job;work;plan;problem;action;memory;size;sign;job`, `אנשים ויחסים|adult;teenager;guy;lady;husband;wife;couple;partner;member;individual;leader;expert;director;singer;passenger;character;was born;date of birth;identity;marry;single;each other;one another;in touch with;contact;join;introduce;invitation;party;celebrate;celebration;behave;behavior;honest;kind (adj);proud;respect;trust;forgive;apologize;blame;argue;argument;fight;joke;laugh
+עוד מילים שימושיות|me;my;myself;our;ourselves;your;this;these;those;there is;together;alone;about;for;job;work;plan;problem;action;memory;size;sign;job`;
+const BAND_CATS = [`Pre-Band I>אנשים ומשפחה|boy;dad;friend;kid;man;mom;film star;he;her;him;I'm a boy/I'm a girl/He's a boy/She's a girl;no one;their;them;they;us;you
+Pre-Band I>גוף ובריאות|hand;rest;sleep;I feel well
+Pre-Band I>בבית|bag;bed;box;cut;hat;mix;fan
+Pre-Band I>אוכל ושתייה|cost;milk;egg
+Pre-Band I>בית ספר ולימודים|pen;pencil;test;desk
+Pre-Band I>זמן ושעות|end;fast;last;in a minute;next;past;then;today;all the time
+Pre-Band I>מקומות ודרכים|bus;come back;go;left;run;trip;at home;bus stop;camp;I live in …;rent
+Pre-Band I>מיקום וכיוון|from;in front of;next to;on;up;at;in;to;top
+Pre-Band I>רגשות ותיאורים|bad;best;big;cold;glad;hot;sad;the same;fun;I am/I'm ... (fine, sick, hungry, tired, thirsty, sad, happy …);It's/That's not fair;lost;mad;soft
+Pre-Band I>צבעים וטבע|cat;dog;red;sun;pet;Today is … (weather: rainy, hot, cold, nice);What color is your …?
+Pre-Band I>פעלים בסיסיים|be;do;get;have;help;sit;get up;go away;go out/outside;hit;let;Let's go;Let's play …;spend;stand;stop;swim;take a picture;wait for;sit down
+Pre-Band I>תקשורת ודיבור|ask;ask for;of course;film;go on;goodbye;hello;let's;it doesn't matter;send;talk;thank you;you're welcome;yes;Are you ready?;Do you have …?;Do you know …?;Do you like …?;Excuse me please;Fine!;Good luck!;Happy birthday!;Have a good day!;How are you?;How do you say …?;How old are you?;I have …;I like … I don't like …;I'm ready;I'm sorry;It is a/an …;My address is …;My name is …;net;no;No problem!;Say it again please;see you later;Show me …;Take care!;Tell a story;This is a/an …;This is my …;We like to …;Well done!;What's (what is) your name?;What's the matter?;Yes, please
+Pre-Band I>מילות שאלה וקישור|but;can;if;not;once upon a time;so;than;and;as;How many?;How much?;of;What (fruit / vegetable / sport) do you like?;What is it?;What is this? What's this?;Where do you live?;Where is the …? Where's the …;Who has …?;Who is this? Who's this?
+Pre-Band I>כמויות ומספרים|a few;half;add;bit;both;fifth;I am/I'm … years old;lot;plus;six;ten;three
+Pre-Band I>עוד מילים שימושיות|job;me;plan;there is;this;a/an;fact;gift;it;its;that;the
+Core I>אנשים ומשפחה|age;baby;birthday;brother;child;children;daughter;doctor;family;father;girl;life;mother;name;neighbor;how old;parents;people;pupil;sister;son;student;woman;adult;anybody;aunt/auntie;customer;daddy;driver;farmer;grandchild;grandfather;grandmother;grandparent;hers;his;husband;king;Miss;ours;parent;she;singer;someone;uncle;waiter;waitress;we;wife;worker
+Core I>גוף ובריאות|body;ears;eyes;face;foot;hair;head;hungry;lie down;mouth;old;sick;tall;young;arm;care;ear;eye;finger;heart;knee;leg;neck;nose;shoulder;tooth
+Core I>בבית|bottle;chair;clean;close;computer;door;dress;garden;glass;home;house;keep;light;picture;radio;room;shut;telephone;wall;wash;wear;window;bath;blouse;clothes;coat;flat;floor;jacket;kitchen;seat;shoe;table
+Core I>אוכל ושתייה|a bit of;bread;breakfast;cheap;chocolate;coffee;drink;eat;expensive;food;how much;supper;tea;water;apple;bake;banana;biscuit;butter;cake;chicken;cook;cup;dinner;fast food;fork;fruit;garlic;juice;knife;lunch;meal;meat;picnic;pizza;plate;potato;rice;salad;salt;sandwich;sugar;vegetable;wine
+Core I>בית ספר ולימודים|answer;board;book;class;classroom;copy;count;difficult;draw;email;English;forget;grade;hard;know;learn;lesson;letter;meaning;notebook;page;paper;question;read;remember;right;rule;sentence;teach;think;understand;word;write;wrong;alphabet;art;ball;capital letter;club;goal;group;homework;language;line;Olympic Games;pass;player;study;teacher;verb;winner
+Core I>זמן ושעות|after;afternoon;again;ago;always;before;begin;date;day;early;in the end;evening;finish;first;last night;late;at last;minute;at the moment;month;morning;night;now;often;once;right now;second;slow;sometimes;soon;start;suddenly;time;tomorrow;tonight;usually;wait;week;when;year;yesterday;winter;summer;spring;autumn;Sunday;Monday;Friday;Saturday;January;December;a quarter to/a quarter past;April;August;clock;February;half past one / two / three, etc.;holiday;July;June;March;May;November;October;September;Thursday;Tuesday;Wednesday;weekend
+Core I>מקומות ודרכים|back;capital;car;center;come;country;drive;enter;far;fly;here;leave;near;place;road;straight;there;truck;turn;walk;way;world;airplane/plane;ambulance;bank;beach;boat;cinema;city;come from;hospital;hotel;Israel;live in/at;office;park;restaurant;station;store;street;train;village
+Core I>מיקום וכיוון|above;behind;beside;between;down;inside;into;out;under;with;among;anywhere;below;by;corner;east;everywhere;go down;on the left / on the right;somewhere;west
+Core I>רגשות ותיאורים|angry;beautiful;better;bored;boring;busy;cool;dark;different;dry;favorite;free;funny;good;good at;happy;impossible;interested in;interesting;little;new;nice;poor;rich;small;smart;worse;badly;clever;don't worry;easily;fat;friendly;heavy;laugh;slowly;thin;tired
+Core I>צבעים וטבע|animal;black;blue;brown;color;flower;green;moon;sky;tree;white;yellow;air;bird;cow;farm;fish;grass;gray;ground;horse;monkey;orange;pink;plant;rain;rainy;river;sea;sheep;sunny;warm;weather;wind;windy;zoo
+Core I>פעלים בסיסיים|appear;bring;build;catch;enjoy;fall;feel;find;give;have to;hear;hold;lie;like;listen;look;make;meet;need;play;see;show;sing;take;try;use;want;watch;wish;work;choose;go shopping;lose;put on/in/down;stay;travel;visit;win
+Core I>תקשורת ודיבור|by the way;call;take care;excuse me;game;what's the matter;movie;music;no problem;OK;please;all right;shout;song;sorry;speak;sport;story;well done;what a pity;band;be called;bye;card;cellphone;conversation;document;Don't forget …;first name;good afternoon / good night;guitar;hey;hi;mobile;noise;would like;Would you like …?
+Core I>מילות שאלה וקישור|also;because;in fact;going to;how;just;how many;only;or;really;too;very;well;as well;what;where;who;why;anyway;How about ...?
+Core I>כמויות ומספרים|another;any;anyone;anything;every;everyone;everything;hundred;kind of;a lot of;many;more;nobody;no-one;nothing;some;somebody;something;thing;a lot/lots;dollar;eight;eighteen;eighty;eleven;fifteen;fifty;five;forty;four;fourteen;fourth;nine;nineteen;ninety;one;price;seven;seventeen;seventy;sixteen;sixty;tenth;the rest;third;thirteen;thirty;twelve;twenty;two
+Core I>עוד מילים שימושיות|about;for;my;myself;our;ourselves;problem;sign;these;those;together;your;anything else;party;present
+Core II>אנשים ומשפחה|person;artist;born/be born;clown;homemaker;kiss;look after;married;member;mine;Mr;Mrs;pilot;police;president;queen;relationship;theirs;twin;visitor;yours
+Core II>גוף ובריאות|cry;smile;strong;asleep;beard;break your arm/leg;get better;get cancer/flu;glasses;lip;medical;nurse;thirsty;toothbrush
+Core II>בבית|closed;hang;open;put;television;bathroom;bedroom;dining room;do the cleaning/cooking;gate;hall;jeans;key;leather;living room;plastic;pocket;put away;raincoat;refrigerator;ring;roof;shirt;shower;skirt;soap;sock;stairs;stove;suit;take off;the ground floor;tidy;tights;toilet;turn off / turn on;wash up;wood
+Core II>אוכל ושתייה|buy;full;money;pay;piece;beer;candy;cheese;cookie;cream;grill;ice;ice cream;jam;mug;oil;onion;order;pour;prepare;snack;soup;spoon;steak;sweet;tomato;yogurt
+Core II>בית ספר ולימודים|dictionary;easy;example;for example;exercise;guess;idea;mean;message;mistake;practice;project;school;simple;spell;true;Arabic;circle;classmate;competition;complete;correct;drawing;exam;fail;final;folder;football;form;give in;give out;Hebrew;instructions;knowledge;list;mark;paint;prize;quiz;raise;reader;repeat;report card;result;ruler;runner;science;square;subject;task;tennis;university;vocabulary;write down;writing
+Core II>זמן ושעות|already;hour;immediately;never;quick;still;until;while;a while;a.m.;as usual;be going to;during;earlier;ever;just now;later;lunchtime;moment;noon;one / two / three … o'clock;since;spare time;the future;the past;the present;till;yet
+Core II>מקומות ודרכים|address;arrive;away;cross;move;return;town;vacation;bicycle;come home;direct;engine;get in;get off;get on;helicopter;journey;market;museum;platform;police station;railway;ride;shop;suitcase;supermarket;swimming pool;taxi;ticket
+Core II>מיקום וכיוון|across;high;middle;over;round;side;without;against;along;anywhere else;around;bottom;downstairs;front;left-hand;north;opposite;outside;right-hand;south;space;the middle;through;upstairs
+Core II>רגשות ותיאורים|afraid;careful;clear;fair;fine;great;important;large;long;possible;quiet;ready;real;short;special;sure;wonderful;worst;comfortable;crazy;dead;empty;enjoy yourself;excellent;fairly;famous;feeling;happy to;hate;have fun / a nice time / a problem;huge;lazy;love;lovely;low;narrow;negative;noisy;normal;not bad;not too;perfect;pleasant;popular;prefer;pretty;safe;strange;surprise;unhappy;unusual;useful;wide;worry
+Core II>צבעים וטבע|fire;bright;cloud;countryside;deep;elephant;field;forest;hill;island;mountain;mouse;nature;pig;rabbit;smoke;snake;snow;star;storm;the cold;the moon;umbrella;wave;wet
+Core II>פעלים בסיסיים|agree;believe;break;change;decide;find out;grow;happen;hope;invite;live;pick up;push;act;climb;collect;come along;come in;contain;cover;dance;die;feed;fill;follow;get down;imagine;join;jump;kick;kill;make (someone) do;pack;pick;plan to;point;pull;put out;remember to;steal;step;take away;throw;wake up
+Core II>תקשורת ודיבור|dear;meeting;news;say;tell;welcome;advice;advise;camera;describe;Do you mind …?;don't need to / needn't;explain;good evening!;Guess what!;hang on;hold on;I don't mind;I mean;had better;information;Internet;keyboard;listen!;magazine;must;need to;newspaper;note;notice;offer;online;phone;photo;program;remind;screen;should;sound;speaker;stamp;surname;text;thank;the news;the truth;wait a minute/moment;would
+Core II>מילות שאלה וקישור|because of;maybe;perhaps;which;will;as … as;as well as;either;else;especially;except;except for;however;instead;probably;reason
+Core II>כמויות ומספרים|all;almost;each;enough;everybody;extra;kind;less;at least;most;much;number;other;own;part;too much;a bit;account;all sorts of;depth;double;eighth;exactly;gram;half-price;include;least;million;nearly;none;pair;quarter;save;sell;set;several;the whole of;thousand;twice;very much;whole;zero
+Core II>עוד מילים שימושיות|action;alone;memory;size;chance;company;decision;department;difference;doll;effort;gun;hole;itself;model;off;peace;same;toy;type;war`, `אנשים ויחסים|adult;teenager;guy;lady;husband;wife;couple;partner;member;individual;leader;expert;director;singer;passenger;character;was born;date of birth;identity;marry;single;each other;one another;in touch with;contact;join;introduce;invitation;party;celebrate;celebration;behave;behavior;honest;kind (adj);proud;respect;trust;forgive;apologize;blame;argue;argument;fight;joke;laugh
 תרבות, ספורט ופנאי|art;act;present;museum;festival;holiday;party;celebrate;celebration;dance;tune;singer;club;camp;race;prize;team;match;win;beat;score;crowd;fun;joke;photo;camera;tour;travel;hotel;ticket
 גוף ובריאות|brain;heart;blood;finger;headache;health;healthy;ill;hurt;hospital;operation;dead;death;alive;asleep;awake;wake up;get up;fat;thin;height;weight;appearance;look like;relax;pressure;nervous;worried;worry;fear;frightening
 בית ואוכל|apartment;floor;cupboard;desk;furniture;key;lock;knife;tool;machine;electric;switch on;switch off;garbage;trash;throw away;tidy;neat;empty;fill;cook;meal;dinner;meat;fish;rice;salt;oil;fruit;vegetable;cream;sweet;fresh;taste;smell;feed;clothes;coat;shirt;shoes;pair;fit;suit
@@ -5991,10 +6760,10 @@ const BANDS = BAND_RAW.map((raw, bi) => {
   const byEn = {}; words.forEach(w => { byEn[w.en.toLowerCase()] = w; });
   const sets = [], cats = [], used = new Set();
   BAND_CATS[bi].split('\n').forEach(line => {
-    const [name, list] = line.split('|'); const ws = [];
+    const [nm, list] = line.split('|'), sec = nm.includes('>') ? nm.split('>')[0] : '', name = nm.includes('>') ? nm.split('>')[1] : nm; const ws = [];
     list.split(';').forEach(x => { const w = byEn[x.trim().toLowerCase()]; if (w && !used.has(w.i)) { used.add(w.i); ws.push(w); } });
-    const ns = Math.max(1, Math.round(ws.length / 10)), per = Math.ceil(ws.length / ns), c = { name, sets: [] };
-    for (let j = 0; j < ns; j++) { const part = ws.slice(Math.round(j * ws.length / ns), Math.round((j + 1) * ws.length / ns)); if (!part.length) continue; part.cat = name; part.n = j + 1; part.of = ns; c.sets.push(sets.length); part.forEach(w => { w.set = sets.length; }); sets.push(part); }
+    const ns = Math.max(1, Math.round(ws.length / 10)), per = Math.ceil(ws.length / ns), c = { name, sec, sets: [] };
+    for (let j = 0; j < ns; j++) { const part = ws.slice(Math.round(j * ws.length / ns), Math.round((j + 1) * ws.length / ns)); if (!part.length) continue; part.cat = name; part.sec = sec; part.n = j + 1; part.of = ns; c.sets.push(sets.length); part.forEach(w => { w.set = sets.length; }); sets.push(part); }
     cats.push(c);
   });
   return { id: bi + 1, name: 'Band ' + (bi + 1), he: ['רמה בסיסית', 'רמה בינונית', 'רמה מתקדמת'][bi], words, sets, cats };
@@ -6893,8 +7662,17 @@ const BLX = BLIST_RAW.map((L, li) => {
 });
 const BB = bid => bid > 3 ? BLX[bid - 4] : BANDS[bid - 1];
 const BW = k => { const p = k.split(':'); const B = BB(+p[1]); return B && B.words[+p[2]]; };
-const bandRec = () => P.bandc || (P.bandc = { 1: {}, 2: {}, 3: {} });
-const bSetName = (B, si) => { const st = B.sets[si]; return st.cat + (st.of > 1 ? ' ' + st.n : ''); };
+const bandRec = () => { const r = P.bandc || (P.bandc = { 1: {}, 2: {}, 3: {} }); if (P.b1v !== 2) { b1Migrate(r); P.b1v = 2; } return r; };
+/* Band 1 was re-organized into Pre-Band I / Core I / Core II (Dec 2026): carry old set scores over to the new sets by their words */
+function b1Migrate(r) {
+  const old = r[1] || {}; if (!Object.keys(old).length) return;
+  const B = BANDS[0], byEn = {}; B.words.forEach(w => { byEn[w.en.toLowerCase()] = w; });
+  const used = new Set(), osc = {}; let si = 0;
+  BAND1_OLD_CATS.split('\n').forEach(line => { const ws = []; line.split('|')[1].split(';').forEach(x => { const w = byEn[x.trim().toLowerCase()]; if (w && !used.has(w.i)) { used.add(w.i); ws.push(w); } }); const ns = Math.max(1, Math.round(ws.length / 10)); for (let j = 0; j < ns; j++) { const part = ws.slice(Math.round(j * ws.length / ns), Math.round((j + 1) * ws.length / ns)); if (!part.length) continue; if (old[si] != null) part.forEach(w => { osc[w.i] = old[si]; }); si++; } });
+  const nr = {}; B.sets.forEach((st, i) => { const v = st.map(w => osc[w.i]); if (v.every(x => x != null)) nr[i] = Math.min(...v); });
+  r[1] = nr;
+}
+const bSetName = (B, si) => { const st = B.sets[si]; return (st.sec ? st.sec + ' · ' : '') + st.cat + (st.of > 1 ? ' ' + st.n : ''); };
 const bSetBest = (bid, si) => (bandRec()[bid] || {})[si];
 const bKnown = w => known(w.k);
 function bCurSet(bid) { const B = BB(bid); for (let i = 0; i < B.sets.length; i++) if ((bSetBest(bid, i) || 0) < 0.8) return i; return -1; }
@@ -13170,7 +13948,730 @@ Monday|ראשון, שני, שלישי, רביעי...
 Friday|חמישי, שישי, שבת.
 Saturday|שבת היא ביום שבת.
 January|ינואר הוא החודש הראשון.
-December|דצמבר הוא החודש האחרון.`,
+December|דצמבר הוא החודש האחרון.
+a/an|יש לי כלב ותפוח.
+add|הוסיפו שתיים ושלוש. התשובה היא חמש.
+all the time|אחי התינוק בוכה כל הזמן.
+and|אני אוהבת חתולים וכלבים.
+Are you ready?|אנחנו יוצאים עכשיו. את מוכנה?
+as|היא עובדת כמורה.
+at|הלימודים מתחילים בשמונה.
+at home|יורד גשם, אז אנחנו בבית.
+bit|אפשר לקבל קצת עוגה?
+both|יש לי שתי אחיות. שתיהן גבוהות.
+bus stop|אנחנו מחכים לאוטובוס בתחנת האוטובוס.
+camp|בקיץ אני הולכת לקייטנה.
+desk|הספרים שלי על שולחן הכתיבה שלי.
+Do you have …?|יש לך עט?
+Do you know …?|את מכירה את אחותי?
+Do you like …?|את אוהבת פיצה?
+egg|אני אוכלת ביצה לארוחת בוקר.
+Excuse me please|סליחה בבקשה, איפה תחנת האוטובוס?
+fact|זו עובדה שדגים חיים במים.
+fan|חם. הדליקו את המאוורר.
+fifth|מאי הוא החודש החמישי בשנה.
+film star|היא כוכבת קולנוע מפורסמת.
+Fine!|"אפשר ללכת עכשיו?" "בסדר!"
+fun|המסיבה הייתה כיפית מאוד.
+get up|אני קמה בשבע כל בוקר.
+gift|קיבלתי מתנה ליום ההולדת.
+go away|לך מפה, כלב! זה הכריך שלי.
+go out/outside|שמשי. בואו נצא החוצה.
+Good luck!|יש לך מבחן היום? בהצלחה!
+Happy birthday!|את בת עשר היום! יום הולדת שמח!
+Have a good day!|ביי, אמא! שיהיה לך יום טוב!
+he|זה דן. הוא החבר שלי.
+her|זאת מאיה. אני אוהבת אותה.
+him|דן הוא אחי. אני אוהבת אותו.
+hit|אל תרביץ לכלב!
+How are you?|"היי, נועה! מה שלומך?" "אני בסדר."
+How do you say …?|איך אומרים "כלב" באנגלית?
+How many?|כמה חתולים יש לך?
+How much?|כמה עולה הכדור הזה?
+How old are you?|"בת כמה את?" "אני בת עשר."
+I am/I'm ... (fine, sick, hungry, tired, thirsty, sad, happy …)|אני רעבה. אפשר לקבל כריך?
+I am/I'm … years old|אני בת עשר.
+I feel well|הייתי חולה, אבל עכשיו אני מרגישה טוב.
+I have …|יש לי חתול וכלב.
+I like … I don't like …|אני אוהבת תפוחים, אבל אני לא אוהבת בננות.
+I live in …|אני גרה בחיפה.
+I'm a boy/I'm a girl/He's a boy/She's a girl|היא ילדה. קוראים לה מאיה.
+I'm ready|התיק שלי ארוז. אני מוכנה!
+I'm sorry|אני מצטערת. שברתי לך את העיפרון.
+in|החלב במקרר.
+it|יש לי כדור. הוא אדום.
+It is a/an …|זה חתול, לא כלב.
+its|הכלב רעב. תנו לו את האוכל שלו.
+It's/That's not fair|הוא קיבל שתי עוגות ואני קיבלתי אחת. זה לא הוגן!
+let|אמא, בבקשה תני לי לשחק בחוץ.
+Let's go|מאוחר. בואו נלך הביתה.
+Let's play …|בואו נשחק כדורגל!
+lost|אני לא מוצאת את המפתחות שלי. הם אבדו.
+lot|תודה רבה!
+mad|את רוצה לשחות בשלג? השתגעת?
+My address is …|הכתובת שלי היא רחוב הרצל 5.
+My name is …|קוראים לי נועה.
+net|מצאתי את התשובה באינטרנט.
+no|"את רוצה תה?" "לא, תודה."
+no one|החדר ריק. אף אחד לא כאן.
+No problem!|"את יכולה לעזור לי?" "אין בעיה!"
+of|זו תמונה של המשפחה שלי.
+pet|חיית המחמד שלי היא כלב קטן.
+plus|שתיים ועוד שתיים זה ארבע.
+rent|אנחנו שוכרים דירה קטנה.
+Say it again please|לא שמעתי אותך. תגידי שוב בבקשה.
+see you later|ביי, דן! נתראה אחר כך!
+Show me …|תראי לי את הנעליים החדשות שלך!
+six|בשבוע יש שישה ימי לימודים בישראל.
+soft|השיער של התינוק רך מאוד.
+spend|אל תוציאי את כל הכסף על ממתקים!
+stand|עמדו בשורה, בבקשה.
+stop|עצור! האור אדום.
+swim|דגים שוחים בים.
+take a picture|חייכו! אני רוצה לצלם תמונה.
+Take care!|ביי, סבתא! שמרי על עצמך!
+Tell a story|אבא, בבקשה ספר סיפור לפני שאני ישנה.
+ten|יש לי עשר אצבעות.
+that|תסתכלו על הציפור הגדולה ההיא!
+the|השמש חמה היום.
+their|דן ומאיה אוהבים את החתול שלהם.
+them|אני אוהבת את ההורים שלי. אני מתקשרת אליהם כל יום.
+they|דן ומאיה חברים. הם משחקים ביחד.
+This is a/an …|זה תפוח.
+This is my …|זה אחי, דן.
+three|למשולש יש שלוש צלעות.
+to|אני הולכת לבית הספר כל יום.
+Today is … (weather: rainy, hot, cold, nice)|היום גשום. קחי מטרייה.
+top|החתול נמצא על גג המכונית.
+us|בואי לשחק איתנו!
+wait for|אנחנו מחכים לאוטובוס כל בוקר.
+We like to …|אנחנו אוהבים לשחק בפארק.
+Well done!|קיבלת 100 במבחן! כל הכבוד!
+What (fruit / vegetable / sport) do you like?|איזה פרי את אוהבת? אני אוהבת תפוחים.
+What color is your …?|באיזה צבע התיק שלך? הוא כחול.
+What is it?|יש קופסה על השולחן. מה זה?
+What is this? What's this?|מה זה? זה עיפרון.
+What's (what is) your name?|"מה השם שלך?" "קוראים לי דן."
+What's the matter?|את בוכה. מה קרה?
+Where do you live?|"איפה את גרה?" "בחיפה."
+Where is the …? Where's the …|איפה תחנת האוטובוס?
+Who has …?|למי יש עיפרון אדום?
+Who is this? Who's this?|מי זאת? זאת אחותי.
+Yes, please|"את רוצה עוגה?" "כן, בבקשה."
+you|אני אוהבת אותך, אמא!
+sit down|בבקשה שבי על הכיסא.
+a lot/lots|יש לי הרבה חברים בבית הספר.
+a quarter to/a quarter past|השעה שבע ורבע. תמהרי!
+adult|הסרט הזה למבוגרים, לא לילדים.
+air|פתחו את החלון. אנחנו צריכים אוויר צח.
+airplane/plane|טסנו ללונדון במטוס גדול.
+alphabet|יש 26 אותיות באלף־בית האנגלי.
+ambulance|האמבולנס לקח אותו לבית החולים.
+among|החתול מתחבא בין העצים.
+anybody|מישהו בבית?
+anything else|את רוצה עוד משהו לשתות?
+anyway|היה קר, אבל הלכנו לים בכל זאת.
+anywhere|אני לא מוצאת את המפתחות שלי בשום מקום.
+apple|תפוח ביום טוב לך.
+April|פסח הוא בדרך כלל באפריל.
+arm|הוא שבר את היד כששיחק כדורגל.
+art|אני אוהבת אמנות. אני מציירת כל יום.
+August|חם מאוד באוגוסט.
+aunt/auntie|הדודה שלי היא אחותה של אמא שלי.
+badly|הוא שר רע. בבקשה תפסיק!
+bake|בואו נאפה עוגה לאמא.
+ball|זרקי לי את הכדור!
+banana|קופים אוהבים לאכול בננות.
+band|אחי מנגן בגיטרה בלהקה.
+bank|אני שומרת את הכסף שלי בבנק.
+bath|התינוק מתרחץ באמבטיה כל ערב.
+be called|הכלב שלי נקרא מקס.
+beach|אנחנו משחקים בחול בחוף הים.
+below|כתבו את השם שלכם מתחת לתמונה.
+bird|ציפור שרה על העץ.
+biscuit|אני אוכלת ביסקוויט עם התה.
+blouse|היא לובשת חולצה לבנה.
+boat|שטנו בסירה באגם.
+butter|אני מורחת חמאה על הלחם.
+by|אני נוסעת לבית הספר באוטובוס.
+bye|ביי, סבתא! נתראה מחר.
+cake|אנחנו אוכלים עוגת שוקולד ביום ההולדת שלי.
+capital letter|התחילו משפט באות גדולה.
+card|כתבתי כרטיס ברכה ליום ההולדת לחברה שלי.
+care|אחיות מטפלות באנשים חולים.
+cellphone|כבו את הטלפון הנייד בשיעור.
+chicken|יש לנו עוף ואורז לארוחת ערב.
+choose|את יכולה לבחור גלידה אחת.
+cinema|בואו נלך לקולנוע ונראה סרט.
+city|תל אביב היא עיר גדולה.
+clever|היא חכמה מאוד. היא יודעת את כל התשובות.
+clock|תסתכלו על השעון. השעה שלוש.
+clothes|אני צריכה בגדים חדשים למסיבה.
+club|אני הולכת לחוג ריקוד כל יום שני.
+coat|קר. תלבשי את המעיל.
+come from|אני מישראל.
+conversation|ניהלנו שיחה ארוכה בטלפון.
+cook|אבא שלי אוהב לבשל ארוחת ערב.
+corner|החנות נמצאת בפינת הרחוב.
+cow|אנחנו מקבלים חלב מפרה.
+cup|תרצי כוס תה?
+customer|הלקוח שילם על הנעליים.
+daddy|אבא, אתה יכול להקריא לי סיפור?
+dinner|אנחנו אוכלים ארוחת ערב בשבע.
+document|בבקשה חתמו על המסמך הזה.
+dollar|הספר הזה עולה עשרה דולר.
+Don't forget …|אל תשכחי את ארוחת הצהריים!
+don't worry|אל תדאגי. הכל יהיה בסדר.
+driver|נהג האוטובוס עצר בתחנה.
+ear|כואבת לי האוזן.
+easily|היא ניצחה במרוץ בקלות.
+east|השמש זורחת במזרח.
+eight|לעכביש יש שמונה רגליים.
+eighteen|היא בת שמונה עשרה.
+eighty|סבא שלי בן שמונים.
+eleven|לקבוצת כדורגל יש אחד עשר שחקנים.
+everywhere|באביב יש פרחים בכל מקום.
+eye|יש לה עיניים כחולות.
+farm|יש פרות וכבשים בחווה.
+farmer|החקלאי מגדל ירקות.
+fast food|פיצה והמבורגרים הם מזון מהיר.
+fat|החתול שמן מאוד. הוא אוכל הרבה.
+February|פברואר הוא חודש קצר.
+fifteen|אני בת חמש עשרה.
+fifty|יש חמישים תלמידים באולם.
+finger|יש לי חמש אצבעות בכל יד.
+first name|השם הפרטי שלי הוא נועה.
+fish|דג חי במים.
+five|יש לי חמש אצבעות ביד.
+flat|אנחנו גרים בדירה קטנה בעיר.
+floor|אל תשימי את התיק על הרצפה.
+fork|אנחנו אוכלים סלט עם מזלג.
+forty|אמא שלי בת ארבעים.
+four|לכלב יש ארבע רגליים.
+fourteen|הוא בן ארבע עשרה.
+fourth|אנחנו גרים בקומה הרביעית.
+friendly|השכנה החדשה שלנו ידידותית מאוד.
+fruit|תפוחים ובננות הם פירות.
+garlic|שימו קצת שום במרק.
+go down|רדו במדרגות בזהירות.
+go shopping|ביום שישי אנחנו הולכים לקניות בשוק.
+goal|הוא בעט את הכדור לשער.
+good afternoon / good night|אני הולכת לישון. לילה טוב, אמא!
+grandchild|לסבתא שלי יש עשרה נכדים.
+grandfather|סבא שלי בן שמונים.
+grandmother|סבתא שלי מכינה עוגות נהדרות.
+grandparent|אני מבקרת את סבא וסבתא שלי כל שבת.
+grass|הילדים משחקים על הדשא הירוק.
+gray|השמיים אפורים. בקרוב ירד גשם.
+ground|התפוח נפל לאדמה.
+group|עבדו בקבוצה של ארבעה.
+guitar|הוא מנגן בגיטרה בלהקה.
+half past one / two / three, etc.|השעה שבע וחצי. זמן לבית הספר!
+heart|הלב שלך עובד כל הזמן.
+heavy|התיק הזה כבד מדי. אני לא יכולה לסחוב אותו.
+hers|העט הזה לא שלי. הוא שלה.
+hey|היי! חכו לי!
+hi|היי, דן! מה שלומך?
+his|דן איבד את המפתחות שלו.
+holiday|אנחנו נוסעים לאילת לחופשת הקיץ.
+homework|אני מכינה שיעורי בית אחרי בית הספר.
+horse|היא יודעת לרכוב על סוס.
+hospital|הרופא עובד בבית חולים.
+hotel|גרנו במלון ליד הים.
+How about ...?|מה דעתך על פיצה לארוחת ערב?
+husband|בעלה רופא.
+Israel|אני גרה בישראל.
+jacket|קחי ז'קט. קר בערב.
+juice|אני שותה מיץ תפוזים כל בוקר.
+July|יולי הוא חודש קיץ.
+June|הלימודים נגמרים ביוני.
+king|המלך גר בארמון גדול.
+kitchen|אמא מבשלת במטבח.
+knee|נפלתי ונפגעתי בברך.
+knife|חתכו את הלחם בסכין.
+language|עברית היא שפת האם שלי.
+laugh|הילדים צוחקים על הליצן המצחיק.
+leg|לתרנגולת יש שתי רגליים.
+line|מתחו קו מתחת למילה.
+live in/at|אנחנו גרים בדירה קטנה.
+lose|אל תאבדי את המפתחות!
+lunch|אנחנו אוכלים ארוחת צהריים בבית הספר בצהריים.
+March|האביב מתחיל במרץ.
+May|מאי הוא החודש החמישי בשנה.
+meal|ארוחת הבוקר היא הארוחה הראשונה ביום.
+meat|יש אנשים שלא אוכלים בשר.
+Miss|בוקר טוב, מיס כהן!
+mobile|תתקשרי אליי לנייד.
+monkey|הקוף אוכל בננה.
+neck|לג'ירפה יש צוואר ארוך מאוד.
+nine|לחתול יש תשע נשמות.
+nineteen|היא בת תשע עשרה.
+ninety|סבתא רבתא שלי בת תשעים.
+noise|בבקשה אל תעשו רעש. התינוק ישן.
+nose|אני מריחה עם האף.
+November|נובמבר בא אחרי אוקטובר.
+October|החגים באוקטובר השנה.
+office|אמא שלי עובדת במשרד.
+Olympic Games|ספורטאים מכל העולם מגיעים למשחקים האולימפיים.
+on the left / on the right|הבנק משמאל, והפארק מימין.
+one|יש לי אח אחד.
+orange|גזר הוא כתום.
+ours|הבית הזה שלנו.
+parent|ההורים שלי מורים.
+park|הילדים משחקים בפארק.
+party|בואו למסיבת יום ההולדת שלי!
+pass|למדתי קשה, אז אעבור את המבחן.
+picnic|עשינו פיקניק בפארק.
+pink|יש לה שמלה ורודה.
+pizza|הזמנו פיצה לארוחת ערב.
+plant|השקו את הצמח כל יום.
+plate|שימו את העוגה על צלחת.
+player|הוא השחקן הכי טוב בקבוצה.
+potato|אני אוהבת תפוחי אדמה עם העוף.
+present|קיבלתי מתנה ליום ההולדת.
+price|מה המחיר של החולצה הזאת?
+put on/in/down|שימו את הספרים על השולחן.
+rain|יש הרבה גשם בחורף.
+rainy|זה יום גשום. קחי מטרייה.
+restaurant|אכלנו ארוחת ערב במסעדה.
+rice|אנחנו אוכלים עוף ואורז.
+river|הירדן הוא נהר בישראל.
+salad|אני מכינה סלט עם עגבניות ומלפפונים.
+salt|המרק צריך קצת מלח.
+sandwich|אני לוקחת כריך לבית הספר.
+sea|אנחנו שוחים בים בקיץ.
+seat|בבקשה שבו.
+September|הלימודים מתחילים בספטמבר.
+seven|יש שבעה ימים בשבוע.
+seventeen|אחותי בת שבע עשרה.
+seventy|סבתא שלי בת שבעים.
+she|זאת מאיה. היא החברה שלי.
+sheep|הכבשים אוכלות דשא.
+shoe|אני צריכה נעליים חדשות.
+shoulder|הוא סוחב את התיק על הכתף.
+singer|היא זמרת מפורסמת.
+sixteen|הוא בן שש עשרה.
+sixty|יש שישים דקות בשעה.
+slowly|בבקשה דברי לאט.
+someone|מישהו בדלת.
+somewhere|המפתחות שלי איפשהו בבית.
+station|פגשי אותי בתחנת הרכבת.
+stay|יורד גשם. בואו נישאר בבית.
+store|אני קונה חלב בחנות.
+street|אני גרה ברחוב הרצל.
+study|אני לומדת אנגלית בבית הספר.
+sugar|את רוצה סוכר בתה?
+sunny|זה יום שמשי. בואו נלך לים.
+table|שימו את הצלחות על השולחן.
+teacher|המורה שלי עוזרת לי לקרוא.
+tenth|אוקטובר הוא החודש העשירי בשנה.
+the rest|אכלתי עוגייה אחת ונתתי את השאר לאחי.
+thin|החתול רזה מאוד. תנו לו אוכל.
+third|מרץ הוא החודש השלישי בשנה.
+thirteen|היא בת שלוש עשרה.
+thirty|יש שלושים ימים ביוני.
+Thursday|ביום חמישי יש לי שיעור אנגלית.
+tired|אני עייפה. אני רוצה לישון.
+tooth|כואבת לי השן.
+train|אנחנו נוסעים לתל אביב ברכבת.
+travel|אני אוהבת לטייל במקומות חדשים.
+Tuesday|יום שלישי בא אחרי יום שני.
+twelve|יש שנים עשר חודשים בשנה.
+twenty|יש עשרים תלמידים בכיתה שלי.
+two|יש לי שתי עיניים.
+uncle|הדוד שלי הוא אחיו של אבא שלי.
+vegetable|עגבנייה היא ירק.
+verb|"Run" הוא פועל.
+village|סבא וסבתא שלי גרים בכפר קטן.
+visit|אנחנו מבקרים את סבתא כל שבת.
+waiter|המלצר הביא לנו את האוכל.
+waitress|המלצרית נתנה לנו את התפריט.
+warm|לבשו מעיל חם בחורף.
+we|אנחנו חברים טובים.
+weather|מזג האוויר נעים היום.
+Wednesday|יום רביעי נמצא באמצע השבוע.
+weekend|מה את עושה בסוף השבוע הזה?
+west|השמש שוקעת במערב.
+wife|אשתו אחות.
+win|אני רוצה לנצח במשחק.
+wind|הרוח חזקה מאוד היום.
+windy|יש רוח. תחזיקי את הכובע!
+wine|הם שותים יין בליל שישי.
+winner|המנצח מקבל פרס.
+worker|במפעל יש 100 עובדים.
+would like|הייתי רוצה כוס תה, בבקשה.
+Would you like …?|את רוצה עוגה?
+zoo|ראינו אריות בגן החיות.
+a bit|אני קצת עייפה היום.
+a while|חכי קצת. אני תכף חוזרת.
+a.m.|הלימודים מתחילים בשמונה בבוקר.
+account|יש לי חשבון בנק.
+act|אנחנו חייבים לפעול מהר כדי לעזור לו.
+advice|את יכולה לתת לי עצה?
+advise|הרופא יעץ לי לנוח.
+against|הקבוצה שלנו שיחקה נגד קבוצה חזקה.
+all sorts of|החנות מוכרת כל מיני צעצועים.
+along|הלכנו לאורך החוף.
+anywhere else|אני לא רוצה לגור בשום מקום אחר.
+Arabic|השכן שלי מדבר עברית וערבית.
+around|ישבנו מסביב לשולחן.
+artist|האמן צייר ציור יפה.
+as … as|דן גבוה כמו אבא שלו.
+as usual|כרגיל, הוא איחר.
+as well as|היא מדברת צרפתית וגם אנגלית.
+asleep|התינוק ישן. היו בשקט.
+bathroom|אני מצחצחת שיניים בחדר האמבטיה.
+be going to|עומד לרדת גשם. קחי מטרייה.
+beard|לסבא שלי יש זקן לבן וארוך.
+bedroom|חדר השינה שלי קטן אבל נחמד.
+beer|אבא שלי שותה בירה עם ארוחת הערב.
+bicycle|אני רוכבת על האופניים לבית הספר.
+born/be born|נולדתי ב־2015.
+bottom|כתבו את השם שלכם בתחתית הדף.
+break your arm/leg|זהירות! אל תשברי את הרגל!
+bright|השמש בהירה מאוד היום.
+camera|צלמו תמונה במצלמה שלי.
+candy|אל תאכלו יותר מדי ממתקים.
+chance|תן לי עוד הזדמנות אחת!
+cheese|אני אוהבת לחם עם גבינה.
+circle|הקיפו בעיגול את התשובה הנכונה.
+classmate|דן חבר שלי לכיתה. אנחנו יושבים ביחד.
+climb|החתול יכול לטפס על העץ.
+cloud|יש ענן גדול וכהה בשמיים.
+clown|הליצן הצחיק את הילדים.
+collect|אני אוספת בולים מכל העולם.
+come along|אנחנו הולכים לפארק. רוצה לבוא איתנו?
+come home|אבא חוזר הביתה בשש.
+come in|הדלת פתוחה. היכנסו!
+comfortable|הכיסא הזה נוח מאוד.
+company|אמא שלי עובדת בחברה גדולה.
+competition|היא זכתה בפרס הראשון בתחרות.
+complete|השלימו את המשפטים במילים הנכונות.
+contain|הקופסה הזאת מכילה ספרים ישנים.
+cookie|סבתא אפתה עוגיות שוקולד.
+correct|התשובה שלך נכונה. כל הכבוד!
+countryside|נסענו דרך האזור הכפרי הירוק.
+cover|כסו את העוגה במגבת.
+crazy|את רוצה לשחות בחורף? את משוגעת!
+cream|אני אוהבת תותים עם שמנת.
+dance|בואו נרקוד למוזיקה!
+dead|הצמח מת. אף אחד לא השקה אותו.
+decision|זו הייתה החלטה קשה.
+deep|הים עמוק מאוד כאן.
+department|הוא עובד במחלקת המכירות.
+depth|העומק של הבריכה הוא שני מטרים.
+describe|תארו את החבר הכי טוב שלכם.
+die|צמחים מתים בלי מים.
+difference|מה ההבדל בין שתי התמונות?
+dining room|אנחנו אוכלים ארוחת ערב בפינת האוכל.
+direct|יש אוטובוס ישיר לחיפה?
+do the cleaning/cooking|ביום שישי אני מנקה בבית.
+Do you mind …?|אכפת לך לסגור את החלון?
+doll|אחותי הקטנה משחקת עם הבובה שלה.
+don't need to / needn't|לא צריך להביא אוכל. יש לנו הרבה.
+double|אני רוצה גלידה כפולה, בבקשה.
+downstairs|המטבח למטה.
+drawing|תסתכלו על הציור שלי של סוס!
+during|אל תדברו בזמן המבחן.
+earlier|ראיתי אותה מוקדם יותר היום.
+effort|לימוד שפה דורש הרבה מאמץ.
+eighth|אוגוסט הוא החודש השמיני בשנה.
+either|אני לא אוהבת תה, וגם היא לא.
+elephant|לפיל יש אוזניים גדולות.
+else|את רוצה עוד משהו?
+empty|הקופסה ריקה. אין בה כלום.
+engine|מנוע המכונית עושה רעש מוזר.
+enjoy yourself|שיהיה לך כיף במסיבה! תהני!
+especially|אני אוהבת פירות, במיוחד תפוחים.
+ever|היית אי פעם בלונדון?
+exactly|השעה בדיוק תשע.
+exam|יש לי מבחן באנגלית מחר.
+excellent|העבודה שלך מצוינת!
+except|כולם באו חוץ מדן.
+except for|החנות פתוחה כל יום חוץ משבת.
+explain|את יכולה להסביר לי את המילה הזאת?
+fail|אם לא תלמדי, את עלולה להיכשל במבחן.
+fairly|המבחן היה די קל.
+famous|היא זמרת מפורסמת.
+feed|אל תשכחי להאכיל את החתול.
+feeling|יש לי הרגשה מוזרה בבטן.
+field|הפרות בשדה.
+fill|מלאו את הכוס במים.
+final|זו השאלה האחרונה.
+folder|שמרו את הדפים שלכם בתיקייה.
+follow|לכו אחריי. אני מכירה את הדרך.
+football|הבנים משחקים כדורגל בפארק.
+forest|הרבה בעלי חיים חיים ביער.
+form|בבקשה מלאו את הטופס הזה.
+front|אני יושבת בקדמת הכיתה.
+gate|סגרו את השער כדי שהכלב לא יצא.
+get better|אני מקווה שתבריאי בקרוב.
+get cancer/flu|שטפו ידיים כדי לא לחלות בשפעת.
+get down|רד מהשולחן!
+get in|היכנסו למכונית. אנחנו מאחרים!
+get off|רדו מהאוטובוס בתחנה הבאה.
+get on|עלו לאוטובוס מהר.
+give in|בבקשה הגישו את שיעורי הבית ביום שני.
+give out|המורה תחלק את המבחנים.
+glasses|אני לא יכולה לקרוא בלי המשקפיים שלי.
+good evening!|ערב טוב! ברוכים הבאים להופעה.
+gram|אני צריכה 200 גרם גבינה.
+grill|בואו נצלה בשר בפארק.
+Guess what!|נחשי מה! ניצחתי במשחק!
+gun|לשוטר יש אקדח.
+half-price|הנעליים בחצי מחיר היום.
+hall|חכי לי במסדרון.
+hang on|רגע! אני באה.
+happy to|אני שמחה לעזור לך.
+hate|אני שונאת מזג אוויר קר.
+have fun / a nice time / a problem|אנחנו נהנים בחוף.
+Hebrew|אני מדברת עברית בבית.
+helicopter|המסוק טס מעל הים.
+hill|הבית שלנו נמצא בראש גבעה.
+hold on|רגע, אני אביא את המעיל.
+hole|יש חור בגרב שלי.
+homemaker|הדודה שלי עקרת בית. היא מטפלת בבית.
+however|ירד גשם. עם זאת, יצאנו.
+huge|פיל הוא בעל חיים ענק.
+I don't mind|"תה או קפה?" "לא משנה לי."
+I mean|קר. אני מתכוונת, ממש קר!
+had better|כדאי שתמהרי. האוטובוס מגיע.
+ice|שימי קצת קרח במשקה שלי.
+ice cream|אני רוצה גלידת שוקולד.
+imagine|דמיינו שאתם ציפור.
+include|המחיר כולל ארוחת בוקר.
+information|אני צריכה מידע על הטיול.
+instead|אני לא אוהבת תה. אני שותה קפה במקום.
+instructions|קראו את ההוראות לפני שאתם מתחילים.
+Internet|מצאתי את התשובה באינטרנט.
+island|קפריסין היא אי.
+itself|החתול מנקה את עצמו.
+jam|אני אוכלת לחם עם ריבת תותים.
+jeans|היא לובשת ג'ינס כחול.
+join|את רוצה להצטרף למועדון שלנו?
+journey|הנסיעה לאילת לוקחת ארבע שעות.
+jump|החתול יכול לקפוץ על השולחן.
+just now|היא התקשרה אליי הרגע.
+key|אני לא מצליחה לפתוח את הדלת. איפה המפתח שלי?
+keyboard|הקלידו את המילים במקלדת.
+kick|תבעט את הכדור לשער!
+kill|עישון יכול להרוג אותך.
+kiss|אמא נתנה לי נשיקת לילה טוב.
+knowledge|קריאה נותנת לך הרבה ידע.
+later|אתקשר אלייך אחר כך.
+lazy|הוא עצלן. הוא אף פעם לא מכין שיעורי בית.
+least|זה הטלפון הכי פחות יקר.
+leather|התיק שלי עשוי מעור.
+left-hand|הבנק בצד השמאלי של הרחוב.
+lip|יש לה שפתיים אדומות.
+list|הכינו רשימת קניות.
+listen!|תקשיבי! מישהו בדלת.
+living room|אנחנו צופים בטלוויזיה בסלון.
+look after|את יכולה לשמור על הכלב שלי בסוף השבוע?
+love|אני אוהבת את המשפחה שלי.
+lovely|איזה יום מקסים!
+low|השולחן נמוך מדי בשבילי.
+lunchtime|נתראה בשעת ארוחת הצהריים.
+magazine|קראתי מגזין על בעלי חיים.
+make (someone) do|אמא מכריחה אותי להכין שיעורי בית.
+mark|קיבלתי ציון טוב במבחן.
+market|אנחנו קונים פירות בשוק.
+married|אחותי נשואה. בעלה רופא.
+medical|הוא צריך עזרה רפואית.
+member|אני חברה במועדון השחמט.
+million|בישראל יש כעשרה מיליון אנשים.
+mine|הספר הזה שלי.
+model|הוא בנה דגם של אונייה.
+moment|חכי רגע, בבקשה.
+mountain|החרמון הוא הר גבוה.
+mouse|החתול רודף אחרי עכבר.
+Mr|בוקר טוב, מר לוי!
+Mrs|הגברת כהן היא המורה החדשה שלנו.
+mug|אני שותה שוקו חם מספל גדול.
+museum|ראינו תמונות ישנות במוזיאון.
+must|את חייבת לחגור חגורת בטיחות במכונית.
+narrow|הרחוב צר מאוד.
+nature|אני אוהבת לטייל בטבע.
+nearly|השעה כמעט עשר.
+need to|אני צריכה ללמוד למבחן.
+negative|אל תהיי כל כך שלילית. נסי שוב!
+newspaper|סבא שלי קורא עיתון כל בוקר.
+noisy|הכיתה רועשת מאוד.
+none|היו לי שלוש עוגיות. עכשיו אין לי אף אחת.
+noon|אנחנו אוכלים ארוחת צהריים בצהריים.
+normal|היום היה יום לימודים רגיל.
+north|חיפה נמצאת בצפון ישראל.
+not bad|"איך היה המבחן?" "לא רע."
+not too|התה לא חם מדי.
+note|השארתי פתק לאמא על השולחן.
+notice|קראו את המודעה על הדלת.
+nurse|האחות נתנה לי תרופה.
+off|האורות כבויים. אף אחד לא בבית.
+offer|הוא הציע לעזור לי.
+oil|טגנו את הביצים בשמן.
+one / two / three … o'clock|השעה שלוש. הזמן ללכת הביתה.
+onion|בצל גורם לי לבכות.
+online|אני קונה ספרים ברשת.
+opposite|הבנק מול הפארק.
+order|בואו נזמין פיצה.
+outside|הילדים משחקים בחוץ.
+pack|ארזו את התיק לטיול.
+paint|אנחנו צובעים את הקירות בכחול.
+pair|אני צריכה זוג נעליים חדש.
+peace|כולנו רוצים שלום.
+perfect|האנגלית שלך מושלמת!
+phone|אטלפן אלייך הערב.
+photo|תסתכלו על התמונה הזאת של המשפחה שלי.
+pick|בחרי קלף, כל קלף.
+pig|החזיר חי בחווה.
+pilot|הטייס מטיס את המטוס.
+plan to|אנחנו מתכננים לבקר בפריז בשנה הבאה.
+plastic|הצעצוע עשוי מפלסטיק.
+platform|הרכבת יוצאת מרציף 2.
+pleasant|מזג האוויר נעים היום.
+pocket|אני שומרת את המפתחות בכיס.
+point|הצביעו על התמונה הנכונה.
+police|תתקשרו למשטרה!
+police station|תחנת המשטרה נמצאת ליד הבנק.
+popular|כדורגל הוא ספורט פופולרי.
+pour|מזגו את החלב לכוס.
+prefer|אני מעדיפה תה על קפה.
+prepare|אמא מכינה לנו ארוחת צהריים.
+president|הנשיא נשא נאום.
+pretty|היא לובשת שמלה יפה.
+prize|היא זכתה בפרס הראשון.
+probably|כנראה ירד גשם מחר.
+program|אני צופה בתוכנית מצחיקה בטלוויזיה.
+pull|משכו את הדלת כדי לפתוח אותה.
+put away|תחזירו את הצעצועים למקום.
+put out|הכבאים כיבו את השריפה.
+quarter|אכלתי רבע מהפיצה.
+queen|המלכה גרה בארמון.
+quiz|יש לנו בוחן קצר באנגלית היום.
+rabbit|הארנב אוכל גזר.
+railway|מסילת הרכבת עוברת מחיפה לתל אביב.
+raincoat|לבשי מעיל גשם. יורד גשם.
+raise|הרימו יד אם אתם יודעים את התשובה.
+reader|היא קוראת מהירה.
+reason|מה הסיבה שאיחרת?
+refrigerator|שימו את החלב במקרר.
+relationship|יש ביניהם קשר טוב.
+remember to|תזכרי לנעול את הדלת.
+remind|בבקשה תזכירי לי להתקשר לסבתא.
+repeat|בבקשה חזרו על המילה.
+report card|קיבלתי תעודה טובה השנה.
+result|מה הייתה התוצאה של המשחק?
+ride|אני רוכבת על האופניים לפארק.
+right-hand|כתבו בעמוד הימני.
+ring|היא עונדת טבעת זהב.
+roof|יש חתול על הגג.
+ruler|מתחו קו עם סרגל.
+runner|היא רצה מהירה.
+safe|הילדים בטוחים בבית.
+same|יש לנו אותן נעליים!
+save|אני חוסכת כסף כדי לקנות אופניים.
+science|בשיעור מדעים אנחנו לומדים על צמחים.
+screen|אל תשבו קרוב מדי למסך.
+sell|מוכרים פירות בשוק.
+set|קיבלתי סט חדש של עפרונות.
+several|קראתי את הספר הזה כמה פעמים.
+shirt|הוא לובש חולצה לבנה.
+shop|אני קונה לחם בחנות.
+should|כדאי שתלכי לישון מוקדם.
+shower|אני מתקלחת כל בוקר.
+since|אני גרה כאן מאז 2020.
+skirt|היא לובשת חצאית ארוכה.
+smoke|יש עשן שיוצא מהמטבח!
+snack|אני אוכלת חטיף אחרי בית הספר.
+snake|לנחש אין רגליים.
+snow|יש שלג על החרמון.
+soap|שטפו ידיים עם סבון.
+sock|אני לא מוצאת את הגרב השנייה שלי.
+sound|שמעתי קול מוזר.
+soup|מרק חם טוב בחורף.
+south|אילת נמצאת בדרום ישראל.
+space|אין מקום לתיק שלי.
+spare time|בזמני הפנוי אני קוראת ספרים.
+speaker|המוזיקה יוצאת מהרמקול.
+spoon|אכלו את המרק בכף.
+square|לריבוע יש ארבע צלעות.
+stairs|עלו במדרגות לקומה השנייה.
+stamp|הדביקו בול על המכתב.
+star|אני רואה כוכב בהיר בשמיים.
+steak|אבא אוהב סטייק עם תפוחי אדמה.
+steal|מישהו ניסה לגנוב את האופניים שלי.
+step|צעדו צעד אחד קדימה.
+storm|הסערה שברה הרבה עצים.
+stove|המרק על הכיריים.
+strange|איזה רעש מוזר!
+subject|מתמטיקה היא המקצוע האהוב עליי.
+suit|הוא לובש חליפה לעבודה.
+suitcase|ארזו את המזוודה לטיול.
+supermarket|אנחנו קונים אוכל בסופרמרקט.
+surname|שם המשפחה שלי הוא כהן.
+surprise|עשינו מסיבת הפתעה לאמא.
+sweet|העוגה הזאת מתוקה מאוד.
+swimming pool|אנחנו שוחים בבריכת השחייה בקיץ.
+take away|בבקשה קחו את הצלחות הריקות.
+take off|הורידו את הנעליים לפני שאתם נכנסים.
+task|המשימה שלכם היא לקרוא את הטקסט.
+taxi|נסענו במונית לשדה התעופה.
+tennis|אני משחקת טניס בימי שני.
+text|תשלחי לי הודעה כשתגיעי הביתה.
+thank|אני רוצה להודות לך על העזרה.
+the cold|אני לא אוהבת את הקור. אני אוהבת את הקיץ.
+the future|בעתיד אני רוצה להיות רופאה.
+the ground floor|החנות נמצאת בקומת הקרקע.
+the middle|עמדו באמצע המעגל.
+the moon|אני רואה את הירח הלילה.
+the news|אבא צופה בחדשות כל ערב.
+the past|בעבר לאנשים לא היו טלפונים.
+the present|חיו בהווה, לא בעבר.
+the truth|תמיד תגידו את האמת.
+the whole of|קראתי את כל הספר ביום אחד.
+theirs|המכונית הזאת לא שלנו. היא שלהם.
+thirsty|אני צמאה. אפשר לקבל מים?
+thousand|יש אלף אנשים בהופעה.
+through|הלכנו דרך הפארק.
+throw|זרקי לי את הכדור!
+ticket|קניתי כרטיס לרכבת.
+tidy|שמרו על החדר שלכם מסודר.
+tights|היא לובשת גרביונים שחורים בחורף.
+till|החנות פתוחה עד שש.
+toilet|איפה השירותים, בבקשה?
+tomato|שמתי עגבניות בסלט.
+toothbrush|אני צריכה מברשת שיניים חדשה.
+toy|התינוק משחק עם צעצוע.
+turn off / turn on|כבו את האור כשאתם יוצאים.
+twice|אני מצחצחת שיניים פעמיים ביום.
+twin|אחותי ואני תאומות.
+type|איזה סוג מוזיקה את אוהבת?
+umbrella|קחי מטרייה. יורד גשם.
+unhappy|הוא לא שמח כי הוא הפסיד במשחק.
+university|אחותי לומדת באוניברסיטה.
+unusual|שלג בתל אביב זה דבר מאוד לא רגיל.
+upstairs|חדר השינה שלי למעלה.
+useful|מילון הוא דבר שימושי מאוד.
+very much|תודה רבה מאוד!
+visitor|למוזיאון יש הרבה מבקרים.
+vocabulary|קריאה עוזרת ללמוד אוצר מילים חדש.
+wait a minute/moment|חכי רגע! אני באה.
+wake up|אני מתעוררת בשבע כל יום.
+war|הרבה אנשים מתו במלחמה.
+wash up|אחרי ארוחת הערב אני שוטפת כלים.
+wave|גל גדול הכה בחוף.
+wet|הנעליים שלי רטובות מהגשם.
+whole|אכלתי את כל הפיצה!
+wide|הנהר רחב מאוד.
+wood|השולחן עשוי מעץ.
+worry|אל תדאגי. הכל בסדר.
+would|תעזרי לי, בבקשה?
+write down|רשמו את המילים החדשות.
+writing|הכתב שלה ברור מאוד.
+yet|עדיין לא סיימתי את שיעורי הבית.
+yogurt|אני אוכלת יוגורט עם פירות.
+yours|העט הזה שלך?
+zero|עשר פחות עשר זה אפס.`,
   '2': `ability|יש לה יכולת ללמוד מהר.
 able|תוכלי לבוא מחר?
 absent|שני תלמידים נעדרו היום.
@@ -17461,7 +18962,7 @@ VIEWS.band = () => {
   <section class="block card bsum"><div class="bsum-n"><b>${done}<small>/${B.sets.length}</small></b><span>סטים הושלמו</span></div><div class="bsum-n"><b>${kn}<small>/${B.words.length}</small></b><span>מילים בשליטה</span></div>
     <div class="bsum-b">${cur >= 0 ? `<button class="btn" data-act="bset" data-b="${bid}" data-i="${cur}">${done || r[cur] != null ? 'להמשיך' : 'להתחיל'}: ${esc(bSetName(B, cur))}</button>` : '<span class="chip ok">כל הסטים הושלמו!</span>'}${due ? `<button class="btn soft" data-act="bdue" data-b="${bid}">חזרה · ${due}</button>` : ''}${Object.keys(r).length ? `<button class="btn ghost" data-act="bquick" data-b="${bid}">בוחן מהיר</button>` : ''}</div></section>
   ${isHS() && BLX.length && BMOD[bagMod()].bands.includes(3) && bid === 3 ? `<section class="block"><h2 class="h2">📚 רשימות מילים למבחן</h2>${listRows()}</section>` : ''}
-  <div class="bcats">${B.cats.map(c => { const u = catUI(c.name); return `<section class="block bcat" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span><small>${c.sets.reduce((a, i) => a + B.sets[i].length, 0)} מילים</small></h2><div class="sp sp-cat">${c.sets.map(i => { const ws = B.sets[i], sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="${esc(c.name)} סט ${ws.n}"><span class="sp-c">${st === 'ok' ? '★' : ws.n}</span>${st === 'ok' ? glStars(sc) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}</button>`; }).join('')}</div></section>`; }).join('')}</div>`;
+  ${[...new Set(B.cats.map(c => c.sec))].map(sec => { const cs = B.cats.filter(c => c.sec === sec), nw = cs.reduce((a, c) => a + c.sets.reduce((b, i) => b + B.sets[i].length, 0), 0); return `${sec ? `<h2 class="h2 bsec"><b class="en" dir="ltr">${esc(sec)}</b> <small class="muted">${nw} מילים</small></h2>` : ''}<div class="bcats">${cs.map(c => { const u = catUI(c.name); return `<section class="block bcat" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span><small>${c.sets.reduce((a, i) => a + B.sets[i].length, 0)} מילים</small></h2><div class="sp sp-cat">${c.sets.map(i => { const ws = B.sets[i], sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="${esc(c.name)} סט ${ws.n}"><span class="sp-c">${st === 'ok' ? '★' : ws.n}</span>${st === 'ok' ? glStars(sc) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}</button>`; }).join('')}</div></section>`; }).join('')}</div>`; }).join('')}`;
 };
 VIEWS.blist = () => {
   const bid = V.bid || 4, B = BB(bid); if (!B) return '';
