@@ -1074,6 +1074,21 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .pp-ic{font-size:1.6rem}.pp-tx{display:flex;flex-direction:column;min-width:0}.pp-tx small{color:var(--muted)}
 .bw-plan{display:flex;flex-direction:column;gap:8px}.bw-p{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px}.bw-p small{color:var(--muted)}
 .bw-rub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media (max-width:520px){.bw-rub{grid-template-columns:1fr}}.bw-rub div{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}.bw-rub small{color:var(--muted)}
+
+.vgoal{background:linear-gradient(160deg,var(--lav),var(--surface) 70%);border-color:var(--lav-2)}
+.vgoal .vg-ring{width:112px;height:112px}
+.vgoal .vg-ring b{font-size:2.2rem;flex-direction:column;display:flex;align-items:center;justify-content:center;gap:2px}
+.vgoal .vg-ring small{font:600 .78rem var(--f-he,inherit);color:var(--muted)}
+.vgoal .rs-bg,.vgoal .rs-fg{stroke-width:7}
+.vg-badge{position:absolute;top:-6px;inset-inline-end:-6px;font-size:1.5rem;animation:bob 1.6s ease-in-out infinite}
+@media (min-width:1360px){
+  .vg-side{position:fixed;top:110px;inset-inline-end:calc((100vw - 840px) / 2 - 262px);width:236px;z-index:5;margin:0}
+  .vg-side .vgoal{flex-direction:column;text-align:center;padding:22px 16px;gap:14px}
+  .vg-side .vg-ring{width:160px;height:160px}
+  .vg-side .vg-ring b{font-size:3rem}
+  .vg-side .btns{flex-direction:column;align-items:stretch}
+  .vg-side .remindbox{margin-top:10px}
+}
 .bag-note{background:var(--bad-bg);color:var(--bad);border-radius:14px;padding:10px 14px;font-size:.92rem}
 .bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .bk-c{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;border:0;color:var(--ink);text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}@media (hover:hover){.bk-c:hover{transform:translateY(-3px) rotate(-.6deg)}}
@@ -15000,7 +15015,7 @@ const V_AREAS = ['band', 'sight', 'acad'];
 function vocabCard() {
   const d = vDay(), g = d.g, k = Math.min(1, d.n / g), done = d.n >= g, pct = Math.round(k * 100);
   const ring = `<svg viewBox="0 0 64 64" class="vg-r" aria-hidden="true"><circle cx="32" cy="32" r="27" pathLength="100" class="rs-bg"/><circle cx="32" cy="32" r="27" pathLength="100" class="rs-fg" style="stroke-dasharray:${pct} 100"/></svg>`;
-  return `<section class="block"><div class="vgoal ${done ? 'done' : d.n ? '' : 'todo'}"><div class="vg-ring">${ring}<b dir="ltr">${Math.min(d.n, 999)}<small>/${g}</small></b></div>
+  return `<section class="block vg-side"><div class="vgoal ${done ? 'done' : d.n ? '' : 'todo'}"><div class="vg-ring">${ring}<b dir="ltr">${Math.min(d.n, 999)}<small dir="rtl">מתוך ${g}</small></b>${done ? '<span class="vg-badge" aria-hidden="true">🍿</span>' : ''}</div>
     <div class="vg-t"><b>${done ? 'יעד המילים של היום הושלם' : d.n ? `עוד ${g - d.n} מילים ליעד של היום` : 'יעד המילים של היום'}</b>
     <p class="muted small">${P.vstreak > 0 ? `${I.flame}${P.vstreak} ${P.vstreak === 1 ? 'יום' : 'ימים'} ברצף · ` : ''}${done ? 'אפשר להמשיך ולצבור עוד כוכבים' : `${g} מילים ביום, כ־10 דקות`}</p>
     <div class="btns"><button class="btn sm" data-act="vngo">${done ? 'עוד סט' : d.n ? 'להמשיך' : 'לתרגל מילים'}</button><button class="btn sm ghost" data-act="remind">${BELL_IC}<span>תזכורת יומית</span></button></div></div></div>
@@ -15041,7 +15056,7 @@ VIEWS.home = () => {
   return `<section class="block greet"><div class="greet-row"><div class="greet-txt"><h1 class="h1">היי ${esc(P.name)}</h1><p class="muted">${st > 1 ? `${I.flame}${st} ימים ברצף · ` : ''}${Math.round(pr.all * 100)}%</p></div><div class="starbank">${I.star}<b>${P.stars || 0}</b><small>כוכבים</small></div></div>${bar(pr.all, 'thick')}</section>
   ${genderCard()}${isHS() ? bagHome() : ''}${vocabCard()}${pushCard()}
   ${vocabNudge()}
-  <section class="block path-wrap"><div class="path-top"><h2 class="h2">${PIC.route}<span>המסלול שלי</span></h2><span class="ptb"><button class="btn sm ghost" data-act="nodictb" aria-pressed="${P.noDict ? 'true' : 'false'}">${P.noDict ? 'עם אסטרטגיות מילון' : 'ללא אסטרטגיות מילון'}</button>${dkKeys().length ? `<button class="btn sm soft" data-act="dkall">חזרה: לא ידעתי · ${dkKeys().length}</button>` : ''}${due ? `<button class="btn sm soft" data-act="mixed">חזרה יומית</button>` : ''}</span></div>${pathHtml()}</section>
+  <section class="block path-wrap"><div class="path-top"><h2 class="h2">${PIC.route}<span>המסלול שלי</span></h2><span class="ptb"><button class="btn sm ghost" data-act="nodictb" aria-pressed="${P.noDict ? 'true' : 'false'}">${P.noDict ? 'עם אסטרטגיות מילון' : 'ללא אסטרטגיות מילון'}</button><button class="btn sm ghost" data-act="nophonb" aria-pressed="${P.noPhon ? 'true' : 'false'}">${P.noPhon ? 'עם תרגולי קריאה' : 'ללא תרגולי קריאה'}</button>${dkKeys().length ? `<button class="btn sm soft" data-act="dkall">חזרה: לא ידעתי · ${dkKeys().length}</button>` : ''}${due ? `<button class="btn sm soft" data-act="mixed">חזרה יומית</button>` : ''}</span></div>${pathHtml()}</section>
   ${asgCard()}<section class="block">${lbMini()}</section>
   <section class="block card prog"><h2 class="h2">הישגים <small class="muted">${achList().filter(([k]) => P.ach[k]).length}/${achList().length}</small></h2>
     <div class="ach">${achList().sort((x, y) => (!!P.ach[y[0]]) - (!!P.ach[x[0]])).map(([k, l]) => `<div class="badge ${P.ach[k] ? 'on' : ''}">${I.star}<span>${l}</span></div>`).join('')}</div></section>
@@ -17596,6 +17611,7 @@ const ACT = {
     f.src = url; document.body.appendChild(f); toast('פותחת הדפסה…');
   },
   diagskip: () => { P.diag.done = true; P.diag.skipped = true; P.diag.state = null; P.rlvl = P.rlvl || 1; save(); toast('מתחילות מהשלב הראשון'); go('home'); },
+  nophonb: () => { P.noPhon = !P.noPhon; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); save(); toast(P.noPhon ? 'תרגולי הקריאה הוסרו מהמסלול' : 'תרגולי הקריאה חזרו למסלול'); render(); },
   nodictb: () => { P.noDict = !P.noDict; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); save(); toast(P.noDict ? 'אסטרטגיות המילונית הוסרו' : 'אסטרטגיות המילונית חזרו'); render(); },
   nodict: el => { P.noDict = !!el.checked; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); save(); toast(P.noDict ? 'אסטרטגיות המילונית הוסרו' : 'אסטרטגיות המילונית חזרו'); render(); },
   nophon: el => { P.noPhon = !!el.checked; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); save(); toast(P.noPhon ? 'תרגולי הקריאה הוסרו מהמסלול' : 'תרגולי הקריאה חזרו למסלול'); render(); },
