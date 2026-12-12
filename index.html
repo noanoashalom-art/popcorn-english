@@ -1116,6 +1116,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .glist .gcard .bar{background:color-mix(in srgb,var(--surface) 75%,transparent)}
 .rv-mean{display:inline-flex;align-items:center;gap:8px;font-size:1.25rem}.rv-mean b{font-size:1.5rem}
 .mean-top{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border-radius:16px;background:var(--pb4);animation:pop .35s ease}.mean-top .en{font-size:1.2rem;color:var(--muted)}.mean-top b{font-size:1.45rem}
+.q-mean{display:block;margin-top:6px;font-size:1rem;color:var(--plum);font-weight:600}
 .bag-note{background:var(--bad-bg);color:var(--bad);border-radius:14px;padding:10px 14px;font-size:.92rem}
 .bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .bk-c{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;border:0;color:var(--ink);text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}@media (hover:hover){.bk-c:hover{transform:translateY(-3px) rotate(-.6deg)}}
@@ -1998,6 +1999,12 @@ function checkAch() {
 }
 
 /* ===================== QUESTION GENERATORS ===================== */
+let REALW = null;
+function isRealWord(x) {
+  if (!REALW) { REALW = new Set(); const add = w => String(w || '').toLowerCase().split(/[^a-z']+/).forEach(t => t && REALW.add(t));
+    ENG_POOL.forEach(add); SIGHT_WORDS.forEach(add); UNITS.forEach(u => u.words.forEach(w => add(w.w))); BANDS.forEach(B => B.words.forEach(w => add(w.en))); }
+  return REALW.has(String(x).toLowerCase());
+}
 function qPhon(u, type, wo, lvl = 2, o = {}) {
   const W = wo.w, nOpt = lvl >= 2 ? 3 : 2, spread = lvl >= 3 ? nOpt + 1 : 8, key = `p:${u.id}:${W}`;
   const rec = (ty, s) => o.plain ? [{ k: key, s }] : [{ k: key, s, u: u.id, ty, w: W }];
@@ -2011,7 +2018,9 @@ function qPhon(u, type, wo, lvl = 2, o = {}) {
   } else if (type === 'missing') {
     const r = ranges(u, W)[0], g = W.slice(r[0], r[1]).toLowerCase();
     const big = `<span class="en" dir="ltr" lang="en">${esc(W.slice(0, r[0]))}<span class="gap">${'_'.repeat(g.length)}</span>${esc(W.slice(r[1]))}</span>`;
-    q = mcq({ optAudio: false, prompt: 'הקשיבי. אילו אותיות חסרות?', audio: W, big, bigLen: W.length, opts: [g, ...sample(okPool(u.gap.filter(x => x !== g), nOpt), nOpt)].map(enOpt), correct: g, reveal: o.plain ? null : hlWord(u, W), rec: rec('missing', 'dec') });
+    /* only one option may make a real word (sh+e = she, but th+e = the would also be right) */
+    const pre = W.slice(0, r[0]).toLowerCase(), post = W.slice(r[1]).toLowerCase(), real = x => x !== g && isRealWord(pre + x + post);
+    q = mcq({ optAudio: false, prompt: `הקשיבי. אילו אותיות חסרות?${wo.he ? `<span class="q-mean">המילה: ${esc(wo.he)}</span>` : ''}`, audio: W, big, bigLen: W.length, opts: [g, ...sample(okPool(u.gap.filter(x => x !== g && !real(x)), nOpt), nOpt)].map(enOpt), correct: g, reveal: o.plain ? null : hlWord(u, W), rec: rec('missing', 'dec') });
   } else if (type === 'contains') {
     const ds = sample(okPool(ENG_POOL, 40).filter(x => x !== W && x.length >= 3 && !u.rx.test(x.toLowerCase()) && !u.avx.test(x.toLowerCase())), nOpt);
     q = mcq({ prompt: u.ask || `באיזו מילה יש ${en(u.name)}?`, opts: [W, ...ds].map(enOpt), correct: W, reveal: hlWord(u, W), rec: rec('contains', 'dec') }); q.sayOk = W; q.sayU = u.id;
@@ -2024,7 +2033,7 @@ function qPhon(u, type, wo, lvl = 2, o = {}) {
     if (q.t === 'aud') { if (!q.opts.includes(one)) { const k = q.opts.findIndex((x, i) => i !== q.ans); if (k >= 0) q.opts[k] = one; } }
     else if (q.opts && q.opts.length > 1) {
       const target = type === 'missing' ? 'o' : one, has = q.opts.some(x => String(x.v || '').toLowerCase() === target);
-      if (!has) { const k = q.opts.findIndex((x, i) => i !== q.ans); if (k >= 0) q.opts[k] = enOpt(target); }
+      if (!has && !(type === 'missing' && isRealWord(one))) { const k = q.opts.findIndex((x, i) => i !== q.ans); if (k >= 0) q.opts[k] = enOpt(target); }
     }
   }
   q.unit = u.id; q.word = W; if (wo && wo.he) q.meanHe = wo.he;
@@ -14446,7 +14455,8 @@ function answerQ(i) {
   if (ok) { if (!q.rv) Q.ok++; Q.times.push(now() - Q.t0); }
   if (dk) dkAdd(dkKey(q));
   if (!Q.o.diag) { if (ok) { Q.combo = (Q.combo || 0) + 1; Q.gain = Q.combo >= 3 ? 2 : 1; P.stars = (P.stars || 0) + Q.gain; } else { Q.combo = 0; Q.gain = 0; } q.combo = Q.combo; }
-  if (ok && q.sayOk && !Q.o.diag && !(P.units[q.sayU] && P.units[q.sayU].st === 'mast')) setTimeout(() => { if (Q && Q.q === q) TTS.say(q.sayOk); }, 200);
+  /* "which word has …?": read the tapped word aloud, so the sound is linked to the letters (and then the right word if she missed) */
+  if (q.sayOk && !Q.o.diag) { const picked = !dk && q.opts[i] ? (q.opts[i].v || q.opts[i]) : null; setTimeout(() => { if (!(Q && Q.q === q)) return; if (picked) TTS.say(String(picked)); if (!ok) setTimeout(() => { if (Q && Q.q === q) TTS.say(q.sayOk); }, picked ? 1100 : 0); }, 150); }
   applyRec(q, ok); if (Q.o.area && V_AREAS.includes(Q.o.area) && !Q.o.diag) vocabTick(1); if (ok && q.onOk) q.onOk(); if (q.onAns) q.onAns(ok); if (Q.src.onAnswer) Q.src.onAnswer(q, ok, dk); save();
   if (Q.o.feedback === false) {
     const el = i === -1 ? document.querySelector('.dk') : document.querySelector(`.opt[data-i="${i}"], .apick[data-i="${i}"]`), box = el && (el.closest('.aopt') || el);
