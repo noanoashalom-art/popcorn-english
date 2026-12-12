@@ -1356,6 +1356,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .st-bonus{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px;border-radius:14px;border:2px dashed #E8B93C;background:color-mix(in srgb,#E8B93C 12%,var(--surface,#fff));color:var(--ink);font:inherit;cursor:pointer;text-align:start}
 .st-bonus>span:first-child{font-size:1.5em}.st-bonus span:nth-child(2){display:flex;flex-direction:column;flex:1}.st-bonus small{color:var(--muted)}.st-new{background:#C0567F;color:#fff;border-radius:99px;padding:2px 10px;font-size:.8em;font-weight:800}.st-done{color:#2E8B6E;font-weight:800;font-size:1.2em}
 .card.st-text,.st-peek div{display:block}
+.g-opt.picked .g-o{border-color:var(--plum,#6B4E9B);background:var(--lav)}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -20453,6 +20454,51 @@ VIEWS.bagrut = () => {
 
 /* ===================== GUIDED TEXT PRACTICE (one text, start to end, in text order) ===================== */
 const GUIDE = {
+  A: { id: 'a1g', title: 'The School Garden',
+    gloss: [['vegetables', 'ירקות'], ['plant (v)', 'לשתול'], ['grow', 'לגדול'], ['sell', 'למכור']],
+    paras: [
+      'Ben-Gurion School in Haifa has a small garden. Two years ago, the garden was empty. Then a teacher, Mrs. Cohen, had an idea. "Let\'s plant vegetables!" she said to her class.',
+      'Every Monday, the children work in the garden for one hour. They plant tomatoes, carrots and cucumbers. They give the plants water every day. "It is a lot of work, but it is fun," says Dana, a student in the fourth grade.',
+      'In the summer, the vegetables are big and ready. The children make a salad for the whole school. They also sell some vegetables to the parents. With the money, they buy new books for the school library.'],
+    predict: { opts: ['A garden in a school', 'A big city park', 'A shop for flowers'], ans: 0, tip: 'הכותרת: The School Garden = הגינה של בית הספר. כנראה ילדים ועבודה בגינה.' },
+    qs: [
+      { p: 0, t: 'mc', q: 'What was the garden like two years ago?', opts: ['It was very big.', 'It was empty.', 'It had many vegetables.', 'It was closed.'], ans: 1, ev: 'Two years ago, the garden was empty' },
+      { p: 0, t: 'open', q: 'Who had the idea to plant vegetables?', keys: ['cohen', 'teacher'], model: 'Mrs. Cohen, a teacher.', ev: 'Then a teacher, Mrs. Cohen, had an idea' },
+      { p: 1, t: 'open', q: 'When do the children work in the garden?', keys: ['monday'], model: 'Every Monday.', ev: 'Every Monday' },
+      { p: 1, t: 'mc', q: 'What does Dana say about the work?', opts: ['It is boring.', 'It is easy.', 'It is hard but fun.', 'It is only for teachers.'], ans: 2, ev: 'It is a lot of work, but it is fun' },
+      { p: 2, t: 'mc', q: 'What do the children do with the vegetables?', opts: ['They make a salad for the school.', 'They throw them away.', 'They give them to the teacher only.', 'They plant them again.'], ans: 0, ev: 'The children make a salad for the whole school' },
+      { p: 2, t: 'open', q: 'What do they buy with the money? Give ONE answer.', keys: ['book', 'library'], model: 'New books for the library.', ev: 'they buy new books for the school library' }
+    ] },
+  C: { id: 'c1g', title: 'A Robot in the Classroom',
+    gloss: [['robot', 'רובוט'], ['shy', 'ביישן'], ['replace', 'להחליף'], ['patient', 'סבלני']],
+    paras: [
+      'Last year, a school in Tel Aviv started a new experiment. A small robot named Robi joined the English lessons. Robi can speak, ask questions and answer students in English. The robot does not get tired, so students can practice with it for as long as they want.',
+      'Many students say that Robi helps them. "I am shy, and I don\'t like to speak in front of the class," says Noam, 13. "With Robi, I am not afraid to make mistakes, because it never laughs at me." The teachers also noticed that students who were usually quiet started to talk more.',
+      'However, not everyone is happy about the robot. Some parents are worried that robots will replace teachers in the future. The school principal disagrees. "A robot can be patient, but it cannot understand how a child feels," she says. "Robi is a helper, not a teacher."'],
+    predict: { opts: ['A machine that helps students learn', 'A film about space', 'A new computer game'], ans: 0, tip: 'A Robot in the Classroom = רובוט בכיתה. כנראה רובוט שעוזר ללמוד.' },
+    qs: [
+      { p: 0, t: 'mc', q: 'What can Robi do?', opts: ['Only answer the teacher.', 'Speak and answer students in English.', 'Write tests for students.', 'Teach every subject.'], ans: 1, ev: 'Robi can speak, ask questions and answer students in English' },
+      { p: 0, t: 'complete', q: 'Students can practice with Robi for a long time because ______', keys: ['tired'], model: 'it does not get tired.', ev: 'The robot does not get tired' },
+      { p: 1, t: 'open', q: 'Why is Noam not afraid to speak with Robi? Give ONE reason.', keys: ['laugh', 'mistake'], model: 'It never laughs at him.', ev: 'because it never laughs at me' },
+      { p: 1, t: 'two', q: 'Which TWO sentences are true according to paragraph 2?', opts: ['Noam is shy.', 'Noam does not like Robi.', 'Quiet students started to talk more.', 'The teachers do not like Robi.', 'Robi laughs at students.'], ans: [0, 2], ev: 'students who were usually quiet started to talk more' },
+      { p: 2, t: 'mc', q: 'Why are some parents worried?', opts: ['Robots are expensive.', 'Robots may replace teachers.', 'Robi does not speak English.', 'Their children are shy.'], ans: 1, ev: 'robots will replace teachers in the future' },
+      { p: 2, t: 'complete', q: 'The principal thinks that a robot cannot ______', keys: ['understand', 'feel'], model: 'understand how a child feels.', ev: 'it cannot understand how a child feels' }
+    ] },
+  G: { id: 'g1g', title: 'Should School Start Later?',
+    gloss: [['adolescents', 'מתבגרים'], ['alert', 'ערני'], ['concentrate', 'להתרכז'], ['schedule', 'לוח זמנים']],
+    paras: [
+      'Most high schools in Israel start at eight o\'clock in the morning. For many teenagers, this means waking up before seven. According to sleep researchers, this schedule does not suit the adolescent body. During the teenage years, the body clock changes, and most teenagers cannot fall asleep before eleven at night.',
+      'In 2019, several schools in the United States moved the start of the school day to 8:30 or even later. The results were surprising. Students slept almost an hour more each night, they were more alert in class, and fewer students arrived late. Some schools also reported higher grades, especially in the first lessons of the day.',
+      'Not everyone supports the change, however. Some parents argue that a later start makes it difficult for them to get to work on time. Others claim that teenagers will simply go to bed later. Nevertheless, many experts believe that the benefits are greater than the problems, and that schools should at least try a later schedule.'],
+    predict: { opts: ['Whether the school day should begin later', 'How to get good grades', 'Why teenagers like school'], ans: 0, tip: 'Should School Start Later? = האם הלימודים צריכים להתחיל מאוחר יותר? כנראה טקסט עם בעד ונגד.' },
+    qs: [
+      { p: 0, t: 'complete', q: 'According to researchers, an 8:00 start is a problem for teenagers because ______', keys: ['body clock', 'fall asleep', 'eleven', 'sleep'], model: 'they cannot fall asleep before eleven at night.', ev: 'most teenagers cannot fall asleep before eleven at night' },
+      { p: 0, t: 'mc', q: 'What happens during the teenage years?', opts: ['Teenagers need less sleep.', 'The body clock changes.', 'Teenagers wake up earlier.', 'School becomes easier.'], ans: 1, ev: 'the body clock changes' },
+      { p: 1, t: 'two', q: 'Which TWO results are mentioned in paragraph 2?', opts: ['Students slept more.', 'Students ate breakfast at school.', 'Fewer students were late.', 'Teachers worked fewer hours.', 'The school day became shorter.'], ans: [0, 2], ev: 'Students slept almost an hour more each night' },
+      { p: 1, t: 'open', q: 'In which lessons did grades improve the most?', keys: ['first'], model: 'In the first lessons of the day.', ev: 'especially in the first lessons of the day' },
+      { p: 2, t: 'mc', q: 'The word "Nevertheless" in paragraph 3 introduces ______.', opts: ['another problem', 'an example', 'an opposite idea', 'a result'], ans: 2, ev: 'Nevertheless' },
+      { p: 2, t: 'complete', q: 'Some parents do not support the change because ______', keys: ['work', 'time', 'difficult'], model: 'it is difficult for them to get to work on time.', ev: 'a later start makes it difficult for them to get to work on time' }
+    ] },
   E: { id: 'e1', title: 'One Bottle at a Time',
     gloss: [['rubbish', 'זבל, אשפה'], ['volunteers', 'מתנדבים'], ['coast', 'קו החוף'], ['spread', 'התפשט']],
     paras: [
@@ -20473,6 +20519,7 @@ const GUIDE = {
 const GTIP = {
   mc: ['שיטת ✓/✗', 'קודם פוסלים: סמני ✗ על כל תשובה שבטוח לא נכונה. רק אחר כך בוחרים מבין מה שנשאר.'],
   open: ['שאלה פתוחה', 'תשובה קצרה ולעניין! לא צריך משפט ארוך, ולא מעתיקים את כל הפסקה. מספיק החלק שעונה על השאלה.'],
+  two: ['שתי תשובות נכונות', 'צריך לבחור בדיוק שתיים! קודם פוסלים (✗) משפטים שלא כתובים בטקסט או סותרים אותו, ואז בוחרים שניים מבין מה שנשאר.'],
   complete: ['השלמת משפט', 'המשפט כבר התחיל. המשיכי אותו בקצרה, כך שיתאים דקדוקית. אחרי because בא נושא + פועל. לא מעתיקים את כל הפסקה.']
 };
 const gSteps = G => [{ k: 'title' }, ...G.paras.flatMap((_, p) => { const qi = G.qs.map((q, i) => [q, i]).filter(([q]) => q.p === p).map(([, i]) => i); return [...(qi.length ? [{ k: 'preq', p }] : []), { k: 'para', p }, ...qi.map(i => ({ k: 'q', i }))]; }), ...G.qs.map((q, i) => [q, i]).filter(([q]) => q.p < 0).map(([, i]) => ({ k: 'q', i })), { k: 'end' }];
@@ -20512,7 +20559,12 @@ VIEWS.bguide = () => {
     const q = G.qs[cur.i], a = A[cur.i] || (A[cur.i] = { x: [] }), [tn, td] = GTIP[q.t];
     const qn = G.qs.indexOf(q) + 1;
     let inner = '';
-    if (q.t === 'mc') {
+    if (q.t === 'two') {
+      a.pick = a.pick || [];
+      inner = `<div class="g-mc">${q.opts.map((o, j) => { const st2 = a.fin ? (q.ans.includes(j) ? 'right' : a.pick.includes(j) ? 'wrong' : '') : a.pick.includes(j) ? 'picked' : ''; const xd = a.x.includes(j);
+        return `<div class="g-opt ${xd ? 'x' : ''} ${st2}"><button class="g-x" data-act="gx" data-j="${j}" aria-label="פסילה" ${a.fin ? 'disabled' : ''}>✗</button><button class="g-o en" dir="ltr" data-act="gsel" data-j="${j}" ${a.fin || xd ? 'disabled' : ''}>${'abcde'[j]}. ${esc(o)}</button></div>`; }).join('')}</div>
+        ${a.fin ? `<div class="fb ${a.ok ? 'good' : 'bad'}"><b>${a.ok ? 'נכון!' : 'כמעט.'}</b> <span>התשובות הנכונות: ${q.ans.map(j => 'abcde'[j]).join(' + ')}</span></div>` : `<p class="muted small">${a.x.length ? `נבחרו ${a.pick.length}/2` : 'קודם סמני ✗ ליד משפט אחד לפחות שלא נכון.'}</p>${a.pick.length === 2 ? '<div class="btns end"><button class="btn" data-act="gtwo">בדיקה</button></div>' : ''}`}`;
+    } else if (q.t === 'mc') {
       inner = `<div class="g-mc">${q.opts.map((o, j) => { const st2 = a.fin ? (j === q.ans ? 'right' : j === a.sel ? 'wrong' : '') : ''; const xd = a.x.includes(j);
         return `<div class="g-opt ${xd ? 'x' : ''} ${st2}"><button class="g-x" data-act="gx" data-j="${j}" aria-label="פסילה" ${a.fin ? 'disabled' : ''}>✗</button><button class="g-o en" dir="ltr" data-act="gsel" data-j="${j}" ${a.fin || xd ? 'disabled' : ''}>${'abcd'[j]}. ${esc(o)}</button></div>`; }).join('')}</div>
         ${!a.fin && !a.x.length ? '<p class="muted small">קודם סמני ✗ ליד תשובה אחת לפחות שבטוח לא נכונה.</p>' : ''}`;
@@ -21741,13 +21793,15 @@ const ACT = {
   gpred: el => { V.a.t = { sel: +el.dataset.j }; render(); },
   gnext: () => { V.st = (V.st || 0) + 1; render(); window.scrollTo({ top: 0 }); const n = document.querySelector('.g-text .g-par.now'); if (n) n.scrollIntoView({ block: 'nearest' }); },
   gx: el => { const G = GUIDE[V.m], S = gSteps(G), q = G.qs[S[V.st].i], a = V.a[S[V.st].i], j = +el.dataset.j; if (a.fin) return;
-    if (a.x.includes(j)) a.x = a.x.filter(x => x !== j); else if (j === q.ans) { toast('רגע! את התשובה הזאת אי אפשר לפסול. חפשי אותה בטקסט 🔍'); return; } else a.x.push(j); render(); },
+    if (a.x.includes(j)) a.x = a.x.filter(x => x !== j); else if (q.t === 'two' ? q.ans.includes(j) : j === q.ans) { toast('רגע! את התשובה הזאת אי אפשר לפסול. חפשי אותה בטקסט 🔍'); return; } else a.x.push(j); render(); },
   gsel: el => { const G = GUIDE[V.m], S = gSteps(G), i = S[V.st].i, q = G.qs[i], a = V.a[i], j = +el.dataset.j; if (a.fin) return;
     if (!a.x.length) { toast('קודם פוסלים: סמני ✗ ליד תשובה שבטוח לא נכונה'); return; }
+    if (q.t === 'two') { a.pick = a.pick || []; const k = a.pick.indexOf(j); if (k >= 0) a.pick.splice(k, 1); else if (a.pick.length < 2) a.pick.push(j); else toast('אפשר לבחור רק שתיים'); render(); return; }
     a.sel = j; a.fin = true; a.ok = j === q.ans; try { SFX.play(a.ok ? 'ok' : 'no'); } catch (e) { } render(); },
   gcheck: () => { const G = GUIDE[V.m], S = gSteps(G), i = S[V.st].i, q = G.qs[i], a = V.a[i], el = document.getElementById('gin'), v = el ? el.value.trim() : ''; if (!v) { toast('כתבי תשובה קודם'); return; }
     a.v = v; a.fin = true; a.ok = gCheck(q, v).ok; if (V.st + 1 >= S.length - 1) { } render();
     const r = bagRec(); r.gd = r.gd || {}; },
+  gtwo: () => { const G = GUIDE[V.m], S = gSteps(G), i = S[V.st].i, q = G.qs[i], a = V.a[i]; a.fin = true; a.ok = a.pick.length === 2 && q.ans.every(j => a.pick.includes(j)); try { SFX.play(a.ok ? 'ok' : 'bad'); } catch (e) { } render(); },
   gagain: () => { V.st = 0; V.a = {}; render(); },
   gopen: el => go('bguide', { m: el.dataset.m, st: 0, a: {} }),
   stopen: el => go('stext', { bid: +el.dataset.b, gi: +el.dataset.gi }),
