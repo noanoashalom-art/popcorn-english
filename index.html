@@ -1313,6 +1313,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .vgoal-w{position:relative}.vg-x{position:absolute;top:8px;inset-inline-end:8px;z-index:2;width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;display:grid;place-items:center}@media (hover:hover){.vg-x:hover{background:var(--line);color:var(--ink)}}
 .stg .bcat.bc-wide{grid-column:1/-1}.stg .bcat.bc-wide .bc-h{flex-direction:row;align-items:center}
 .wnote{display:flex;flex-direction:column;gap:6px;text-align:start}.wn-r{display:flex;gap:10px;align-items:baseline}.wn-r bdi{font-weight:800;min-width:3.2em;color:var(--plum,#6B4E9B)}
+.qnext-arr{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--plum,#6B4E9B);color:var(--surface,#fff);font-size:1.3em;font-weight:800;cursor:pointer;display:grid;place-items:center}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -1374,7 +1375,7 @@ const U_RAW = [
 
 /* Sight words: 10 groups x 10 */
 const SG_RAW = [
- ['מילים בסיסיות','the:ה- (הידיעה)|of:של|to:אל; ל-|in:ב-; בתוך|and:ו-; וגם|at:ב- (מקום, שעה)|by:על ידי; ליד|as:בתור; כמו|that:ההוא; ש-|same:אותו; זהה'],
+ ['מילים בסיסיות','the:ה- (הידיעה)|of:של|to:אל; ל-|in:ב-; בתוך|and:ו-; וגם|at:ב- (מקום, שעה)|by:על ידי; ליד|as:בתור; כמו|that:ש-|same:אותו; זהה'],
  ['להיות ופעלים קטנים','is:הוא/היא (להיות, יחיד)|are:הם/הן (להיות, רבים)|was:היה; הייתה|were:היו|been:היה (זמן מושלם)|has:יש לו/לה|does:עושה (הוא/היא)|said:אמר'],
  ['מי?','I:אני|you:את; אתה; אתם|he:הוא|she:היא|we:אנחנו|it:זה (לא אדם)|they:הם; הן'],
  ['של מי? את מי?','his:שלו|her:שלה; אותה|its:שלו/שלה (לא אדם)|their:שלהם; שלהן|them:אותם; להם']
@@ -2223,7 +2224,7 @@ another|עוד אחד, אחר|Can I have *another* cup?|last;same;old
 answer|תשובה; לענות|"What is 2 + 2?" "The *answer* is 4."|question;address;age
 any|כלשהו|Do you have *any* questions?|every;each;much
 anyone|מישהו, כל אחד|Is *anyone* at home?|anywhere;nowhere;always
-anything|משהו, כל דבר|I didn't buy *anything*.|anyone;somebody;everybody
+anything|משהו, כל דבר; כלום (בשלילה)|I didn't buy *anything*.|anyone;somebody;everybody
 appear|להופיע|At night the stars *appear*.|cry;eat;buy
 arrive|להגיע|The bus will *arrive* at five.|begin;sleep;cry
 ask|לשאול|Can I *ask* a question?|eat;drink;sleep
@@ -2353,7 +2354,7 @@ extra|נוסף|I need *extra* time.|never;none;nobody
 eyes|עיניים|We see with our *eyes*.|ears;hands;feet
 face|פנים|Wash your *face* in the morning.|bag;book;bread
 in fact|למעשה|*In fact*, I don't like coffee.|For example;Because;Goodbye
-fair|הוגן|That's not *fair*!|hungry;tired;tall
+fair|הוגן|It's not *fair*!|hungry;tired;tall
 fall|ליפול|Be careful on the stairs. Don't *fall*.|eat;sing;read
 family|משפחה|I love my *family*.|slowly;asleep;never
 far|רחוק|The school is not *far*.|hungry;tired;sad
@@ -2389,13 +2390,13 @@ give|לתת|*Give* me the pen, please.|Eat;Drink;Sleep
 glad|שמח|I'm *glad* to see you!|tall;wooden;purple
 glass|כוס; זכוכית|Can I have a *glass* of water?|chair;bed;door
 go|ללכת, לנסוע|It's late. Let's *go* home.|eat;sleep;cry
-go on|להמשיך|That's interesting! *Go on*, tell me more.|Goodbye;Sit down;Lie down
+go on|להמשיך|It's interesting! *Go on*, tell me more.|Goodbye;Sit down;Lie down
 going to|הולך ל־ (עתיד)|I am *going to* study tonight.|good at;afraid of;interested in
 good|טוב|This is a *good* idea. Let's do it!|bad;worse;worst
 good at|טוב ב־|She gets 100. She is *good at* math.|afraid of;angry with;bored of
 goodbye|להתראות|I'm leaving now. *Goodbye*, see you tomorrow!|Hello;Good morning;Welcome
 grade|ציון; כיתה|I got a good *grade*: 95!|bread;bus;flower
-great|נהדר|That's a *great* idea! I love it!|bad;boring;sad
+great|נהדר|It's a *great* idea! I love it!|bad;boring;sad
 green|ירוק|Grass and leaves are *green*.|black;white;blue
 grow|לגדול; לגדל|Plants need water to *grow*.|eat;read;write
 guess|לנחש|Can you *guess* my age?|eat;drink;sleep
@@ -2421,14 +2422,14 @@ hope|לקוות|I *hope* you feel better.|eat;drink;forget
 hot|חם|It is 40 degrees. It is *hot* today.|cold;cool;dark
 hour|שעה|60 minutes is one *hour*.|day;week;year
 house|בית|They live in a big *house*.|bag;bottle;cup
-how|איך|"*How* are you?" "I'm fine."|Who;Where;When
+how|איך|*How* do you get to school? By bus.|Who;Where;When
 hundred|מאה|100 is one *hundred*.|few;little;half
 hungry|רעב|I didn't eat. I am *hungry*.|full;tall;wooden
 idea|רעיון|I have a good *idea*!|slowly;asleep;never
 if|אם|*If* it rains, we will stay home.|But;Or;Because of
 immediately|מייד|Fire! Come out *immediately*!|tomorrow;never;slowly
 important|חשוב|Read this carefully. It is very *important*.|hungry;sleepy;angry
-impossible|בלתי אפשרי|100 pages in an hour? That's *impossible*!|easy;simple;possible
+impossible|בלתי אפשרי|100 pages in an hour? It's *impossible*!|easy;simple;possible
 inside|בפנים|It's raining. Let's go *inside* the house.|outside;over;above
 interested in|מתעניין ב־|I am *interested in* art.|made of;full of;instead of
 interesting|מעניין|I can't stop reading. It's *interesting*!|boring;angry;hungry
@@ -2446,7 +2447,7 @@ last|אחרון; שעבר|Question 10 is the *last* question.|first;next;new
 last night|אמש|I went to bed early *last night*.|tomorrow;next week;soon
 late|מאוחר|Class is at eight. Don't be *late*!|early;hungry;fast
 learn|ללמוד|I want to *learn* English at college.|eat;sleep;cry
-leave|לעזוב|I *leave* the house and go to work.|enter;eat;sleep
+leave|לעזוב; לצאת|I *leave* the house and go to work.|enter;eat;sleep
 left|שמאל|The bank is on the *left*.|up;high;tall
 less|פחות|Too sweet! I want *less* sugar.|more;every;many
 at least|לפחות|Sleep *at least* seven hours.|at last;in the end;of course
@@ -2472,7 +2473,7 @@ how many|כמה (נספרים)|*How many* students are here?|How much;How old;Ho
 it doesn't matter|לא משנה|"I'm late." "*It doesn't matter*."|Happy birthday;Excuse me;Well done
 what's the matter|מה קרה?|You look sad. *What's the matter*?|How old are you;Happy birthday;Well done
 maybe|אולי|I'm not sure. *Maybe* it will rain.|Never;Yesterday;Ago
-me|אותי, לי|I'm here! Look at *me*!|I;my;we
+me|אותי, לי|Mom loves *me* very much.|I;my;we
 mean|להתכוון; פירושו|What does this word *mean*?|eat;sleep;cry
 meaning|משמעות, פירוש|What is the *meaning* of this word?|age;address;color
 meet|לפגוש|Hi, I'm Dan. Nice to *meet* you.|eat;drink;sleep
@@ -2483,7 +2484,7 @@ middle|אמצע|B is in the *middle* of A and C.|end;start;first
 milk|חלב|The baby drinks *milk*.|bread;chairs;books
 minute|דקה|There are sixty seconds in a *minute*.|year;week;month
 in a minute|תוך דקה|I'll be there *in a minute*.|last year;yesterday;ago
-mistake|טעות|2 + 2 = 5? That's a *mistake*.|breakfast;bottle;birthday
+mistake|טעות|2 + 2 = 5? It's a *mistake*.|breakfast;bottle;birthday
 mix|לערבב|Please *mix* the eggs and sugar.|sleep;cry;read
 mom|אמא|My *mom* is my mother.|dad;brother;son
 at the moment|כרגע|I'm busy *at the moment*.|yesterday;last year;ago
@@ -2552,7 +2553,7 @@ pick up|להרים; לאסוף|Please *pick up* the paper.|lie down;sit down;go 
 picture|תמונה|Look at this *picture* of my family.|music;water;sound
 piece|חתיכה|Can I have a *piece* of cake?|bottle;glass;drop
 place|מקום|It's a nice *place*.|never;slowly;under
-plan|תוכנית; לתכנן|Paris next year! That's my *plan*.|bread;bottle;chair
+plan|תוכנית; לתכנן|My *plan* is to visit Paris next year.|bread;bottle;chair
 play|לשחק; לנגן|The children *play* football in the park.|eat;sleep;drink
 please|בבקשה|Sit down, *please*.|sorry;goodbye;hello
 poor|עני; מסכן|They have no money. They are *poor*.|rich;expensive;happy
@@ -2652,7 +2653,7 @@ thing|דבר|I have one more *thing* to say.|people;person;man
 think|לחשוב|I *think* you are right.|eat;drink;sleep
 this|זה, זאת|*This* is my friend, Dan.|These;Those;They
 those|ההם|Look over there. *Those* books are mine.|This;That;It
-time|זמן; פעם|"What *time* is it?" "It's 5 o'clock."|color;age;name
+time|זמן; פעם|I'm busy. I don't have *time* now.|color;age;name
 today|היום|Yesterday was Saturday. *Today* is Sunday.|Yesterday;Tomorrow;Ago
 together|ביחד|We don't work alone. Let's work *together*.|alone;never;ago
 tomorrow|מחר|Today is Monday. *Tomorrow* is Tuesday.|Yesterday;Today;Ago
@@ -2663,7 +2664,7 @@ town|עיירה|I live in a small *town*.|bottle;bread;milk
 tree|עץ|A big *tree* is in the garden.|bread;bottle;milk
 trip|טיול, נסיעה|We are going on a *trip*.|bread;bottle;milk
 truck|משאית|A big *truck* is on the road.|bed;table;flower
-true|נכון, אמיתי|"The sky is green." That's not *true*.|hungry;tired;sick
+true|נכון, אמיתי|"The sky is green." It's not *true*.|hungry;tired;sick
 try|לנסות|You can do it! *Try* again.|Eat;Drink;Sleep
 turn|לפנות; להסתובב|*Turn* left at the traffic light.|Eat;Drink;Sleep
 under|מתחת|The cat is *under* the bed.|into;across;from
@@ -2695,7 +2696,7 @@ where|איפה|"*Where* do you live?" "In Haifa."|When;Who;What
 which|איזה|*Which* bag is yours, red or blue?|Who;Where;When
 while|בזמן ש־|I listen to music *while* I work.|ago;yesterday;tomorrow
 white|לבן|Snow is *white*.|black;green;blue
-who|מי|"*Who* is that man?" "He's my teacher."|Where;When;Why
+who|מי|"*Who* is the man at the door?" "He's my teacher."|Where;When;Why
 why|למה|*Why* are you late?|Who;Where;Which
 will|(זמן עתיד)|Tomorrow I *will* call you.|was;did;am
 window|חלון|It's hot. Open the *window*, please.|bread;milk;rice
@@ -2781,7 +2782,7 @@ in|ב־, בתוך|The milk is *in* the fridge.|at;of;to
 it|זה, זאת (לדבר או לבעל חיים)|I have a ball. *It* is red.|he;she;they
 It is a …|זה/זאת…|*It is a* cat, not a dog.|This is my;Who has;Show me
 its|של זה, שלו/שלה (לדבר או לבעל חיים)|The dog is hungry. Give it *its* food.|her;their;them
-That's not fair|זה לא הוגן|He got two cakes and I got one. *That's not fair*!|No problem;Well done;Take care
+It's not fair|זה לא הוגן|He got two cakes and I got one. *It's not fair*!|No problem;Well done;Take care
 let|לתת, להרשות|Mom, please *let* me play outside.|hit;stop;spend
 Let's go|בוא/י נלך|It's late. *Let's go* home.|Let's play;Take care;Sit down
 Let's play …|בוא/י נשחק…|*Let's play* football!|Let's go;Show me;Who has
@@ -3459,7 +3460,7 @@ by accident|במקרה, בטעות|I broke the cup *by accident*.
 according to|לפי, על פי|*According to* the news, it will rain.
 account|חשבון|I opened a bank *account*.
 take into account|להביא בחשבון|You must *take into account* the cost.
-act|לפעול; לשחק (בהצגה)|My dog is *acting* strangely.
+act|לפעול; לשחק (בהצגה)|We must *act* fast to help him.
 active|פעיל|My grandmother is very *active*.
 activity|פעילות|Swimming is a good *activity* for children.
 actually|למעשה, בעצם|*Actually*, I don't like tea.
@@ -3604,7 +3605,7 @@ couple|זוג|They are a nice *couple*.
 a couple of|כמה, שניים|I'll be back in *a couple of* minutes.
 course|קורס|I took a *course* in English.
 cover|לכסות|*Cover* the pot.
-crazy|משוגע|That's a *crazy* idea!
+crazy|משוגע|It's a *crazy* idea!
 cream|קצפת; קרם|There is *cream* on the cake.
 create|ליצור|Artists *create* beautiful things.
 crime|פשע|*Crime* is a big problem in the city.
@@ -3673,7 +3674,7 @@ even if|גם אם|I will go *even if* it rains.
 ever|אי פעם|Have you *ever* been to London?
 ever since|מאז|We have been friends *ever since*.
 exact|מדויק|What is the *exact* time?
-exactly|בדיוק|That's *exactly* what I mean.
+exactly|בדיוק|It's *exactly* what I mean.
 examination|בחינה|I have an *examination* tomorrow.
 exciting|מרגש|It was an *exciting* game.
 excellent|מצוין|Your work is *excellent*.
@@ -3800,7 +3801,7 @@ key|מפתח|I lost my *key*.
 kind (adj)|טוב לב|She is very *kind* to everyone.
 knife|סכין|Cut the bread with a *knife*.
 label|תווית|Read the *label* on the bottle.
-lady|גברת|Who is that *lady*?
+lady|גברת|Who is the *lady* at the door?
 land|אדמה, ארץ|They bought some *land*.
 laugh|לצחוק|Don't *laugh* at me.
 lead|להוביל|She will *lead* the team.
@@ -3878,7 +3879,7 @@ not only|לא רק|She is *not only* smart but also kind.
 note|פתק; הערה|I left you a *note*.
 notice|לשים לב; הודעה|Did you *notice* her new hair?
 a number of|מספר (כמה)|*A number of* students were late.
-object|חפץ|What is that strange *object*?
+object|חפץ|What is this strange *object*?
 occur|להתרחש|When did the accident *occur*?
 odd|מוזר|Your behavior is *odd*.
 offer|הצעה; להציע|They made me a good *offer*.
@@ -3899,7 +3900,7 @@ in order to|כדי ל־|I study hard *in order to* pass the test.
 ought to|כדאי ש־, צריך|You *ought to* see a doctor.
 ours|שלנו|This house is *ours*.
 organize|לארגן|Let's *organize* a party.
-original|מקורי|That's an *original* idea.
+original|מקורי|It's an *original* idea.
 on my own|לבד|I did the project *on my own*.
 pair|זוג|I bought a new *pair* of shoes.
 park|לחנות; פארק|You can't *park* here.
@@ -3918,7 +3919,7 @@ plus|ועוד, פלוס|Two *plus* two is four.
 point of view|נקודת מבט|Try to see my *point of view*.
 police|משטרה|Call the *police*!
 popular|פופולרי|This song is very *popular*.
-position|עמדה; מיקום|What is your *position* in the company?
+position|עמדה; מיקום|The *position* of the house is great, near the sea.
 power|כוח; חשמל|Knowledge is *power*.
 powerful|חזק, רב עוצמה|It is a very *powerful* computer.
 predict|לחזות|Nobody can *predict* the future.
@@ -4025,7 +4026,7 @@ soft|רך|This bed is very *soft*.
 solve|לפתור|Can you *solve* this problem?
 sort|סוג; למיין|What *sort* of music do you like?
 sort of|די, במידה מסוימת|I'm *sort of* tired.
-sound|צליל; להישמע|That *sounds* like a good idea.
+sound|צליל; להישמע|It *sounds* like a good idea.
 south|דרום|Eilat is in the *south*.
 space|חלל; מקום|There is no *space* for another chair.
 specific|ספציפי, מסוים|Can you be more *specific*?
@@ -4046,11 +4047,11 @@ strange|מוזר|I heard a *strange* noise.
 go on strike|לשבות|The teachers will *go on strike*.
 study|ללמוד|I *study* English at college.
 stuff|דברים|Take your *stuff* with you.
-stupid|טיפש|That was a *stupid* mistake.
+stupid|טיפש|It was a *stupid* mistake.
 subject|נושא; מקצוע|What is the *subject* of the article?
 succeed|להצליח|If you work hard, you will *succeed*.
 suggest|להציע|I *suggest* we leave early.
-suggestion|הצעה|That's a good *suggestion*.
+suggestion|הצעה|It's a good *suggestion*.
 suit|להתאים ל־|This color doesn't *suit* you.
 support|לתמוך|My family will *support* me.
 suppose|להניח|I *suppose* you are right.
@@ -4072,7 +4073,7 @@ theirs|שלהם|This house is *theirs*.
 therefore|לכן|It was raining. *Therefore*, we stayed home.
 thick|עבה|This book is very *thick*.
 thin|דק, רזה|She is tall and *thin*.
-thought|מחשבה|That's a nice *thought*.
+thought|מחשבה|It's a nice *thought*.
 through|דרך|We walked *through* the park.
 throw|לזרוק|*Throw* the ball to me.
 throw away|לזרוק לפח|Don't *throw away* the box.
@@ -4107,7 +4108,7 @@ trouble|צרה, בעיה|I am in *trouble*.
 trust|לבטוח|I *trust* my friends.
 tune|מנגינה|I can't remember the *tune*.
 type|סוג; להקליד|What *type* of movies do you like?
-ugly|מכוער|That's an *ugly* building.
+ugly|מכוער|It's an *ugly* building.
 unit|יחידה|Open your book to *unit* 4.
 unless|אלא אם כן|I won't go *unless* you come with me.
 up to|עד|You can take *up to* three books.
@@ -4458,7 +4459,7 @@ enable|לאפשר|The new app will *enable* you to pay by phone.
 encounter|להיתקל ב־|We *encountered* many problems on the trip.
 end|מטרה, תכלית|He used the money for his own *ends*.
 enemy|אויב|The army attacked the *enemy* at night.
-engage|לעסוק; לרתק|Good teachers *engage* their students.
+engage|לערב; לרתק; לעסוק|Good teachers *engage* their students.
 engineer|מהנדס|My sister is a software *engineer*.
 enhance|לשפר, להגביר|Music can *enhance* your mood.
 ensure|להבטיח, לוודא|Please *ensure* that the door is locked.
@@ -4866,7 +4867,7 @@ plastic|פלסטיק|Plastic bags are bad for the sea.
 play|מחזה|We saw a *play* at the theater.
 pleasure|הנאה|Reading gives me great *pleasure*.
 pocket|כיס|He put his keys in his *pocket*.
-point|נקודה, טענה|That's a good *point*.
+point|נקודה, טענה|It's a good *point*.
 point (v)|להצביע|Don't *point* at people.
 policy|מדיניות|The company has a strict *policy* on safety.
 politics|פוליטיקה|She is interested in *politics*.
@@ -5082,7 +5083,7 @@ suit (law)|תביעה משפטית|She filed a *suit* against the company.
 sum|סכום|He paid a large *sum* of money for the car.
 summarize|לסכם|*Summarize* the article in three sentences.
 supply|אספקה; לספק|The farm *supplies* milk to the city.
-surely|בוודאי|*Surely* you don't believe that story!
+surely|בוודאי|*Surely* you don't believe this story!
 surface|פני השטח|Oil floats on the *surface* of the water.
 surgery|ניתוח|He needs *surgery* on his knee.
 surround|להקיף|Mountains *surround* the town.
@@ -5229,7 +5230,7 @@ at risk|בסיכון|Children who don't sleep enough are *at risk*.
 at the expense of|על חשבון|He succeeded *at the expense of* his health.
 at times|לעיתים|*At times*, the work is boring.
 attached to|קשור ל־ (רגשית)|She is very *attached to* her grandmother.
-be the case|להיות המצב|Many people think he is rich, but that is not *the case*.
+be the case|להיות המצב|Many people think he is rich, but it is not *the case*.
 be to blame|אשם|The driver *was to blame* for the accident.
 bear in mind|לזכור, לקחת בחשבון|*Bear in mind* that the shop closes at six.
 better off|במצב טוב יותר|You'd be *better off* taking the train.
@@ -5359,7 +5360,7 @@ make up your mind|להחליט|*Make up your mind*: tea or coffee?
 make up|להמציא; להשלים|He *made up* a story about a dragon.
 make use of|לנצל, להשתמש ב־|*Make use of* the library.
 move on|להמשיך הלאה|It's time to *move on* to the next topic.
-never heard of|לא שמע מעולם על|I've *never heard of* that singer.
+never heard of|לא שמע מעולם על|I've *never heard of* this singer.
 next-door|שכן, הסמוך|Our *next-door* neighbors are very friendly.
 no such thing|אין דבר כזה|There is *no such thing* as a free lunch.
 no wonder|אין פלא|You didn't sleep? *No wonder* you're tired.
@@ -6714,7 +6715,7 @@ Pre-Band I>בית ספר ולימודים|pen;pencil;test;desk
 Pre-Band I>זמן ושעות|end;fast;last;in a minute;next;past;then;today;all the time
 Pre-Band I>מקומות ודרכים|bus;come back;go;left;run;trip;at home;bus stop;camp;I live in …;rent
 Pre-Band I>מיקום וכיוון|from;in front of;next to;on;up;at;in;to;top
-Pre-Band I>רגשות ותיאורים|bad;best;big;cold;glad;hot;sad;the same;fun;I'm hungry;That's not fair;lost;mad;soft
+Pre-Band I>רגשות ותיאורים|bad;best;big;cold;glad;hot;sad;the same;fun;I'm hungry;It's not fair;lost;mad;soft
 Pre-Band I>צבעים וטבע|cat;dog;red;sun;pet;Today is rainy;What color is your …?
 Pre-Band I>פעלים בסיסיים|be;do;get;have;help;sit;get up;go away;go outside;hit;let;Let's go;Let's play …;spend;stand;stop;swim;take a picture;wait for;sit down
 Pre-Band I>תקשורת ודיבור|ask;ask for;of course;film;go on;goodbye;hello;let's;it doesn't matter;send;talk;thank you;you're welcome;yes;Are you ready?;Do you have …?;Do you know …?;Do you like …?;Excuse me please;Fine!;Good luck!;Happy birthday!;Have a good day!;How are you?;How do you say …?;How old are you?;I have …;I don't like …;I'm ready;I'm sorry;It is a …;My address is …;My name is …;net;no;No problem!;Say it again please;see you later;Show me …;Take care!;Tell a story;This is a …;This is my …;We like to …;Well done!;What's your name?;What's the matter?;Yes, please
@@ -6760,7 +6761,7 @@ Pre-Band I>בית ספר ולימודים|pen;pencil;test;desk
 Pre-Band I>זמן ושעות|end;fast;last;in a minute;next;past;then;today;all the time
 Pre-Band I>מקומות ודרכים|bus;come back;go;left;run;trip;at home;bus stop;camp;I live in …;rent
 Pre-Band I>מיקום וכיוון|from;in front of;next to;on;up;at;in;to;top
-Pre-Band I>רגשות ותיאורים|bad;best;big;cold;glad;hot;sad;the same;fun;I'm hungry;That's not fair;lost;mad;soft
+Pre-Band I>רגשות ותיאורים|bad;best;big;cold;glad;hot;sad;the same;fun;I'm hungry;It's not fair;lost;mad;soft
 Pre-Band I>צבעים וטבע|cat;dog;red;sun;pet;Today is rainy;What color is your …?
 Pre-Band I>פעלים בסיסיים|be;do;get;have;help;sit;get up;go away;go outside;hit;let;Let's go;Let's play …;spend;stand;stop;swim;take a picture;wait for;sit down
 Pre-Band I>תקשורת ודיבור|ask;ask for;of course;film;go on;goodbye;hello;let's;it doesn't matter;send;talk;thank you;you're welcome;yes;Are you ready?;Do you have …?;Do you know …?;Do you like …?;Excuse me please;Fine!;Good luck!;Happy birthday!;Have a good day!;How are you?;How do you say …?;How old are you?;I have …;I don't like …;I'm ready;I'm sorry;It is a …;My address is …;My name is …;net;no;No problem!;Say it again please;see you later;Show me …;Take care!;Tell a story;This is a …;This is my …;We like to …;Well done!;What's your name?;What's the matter?;Yes, please
@@ -7178,7 +7179,7 @@ name|לנקוב בשם|The police haven't *named* the driver yet.|population;lan
 native|יליד; שפת אם|English is his *native* language.|react;introduce;demonstrate|connected with the place where you were born|native language – שפת אם
 neither … nor|לא… ולא|*Neither* Dan *nor* Ron came to class.|Thanks to;In terms of;Rely on|not one and not the other|
 nightmare|סיוט|I had a *nightmare* about a big snake.|misunderstand;recommend;personally|a very bad dream|
-nonsense|שטויות|That's *nonsense*! Cats can't fly.|generate;invest;necessarily|something that is silly or not true|
+nonsense|שטויות|It's *nonsense*! Cats can't fly.|generate;invest;necessarily|something that is silly or not true|
 not believe a word|לא להאמין למילה|He says he was sick, but I *don't believe a word* of it.|don't rely a word;don't cope a word;don't exist a word|to not believe anything someone says|not understand / hear / say a word
 not until|רק כאשר, לא לפני|You can't go out *until* you finish your homework.|thanks to;in terms of;at least|only after|
 occupation|מקצוע, עיסוק|Please write your name and *occupation* on the form.|participate;demonstrate;personally|a job|
@@ -7194,7 +7195,7 @@ part-time|במשרה חלקית|He has a *part-time* job in a café after school
 patient|סבלני|Be *patient*. The bus will come soon.|frighten;misunderstand;generate|able to wait calmly|patience (n) סבלנות
 peculiar|מוזר, משונה|There is a *peculiar* smell in the kitchen.|introduce;recommend;generate|strange; unusual|
 place|מקום (באוניברסיטה, בתחרות)|She won first *place* in the race.|appear;illustrate;seldom|a position in a race; a place at university|
-point (n)|נקודה (בזמן), רגע|At that *point*, everyone started to laugh.|invest;frighten;unfortunately|a particular time or place|
+point (n)|נקודה (בזמן), רגע|At one *point*, everyone started to laugh.|invest;frighten;unfortunately|a particular time or place|
 point (v)|להפנות, לכוון|Don't *point* at people. It's rude.|professor;salary;frequent|to show something with your finger|
 position|מצב|I'm in a difficult *position*. I promised to help both of them.|rely;cope;necessarily|the situation someone is in|
 potential|פוטנציאל|She has the *potential* to be a great singer.|misunderstand;cope;unfortunately|ability that can develop in the future|potentially (adv) באופן פוטנציאלי
@@ -7623,7 +7624,7 @@ mix up|לבלבל|I always *mix up* the twins. They look the same.|rely up;cope 
 monster|מפלצת|The children were afraid of the *monster* in the movie.|cope;exist;personally|a big, frightening creature|
 moral|מוסר השכל|The *moral* of the story is: don't lie.|participate;prevent;unfortunately|a lesson about right and wrong from a story|
 naked|ערום|The baby ran around *naked* after his bath.|exist;prevent;illustrate|without clothes|
-nasty|מגעיל, רע|That was a *nasty* thing to say.|frighten;perform;appear|very unkind; very unpleasant|
+nasty|מגעיל, רע|It was a *nasty* thing to say.|frighten;perform;appear|very unkind; very unpleasant|
 navy|חיל הים|He served in the *navy* for three years.|demonstrate;invest;necessarily|the part of the army that works at sea|
 neat|מסודר, נקי|Her room is always *neat* and clean.|demonstrate;vary;appear|tidy|
 next door|בבית הסמוך|My best friend lives *next door*.|at least;in terms of;thanks to|in the house beside yours|
@@ -7701,7 +7702,7 @@ stretch|להתמתח|*Stretch* your arms before you run.|guidance;emphasis;finan
 strict|קפדני|Our teacher is very *strict*. No talking in class!|prevent;demonstrate;cope|making people obey rules|
 string|חוט; מיתר|Tie the box with *string*.|perform;recommend;seldom|thin rope|
 stripe|פס|The flag has blue *stripes*.|invest;exist;necessarily|a long line of color|
-suit|להתאים, להלביש יפה|That color really *suits* you.|planet;universe;efficient|to look good on someone|
+suit|להתאים, להלביש יפה|This color really *suits* you.|planet;universe;efficient|to look good on someone|
 swear|לקלל|Don't *swear*! It's not nice.|questionnaire;destruction;frequent|to use rude words|
 sweep|לטאטא|*Sweep* the floor after dinner.|consequence;theory;reliable|to clean with a broom|
 sword|חרב|The knight held a *sword*.|rely;investigate;essentially|a long, sharp metal weapon|
@@ -7832,7 +7833,7 @@ blow|to push air out of your mouth; the wind does this
 boat|a small thing that you travel on in the water
 border|the line between two countries
 was born|came into the world as a baby
-both… and|this one and also that one
+both… and|this one and also the other one
 bother|to make someone angry or not happy
 bottom|the lowest part of something
 brain|the part in your head that thinks
@@ -7959,7 +7960,7 @@ east|where the sun comes up
 education|learning at school
 effect|what happens because of something
 make an effort|to try hard
-either… or|this one or that one
+either… or|this one or the other one
 electric|working with power from the wall
 else|other; more
 empty|with nothing inside
@@ -8169,7 +8170,7 @@ nation|a country and its people
 nature|trees, animals, rivers and the world around us
 neat|clean and in order
 necessary|you must have it
-neither… nor|not this one and not that one
+neither… nor|not this one and not the other one
 nervous|a little afraid and worried
 newspaper|paper pages with the news of the day
 noise|a loud sound
@@ -13005,7 +13006,7 @@ resource|מים הם משאב יקר.
 respectively|דן ומאיה בני 20 ו־22, בהתאמה.
 respond|בבקשה תעני למייל שלי.
 restrict|החוק החדש יגביל עישון במקומות ציבוריים.
-retain|קשה לזכור את כל המידע הזה.
+retain|קשה לשמור בזיכרון את כל המידע הזה.
 reveal|היא סירבה לגלות את הסוד שלה.
 review|חזרו על הסיכומים שלכם לפני המבחן.
 revise|בבקשה תקנו את החיבור ושלחו אותו שוב.
@@ -13124,7 +13125,7 @@ survive|רק מעט אנשים שרדו את ההתרסקות.
 suspect|המשטרה עצרה חשוד.
 sustain|אנחנו צריכים לשמור על הצמיחה של הכלכלה.
 symbol|היונה היא סמל של שלום.
-system|לבית הספר יש שיטת ציונים חדשה.
+system|לבית הספר יש מערכת ציונים חדשה.
 table|הטבלה מראה את תוצאות הסקר.
 talk|היא נתנה הרצאה על שינוי האקלים.
 target|היעד שלנו הוא למכור 100 מכוניות החודש.
@@ -13717,7 +13718,7 @@ hope|אני מקווה שתרגישי טוב יותר.
 hot|40 מעלות. חם היום.
 hour|60 דקות הן שעה אחת.
 house|הם גרים בבית גדול.
-how|"מה שלומך?" "אני בסדר."
+how|איך את מגיעה לבית הספר? באוטובוס.
 hundred|100 זה מאה.
 hungry|לא אכלתי. אני רעבה.
 idea|יש לי רעיון טוב!
@@ -13768,7 +13769,7 @@ how many|כמה תלמידים יש כאן?
 it doesn't matter|"איחרתי." "זה לא משנה."
 what's the matter|את נראית עצובה. מה קרה?
 maybe|אני לא בטוחה. אולי ירד גשם.
-me|אני כאן! תסתכלי עליי!
+me|אמא אוהבת אותי מאוד.
 mean|מה פירוש המילה הזאת?
 meaning|מה המשמעות של המילה הזאת?
 meet|היי, אני דן. נעים להכיר.
@@ -13827,7 +13828,7 @@ once upon a time|היה היה פעם מלך.
 only|יש לי רק עשרה שקלים.
 open|חם. בבקשה פתחי את החלון.
 or|"תה או קפה?" "תה, בבקשה."
-other|איפה שאר התלמידים?
+other|איפה התלמידים האחרים?
 our|אנחנו גרים כאן. זה הבית שלנו.
 ourselves|אף אחד לא עזר לנו. בנינו את זה בעצמנו.
 out|יום יפה. בואו נצא.
@@ -13848,7 +13849,7 @@ pick up|בבקשה הרימי את הדף.
 picture|תסתכלי על התמונה הזאת של המשפחה שלי.
 piece|אפשר לקבל חתיכת עוגה?
 place|זה מקום נחמד.
-plan|פריז בשנה הבאה! זו התוכנית שלי.
+plan|התוכנית שלי היא לבקר בפריז בשנה הבאה.
 play|הילדים משחקים כדורגל בפארק.
 please|שבו, בבקשה.
 poor|אין להם כסף. הם עניים.
@@ -13948,7 +13949,7 @@ thing|יש לי עוד דבר אחד להגיד.
 think|אני חושבת שאת צודקת.
 this|זה החבר שלי, דן.
 those|תסתכלי שם. הספרים ההם שלי.
-time|"מה השעה?" "השעה חמש."
+time|אני עסוקה. אין לי זמן עכשיו.
 today|אתמול היה שבת. היום יום ראשון.
 together|אנחנו לא עובדים לבד. בואו נעבוד ביחד.
 tomorrow|היום יום שני. מחר יום שלישי.
@@ -13991,7 +13992,7 @@ where|"איפה את גרה?" "בחיפה."
 which|איזה תיק שלך, האדום או הכחול?
 while|אני מקשיבה למוזיקה בזמן שאני עובדת.
 white|שלג הוא לבן.
-who|"מי האיש הזה?" "הוא המורה שלי."
+who|"מי האיש שבדלת?" "הוא המורה שלי."
 why|למה איחרת?
 will|מחר אני אתקשר אלייך.
 window|חם. בבקשה פתחי את החלון.
@@ -14077,7 +14078,7 @@ in|החלב במקרר.
 it|יש לי כדור. הוא אדום.
 It is a …|זה חתול, לא כלב.
 its|הכלב רעב. תנו לו את האוכל שלו.
-That's not fair|הוא קיבל שתי עוגות ואני קיבלתי אחת. זה לא הוגן!
+It's not fair|הוא קיבל שתי עוגות ואני קיבלתי אחת. זה לא הוגן!
 let|אמא, בבקשה תני לי לשחק בחוץ.
 Let's go|מאוחר. בואו נלך הביתה.
 Let's play …|בואו נשחק כדורגל!
@@ -14756,7 +14757,7 @@ by accident|שברתי את הכוס בטעות.
 according to|לפי החדשות, ירד גשם.
 account|פתחתי חשבון בנק.
 take into account|צריך להביא בחשבון את העלות.
-act|הכלב שלי מתנהג בצורה מוזרה.
+act|אנחנו חייבים לפעול מהר כדי לעזור לו.
 active|סבתא שלי פעילה מאוד.
 activity|שחייה היא פעילות טובה לילדים.
 actually|בעצם, אני לא אוהבת תה.
@@ -15097,7 +15098,7 @@ key|איבדתי את המפתח שלי.
 kind (adj)|היא נחמדה מאוד לכולם.
 knife|חתכו את הלחם בסכין.
 label|קראו את התווית על הבקבוק.
-lady|מי הגברת הזאת?
+lady|מי הגברת שבדלת?
 land|הם קנו קצת אדמה.
 laugh|אל תצחקי עליי.
 lead|היא תוביל את הקבוצה.
@@ -15215,7 +15216,7 @@ plus|שתיים ועוד שתיים זה ארבע.
 point of view|נסי לראות את נקודת המבט שלי.
 police|תתקשרו למשטרה!
 popular|השיר הזה פופולרי מאוד.
-position|מה התפקיד שלך בחברה?
+position|המיקום של הבית מצוין, ליד הים.
 power|ידע הוא כוח.
 powerful|זה מחשב חזק מאוד.
 predict|אף אחד לא יכול לחזות את העתיד.
@@ -15380,7 +15381,7 @@ all the time|הוא מדבר כל הזמן.
 in time|הגענו בזמן לסרט.
 on time|הרכבת יצאה בזמן.
 at the same time|הם דיברו באותו הזמן.
-title|מה שם הספר?
+title|מה הכותרת של הספר?
 tool|פטיש הוא כלי שימושי.
 top|כתבו את השם שלכם בראש העמוד.
 topic|מה נושא השיעור?
@@ -15798,7 +15799,7 @@ part-time|יש לו עבודה במשרה חלקית בבית קפה אחרי ה
 patient|תהיי סבלנית. האוטובוס יגיע בקרוב.
 peculiar|יש ריח מוזר במטבח.
 place|היא זכתה במקום הראשון במרוץ.
-point (n)|ברגע הזה, כולם התחילו לצחוק.
+point (n)|ברגע מסוים, כולם התחילו לצחוק.
 point (v)|אל תצביעו על אנשים. זה לא מנומס.
 position|אני במצב קשה. הבטחתי לעזור לשניהם.
 potential|יש לה פוטנציאל להיות זמרת מעולה.
@@ -16515,7 +16516,7 @@ across|Look left and right, then walk *across* the street.|into;under;inside
 action|Don't just talk about it. We need *action*!|bread;milk;chair
 address|My *address* is 5 Herzl Street, Haifa.|age;color;hair
 afraid|My sister runs away from dogs. She is *afraid* of them.|glad;rich;full
-after|First we eat, and *after* that we go out.|before;behind;under
+after|First we eat, and *after* the meal we go out.|before;behind;under
 afternoon|Lunch is at 1:00 in the *afternoon*.|night;morning;week
 again|I didn't hear you. Please say it *again*.|never;behind;alone
 age|"How old are you?" "My *age* is twenty."|address;color;name
@@ -16554,7 +16555,7 @@ behind|I can't see the cat. It is *behind* the door.|into;than;of
 believe|You are telling the truth. I *believe* you.|forget;eat;cry
 beside|There is a free chair. Come and sit *beside* me.|into;across;over
 best|I love her very much. She is my *best* friend.|worst;bad;worse
-better|This book is good, but that one is *better*. I like it more.|worse;worst;bad
+better|This book is good, but the new book is *better*. I like it more.|worse;worst;bad
 between|A is first, C is third, and B is *between* them.|behind;above;inside
 big|An elephant is very *big*.|little;small;short
 birthday|You are 20 today! Happy *birthday*!|morning;evening;Monday
@@ -16663,7 +16664,7 @@ extra|The test is long. I need *extra* time.|less;no;never
 eyes|We see with our *eyes*.|ears;hands;feet
 face|Wash your *face* in the morning: eyes, nose and mouth.|foot;bag;book
 in fact|People think I like coffee. *In fact*, I don't like it.|For example;Because;Goodbye
-fair|He got two pieces and I got none. That's not *fair*!|hungry;tired;tall
+fair|He got two pieces and I got none. It's not *fair*!|hungry;tired;tall
 fall|Be careful on the stairs. Don't *fall*.|eat;sing;read
 family|My mother, father and sisters are my *family*.|bread;school;book
 far|The school is a five-minute walk. It's not *far* from here.|hungry;tired;sad
@@ -16699,13 +16700,13 @@ give|*Give* me the pen, please. I need to write.|Eat;Drink;Sleep
 glad|I'm *glad* to see you!|sad;angry;sick
 glass|I'm thirsty. Can I have a *glass* of water?|chair;bed;door
 go|It's late. Let's *go* home.|eat;sleep;cry
-go on|That's interesting! *Go on*, tell me more.|Goodbye;Sit down;Lie down
+go on|It's interesting! *Go on*, tell me more.|Goodbye;Sit down;Lie down
 going to|Tonight I am *going to* study for the test.|good at;afraid of;interested in
 good|This is a *good* idea. Let's do it!|bad;worse;worst
 good at|She always gets 100 in math. She is *good at* math.|afraid of;angry with;bored of
 goodbye|I'm leaving now. *Goodbye*, see you tomorrow!|Hello;Good morning;Welcome
 grade|I got a good *grade* on the test: 95!|bread;bus;flower
-great|That's a *great* idea! I love it!|bad;boring;sad
+great|It's a *great* idea! I love it!|bad;boring;sad
 green|Grass and leaves are *green*.|black;white;blue
 grow|Plants need water to *grow*.|eat;read;write
 guess|I won't tell you my age. Can you *guess*?|eat;drink;sleep
@@ -16793,7 +16794,7 @@ middle|B is in the *middle* of A and C.|end;start;first
 milk|The baby drinks *milk*.|bread;chairs;books
 minute|There are sixty seconds in a *minute*.|year;week;month
 in a minute|Wait for me, I'm coming! I'll be there *in a minute*.|last year;yesterday;ago
-mistake|2 + 2 = 5? That's a *mistake*.|breakfast;bottle;birthday
+mistake|2 + 2 = 5? It's a *mistake*.|breakfast;bottle;birthday
 mix|Put the eggs and the sugar in a bowl and *mix* them.|sleep;cry;read
 mom|My *mom* is my mother.|dad;brother;son
 at the moment|Call me later. I'm busy *at the moment*.|yesterday;last year;ago
@@ -16862,7 +16863,7 @@ pick up|There is paper on the floor. Please *pick up* the paper.|lie down;sit do
 picture|Look at this *picture* of my family.|music;water;sound
 piece|The cake is good. Can I have a *piece* of cake?|bottle;glass;cup
 place|I love this café. It's a nice *place*.|never;slowly;under
-plan|I want to visit Paris next year. That's my *plan*.|bread;bottle;chair
+plan|My *plan* is to visit Paris next year.|bread;bottle;chair
 play|The children *play* football in the park.|eat;sleep;drink
 please|Sit down, *please*.|sorry;goodbye;hello
 poor|They have no money. They are a *poor* family.|rich;expensive;happy
@@ -16973,7 +16974,7 @@ town|I live in a small *town* in the north.|bottle;bread;milk
 tree|There is a big *tree* in the garden.|bread;bottle;milk
 trip|We are going on a *trip* to Eilat.|bread;bottle;milk
 truck|A big *truck* is carrying boxes on the road.|bed;table;flower
-true|"The sky is green." That's not *true*.|hungry;tired;sick
+true|"The sky is green." It's not *true*.|hungry;tired;sick
 try|You can do it! *Try* again.|Eat;Drink;Sleep
 turn|*Turn* left at the traffic light.|Eat;Drink;Sleep
 under|The cat is *under* the bed. I can't see it.|into;across;from
@@ -17005,7 +17006,7 @@ where|"*Where* do you live?" "In Haifa."|When;Who;What
 which|"*Which* bag is yours, the red one or the blue one?"|Who;Where;When
 while|I listen to music *while* I work.|ago;yesterday;tomorrow
 white|Snow is *white*.|black;green;blue
-who|"*Who* is that man?" "He's my teacher."|Where;When;Why
+who|"*Who* is the man at the door?" "He's my teacher."|Where;When;Why
 why|"*Why* are you late?" "Because the bus was late."|Who;Where;Which
 will|Tomorrow I *will* call you.|was;did;am
 window|It's hot in here. Open the *window*, please.|bread;milk;rice
@@ -17177,7 +17178,7 @@ vision|My *vision* is not good, so I wear glasses.|taste;smell;hearing
 expression|"Break a leg" is a funny *expression*. It means "good luck".|bread;milk;water
 permission|You need *permission* from your parents to go on the trip.|bread;milk;water
 session|The morning *session* starts at nine.|bread;milk;water
-division|Six divided by two is three. That is *division*.|bread;milk;water
+division|Six divided by two is three. It is *division*.|bread;milk;water
 occasion|A wedding is a special *occasion*.|bread;milk;water
 mission|The *mission* of the soldiers was to help the village.|bread;milk;water
 tension|Before the exam, there was a lot of *tension* in the room.|bread;milk;water
@@ -17298,7 +17299,7 @@ across|הסתכלו שמאלה וימינה, ואז חצו את הרחוב.
 action|אל תדברו על זה רק. אנחנו צריכים לפעול!
 address|הכתובת שלי היא רחוב הרצל 5, חיפה.
 afraid|אחותי בורחת מכלבים. היא מפחדת מהם.
-after|קודם אוכלים, ואחרי זה יוצאים.
+after|קודם אוכלים, ואחרי הארוחה יוצאים.
 afternoon|ארוחת הצהריים באחת אחר הצהריים.
 again|לא שמעתי אותך. בבקשה תגידי את זה שוב.
 age|"בת כמה את?" "הגיל שלי הוא עשרים."
@@ -17337,7 +17338,7 @@ behind|אני לא רואה את החתול. הוא מאחורי הדלת.
 believe|את אומרת את האמת. אני מאמינה לך.
 beside|יש כיסא פנוי. בואי שבי לידי.
 best|אני אוהבת אותה מאוד. היא החברה הכי טובה שלי.
-better|הספר הזה טוב, אבל ההוא טוב יותר. אני אוהבת אותו יותר.
+better|הספר הזה טוב, אבל הספר החדש טוב יותר. אני אוהבת אותו יותר.
 between|A ראשונה, C שלישית, ו־B ביניהן.
 big|פיל הוא גדול מאוד.
 birthday|את בת 20 היום! יום הולדת שמח!
@@ -17645,7 +17646,7 @@ pick up|יש נייר על הרצפה. בבקשה הרימו את הנייר.
 picture|תסתכלי על התמונה הזאת של המשפחה שלי.
 piece|העוגה טובה. אפשר לקבל חתיכת עוגה?
 place|אני אוהבת את בית הקפה הזה. זה מקום נחמד.
-plan|אני רוצה לבקר בפריז בשנה הבאה. זו התוכנית שלי.
+plan|התוכנית שלי היא לבקר בפריז בשנה הבאה.
 play|הילדים משחקים כדורגל בפארק.
 please|שבו, בבקשה.
 poor|אין להם כסף. הם משפחה ענייה.
@@ -17788,7 +17789,7 @@ where|"איפה את גרה?" "בחיפה."
 which|"איזה תיק שלך, האדום או הכחול?"
 while|אני מקשיבה למוזיקה בזמן שאני עובדת.
 white|שלג הוא לבן.
-who|"מי האיש הזה?" "הוא המורה שלי."
+who|"מי האיש שבדלת?" "הוא המורה שלי."
 why|"למה איחרת?" "כי האוטובוס איחר."
 will|מחר אני אתקשר אלייך.
 window|חם כאן. פתחי את החלון, בבקשה.
@@ -20796,11 +20797,12 @@ function render(top) {
 }
 let AUTO = null;
 const holdBar = q => q._hold ? `<div class="holdrow"><span class="muted small">ההסבר עצור. קראי בנחת.</span><button class="btn sm" data-act="qnext">להמשך ←</button></div>`
-  : `<div class="holdrow"><div class="autobar" aria-hidden="true"><span></span></div><button class="holdbtn" data-act="hold" aria-label="עצירת ההסבר"><span aria-hidden="true">❚❚</span> עצירה לקריאה</button></div>`;
+  : `<div class="holdrow"><div class="autobar" aria-hidden="true"><span></span></div><button class="holdbtn" data-act="hold" aria-label="עצירת ההסבר"><span aria-hidden="true">❚❚</span> עצירה לקריאה</button><button class="qnext-arr" data-act="qnext" aria-label="לשאלה הבאה">←</button></div>`;
 function scheduleAuto(extra) {
   const q = Q.q; q._auto = true; clearTimeout(AUTO);
   const fb = document.querySelector('.feedback'), len = fb ? fb.textContent.trim().length : 0;
-  const ms = Math.min(q.ok ? 3800 : 7500, q.ok ? 1150 + Math.max(0, len - 30) * 22 : 2400 + len * 30) + (extra || 0);
+  let ms = Math.min(q.ok ? 3800 : 7500, q.ok ? 1150 + Math.max(0, len - 30) * 22 : 2400 + len * 30) + (extra || 0);
+  if (q.sentHe) ms = Math.max(ms, (q.ok ? 6000 : 8500) + (extra || 0)); /* full sentence + its translation: give time to read */
   const bar = document.querySelector('.autobar span'); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; bar.style.animationDuration = ms + 'ms'; }
   if (q._hold) return;
   AUTO = setTimeout(function tick() { if (!Q || Q.q !== q || V.name !== 'quiz' || q._hold) return; if (SHEET || HELP || TOUR) { AUTO = setTimeout(tick, 1200); return; } nextQ(); }, ms);
