@@ -1089,6 +1089,20 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
   .vg-side .btns{flex-direction:column;align-items:stretch}
   .vg-side .remindbox{margin-top:10px}
 }
+
+/* band categories: each one a tinted card with a straight connected row of sets */
+.bcat{background:color-mix(in srgb,var(--cc) 9%,var(--surface));border:1.5px solid color-mix(in srgb,var(--cc) 22%,var(--line));border-radius:24px;padding:14px 14px 10px}
+.bcats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:14px}
+.bcats .bcat{margin:0;display:flex;flex-direction:column}
+.sp.sp-cat{display:flex;flex-wrap:nowrap;justify-content:safe center;gap:0;padding:6px 2px 6px;overflow-x:auto;overflow-y:hidden;flex:1;align-items:flex-start;scrollbar-width:thin}
+.sp-cat .sp-n{flex:1 0 62px;max-width:130px;transform:none!important}
+.sp-cat .sp-c{width:50px;height:50px;font-size:1.05rem}.sp-cat .sp-n::before{top:24px!important}.sp-cat .sp-n.cur .sp-c{width:52px!important;height:52px!important}
+.sp-cat .sp-n::before{content:"";position:absolute;top:27px;inset-inline-end:50%;width:100%;height:3px;border-radius:3px;background:color-mix(in srgb,var(--cc) 25%,var(--line));z-index:0}
+.sp-cat .sp-n:first-child::before{display:none}
+.sp-cat .sp-n.ok::before,.sp-cat .sp-n.cur::before{background:var(--cc)}
+.sp-cat .sp-c{position:relative;z-index:1;background:var(--surface)}
+.sp-cat .sp-n.cur .sp-c{width:58px;height:58px}
+.sp-cat .sp-n.cur::before{top:27px}
 .bag-note{background:var(--bad-bg);color:var(--bad);border-radius:14px;padding:10px 14px;font-size:.92rem}
 .bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .bk-c{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;border:0;color:var(--ink);text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}@media (hover:hover){.bk-c:hover{transform:translateY(-3px) rotate(-.6deg)}}
@@ -15296,7 +15310,7 @@ VIEWS.band = () => {
   <section class="block card bsum"><div class="bsum-n"><b>${done}<small>/${B.sets.length}</small></b><span>סטים הושלמו</span></div><div class="bsum-n"><b>${kn}<small>/${B.words.length}</small></b><span>מילים בשליטה</span></div>
     <div class="bsum-b">${cur >= 0 ? `<button class="btn" data-act="bset" data-b="${bid}" data-i="${cur}">${done || r[cur] != null ? 'להמשיך' : 'להתחיל'}: ${esc(bSetName(B, cur))}</button>` : '<span class="chip ok">כל הסטים הושלמו!</span>'}${due ? `<button class="btn soft" data-act="bdue" data-b="${bid}">חזרה · ${due}</button>` : ''}${Object.keys(r).length ? `<button class="btn ghost" data-act="bquick" data-b="${bid}">בוחן מהיר</button>` : ''}</div></section>
   ${isHS() && BLX.length && BMOD[bagMod()].bands.includes(3) && bid === 3 ? `<section class="block"><h2 class="h2">📚 רשימות מילים למבחן</h2>${listRows()}</section>` : ''}
-  ${B.cats.map(c => { const u = catUI(c.name); return `<section class="block bcat" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span><small>${c.sets.reduce((a, i) => a + B.sets[i].length, 0)} מילים</small></h2><div class="sp sp-cat">${c.sets.map(i => { const ws = B.sets[i], sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="${esc(c.name)} סט ${ws.n}"><span class="sp-c">${st === 'ok' ? '★' : ws.n}</span>${st === 'ok' ? glStars(sc) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}</button>`; }).join('')}</div></section>`; }).join('')}`;
+  <div class="bcats">${B.cats.map(c => { const u = catUI(c.name); return `<section class="block bcat" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span><small>${c.sets.reduce((a, i) => a + B.sets[i].length, 0)} מילים</small></h2><div class="sp sp-cat">${c.sets.map(i => { const ws = B.sets[i], sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="${esc(c.name)} סט ${ws.n}"><span class="sp-c">${st === 'ok' ? '★' : ws.n}</span>${st === 'ok' ? glStars(sc) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}</button>`; }).join('')}</div></section>`; }).join('')}</div>`;
 };
 VIEWS.blist = () => {
   const bid = V.bid || 4, B = BB(bid); if (!B) return '';
