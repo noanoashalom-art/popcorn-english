@@ -1314,6 +1314,12 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .stg .bcat.bc-wide{grid-column:1/-1}.stg .bcat.bc-wide .bc-h{flex-direction:row;align-items:center}
 .wnote{display:flex;flex-direction:column;gap:6px;text-align:start}.wn-r{display:flex;gap:10px;align-items:baseline}.wn-r bdi{font-weight:800;min-width:3.2em;color:var(--plum,#6B4E9B)}
 .qnext-arr{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--plum,#6B4E9B);color:var(--surface,#fff);font-size:1.3em;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.goal-party{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(40,25,70,.25);animation:gpIn .3s ease-out}
+.goal-party.out{opacity:0;transition:opacity .45s}
+.gp-card{background:var(--surface,#fff);border-radius:28px;padding:28px 36px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 20px 60px rgba(60,30,110,.3);animation:gpPop .45s cubic-bezier(.2,1.6,.4,1)}
+.gp-card b{font-size:2.4rem;color:var(--plum,#6B4E9B);line-height:1.1}.gp-ic{font-size:3rem}.gp-card span:last-child{color:var(--muted)}
+@keyframes gpIn{from{opacity:0}}@keyframes gpPop{from{transform:scale(.6);opacity:0}}
+.vgoal-w .vg-t{padding-inline-end:22px}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -18806,13 +18812,21 @@ const VGOAL = () => P.vgoal || 20;
 function vDay() { if (!P.vday || P.vday.d !== today()) { const y = new Date(); y.setDate(y.getDate() - 1); const yk = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
   const pv = P.vday, met = pv && pv.n >= (pv.g || VGOAL()); P.vstreak = pv && pv.d === yk && met ? (P.vstreak || 0) : 0;
   P.vday = { d: today(), n: 0, g: VGOAL() }; } return P.vday; }
+function goalParty() {
+  try { confetti(70, true); } catch (e) { }
+  const el = document.createElement('div'); el.className = 'goal-party'; el.setAttribute('role', 'status');
+  el.innerHTML = `<div class="gp-card"><span class="gp-ic" aria-hidden="true">🍿</span><b class="en" dir="ltr">Good job!</b><span>הגעת ליעד המילים של היום${P.vstreak > 1 ? ` · ${P.vstreak} ימים ברצף` : ''}</span></div>`;
+  el.onclick = () => el.remove(); document.body.appendChild(el); setTimeout(() => el.classList.add('out'), 2600); setTimeout(() => el.remove(), 3100);
+  try { SFX.play('land'); } catch (e) { }
+}
 function vocabTick(n) {
   const d = vDay(), was = d.n; d.n += n || 1;
-  if (was < d.g && d.n >= d.g) { P.vstreak = (P.vstreak || 0) + 1; setTimeout(() => { toast(`יעד המילים היומי הושלם! ${P.vstreak > 1 ? P.vstreak + ' ימים ברצף' : ''}`); try { confetti(40, true); } catch (e) { } }, 700); }
+  if (was < d.g && d.n >= d.g) { P.vstreak = (P.vstreak || 0) + 1; setTimeout(goalParty, 700); }
 }
 const V_AREAS = ['band', 'sight', 'acad'];
 function vocabCard() {
   if (P.vgHide) return '';
+  if (vDay().n >= vDay().g) return ''; /* goal reached: the card rests until tomorrow */
   const d = vDay(), g = d.g, k = Math.min(1, d.n / g), done = d.n >= g, pct = Math.round(k * 100);
   const ring = `<svg viewBox="0 0 64 64" class="vg-r" aria-hidden="true"><circle cx="32" cy="32" r="27" pathLength="100" class="rs-bg"/><circle cx="32" cy="32" r="27" pathLength="100" class="rs-fg" style="stroke-dasharray:${pct} 100"/></svg>`;
   return `<section class="block vg-side"><div class="vgoal-w"><button class="vg-x" data-act="vghide" aria-label="הסתרת יעד המילים">✕</button><div class="vgoal ${done ? 'done' : d.n ? '' : 'todo'}"><div class="vg-ring">${ring}<b dir="ltr">${Math.min(d.n, 999)}<small dir="rtl">מתוך ${g}</small></b>${done ? '<span class="vg-badge" aria-hidden="true">🍿</span>' : ''}</div>
