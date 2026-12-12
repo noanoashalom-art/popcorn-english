@@ -1320,6 +1320,9 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .gp-card b{font-size:2.4rem;color:var(--plum,#6B4E9B);line-height:1.1}.gp-ic{font-size:3rem}.gp-card span:last-child{color:var(--muted)}
 @keyframes gpIn{from{opacity:0}}@keyframes gpPop{from{transform:scale(.6);opacity:0}}
 .vgoal-w .vg-t{padding-inline-end:22px}
+.goal-party.gp-big{background:rgba(40,25,70,.45)}.goal-party.gp-big .gp-card{padding:34px 30px;max-width:min(92vw,380px);text-align:center;background:linear-gradient(160deg,color-mix(in srgb,#E8B93C 22%,var(--surface,#fff)),var(--surface,#fff) 60%);border:3px solid #E8B93C}
+.goal-party.gp-big .gp-ic{font-size:4.2rem;animation:gpBounce 1.2s ease-in-out infinite}.goal-party.gp-big b.en{font-size:2.8rem}.gp-card .gp-band{display:block;font-size:1.3rem;color:var(--ink);margin:4px 0}.goal-party .btns{margin-top:12px}
+@keyframes gpBounce{50%{transform:translateY(-8px) rotate(-6deg)}}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -16460,7 +16463,7 @@ function pronounQs(bid, si, curKeys, n) {
 function startBandSet(bid, si) { if (bid <= 3) P.bandAt = bid; P.bandDay = today(); V = { name: 'bcards', bid, si, i: 0, flip: false, again: [] }; render(true); }
 function startBandQuiz(bid, si, focus) {
   startQuiz(arraySrc(bandSetQs(bid, si, focus)), { kind: 'band', area: 'band', title: BB(bid).name + ' · ' + bSetName(BB(bid), si), tag: 'band:' + bid + ':' + si, back: { name: bid > 3 ? 'blist' : 'band', bid }, again: () => startBandQuiz(bid, si, focus),
-    onFinish: sm => { const r = bandRec(); r[bid] = r[bid] || {}; const sc = sm.n ? sm.ok / sm.n : 0; const prev = r[bid][si]; r[bid][si] = Math.max(prev || 0, sc); sm.bset = { best: r[bid][si], rec: prev != null && sc > prev, pass: sc >= 0.8, next: si + 1 < BB(bid).sets.length ? si + 1 : null, bid }; } });
+    onFinish: sm => { const r = bandRec(); r[bid] = r[bid] || {}; const sc = sm.n ? sm.ok / sm.n : 0; const prev = r[bid][si]; const stB = bid <= 3 ? bStages(BB(bid)).filter(g => bStgDone(g, r[bid])).length : 0; r[bid][si] = Math.max(prev || 0, sc); bandParty(bid, stB); sm.bset = { best: r[bid][si], rec: prev != null && sc > prev, pass: sc >= 0.8, next: si + 1 < BB(bid).sets.length ? si + 1 : null, bid }; } });
 }
 function startBandReview(bid, mode) {
   const B = BANDS[bid - 1];
@@ -18812,13 +18815,27 @@ const VGOAL = () => P.vgoal || 20;
 function vDay() { if (!P.vday || P.vday.d !== today()) { const y = new Date(); y.setDate(y.getDate() - 1); const yk = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
   const pv = P.vday, met = pv && pv.n >= (pv.g || VGOAL()); P.vstreak = pv && pv.d === yk && met ? (P.vstreak || 0) : 0;
   P.vday = { d: today(), n: 0, g: VGOAL() }; } return P.vday; }
-function goalParty() {
-  try { confetti(70, true); } catch (e) { }
-  const el = document.createElement('div'); el.className = 'goal-party'; el.setAttribute('role', 'status');
-  el.innerHTML = `<div class="gp-card"><span class="gp-ic" aria-hidden="true">🍿</span><b class="en" dir="ltr">Good job!</b><span>הגעת ליעד המילים של היום${P.vstreak > 1 ? ` · ${P.vstreak} ימים ברצף` : ''}</span></div>`;
-  el.onclick = () => el.remove(); document.body.appendChild(el); setTimeout(() => el.classList.add('out'), 2600); setTimeout(() => el.remove(), 3100);
+function celebrate(o) {
+  const bursts = o.big ? 4 : 1; for (let i = 0; i < bursts; i++) setTimeout(() => { try { confetti(o.big ? 90 : 70, true); } catch (e) { } }, i * 650);
+  document.querySelectorAll('.goal-party').forEach(x => x.remove());
+  const el = document.createElement('div'); el.className = 'goal-party' + (o.big ? ' gp-big' : ''); el.setAttribute('role', 'status');
+  el.innerHTML = `<div class="gp-card"><span class="gp-ic" aria-hidden="true">${o.ic || '🍿'}</span><b class="en" dir="ltr">${o.title}</b><span>${o.sub}</span>${o.big ? `<div class="btns center">${o.next ? `<button class="btn" data-gp="next">${o.next[0]}</button>` : ''}<button class="btn ghost" data-gp="close">סגירה</button></div>` : ''}</div>`;
+  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 450); };
+  el.onclick = ev => { const b = ev.target.closest('[data-gp]'); if (o.big && !b) return; close(); if (b && b.dataset.gp === 'next' && o.next) o.next[1](); };
+  document.body.appendChild(el); if (!o.big) setTimeout(close, 2700);
   try { SFX.play('land'); } catch (e) { }
 }
+function goalParty() { celebrate({ title: 'Good job!', sub: `הגעת ליעד המילים של היום${P.vstreak > 1 ? ` · ${P.vstreak} ימים ברצף` : ''}` }); }
+/* after a Band set: a new stage finished → party; the whole Band finished → something special */
+function bandParty(bid, before) {
+  if (bid > 3) return; const B = BANDS[bid - 1], r = bandRec()[bid] || {}, SG = bStages(B), done = SG.filter(g => bStgDone(g, r)).length;
+  if (done <= before) return;
+  if (done === SG.length) { const kn = B.words.filter(bKnown).length, nx = BANDS[bid];
+    setTimeout(() => celebrate({ big: true, ic: '🏆', title: 'Amazing!', sub: `<b class="gp-band">סיימת את <bdi dir="ltr">${B.name}</bdi> במלואו!</b>${kn} מילים נלמדו · ${SG.length} שלבים`, next: nx ? [`להתחיל את ${nx.name}`, () => { P.bandAt = nx.id; save(); go('band', { bid: nx.id }); }] : null }), 900); return; }
+  const last = SG.filter(g => bStgDone(g, r)).pop();
+  setTimeout(() => celebrate({ ic: '🏅', title: 'Good job!', sub: `סיימת את שלב ${last.n} · שלב ${last.n + 1} נפתח` }), 900);
+}
+
 function vocabTick(n) {
   const d = vDay(), was = d.n; d.n += n || 1;
   if (was < d.g && d.n >= d.g) { P.vstreak = (P.vstreak || 0) + 1; setTimeout(goalParty, 700); }
@@ -21504,7 +21521,7 @@ const ACT = {
   spracall: () => sightQuiz(V.g, uniq(V.deck)),
   snextset: () => { V.deck.forEach(ww => { const k = 's:' + ww, it = P.items[k] || (P.items[k] = { b: 0, d: 0, c: 0, w: 0 }); if (it.b < 3) { it.b = 3; it.d = now() + INT[3]; } }); if (PN && PN.tag === 'sight:' + V.g) { markNode(PN.key); PN = null; save(); go('home'); return; } save(); const nx = curSight(); if (nx >= 0) startSightGroup(nx); else go('sight'); },
   bnextset: () => {
-    const bid = V.bid, si = V.si, B = BB(bid), r = bandRec(); r[bid] = r[bid] || {}; r[bid][si] = Math.max(r[bid][si] || 0, 0.8);
+    const bid = V.bid, si = V.si, B = BB(bid), r = bandRec(); r[bid] = r[bid] || {}; const stB = bid <= 3 ? bStages(B).filter(g => bStgDone(g, r[bid])).length : 0; r[bid][si] = Math.max(r[bid][si] || 0, 0.8); bandParty(bid, stB);
     B.sets[si].forEach(w => { const it = P.items[w.k] || (P.items[w.k] = { b: 0, d: 0, c: 0, w: 0 }); if (it.b < 3) { it.b = 3; it.d = now() + INT[3]; } });
     if (PN && PN.tag === 'band:' + bid + ':' + si) { markNode(PN.key); PN = null; save(); go('home'); return; }
     save(); if (si + 1 < B.sets.length && !bSetLocked(bid, si + 1)) startBandSet(bid, si + 1); else go(bid > 3 ? 'blist' : 'band', { bid });
