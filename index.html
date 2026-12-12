@@ -1115,6 +1115,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .gc-f{display:flex;justify-content:space-between;align-items:center;gap:8px}.gc-f small{color:var(--muted)}
 .glist .gcard .bar{background:color-mix(in srgb,var(--surface) 75%,transparent)}
 .rv-mean{display:inline-flex;align-items:center;gap:8px;font-size:1.25rem}.rv-mean b{font-size:1.5rem}
+.mean-top{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border-radius:16px;background:var(--pb4);animation:pop .35s ease}.mean-top .en{font-size:1.2rem;color:var(--muted)}.mean-top b{font-size:1.45rem}
 .bag-note{background:var(--bad-bg);color:var(--bad);border-radius:14px;padding:10px 14px;font-size:.92rem}
 .bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .bk-c{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;border:0;color:var(--ink);text-align:start;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 10%,transparent);transition:transform .15s}@media (hover:hover){.bk-c:hover{transform:translateY(-3px) rotate(-.6deg)}}
@@ -2026,7 +2027,7 @@ function qPhon(u, type, wo, lvl = 2, o = {}) {
       if (!has) { const k = q.opts.findIndex((x, i) => i !== q.ans); if (k >= 0) q.opts[k] = enOpt(target); }
     }
   }
-  q.unit = u.id; q.word = W;
+  q.unit = u.id; q.word = W; if (wo && wo.he) q.meanHe = wo.he;
   if (!o.plain) q.variant = () => { const t = phonTypes(u, lvl).filter(x => x !== type); const ws = unitWords(u, lvl).filter(x => x.w !== W); return qPhon(u, rnd(t.length ? t : [type]), rnd(ws.length ? ws : [wo]), lvl); };
   return q;
 }
@@ -2035,8 +2036,13 @@ function qHeType(word, he, rec) {
   return { t: 'open', heType: true, means: he, prompt: `<span class="qhead"><span class="tpchip">מה הפירוש?</span></span>כתבי בעברית את הפירוש של המילה<span class="big-he en" dir="ltr">${esc(word)}</span><small class="muted">מספיק פירוש אחד</small>`, stem: '___', ansText: he, word, audio: word, autoplay: false, rec: rec || [], noScore: false };
 }
 const heNorm = t => String(t || '').replace(/[\u0591-\u05C7]/g, '').replace(/\([^)]*\)/g, ' ').replace(/[^\u05D0-\u05EAa-zA-Z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+/* the meaning, shown big right under the English word once she has answered */
+function meanTop(q) {
+  const w = q.word || q.audio || '', he = q.means || q.meanHe || clzHe(String(w)) || '';
+  return he ? `<div class="mean-top"><span class="en" dir="ltr">${esc(w)}</span><b>${esc(he.replace(/\s*;\s*/g, ' · '))}</b>${spk(w)}</div>` : '';
+}
 function heOk(means, v) {
-  const ms = String(means).split(/[;,/]|\s-\s/).map(heNorm).filter(m => m.length > 1);
+  const ms = String(means).split(/[;,/]|\s-\s/).map(heNorm).filter(m => m.length > 0);
   const vv = heNorm(v); if (!vv) return false;
   const parts = [vv, ...String(v).split(/[;,/.\n]|\s(?:או)\s/).map(heNorm).filter(Boolean)];
   const eq = (a, b) => a === b || (b.length > 3 && lev(a, b) <= 1) || a.replace(/^[והלבמש]/, '') === b || b.replace(/^[והלבמש]/, '') === a;
@@ -2052,7 +2058,7 @@ function qSight(wo, type) {
     q = mcq({ prompt: 'איזו מילה פירושה:', bigHe: wo.he, opts: [W, ...ds].map(enOpt), correct: W, rec: [{ k, s: 'sight' }, { k: 'm:' + W }] });
   } else if (type === 'flash') q = mcq({ prompt: 'המילה תופיע לרגע ותיעלם. איזו מילה ראית?', big: en(W), bigLen: W.length, flash: true, opts: [W, ...similar(W, 3, okPool(SIGHT_WORDS, 30), 6)].map(enOpt), correct: W, rec: [{ k, s: 'sight' }], after: () => qHeType(W, wo.he, [{ k, s: 'sight' }]) });
   else { const opts = shuf([W, ...similar(W, 2, okPool(SIGHT_WORDS, 30), 6, true)]); q = { t: 'aud', prompt: 'קראי את המילה. איזו הקלטה מתאימה לה?', big: en(W), bigLen: W.length, opts, ans: opts.indexOf(W), heard: [], rec: [{ k, s: 'pron' }] }; }
-  q.word = W; q.variant = () => qSight(wo, rnd(SIGHT_TYPES.filter(t => t !== type)));
+  q.word = W; q.meanHe = wo.he; q.variant = () => qSight(wo, rnd(SIGHT_TYPES.filter(t => t !== type)));
   return q;
 }
 function acadPool(it, n) {
@@ -2075,7 +2081,7 @@ function qAcad(it, type) {
     const sent = m ? `<span class="en" dir="ltr" lang="en">${esc(it.ex.slice(0, m.index))}<span class="gap">_____</span>${esc(it.ex.slice(m.index + m[0].length))}</span>` : en(it.ex);
     q = mcq({ prompt: 'השלימי את המשפט', sent, opts: [it.en, ...ds.map(a => a.en)].map(x => enOpt(cap(x))), correct: cap(it.en), reveal: hlPhrase(it.ex, it.en), revealHe: it.exHe, rec: [{ k, s: 'ctx' }] });
   } else q = mcq({ prompt: `מה פירוש ${en(it.en)} במשפט?`, sent: hlPhrase(it.ex, it.en), audio: it.ex, autoplay: false, opts: [it.he, ...heOpts(it.he, ACAD_HE, 3)].map(heOpt), correct: it.he, revealHe: it.exHe, rec: [{ k, s: 'ctx' }] });
-  q.variant = () => qAcad(it, rnd(ACAD_TYPES.filter(t => t !== type)));
+  q.word = q.word || it.en; q.meanHe = it.he; q.variant = () => qAcad(it, rnd(ACAD_TYPES.filter(t => t !== type)));
   return q;
 }
 function qMeanWord(w) { const he = ALLW[w]; return mcq({ prompt: 'מה פירוש המילה?', big: en(w), bigLen: w.length, audio: w, autoplay: false, opts: [he, ...heOpts(he, ALL_HE, 3)].map(heOpt), correct: he, rec: [{ k: 'm:' + w, s: 'mean' }] }); }
@@ -13456,7 +13462,7 @@ function qBand(w, type, setW) {
     const PROPER = /^(January|February|March|April|May|June|July|August|September|October|November|December|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|English|Hebrew|French|Arabic|I|I'm|I'll|OK)$/, atStart = /^[A-Z]/.test(w.mark) && !PROPER.test(w.mark), fx = t => PROPER.test(t) ? t : atStart ? bCap(t) : bLow(t);
     q = mcq({ prompt: 'השלימי את המשפט', sent: bSent(w, 'gap'), opts: uniq([w.mark, ...ds].map(fx)).map(enOpt), correct: fx(w.mark), reveal: bSent(w), rec: [{ k: w.k, s: 'ctx' }] });
   } else { const hs = w.hs || w.he; q = mcq({ prompt: 'מה פירוש המילה המסומנת במשפט?', sent: bSent(w), audio: w.plain, autoplay: false, opts: [hs, ...bDist(w, 3, 'he', setW).map(x => (x.hs || x.he).split(';')[0].trim())].map(heOpt), correct: hs, rec: [{ k: w.k, s: 'ctx' }] }); }
-  q.word = w.say; q.variant = () => qBand(w, rnd(B_TYPES.filter(t => t !== type)), setW);
+  q.word = w.say; q.meanHe = w.hs || w.he; q.variant = () => qBand(w, rnd(B_TYPES.filter(t => t !== type)), setW);
   if (type === 'cloze' || type === 'ctxmean') { q.sentHe = sentHe(w); q.sentSay = w.plain; }
   return q;
 }
@@ -15225,6 +15231,7 @@ function qView(q, o) {
   if (q.answered && q.sentHe) h += `<div class="sent-he">${q.sentSay ? spk(q.sentSay, 'השמעת המשפט') : ''}<p class="he-tr">${esc(q.sentHe)}</p></div>`;
   if (tapS && !q.answered) h += `<div class="clz-tools"><span class="muted small">לחצי על מילה לתרגום</span>${clz && !(q.hid || []).length && q.opts.length > 2 ? `<button class="btn sm soft" data-act="clzhint">💡 רמז</button>` : ''}</div>`;
   if (q.audio && !q.listen) h += `<div class="audrow sm">${spk(q.audio)}${spkSlow(q.audio)}</div>`;
+  if (q.answered && (q.listen || q.flash)) h += meanTop(q);
   if (q.strat && !q.answered) h += `<div class="clz-tools"><button class="btn sm soft" data-act="qstrat">🧭 איך עונים על השאלה הזאת?</button></div>${q.showStrat ? stratBox(q) : ''}`;
   if (q.speed && !q.answered) h += `<div class="timer" id="timer">0.0 שנ׳</div>`;
   if (q.help || (q.kw && q.kw.length && !q.showKw)) h += `<div class="qtools">${qTopBtns(q)}</div>`;
@@ -16631,9 +16638,9 @@ const bagTag = id => { const [a, b] = id.split(/:(.*)/s); if (a === 'p') return 
 function bagStart(id) { const [a, b] = id.split(/:(.*)/s); if (a === 'p') go('bpaper', { u: b }); else if (a === 'q') go('bqt', { k: b }); else if (a === 't') startBagText(b); else go('bwrite', { id: b }); }
 const bagHome = () => bagCountHtml([bagMod()]);
 function openView(q) {
-  return `<div class="card qcard"><p class="prompt">${q.prompt}</p>${q.spell ? `<p class="sp-hint en" dir="ltr" aria-label="רמז: האות הראשונה">${esc(q.hint)}</p>` : ''}</div>
+  return `<div class="card qcard"><p class="prompt">${q.prompt}</p>${q.heType && q.answered ? meanTop(q) : ''}${q.spell ? `<p class="sp-hint en" dir="ltr" aria-label="רמז: האות הראשונה">${esc(q.hint)}</p>` : ''}</div>
     <div class="trbox opbox"><label class="en op-stem" dir="ltr" for="opin">${esc(q.stem.split('___')[0])}</label><input id="opin" ${q.heType ? 'dir="rtl" lang="he" placeholder="כתבי כאן את הפירוש"' : 'class="en" dir="ltr" lang="en"'} autocomplete="off" spellcheck="false" value="${esc(q.typed || '')}" ${q.answered ? 'disabled' : ''}><span class="en op-stem" dir="ltr">${esc((q.stem.split('___')[1] || '').trim())}</span></div>
-    ${q.answered ? feedback(q) + (q.heType ? `<div class="reveal"><span class="rv-mean"><b class="en" dir="ltr">${esc(q.word)}</b> = ${esc(q.means)}</span>${spk(q.word)}</div>` : '') + (q.ok || q.spell || q.heType ? '' : `<div class="btns end"><button class="link small" data-act="opfix">התשובה שלי אומרת את אותו הדבר</button></div>`) : `<div class="btns end"><button class="btn" data-act="opcheck">בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
+    ${q.answered ? feedback(q) + '' + (q.ok || q.spell || q.heType ? '' : `<div class="btns end"><button class="link small" data-act="opfix">התשובה שלי אומרת את אותו הדבר</button></div>`) : `<div class="btns end"><button class="btn" data-act="opcheck">בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
 }
 
 /* more sample papers */
