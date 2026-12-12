@@ -1346,6 +1346,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .card.bsum .bsum-b{grid-column:1/-1;justify-content:flex-start;gap:6px}.card.bsum .bsum-b .btn{padding:8px 14px;font-size:.9rem;min-height:0}
 .stg.lk{padding:6px 12px}.stg.lk .stg-c{width:30px;height:30px;font-size:.8em}.stg.lk .stg-ht b{font-size:.95em}.stgs{gap:8px}
 .g-pre{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#E8B93C 16%,var(--surface,#fff));border:1.5px dashed #E8B93C}
+.g-one{background:#C0567F;color:#fff;border-radius:6px;padding:0 5px}.g-onew{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#C0567F 12%,var(--surface,#fff));border:1.5px solid #C0567F;font-size:.92em}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -20446,36 +20447,32 @@ const GUIDE = {
   E: { id: 'e1', title: 'One Bottle at a Time',
     gloss: [['rubbish', 'זבל, אשפה'], ['volunteers', 'מתנדבים'], ['coast', 'קו החוף'], ['spread', 'התפשט']],
     paras: [
-      'Every summer, thousands of families spend their weekends on Israel\'s beaches. They swim, play ball and enjoy the sun. But when they go home, many of them leave something behind: plastic bottles, bags and food packages. According to one study, more than 80 percent of the waste on Israeli beaches is plastic.',
-      'Maya Levi, a 16-year-old student from Ashdod, decided she could not ignore the problem any longer. "I used to swim in the sea every morning," she explains. "One day I counted the bottles I saw in the water. I stopped at fifty." That evening, Maya wrote a post on social media and invited her friends to clean the beach with her the next Friday.',
+      'Every summer, thousands of families spend their weekends on Israel\'s beaches. But when they go home, many of them leave plastic bottles and bags behind. In fact, more than 80 percent of the waste on Israeli beaches is plastic. Maya Levi, a 16-year-old student from Ashdod, decided to do something. "One day I counted the bottles I saw in the water," she says. "I stopped at fifty." That evening, she invited her friends to clean the beach with her.',
       'Only four friends came to the first clean-up. Together they collected twelve bags of rubbish in two hours. Maya posted photos of the bags, and the photos spread quickly. Two months later, more than three hundred volunteers were joining the group every Friday, among them parents, soldiers and even a few tourists.',
-      'The group soon understood that cleaning was not enough. "If we clean today, the beach is dirty again next week," says Maya. So the volunteers began visiting schools to teach younger children about plastic. They also asked the local beach cafés to stop selling drinks in plastic bottles. At first, some café owners refused, because glass and paper cost more. However, after customers began asking for change, most of them agreed.',
-      'Today, Maya\'s group has its own website and works on eleven beaches along the coast. Maya is proud, but she knows the work is not over. "Plastic stays in the sea for hundreds of years," she says. "Each of us can make a difference, one bottle at a time."'],
+      'The volunteers also asked the beach cafés to stop selling drinks in plastic bottles. At first, some café owners refused, because glass and paper cost more. However, after customers began asking for change, most of them agreed. Today the group works on eleven beaches along the coast. "Each of us can make a difference," says Maya, "one bottle at a time."'],
     predict: { opts: ['People who clean the beach little by little', 'How to make plastic bottles', 'A shop that sells cold drinks'], ans: 0,
       tip: 'הכותרת מרמזת: "בקבוק אחד בכל פעם" = לאט לאט, צעד אחר צעד. כנראה מדובר במישהו שאוסף בקבוקים.' },
     qs: [
-      { p: 0, t: 'mc', q: 'What do we learn from paragraph 1?', opts: ['Most families do not like the beach.', 'Most of the waste on Israeli beaches is plastic.', 'The beaches are cleaned every summer.', 'Families take their bottles home.'], ans: 1, ev: 'more than 80 percent of the waste on Israeli beaches is plastic' },
-      { p: 1, t: 'open', q: 'What made Maya decide to do something? Give ONE detail.', keys: ['count', 'fifty', '50', 'bottles'], model: 'She counted fifty bottles in the sea.', ev: 'One day I counted the bottles I saw in the water. I stopped at fifty.' },
-      { p: 2, t: 'complete', q: 'The photos of the bags helped the group because ______', keys: ['spread', 'joined', 'join', 'volunteer', 'three hundred', '300', 'many people'], model: 'they spread quickly and many people joined the group.', ev: 'the photos spread quickly' },
-      { p: 2, t: 'mc', q: 'Who joined the group two months later?', opts: ['Only students from Maya\'s school.', 'Parents, soldiers and some tourists.', 'Only Maya\'s family.', 'The owners of the beach cafés.'], ans: 1, ev: 'among them parents, soldiers and even a few tourists' },
-      { p: 3, t: 'open', q: 'Why did some café owners refuse at first?', keys: ['cost', 'expensive', 'money', 'price'], model: 'Because glass and paper cost more.', ev: 'because glass and paper cost more' },
-      { p: 3, t: 'mc', q: 'The word "However" in paragraph 4 shows ______.', opts: ['an example', 'a result', 'a contrast', 'a reason'], ans: 2, ev: 'However' },
-      { p: 4, t: 'complete', q: 'Maya knows that the work is not over because ______', keys: ['hundreds', 'years', 'stays', 'stay'], model: 'plastic stays in the sea for hundreds of years.', ev: 'Plastic stays in the sea for hundreds of years' },
-      { p: -1, t: 'mc', q: 'What is the main purpose of the text?', opts: ['To tell the story of a teenager who started a beach-cleaning group.', 'To explain how plastic is made.', 'To advertise beach cafés in Ashdod.', 'To describe a family vacation.'], ans: 0, ev: '' }
+      { p: 0, t: 'mc', q: 'What do we learn about Israeli beaches?', opts: ['Most families do not like the beach.', 'Most of the waste on them is plastic.', 'They are cleaned every summer.', 'Families take their bottles home.'], ans: 1, ev: 'more than 80 percent of the waste on Israeli beaches is plastic' },
+      { p: 0, t: 'open', q: 'What made Maya decide to do something? Give ONE detail.', keys: ['count', 'fifty', '50', 'bottles'], model: 'She counted fifty bottles in the water.', ev: 'One day I counted the bottles I saw in the water' },
+      { p: 1, t: 'complete', q: 'The photos of the bags helped the group because ______', keys: ['spread', 'joined', 'join', 'volunteer', 'three hundred', '300', 'many people'], model: 'they spread quickly.', ev: 'the photos spread quickly' },
+      { p: 1, t: 'mc', q: 'Who joined the group two months later?', opts: ['Only students from Maya\'s school.', 'Parents, soldiers and some tourists.', 'Only Maya\'s family.', 'The owners of the beach cafés.'], ans: 1, ev: 'among them parents, soldiers and even a few tourists' },
+      { p: 2, t: 'open', q: 'Why did some café owners refuse at first?', keys: ['cost', 'expensive', 'money', 'price'], model: 'Glass and paper cost more.', ev: 'because glass and paper cost more' },
+      { p: 2, t: 'mc', q: 'The word "However" in paragraph 3 shows ______.', opts: ['an example', 'a result', 'a contrast', 'a reason'], ans: 2, ev: 'However' }
     ] }
 };
 const GTIP = {
   mc: ['שיטת ✓/✗', 'קודם פוסלים: סמני ✗ על כל תשובה שבטוח לא נכונה. רק אחר כך בוחרים מבין מה שנשאר.'],
-  open: ['שאלה פתוחה', 'מצאי את המשפט בפסקה, וכתבי תשובה משלך.'],
-  complete: ['השלמת משפט', 'המשפט כבר התחיל. המשיכי אותו כך שיתאים דקדוקית. אחרי because בא משפט מלא: נושא + פועל.']
+  open: ['שאלה פתוחה', 'תשובה קצרה ולעניין! לא צריך משפט ארוך, ולא מעתיקים את כל הפסקה. מספיק החלק שעונה על השאלה.'],
+  complete: ['השלמת משפט', 'המשפט כבר התחיל. המשיכי אותו בקצרה, כך שיתאים דקדוקית. אחרי because בא נושא + פועל. לא מעתיקים את כל הפסקה.']
 };
 const gSteps = G => [{ k: 'title' }, ...G.paras.flatMap((_, p) => { const qi = G.qs.map((q, i) => [q, i]).filter(([q]) => q.p === p).map(([, i]) => i); return [...(qi.length ? [{ k: 'preq', p }] : []), { k: 'para', p }, ...qi.map(i => ({ k: 'q', i }))]; }), ...G.qs.map((q, i) => [q, i]).filter(([q]) => q.p < 0).map(([, i]) => ({ k: 'q', i })), { k: 'end' }];
 function gCheck(q, v) {
   const t = String(v || '').trim(), lo = t.toLowerCase(), words = t.split(/\s+/).filter(Boolean).length;
   const items = q.t === 'open'
-    ? [['אות גדולה בהתחלה', /^[A-Z]/.test(t)], ['תשובה במשפט, לא מילה אחת', words >= 3], ['נקודה בסוף', /[.!]$/.test(t)]]
-    : [['ממשיכה את המשפט (לפחות 3 מילים)', words >= 3], ['נקודה בסוף', /[.!]$/.test(t)]];
-  return { items, ok: q.keys.some(k => lo.includes(k)) };
+    ? [['אות גדולה בהתחלה', /^[A-Z]/.test(t)], ['קצרה ולעניין (לא העתקה של כל הפסקה)', words >= 2 && words <= 14], ...(/\bONE\b/.test(q.q) ? [['רק פרט אחד', !/\band\b|,/.test(t)]] : []), ['נקודה בסוף', /[.!]$/.test(t)]]
+    : [['קצרה ומתאימה לתחילת המשפט', words >= 2 && words <= 14], ['נקודה בסוף', /[.!]$/.test(t)]];
+  return { items, ok: q.keys.some(k => lo.includes(k)) && !(/\bONE\b/.test(q.q) && /\band\b|,/.test(t)) };
 }
 function gHl(text, ev) { const e = esc(text); if (!ev) return e; const x = esc(ev), j = e.indexOf(x); return j < 0 ? e : e.slice(0, j) + '<mark class="g-ev">' + x + '</mark>' + e.slice(j + x.length); }
 VIEWS.bguide = () => {
@@ -20498,7 +20495,7 @@ VIEWS.bguide = () => {
   } else if (cur.k === 'preq') {
     const qs = G.qs.filter(q => q.p === cur.p);
     body = `<section class="block card g-step"><span class="g-lbl">פסקה ${cur.p + 1} · קודם השאלה!</span><div class="ruletip g-tip"><b>אסטרטגיה:</b> לא מתחילים מהטקסט. קודם קוראים את השאלה ומבינים מה מחפשים, ורק אז קוראים את הפסקה.</div>
-      ${qs.map(q => `<p class="en g-q g-pre" dir="ltr">${esc(q.q)}</p>`).join('')}<p class="muted small">מה בדיוק שואלים? מי, למה, מה? זכרי את זה כשתקראי.</p>${next('עכשיו לפסקה')}</section>`;
+      ${qs.map(q => `<p class="en g-q g-pre" dir="ltr">${esc(q.q).replace(/\bONE\b/, '<mark class="g-one">ONE</mark>')}</p>`).join('')}<p class="muted small">מה בדיוק שואלים? מי, למה, מה? זכרי את זה כשתקראי.</p>${next('עכשיו לפסקה')}</section>`;
   } else if (cur.k === 'para') {
     const hasQ = G.qs.some(q => q.p === cur.p);
     body = `<section class="block card g-step"><span class="g-lbl">פסקה ${cur.p + 1} מתוך ${G.paras.length}</span><p>${hasQ ? 'קראי את הפסקה המסומנת וחפשי בה את התשובה לשאלה.' : 'קראי את הפסקה המסומנת.'} מילים מהמילון הקטן מופיעות למטה.</p>${next(hasQ ? 'לענות על השאלה' : 'הלאה')}</section>`;
@@ -20513,11 +20510,11 @@ VIEWS.bguide = () => {
     } else {
       const ck = a.fin ? gCheck(q, a.v) : null;
       inner = `${q.t === 'complete' ? `<p class="en g-stem" dir="ltr">${esc(q.q.replace('______', ''))}<span class="g-blank">…</span></p>` : ''}<textarea id="gin" class="en g-in" dir="ltr" rows="2" ${a.fin ? 'disabled' : ''} placeholder="${q.t === 'open' ? 'Answer: ' : '…'}">${esc(a.v || '')}</textarea>
-        <div class="g-ck">${(ck ? ck.items : (q.t === 'open' ? [['אות גדולה בהתחלה'], ['תשובה במשפט, לא מילה אחת'], ['הדקדוק מתאים לשאלה (Why ← Because)'], ['נקודה בסוף']] : [['ממשיכה את המשפט כך שיתאים דקדוקית'], ['נקודה בסוף']])).map(([t, ok]) => `<span class="${ok === undefined ? '' : ok ? 'ok' : 'no'}">${ok === undefined ? '☐' : ok ? '✓' : '✗'} ${t}</span>`).join('')}</div>
-        ${a.fin ? `<div class="fb ${ck.ok ? 'good' : 'bad'}"><b>${ck.ok ? 'יפה!' : 'כמעט.'}</b> <span>תשובה לדוגמה: <bdi class="en" dir="ltr">${esc(q.t === 'complete' ? q.q.replace('______', q.model) : q.model)}</bdi></span></div>` : `<div class="btns end"><button class="btn" data-act="gcheck">בדיקה</button></div>`}`;
+        <div class="g-ck">${(ck ? ck.items : (q.t === 'open' ? [['אות גדולה בהתחלה'], ['קצרה ולעניין (לא להעתיק את כל הפסקה)'], ...(/\bONE\b/.test(q.q) ? [['רק פרט אחד (כתוב ONE)']] : []), ['נקודה בסוף']] : [['קצרה ומתאימה לתחילת המשפט'], ['נקודה בסוף']])).map(([t, ok]) => `<span class="${ok === undefined ? '' : ok ? 'ok' : 'no'}">${ok === undefined ? '☐' : ok ? '✓' : '✗'} ${t}</span>`).join('')}</div>
+        ${a.fin ? `<div class="fb ${ck.ok ? 'good' : 'bad'}"><b>${ck.ok ? 'יפה!' : /\bONE\b/.test(q.q) && /\band\b|,/.test(a.v) ? 'ביקשו פרט אחד בלבד.' : 'כמעט.'}</b> <span>תשובה לדוגמה: <bdi class="en" dir="ltr">${esc(q.t === 'complete' ? q.q.replace('______', q.model) : q.model)}</bdi></span></div>` : `<div class="btns end"><button class="btn" data-act="gcheck">בדיקה</button></div>`}`;
     }
     const fb = q.t === 'mc' && a.fin ? `<div class="fb ${a.sel === q.ans ? 'good' : 'bad'}"><b>${a.sel === q.ans ? 'נכון!' : 'כמעט.'}</b> <span>${q.ev ? 'התשובה מסומנת בטקסט.' : 'התשובה הנכונה: ' + 'abcd'[q.ans]}</span></div>` : '';
-    body = `<section class="block card g-step"><span class="g-lbl">שאלה ${qn} מתוך ${nq} · ${tn}</span><div class="ruletip g-tip"><b>${tn}:</b> ${td}</div>${q.t !== 'complete' ? `<p class="en g-q" dir="ltr">${esc(q.q)}</p>` : ''}${inner}${fb}${a.fin ? next() : ''}</section>`;
+    body = `<section class="block card g-step"><span class="g-lbl">שאלה ${qn} מתוך ${nq} · ${tn}</span><div class="ruletip g-tip"><b>${tn}:</b> ${td}</div>${q.t !== 'complete' ? `<p class="en g-q" dir="ltr">${esc(q.q).replace(/\bONE\b/, '<mark class="g-one">ONE</mark>')}</p>` : ''}${/\bONE\b/.test(q.q) ? '<div class="g-onew">⚠️ שימי לב: כתוב <b class="en">Give ONE</b>. כותבים רק פרט אחד! אם כותבים שניים והאחד לא נכון, לא מקבלים נקודות.</div>' : ''}${inner}${fb}${a.fin ? next() : ''}</section>`;
   } else {
     const sc = G.qs.filter((q, i) => A[i] && A[i].ok).length; { const r = bagRec(); r.gd = r.gd || {}; if (r.gd[G.id] == null || sc / nq > r.gd[G.id]) { r.gd[G.id] = sc / nq; save(); } }
     body = `<section class="block card g-step g-end"><span class="gp-ic" aria-hidden="true">🍿</span><h2 class="h2">סיימת את הטקסט!</h2><p><b>${sc}</b> מתוך ${nq} תשובות נכונות.</p><p class="muted small">בפעם הבאה: טקסט חדש עם פחות עזרה.</p><div class="btns center"><button class="btn" data-act="go" data-v="bagrut">חזרה לשאלוני בגרות</button><button class="btn ghost" data-act="gagain">לנסות שוב</button></div></section>`;
