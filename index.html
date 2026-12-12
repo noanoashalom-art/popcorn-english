@@ -16,7 +16,8 @@
 <style>
 /* Layout: one calm centered column of rounded study cards; the English word is always the largest thing on screen; tab bar at the bottom */
 :root{
-  --bg:#FAF6F2; --surface:#FFFFFF; --sunk:#F3EEF7;
+  color-scheme:light;
+  --bg:#E9F6EF; --surface:#FFFFFF; --sunk:#F3EEF7;
   --lav:#EEE7FA; --lav-2:#DCCFF3; --plum:#68489A; --plum-2:#56397F; --on-plum:#FFFDF9;
   --pink:#FBE2EB; --rose:#B23F6A;
   --bgk:42%;
@@ -28,7 +29,7 @@
   --f-en:'Lexend','Segoe UI','Helvetica Neue',Arial,sans-serif;
   --r:20px; --r-sm:14px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme: dark){:root[data-dark-on]{
   --bg:#11201B; --surface:#182C25; --sunk:#1E352D;
   --lav:#23403A; --lav-2:#2E5249; --plum:#C2A6F2; --plum-2:#D5C1F7; --on-plum:#1E1729;
   --pink:#4A2638; --rose:#F29BBE;
@@ -37,7 +38,7 @@
   --ink:#F2EDF8; --muted:#A3C2B6; --line:#2C4A40;
   --speak:#8FBDF2; --speak-bg:#1F3047; --good:#7FD3A8; --good-bg:#1D3A2D; --warn:#EBC173; --warn-bg:#3D3020; --bad:#F2A0B7; --bad-bg:#45222F;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark;}}
-:root[data-theme="dark"]{
+:root[data-dark-on]{
   --bg:#11201B; --surface:#182C25; --sunk:#1E352D;
   --lav:#23403A; --lav-2:#2E5249; --plum:#C2A6F2; --plum-2:#D5C1F7; --on-plum:#1E1729;
   --pink:#4A2638; --rose:#F29BBE;
