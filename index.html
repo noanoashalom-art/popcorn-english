@@ -16390,7 +16390,16 @@ function bandSetQs(bid, si, focus) {
   out.push(...r2);
   if (bid >= 2) { const dm = bandDefMatch(all, ws); if (dm) out.push(dm); }
   out.push(...r3);
-  return [...withReview(out, all.map(w => w.k), ws.length <= 3 ? 4 : 3), ...r4];
+  return [...withReview(mixIn(out, bid <= 3 ? pronounQs(bid, si, all.map(w => w.k), 2) : []), all.map(w => w.k), ws.length <= 3 ? 4 : 3), ...r4];
+}
+/* pronouns are hard: a couple come back, inside sentences, in every Band set once she has met them */
+function pronounQs(bid, si, curKeys, n) {
+  const B = BANDS[0], r = bandRec()[1] || {}, cur = new Set(curKeys), out = [];
+  const ids = B.sets.map((st, i) => i).filter(i => B.sets[i].cat === 'כינויי גוף ושייכות' && (bid > 1 || i < si || r[i] != null));
+  const pool = ids.flatMap(i => B.sets[i]).filter(w => w.mark && !cur.has(w.k)); if (!pool.length) return out;
+  const pick = [...shuf(pool.filter(w => !known(w.k))), ...shuf(pool.filter(w => known(w.k)))].slice(0, n);
+  pick.forEach(w => { try { const q = qBand(w, Math.random() < 0.5 ? 'ctxmean' : 'cloze', B.sets[w.set]); q.rv = true; q.rvFrom = 'כינויי גוף'; q.variant = null; out.push(q); } catch (e) { } });
+  return out;
 }
 function startBandSet(bid, si) { if (bid <= 3) P.bandAt = bid; P.bandDay = today(); V = { name: 'bcards', bid, si, i: 0, flip: false, again: [] }; render(true); }
 function startBandQuiz(bid, si, focus) {
