@@ -1363,6 +1363,12 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .st-opts .opt:not(.right):not(.wrong),.g-opt:not(.right):not(.wrong):not(.picked) .g-o{background:var(--surface,#fff);border-color:color-mix(in srgb,#2E8B6E 35%,var(--line));color:var(--ink)}
 .g-step>.g-q{color:var(--plum,#6B4E9B);background:color-mix(in srgb,#7B5EA7 14%,var(--surface,#fff));padding:8px 12px;border-radius:12px}
 .st-opts .opt.right,.st-opts .opt.wrong{opacity:1;font-weight:700}.st-opts .opt.right{color:#1E5A47}.st-opts .opt.wrong{color:#8E2F52}
+.plbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:16px;background:var(--lav);border:1.5px solid var(--lav-2);margin:6px 0}
+.pl-play{width:44px;height:44px;border-radius:50%;border:0;background:var(--plum,#6B4E9B);color:var(--on-plum,#fff);font-size:1.05rem;cursor:pointer;display:grid;place-items:center;flex:none}
+.pl-b{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--lav-2);background:var(--surface,#fff);color:var(--plum,#6B4E9B);cursor:pointer;display:grid;place-items:center;flex:none;font-size:.9rem}.pl-b svg{width:20px;height:20px}.pl-slow.on{background:var(--plum,#6B4E9B);color:#fff}
+.pl-rng{flex:1;min-width:70px;accent-color:var(--plum,#6B4E9B)}.pl-cnt{font-size:.8em;color:var(--muted);min-width:2.6em;text-align:center}.pl-lbl{display:none}
+.plbox.on .pl-play{box-shadow:0 0 0 5px rgba(107,78,155,.2)}
+.bv-li,.bv-row{display:flex;gap:6px;align-items:center}.bv-li>.bv-it,.bv-row>.bv-def{flex:1;min-width:0}.bv-li .spk,.bv-row .spk{flex:none;width:36px;height:36px}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
 <nav id="nav" dir="rtl" aria-label="ניווט ראשי" hidden></nav>
@@ -1821,6 +1827,7 @@ const TTS = {
   },
   say(t, slowOne, el, retry) {
     if (!t) return;
+    if (typeof PL !== 'undefined' && PL.on) { plHalt(); PL.on = false; plPaint(); }
     const isLong = String(t).trim().length > 60; if (isLong) this.showStop(true); else if (this.long) this.showStop(false);
     /* wait (briefly) to learn whether the Claude voices are available, so the first taps don't use a different voice */
     if (!this.clDone && this.clP) { this.clP.then(() => { this.clDone = true; this.say(t, slowOne, el); }); return; }
@@ -19138,7 +19145,8 @@ VIEWS.quiz = () => {
   else if (q.t === 'open') body = openView(q);
   else if (q.t === 'bvoc') body = bvocView(q);
   else body = qView(q, o);
-  return top + (q.ctxFn ? `<section class="block ctx">${q.ctxFn()}</section>` : q.ctx ? `<section class="block ctx">${q.ctx}</section>` : '') + `<section class="block ${q.ctxFn || q.ctx ? 'withctx' : ''}">${body}</section>`;
+  const ctxH = q.ctxFn ? q.ctxFn() : q.ctx || '', ctxT = ctxH ? ctxH.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<div class="bgloss"[\s\S]*?<\/div>/g, '').replace(/<(b|span|i) class="[^"]*\b(pn|pnum|p-n|rn)\b[^"]*">[^<]*<\/\1>/g, ' ').replace(/<br\s*\/?>|<\/p>|<\/h\d>/gi, ' . ').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/[\u0590-\u05FF][^.!?]*/g, ' ').replace(/(\s*\.\s*){2,}/g, '. ').replace(/\s+/g, ' ').trim() : '';
+  return top + (ctxH ? `<section class="block ctx">${ctxT.length > 80 ? plBox('q:' + (Q.o.tag || Q.o.title || 'ctx'), ctxT) : ''}${ctxH}</section>` : '') + `<section class="block ${q.ctxFn || q.ctx ? 'withctx' : ''}">${body}</section>`;
 };
 let BHE = null; const XHE = {}; `loves|אוהב/ת;knocking|דופק;knocked|דפק;front|חזית, קדימה;wet|רטוב;someone|מישהו;lazy|עצלן;ran|רץ (עבר של run);drank|שתה (עבר של drink);flew|טס (עבר של fly);brought|הביא (עבר של bring);thanks|תודה;players|שחקנים;password|סיסמה;plate|צלחת;patient|מטופל, סבלני;button|כפתור;shelf|מדף;owner|בעלים;elevator|מעלית;noisy|רועש;friendly|ידידותי;bit|קצת;taken|נלקח;gone|הלך, נעלם;rang|צלצל;alarm|אזעקה, שעון מעורר;repair|לתקן;rarely|לעיתים רחוקות;competition|תחרות;lecture|הרצאה;disagree|לא מסכים;we're|אנחנו (we are);haven't|לא (have not);hadn't|לא (had not);you'd|את/ה (you would);we've|אנחנו (we have);a|(מילית לא מיודעת: אחד/אחת);an|(מילית לא מיודעת לפני תנועה);don't|לא (do not);doesn't|לא (does not);didn't|לא (בעבר, did not);i'm|אני (I am);i'll|אני (אעשה; I will);i've|לי יש / אני (I have);you're|את/אתה (you are);we'll|אנחנו (נעשה; we will);you'll|את/אתה (תעשי; you will);there's|יש (there is);what's|מה (what is);isn't|הוא/היא לא (is not);won't|לא (בעתיד, will not);can't|לא יכול/ה;cannot|לא יכול/ה;am|(אני) - להיות;had|היה ל־ (עבר של have);did|עשה (עבר של do);went|הלך/הלכה (עבר של go);made|עשה, הכין (עבר של make);came|בא/באה (עבר של come);bought|קנה (עבר של buy);gave|נתן (עבר של give);spoke|דיבר (עבר של speak);got|קיבל (עבר של get);sent|שלח (עבר של send);saw|ראה (עבר של see);met|פגש (עבר של meet);won|ניצח (עבר של win);lost|איבד, הפסיד (עבר של lose);ate|אכל (עבר של eat);slept|ישן (עבר של sleep);built|בנה (עבר של build);fell|נפל (עבר של fall);broke|שבר (עבר של break);swam|שחה (עבר של swim);wrote|כתב (עבר של write);paid|שילם (עבר של pay);felt|הרגיש (עבר של feel);sat|ישב (עבר של sit);began|התחיל (עבר של begin);wore|לבש (עבר של wear);told|סיפר, אמר (עבר של tell);spent|בילה, הוציא (עבר של spend);knew|ידע (עבר של know);became|נהיה (עבר של become);drove|נהג (עבר של drive);grew|גדל (עבר של grow);heard|שמע (עבר של hear);forgot|שכח (עבר של forget);fought|נלחם (עבר של fight);chose|בחר (עבר של choose);seen|ראה (צורת עבר של see);written|נכתב (צורת עבר של write);spoken|מדובר (צורת עבר של speak);eaten|אכל (צורת עבר של eat);known|ידוע (צורת עבר של know);fallen|נפל (צורת עבר של fall);broken|שבור;carried|נשא (עבר של carry);tried|ניסה (עבר של try);stopped|עצר (עבר של stop);studied|למד (עבר של study);cancelled|בוטל;loved|אהב (עבר של love);planned|תכנן (עבר של plan);clapped|מחא כפיים;arrested|נעצר;admired|העריץ;buried|קבר, נקבר;boiled|הורתח;love|אוהב/ת, אהבה;lot|הרבה (a lot);one|אחד;two|שתיים;three|שלוש;four|ארבע;five|חמש;six|שש;seven|שבע;eight|שמונה;nine|תשע;ten|עשר;eleven|אחת־עשרה;twelve|שתים־עשרה;twenty|עשרים;forty|ארבעים;fifty|חמישים;sixty|שישים;third|שלישי;fifth|חמישי;no|לא, אין;him|אותו, לו;us|אותנו, לנו;herself|את עצמה;thank|תודה;stop|לעצור, תחנה;shekels|שקלים;dollars|דולרים;dollar|דולר;workers|עובדים;essay|חיבור;cake|עוגה;exam|מבחן;exams|מבחנים;gym|חדר כושר;tv|טלוויזיה;scientists|מדענים;scientist|מדען;cup|כוס, ספל;cups|כוסות;pizza|פיצה;football|כדורגל;internet|אינטרנט;medicine|תרופה;lunch|ארוחת צהריים;soup|מרק;older|מבוגר יותר;younger|צעיר יותר;taller|גבוה יותר;bigger|גדול יותר;biggest|הכי גדול;higher|גבוה יותר;harder|קשה יותר;longer|ארוך יותר;louder|חזק יותר (בקול);highest|הכי גבוה;largest|הכי גדול;oldest|הכי ותיק;latest|הכי חדש, האחרון;swim|לשחות;swimming|שחייה;apples|תפוחים;wedding|חתונה;grandmother|סבתא;grandma|סבתא;grandfather|סבא;online|ברשת, באינטרנט;women|נשים;strict|קפדן, קשוח;plane|מטוס;street|רחוב;thirsty|צמא;homework|שיעורי בית;twins|תאומים;judge|שופט;candles|נרות;bike|אופניים;later|מאוחר יותר;whole|שלם, כל;accident|תאונה;quickly|מהר;slowly|לאט;quietly|בשקט;safely|בבטחה;manager|מנהל;electricity|חשמל;patience|סבלנות;such|כזה;pollution|זיהום;freedom|חופש;app|אפליקציה;website|אתר;o'clock|(השעה) בדיוק;dirty|מלוכלך;gift|מתנה;mouse|עכבר;mice|עכברים;knock|לדפוק (בדלת);umbrella|מטרייה;meters|מטרים;midnight|חצות;passport|דרכון;concert|הופעה, קונצרט;due|צריך להגיש עד;contract|חוזה;election|בחירות;running|ריצה;off|כבוי, מ־;reporters|כתבים;lawyer|עורך דין;paintings|ציורים;honesty|כנות;taxes|מסים;tax|מס;butterfly|פרפר;abroad|בחו״ל;skin|עור;boss|בוס;based|מבוסס;picnic|פיקניק;monthly|חודשי;weekly|שבועי;product|מוצר;license|רישיון;solar|סולארי, של השמש;war|מלחמה;mall|קניון;hurry|למהר;strike|שביתה;update|עדכון;flu|שפעת;lamp|מנורה;roommates|שותפות לדירה;elephant|פיל;toys|צעצועים;toy|צעצוע;sandwich|כריך;outside|בחוץ;bark|לנבוח;towel|מגבת;towels|מגבות;grass|דשא;pill|כדור (תרופה);cousin|בן/בת דוד;yummy|טעים;hi|היי;piano|פסנתר;tomatoes|עגבניות;lots|הרבה;fever|חום;bananas|בננות;tennis|טניס;stamps|בולים;pot|סיר;artists|אמנים;shock|הלם;player|שחקן;feelings|רגשות;soda|משקה מוגז;dolphins|דולפינים;borrow|לשאול (להשאיל);click|ללחוץ (עם העכבר);caves|מערות;belt|חגורה;belts|חגורות;olive|זית;mess|בלגן;plates|צלחות;hammer|פטיש;bites|נושך;flood|שיטפון;tailor|חייט;jeans|ג׳ינס;sugary|ממותק, עם הרבה סוכר;cultural|תרבותי;prince|נסיך;royal|מלכותי;guitar|גיטרה;speaker|רמקול, דובר;sunset|שקיעה;nest|קן;balcony|מרפסת;quit|להפסיק, לעזוב;arm|זרוע;summary|סיכום;stove|כיריים;prime|ראשי;formula|נוסחה;lung|ריאה;stadium|אצטדיון;thief|גנב;location|מיקום;supermarkets|סופרמרקטים;sudden|פתאומי;lab|מעבדה;roast|לצלות;unfair|לא הוגן;treatment|טיפול;flour|קמח;helpful|מועיל;sharp|חד;designer|מעצב;refund|החזר כספי;routine|שגרה;smokers|מעשנים;platform|רציף, במה;grey|אפור;camels|גמלים;smartphone|סמארטפון;fiction|ספרות בדיונית;terminal|טרמינל;citizenship|אזרחות;energetic|אנרגטי;cliff|צוק;calculation|חישוב;prisoner|אסיר;aliens|חייזרים;rent|שכר דירה;deadline|מועד אחרון;boils|רותח;sand|חול;israeli|ישראלי;regardless|בלי קשר;turbines|טורבינות;upgrade|שדרוג;court|בית משפט;firefighter|כבאי;sock|גרב;deserves|מגיע לו/לה;philosophy|פילוסופיה;blurry|מטושטש;bonus|בונוס;tourism|תיירות;reaction|תגובה;musical|מוזיקלי;immigrants|עולים, מהגרים;chess|שחמט;playground|גן שעשועים;organ|איבר;poem|שיר (כתוב);uniform|מדים;parent|הורה;palace|ארמון;successful|מצליח;skiing|סקי;shopping|קניות;farmers|חקלאים;calm|רגוע;ruler|סרגל, שליט;clock|שעון;care|אכפתיות, טיפול;vocabulary|אוצר מילים;navy|חיל הים;juice|מיץ;ingredients|מרכיבים;scarf|צעיף;gross|גס, מגעיל;happiness|אושר;injection|זריקה;visa|ויזה;earthquakes|רעידות אדמה;investigation|חקירה;charity|צדקה;treaty|הסכם;noble|אצילי;sunscreen|קרם הגנה;discrimination|אפליה;monday|יום שני;tuesday|יום שלישי;wednesday|יום רביעי;thursday|יום חמישי;friday|יום שישי;saturday|יום שבת;february|פברואר;june|יוני;shabbat|שבת;passover|פסח;french|צרפתית;hebrew|עברית;italian|איטלקית;japanese|יפנית;latin|לטינית;strangely|באופן מוזר;meow|מיאו;oh|הו;yum|יאמי;israel|ישראל;haifa|חיפה;tel|תל;aviv|אביב;jerusalem|ירושלים;eilat|אילת;paris|פריז;london|לונדון;japan|יפן;europe|אירופה;switzerland|שווייץ;texas|טקסס;km|קילומטר;pdf|קובץ PDF;un|האו״ם`.split(';').forEach(p => { const [k, v] = p.split('|'); XHE[k] = v; });
 const NAMES_EN = /^(dan|maya|noa|sarah|david|herzl|einstein|mozart|tom|dana|yael|ron|lior|amit|ben|anna|mike|john|lisa|emma|adam|tal|shira|eli|yossi|rachel|leah|moshe)$/;
@@ -19163,6 +19171,7 @@ function qView(q, o) {
   const clz = q.prompt === 'השלימי את המשפט' && !o.diag, tapS = q.sent && !o.diag && (clz || /במשפט|להגדרה/.test(q.prompt));
   const full = !!(q.answered && q.reveal && q.sent); const sHe = q.sentHe || q.revealHe || '';
   if (q.sent) h += `<div class="sent-q ${tapS && !full ? 'clz-s' : ''}">${full ? q.reveal : tapS ? tapSent(q.sent) : q.sent}</div>`;
+  if (q.sent && !q.audio && !q.answered && !full) { const st = q.sent.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/_{2,}|…{2,}|\.{4,}/g, ' blank ').replace(/\s+/g, ' ').trim(); if (/[A-Za-z]{2}/.test(st)) h += `<div class="audrow sm sent-aud">${spk(st, 'השמעת המשפט')}${spkSlow(st)}</div>`; }
   if (full) h += `<div class="sent-he">${q.sentSay ? spk(q.sentSay, 'השמעת המשפט') : ''}${sHe ? `<p class="he-tr">${esc(sHe)}</p>` : ''}</div>`;
   else if (q.answered && q.sentHe) h += `<div class="sent-he">${q.sentSay ? spk(q.sentSay, 'השמעת המשפט') : ''}<p class="he-tr">${esc(q.sentHe)}</p></div>`;
   if (tapS && !q.answered) h += `<div class="clz-tools"><span class="muted small">לחצי על מילה לתרגום</span>${clz && !(q.hid || []).length && q.opts.length > 2 ? `<button class="btn sm soft" data-act="clzhint">💡 רמז</button>` : ''}</div>`;
@@ -19435,7 +19444,7 @@ const printBar = id => `<div class="printbar">${CLOUD.on ? `<button class="btn s
 VIEWS.text = () => {
   const T = TEXTS.find(t => t.id === V.id);
   return `<button class="back" data-act="go" data-v="read">${I.arrow}<span>הספרייה</span></button>
-  <section class="block"><div class="legend"><span><i class="lg sw"></i>מילה שכיחה</span><span><i class="lg ac"></i>מילה אקדמית</span><button class="btn sm soft" data-act="sayall">${I.spk}<span>${TTS.long ? 'עצירה' : 'השמעת הטקסט'}</span></button></div>${textBlock(T, true, V.tr)}</section>
+  <section class="block"><div class="legend"><span><i class="lg sw"></i>מילה שכיחה</span><span><i class="lg ac"></i>מילה אקדמית</span></div>${plBox('t:' + T.id, T.s.map(x => x[0]).join(' '))}${textBlock(T, true, V.tr)}</section>
   <section class="block card row-card"><div><b>${T.q.length} שאלות הבנה</b></div><button class="btn" data-act="rstart">לשאלות</button></section>
   <section class="block">${printBar(T.id)}</section>
   ${paperCard(T.id)}`;
@@ -20503,8 +20512,8 @@ VIEWS.bwrite = () => {
 function bvocView(q) {
   const done = q.answered;
   return `<div class="card qcard">${q.keys ? '' : '<span class="qhead"><span class="tpchip en">Part II · Lexical knowledge</span></span>'}<p class="prompt">${q.prompt}</p></div>
-  <div class="bv-wrap" dir="ltr"><div class="bv-sec bv-sec-w"><span class="bv-lbl" dir="rtl">מילים</span><ol class="bv-items en">${q.items.map((w, i) => `<li><button class="bv-it ${q.sel.includes(i + 1) ? 'used' : ''}" data-act="bvpick" data-n="${i + 1}" ${done ? 'disabled' : ''}><b>${i + 1}</b> ${esc(w)}</button></li>`).join('')}</ol></div>
-  <div class="bv-sec bv-sec-d"><span class="bv-lbl" dir="rtl">הגדרות · בחרי מספר מילה לכל הגדרה</span><div class="bv-defs">${q.defs.map(([n, d], j) => { const s = q.sel[j], c = done ? (s === n ? 'right' : 'wrong') : j === q.cur ? 'cur' : ''; return `<button class="bv-def ${c}" data-act="bvdef" data-j="${j}" ${done ? 'disabled' : ''}><span class="bv-box">${s || ''}</span><span class="en">${esc(d)}</span>${done && s !== n ? `<small class="good">${n}</small>` : ''}</button>`; }).join('')}</div></div></div>
+  <div class="bv-wrap" dir="ltr"><div class="bv-sec bv-sec-w"><span class="bv-lbl" dir="rtl">מילים</span><ol class="bv-items en">${q.items.map((w, i) => `<li class="bv-li"><button class="bv-it ${q.sel.includes(i + 1) ? 'used' : ''}" data-act="bvpick" data-n="${i + 1}" ${done ? 'disabled' : ''}><b>${i + 1}</b> ${esc(w)}</button>${spk(w, 'השמעת המילה', 'sm')}</li>`).join('')}</ol></div>
+  <div class="bv-sec bv-sec-d"><span class="bv-lbl" dir="rtl">הגדרות · בחרי מספר מילה לכל הגדרה</span><div class="bv-defs">${q.defs.map(([n, d], j) => { const s = q.sel[j], c = done ? (s === n ? 'right' : 'wrong') : j === q.cur ? 'cur' : ''; return `<div class="bv-row"><button class="bv-def ${c}" data-act="bvdef" data-j="${j}" ${done ? 'disabled' : ''}><span class="bv-box">${s || ''}</span><span class="en">${esc(d)}</span>${done && s !== n ? `<small class="good">${n}</small>` : ''}</button>${spk(d, 'השמעת ההגדרה', 'sm')}</div>`; }).join('')}</div></div></div>
   ${done ? feedback(q) : `<div class="btns end"><button class="btn" data-act="bvcheck" ${q.sel.every(x => x) ? '' : 'disabled'}>בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
 }
 /* ===================== BAGRUT-CENTRED HIGH-SCHOOL TRACK ===================== */
@@ -20652,7 +20661,7 @@ VIEWS.bguide = () => {
   const head = `<button class="back" data-act="go" data-v="bagrut">${I.arrow}<span>שאלוני בגרות</span></button><section class="block"><span class="eyebrow">תרגול מודרך · <span class="en">Module ${m}</span></span>${prog}</section>`;
   const lastP = Math.max(-1, ...S.slice(0, st + 1).filter(x => x.k === 'para').map(x => x.p));
   const evOf = p => { const q = cur.k === 'q' && A[cur.i] && A[cur.i].fin ? G.qs[cur.i] : null; return q && (q.p === p || q.p < 0) ? q.ev : ''; };
-  const text = lastP < 0 ? '' : `<section class="block card g-text" dir="ltr"><h2 class="g-ttl en">${esc(G.title)}</h2>${G.paras.slice(0, lastP + 1).map((t, p) => `<p class="en g-par ${p === lastP && cur.k === 'para' ? 'now' : ''} ${cur.k === 'q' && G.qs[cur.i].p === p ? 'now' : ''}"><span class="g-pn">${p + 1}</span>${gHl(t, evOf(p))}</p>`).join('')}
+  const text = lastP < 0 ? '' : `<section class="block">${plBox('g:' + G.id + ':' + lastP, G.title + '. ' + G.paras.slice(0, lastP + 1).join(' '))}</section><section class="block card g-text" dir="ltr"><h2 class="g-ttl en">${esc(G.title)}</h2>${G.paras.slice(0, lastP + 1).map((t, p) => `<p class="en g-par ${p === lastP && cur.k === 'para' ? 'now' : ''} ${cur.k === 'q' && G.qs[cur.i].p === p ? 'now' : ''}"><span class="g-pn">${p + 1}</span>${gHl(t, evOf(p))}</p>`).join('')}
     <div class="g-gloss" dir="rtl"><b>Glossary</b>${G.gloss.map(([e, h]) => `<span><bdi class="en" dir="ltr">${e}</bdi> = ${h}</span>`).join('')}</div></section>`;
   const next = (lbl = 'הלאה') => `<div class="btns center"><button class="btn" data-act="gnext">${lbl} ←</button></div>`;
   let body = '';
@@ -20735,7 +20744,7 @@ VIEWS.stext = () => {
         return `<label class="st-tr ${ok === true ? 'ok' : ok === false ? 'no' : ''}"><span class="en" dir="ltr">${esc(w ? w.en : k)}</span><input dir="rtl" data-k="${esc(k)}" class="st-in" value="${esc(v)}" placeholder="תרגום…" autocomplete="off">${ok === false ? `<small>${esc((w.hs || w.he).replace(/;\s*/g, ', '))}</small>` : ok ? '<small>✓</small>' : ''}</label>`; }).join('')}</div>
         <div class="btns center"><button class="btn soft" data-act="stchk">בדיקת התרגום</button>${n >= 5 ? '<button class="btn" data-act="stread">לקריאת הטקסט ←</button>' : ''}</div></section>` : ''}`;
   } else if (S.step === 'read') {
-    body = `<section class="block card g-step"><span class="g-lbl">משימה 2 · קריאה</span><p>קראי את הטקסט. אפשר להקשיב, ולחצי על מילה לתרגום.</p><div class="audrow">${spk(plain, 'הקראת הטקסט', 'lg')}${spkSlow(plain)}</div></section>
+    body = `<section class="block card g-step"><span class="g-lbl">משימה 2 · קריאה</span><p>קראי את הטקסט. אפשר להקשיב, ולחצי על מילה לתרגום.</p>${plBox('s:' + bid + ':' + gi, T.title + '. ' + plain)}</section>
       <section class="block card st-text en" dir="ltr">${stxTokens(T, 'read', S.marked)}</section><div class="btns center"><button class="btn" data-act="stqs">לשאלות ←</button></div>`;
   } else if (S.step === 'qs') {
     body = `<section class="block card g-step"><span class="g-lbl">משימה 3 · שאלות</span>${T.qs.map(([q, opts, ans], i) => `<div class="st-q"><p class="en g-q" dir="ltr">${i + 1}. ${esc(q)}</p><div class="st-opts">${opts.map((o, j) => { const a = S.ans[i]; return `<button class="opt en ${a != null ? (j === ans ? 'right' : j === a ? 'wrong' : '') : ''}" dir="ltr" data-act="stans" data-i="${i}" data-j="${j}" ${a != null ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div></div>`).join('')}
@@ -20747,6 +20756,37 @@ VIEWS.stext = () => {
   }
   return head + body;
 };
+
+/* ===================== LONG-TEXT PLAYER: play / pause / back / seek by sentence ===================== */
+const PL = { id: null, s: [], i: 0, on: false, tok: 0, slow: false };
+function plSplit(t) { return String(t).replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]+["'”’)]*|[^.!?]+$/g)?.map(x => x.trim()).filter(Boolean) || []; }
+function plSpeakOne(txt) {
+  return new Promise(res0 => {
+    let done = false; const res = () => { if (!done) { done = true; clearTimeout(fb); res0(); } }, fb = setTimeout(res, 3500 + txt.length * (PL.slow ? 170 : 110));
+    const id = TTS.curId();
+    if (TTS.cl && id.startsWith('c:')) { const p = TTS.cl.speak(PL.slow ? slowText(txt) : natural(txt), { voice: id.slice(2), language: 'en-US', rate: PL.slow ? 0.75 : 0.95 }); if (p && p.then) p.then(res, res); else setTimeout(res, 2500); return; }
+    if (!TTS.ok) { toast('ההשמעה לא זמינה בדפדפן הזה. נסי Chrome או Edge.'); res(); return; }
+    try { const u = new SpeechSynthesisUtterance(PL.slow ? slowText(txt) : natural(txt)); u.lang = 'en-US'; if (TTS.voice) u.voice = TTS.voice; u.rate = PL.slow ? 0.65 : 0.88; u.onend = u.onerror = () => res(); speechSynthesis.speak(u); } catch (e) { res(); }
+  });
+}
+function plHalt() { PL.tok++; try { if (TTS.cl && TTS.cl.stop) TTS.cl.stop(); } catch (e) { } try { if (TTS.ok) speechSynthesis.cancel(); } catch (e) { } }
+async function plRun() {
+  const my = ++PL.tok; PL.on = true; plPaint();
+  while (PL.on && my === PL.tok && PL.i < PL.s.length) { await plSpeakOne(PL.s[PL.i]); if (my !== PL.tok || !PL.on) return; if (PL.i < PL.s.length - 1) { PL.i++; plPaint(); } else { PL.i = PL.s.length; break; } }
+  if (my === PL.tok) { PL.on = false; if (PL.i >= PL.s.length) PL.i = 0; plPaint(); }
+}
+function plPaint() {
+  document.querySelectorAll('.plbox').forEach(b => { const mine = b.dataset.pid === PL.id, n = +b.dataset.n, i = mine ? Math.min(PL.i, n - 1) : 0, on = mine && PL.on;
+    const btn = b.querySelector('.pl-play'); if (btn) { btn.innerHTML = on ? '<span aria-hidden="true">❚❚</span>' : '<span aria-hidden="true">▶</span>'; btn.setAttribute('aria-label', on ? 'עצירה' : 'השמעה'); }
+    const r = b.querySelector('.pl-rng'); if (r) r.value = i; const c = b.querySelector('.pl-cnt'); if (c) c.textContent = `${i + 1}/${n}`; b.classList.toggle('on', on); });
+}
+function plBox(id, text, label = 'הקראת הטקסט') {
+  const n = Math.max(1, plSplit(text).length);
+  return `<div class="plbox" data-pid="${esc(id)}" data-n="${n}" data-t="${esc(text)}"><button class="pl-play" data-act="plplay" aria-label="השמעה"><span aria-hidden="true">▶</span></button><button class="pl-b" data-act="plback" aria-label="משפט אחורה">⏪</button>
+    <input class="pl-rng" type="range" min="0" max="${n - 1}" value="0" step="1" aria-label="מיקום בהקראה" dir="ltr"><span class="pl-cnt">1/${n}</span><button class="pl-b pl-slow" data-act="plslow" aria-label="הקראה איטית" aria-pressed="false">${TURTLE}</button><span class="pl-lbl">${label}</span></div>`;
+}
+function plLoad(box) { const id = box.dataset.pid; if (PL.id !== id) { plHalt(); PL.id = id; PL.s = plSplit(box.dataset.t); PL.i = 0; PL.on = false; } }
+document.addEventListener('input', ev => { const r = ev.target.closest && ev.target.closest('.pl-rng'); if (!r) return; const box = r.closest('.plbox'); plLoad(box); const was = PL.on; plHalt(); PL.i = +r.value; PL.on = false; plPaint(); if (was) plRun(); });
 
 /* writing page for the Bagrut level (only for questionnaires with writing) */
 const BWPLAN = {
@@ -21200,6 +21240,7 @@ function render(top) {
   const NAVX = !showNav ? [] : isHS() ? (() => { const M = BMOD[bagMod()]; return [['home', 'מסלול', PIC.route], ['band', 'אוצר מילים', I.cards], ['bagrut', 'שאלוני בגרות', I.book], ...(M.wr ? [['write', 'כתיבה', PEN_IC]] : []), ...(M.dict && !P.noDict ? [['dict', 'מילון', DICT_ICON]] : []), ['games', 'משחקים', I.play]]; })() : NAV.filter(([v]) => !(v === 'dict' && P.noDict)).map(x => x[0] === 'acad' && !hsAcad() ? ['band', 'אוצר מילים', I.cap] : x);
   if (showNav) nav.innerHTML = NAVX.map(([v, l, ic]) => `<button data-act="go" data-v="${v}" class="${V.name === v || (v === 'phon' && V.name === 'unit') || (v === 'band' && V.name === 'bcards') || (v === 'bagrut' && ['bqt', 'bpaper'].includes(V.name)) || (v === 'write' && V.name === 'bwrite') || (v === 'band' && V.name === 'blist') || (v === 'read' && (V.name === 'text' || V.name === 'passage' || V.name === 'strat')) || (v === 'dict' && (V.name === 'dlesson' || V.name === 'dtech')) || (v === 'write' && (V.name === 'wrule' || V.name === 'wtask')) ? 'on' : ''}">${ic}<span>${l}</span></button>`).join('');
   gApply(app); if (showNav) gApply(nav);
+  if (PL.on && !document.querySelector(`.plbox[data-pid="${CSS.escape(PL.id)}"]`)) { plHalt(); PL.on = false; } plPaint();
   if (top) window.scrollTo(0, 0);
   if (V.name === 'quiz' && Q && Q.q && Q.q.p) { const box = document.querySelector('.ctx .reading'), el = document.getElementById('pp' + Q.q.p); if (box && el) box.scrollTop = el.offsetTop - 8; }
   if (V.name === 'home' && V.scrollPath) { V.scrollPath = false; const c = document.querySelector('.pnode.cur'); if (c) c.scrollIntoView({ block: 'center' }); }
@@ -21926,6 +21967,9 @@ const ACT = {
   stdone: () => { const S = V.s, T = STEXT[V.bid][V.gi], sc = T.qs.filter(([, , a], i) => S.ans[i] === a).length, key = stxKey(V.bid, V.gi); P.stx = P.stx || {};
     const first = !P.stx[key]; if (first && sc >= 3) { S.pts = STX_PTS; P.stars = (P.stars || 0) + STX_PTS; } P.stx[key] = Math.max(P.stx[key] || 0, sc / T.qs.length); S.step = 'end'; save(); render(); window.scrollTo({ top: 0 }); if (sc >= 3) partyCard({ ic: '🏅', title: 'Good job!', sub: `קראת את הטקסט של שלב ${V.gi + 1}${S.pts ? ` · +${S.pts} ⭐` : ''}` }); },
   stagain: () => { V.s = null; render(); window.scrollTo({ top: 0 }); },
+  plplay: el => { const box = el.closest('.plbox'); plLoad(box); if (PL.on) { plHalt(); PL.on = false; plPaint(); } else { TTS.stop(); plRun(); } },
+  plback: el => { const box = el.closest('.plbox'); plLoad(box); const was = PL.on; plHalt(); PL.i = Math.max(0, PL.i - 1); PL.on = false; plPaint(); if (was) plRun(); },
+  plslow: el => { const box = el.closest('.plbox'); plLoad(box); PL.slow = !PL.slow; document.querySelectorAll('.pl-slow').forEach(b => { b.classList.toggle('on', PL.slow); b.setAttribute('aria-pressed', PL.slow); }); if (PL.on) { plHalt(); plRun(); } },
   bqt: el => go('bqt', { k: el.dataset.k }),
   bqgo: el => { if (PN && PN.tag !== 'bagq:' + el.dataset.k) PN = null; startBagType(el.dataset.k); },
   btext: el => { PN = null; startBagText(el.dataset.id); },
