@@ -19240,9 +19240,23 @@ function clzHe(t) {
   for (const c of [lw, lw.replace(/s$/, ''), lw.replace(/es$/, ''), lw.replace(/ies$/, 'y'), lw.replace(/ed$/, ''), lw.replace(/ed$/, 'e'), lw.replace(/ing$/, ''), lw.replace(/ing$/, 'e')]) if (BHE[c]) return BHE[c];
   return '';
 }
+/* multi-word expressions (a lot of, look after …) are one tap with one meaning, never word by word */
+let PHRX = null;
+function phrRx() {
+  if (PHRX) return PHRX; clzHe('a'); const skip = /^(kind of|kind \(adj\))$/;
+  const ps = Object.keys(BHE).filter(k => /^[a-z][a-z' -]*[a-z]$/.test(k) && k.includes(' ') && k.split(' ').length <= 4 && !skip.test(k)).sort((a, b) => b.length - a.length);
+  const src = ps.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, '&#39;').replace(/ /g, '\\s+').replace(/^([a-z]+)/, '$1(?:s|es|ed|d|ing)?')).join('|');
+  return (PHRX = new RegExp('(?<![A-Za-z])(?:' + src + ')(?![A-Za-z])', 'i'));
+}
+function tapText(s, mk) {
+  const rx = phrRx(); let out = '', m;
+  while (s && (m = s.match(rx))) { out += s.slice(0, m.index).replace(/&(?:quot|amp|lt|gt);|[A-Za-z]+(?:&#39;[A-Za-z]+)?/g, w => w[0] === '&' ? w : mk(w)); out += mk(m[0], true); s = s.slice(m.index + m[0].length); }
+  return out + (s || '').replace(/&(?:quot|amp|lt|gt);|[A-Za-z]+(?:&#39;[A-Za-z]+)?/g, w => w[0] === '&' ? w : mk(w));
+}
+const phrHe = t => { const k = t.toLowerCase().replace(/\s+/g, ' '); clzHe('a'); if (BHE[k]) return BHE[k]; const [f, ...r] = k.split(' '), rest = r.length ? ' ' + r.join(' ') : ''; for (const c of [f.replace(/ing$/, ''), f.replace(/ing$/, 'e'), f.replace(/ed$/, ''), f.replace(/ed$/, 'e'), f.replace(/d$/, ''), f.replace(/es$/, ''), f.replace(/s$/, '')]) if (BHE[c + rest]) return BHE[c + rest]; return clzHe(t); };
 function tapSent(html) {
   let inMark = false;
-  return html.split(/(<[^>]+>)/).map((p, i) => { if (i % 2) { if (/^<mark/i.test(p)) inMark = true; else if (/^<\/mark/i.test(p)) inMark = false; return p; } return inMark ? p : p.replace(/&(?:quot|amp|lt|gt);|[A-Za-z]+(?:&#39;[A-Za-z]+)?/g, m => { if (m[0] === '&') return m; const t = m.replace(/&#39;/g, "'"); return `<button class="tok ctok" data-act="tok" data-w="${esc(t)}" data-he="${esc(clzHe(t))}">${m}</button>`; }); }).join('');
+  return html.split(/(<[^>]+>)/).map((p, i) => { if (i % 2) { if (/^<mark/i.test(p)) inMark = true; else if (/^<\/mark/i.test(p)) inMark = false; return p; } return inMark ? p : tapText(p, (m, ph) => { const t = m.replace(/&#39;/g, "'").replace(/\s+/g, ' '); return `<button class="tok ctok${ph ? ' phr' : ''}" data-act="tok" data-w="${esc(t)}" data-he="${esc(ph ? phrHe(t) : clzHe(t))}">${m}</button>`; }); }).join('');
 }
 function qView(q, o) {
   const tq = q.t !== 'aud' && !q.big && !q.bigHe && !q.listen && !q.audio && !q.speed;
@@ -20820,8 +20834,15 @@ function stxSeg(seg, mode, marked) {
   return [seg].map(seg => {
     const m = seg.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/);
     if (m) { const k = m[1], shown = m[2] || m[1], on = marked.includes(k.toLowerCase());
-      return mode === 'mark' ? `<button class="st-w ${on ? 'on' : ''}" data-act="stmark" data-k="${esc(k.toLowerCase())}">${esc(shown)}</button>` : `<button class="tok ctok ${on ? 'st-on' : ''}" data-act="tok" data-w="${esc(shown)}" data-he="${esc(clzHe(k) || clzHe(shown))}">${esc(shown)}</button>`; }
-    return esc(seg).replace(/(&quot;)?([A-Za-z]+(?:&#39;[A-Za-z]+)?)((?:[.,!?;:]|&quot;)*)|&(?:quot|amp|lt|gt);/g, (w, q, a, p) => { if (!a) return w; q = q || ''; const t = a.replace(/&#39;/g, "'"), b = mode === 'mark' ? `<button class="st-x" data-act="stmark" data-k="">${a}</button>` : `<button class="tok ctok" data-act="tok" data-w="${esc(t)}" data-he="${esc(clzHe(t))}">${a}</button>`; return q || p ? `<span class="st-nw">${q}${b}${p}</span>` : b; });
+      return mode === 'mark' ? `<button class="st-w ${on ? 'on' : ''}" data-act="stmark" data-k="${esc(k.toLowerCase())}">${esc(shown)}</button>` : `<button class="tok ctok ${on ? 'st-on' : ''}" data-act="tok" data-w="${esc(shown)}" data-he="${esc(phrHe(k) || clzHe(shown))}">${esc(shown)}</button>`; }
+    let s = esc(seg), out = ''; const rx = phrRx(); let pm;
+    while ((pm = s.match(rx))) { out += stxPlain(s.slice(0, pm.index), mode); const t = pm[0].replace(/&#39;/g, "'").replace(/\s+/g, ' '); out += mode === 'mark' ? `<button class="st-x" data-act="stmark" data-k="">${pm[0]}</button>` : `<button class="tok ctok phr" data-act="tok" data-w="${esc(t)}" data-he="${esc(phrHe(t))}">${pm[0]}</button>`; s = s.slice(pm.index + pm[0].length); }
+    return out + stxPlain(s, mode);
+  }).join('');
+}
+function stxPlain(s, mode) {
+  return [s].map(s => {
+    return s.replace(/(&quot;)?([A-Za-z]+(?:&#39;[A-Za-z]+)?)((?:[.,!?;:]|&quot;)*)|&(?:quot|amp|lt|gt);/g, (w, q, a, p) => { if (!a) return w; q = q || ''; const t = a.replace(/&#39;/g, "'"), b = mode === 'mark' ? `<button class="st-x" data-act="stmark" data-k="">${a}</button>` : `<button class="tok ctok" data-act="tok" data-w="${esc(t)}" data-he="${esc(clzHe(t))}">${a}</button>`; return q || p ? `<span class="st-nw">${q}${b}${p}</span>` : b; });
   }).join('');
 }
 VIEWS.stext = () => {
