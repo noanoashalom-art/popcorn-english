@@ -16650,8 +16650,9 @@ function qSpell(w) {
   return { t: 'open', spell: true, target: t, prompt: `<span class="qhead"><span class="tpchip">כתיבה מהזיכרון</span></span><span class="big-he" dir="rtl">${esc(w.hs || w.he)}</span>`, stem: '___', hint: t.split(' ').map(p => p[0] + ' ' + '_ '.repeat(Math.max(0, p.length - 1)).trim()).join('   '), ansText: t, rec: [{ k: w.k, s: 'mean' }], word: t, variant: () => qSpell(w) };
 }
 const spellOk = (t, v) => { const n = x => String(x).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim(); const a = n(v), b = n(t); return a === b || (b.length > 4 && lev(a, b) <= 1); };
-function bandSetQs(bid, si, focus) {
+function bandSetQs(bid, si, focus, lvl) {
   const all = BB(bid).sets[si], ws = focus && focus.length ? focus : all, part = ws.length < all.length;
+  if (lvl !== 2) return bandSetQsShort(bid, si, all, ws);
   const ctxOk = w => { if (!w.mark) return false; const sl = sentLv(w); return sl <= w.b || (!shaky(w.k) && sl <= w.b + 1); };
   const pick = (arr, n) => part ? shuf(arr) : sample(arr, n);
   const r1 = shuf(ws).map(w => qBand(w, 'meaning', all));
@@ -16666,6 +16667,27 @@ function bandSetQs(bid, si, focus) {
   out.push(...r3);
   return [...withReview(mixIn(out, bid <= 3 ? pronounQs(bid, si, all.map(w => w.k), 2) : []), all.map(w => w.k), ws.length <= 3 ? 4 : 3), ...r4];
 }
+/* level 1: a short practice (about 15 questions): match, each word once in context, a few typed meanings */
+function bandSetQsShort(bid, si, all, ws) {
+  const ctxOk = w => { if (!w.mark) return false; const sl = sentLv(w); return sl <= w.b || (!shaky(w.k) && sl <= w.b + 1); };
+  const out = [];
+  if (ws.length >= 3) out.push(bandMatch(shuf(ws).slice(0, 6)));
+  out.push(...shuf(ws).map(w => qBand(w, ctxOk(w) ? (Math.random() < 0.5 ? 'ctxmean' : 'cloze') : (Math.random() < 0.5 ? 'meaning' : 'reverse'), all)));
+  const r4 = shuf(ws).slice(0, Math.min(3, ws.length)).map(w => qHeType(w.en, w.hs || w.he, [{ k: w.k, s: 'mean' }]));
+  return [...withReview(mixIn(out, bid <= 3 ? pronounQs(bid, si, all.map(w => w.k), 1) : []), all.map(w => w.k), 2), ...r4];
+}
+/* "I know them all": 5 quick questions; 4 right and the set is done */
+function startBandCheck(bid, si) {
+  const B = BB(bid), ws = sample(B.sets[si], Math.min(5, B.sets[si].length)), all = B.sets[si];
+  const qs = ws.map((w, j) => { const q = qBand(w, j % 2 ? 'reverse' : 'meaning', all); q.variant = null; return q; });
+  startQuiz(arraySrc(qs), { kind: 'band', area: 'band', title: 'בדיקה מהירה · ' + bSetName(B, si), tag: 'bcheck:' + bid + ':' + si, back: { name: bid > 3 ? 'blist' : 'band', bid }, again: () => startBandSet(bid, si),
+    onFinish: sm => { const pass = sm.n && sm.ok >= Math.ceil(sm.n * 0.8); let next = null;
+      if (pass) { const r = bandRec(); r[bid] = r[bid] || {}; const stB = bid <= 3 ? bStages(B).filter(g => bStgDone(g, r[bid])).length : 0; r[bid][si] = Math.max(r[bid][si] || 0, 0.8); bandParty(bid, stB);
+        B.sets[si].forEach(w => { const it = P.items[w.k] || (P.items[w.k] = { b: 0, d: 0, c: 0, w: 0 }); if (it.b < 3) { it.b = 3; it.d = now() + INT[3]; } });
+        if (PN && PN.tag === 'band:' + bid + ':' + si) { markNode(PN.key); PN = null; }
+        next = si + 1 < B.sets.length && !bSetLocked(bid, si + 1) ? si + 1 : null; }
+      sm.bcheck = { bid, si, pass, next }; } });
+}
 /* pronouns are hard: a couple come back, inside sentences, in every Band set once she has met them */
 function pronounQs(bid, si, curKeys, n) {
   const B = BANDS[0], r = bandRec()[1] || {}, cur = new Set(curKeys), out = [];
@@ -16676,9 +16698,9 @@ function pronounQs(bid, si, curKeys, n) {
   return out;
 }
 function startBandSet(bid, si) { if (bid <= 3) P.bandAt = bid; P.bandDay = today(); V = { name: 'bcards', bid, si, i: 0, flip: false, again: [], list: true }; render(true); }
-function startBandQuiz(bid, si, focus) {
-  startQuiz(arraySrc(bandSetQs(bid, si, focus)), { kind: 'band', area: 'band', title: BB(bid).name + ' · ' + bSetName(BB(bid), si), tag: 'band:' + bid + ':' + si, back: { name: bid > 3 ? 'blist' : 'band', bid }, again: () => startBandQuiz(bid, si, focus),
-    onFinish: sm => { const r = bandRec(); r[bid] = r[bid] || {}; const sc = sm.n ? sm.ok / sm.n : 0; const prev = r[bid][si]; const stB = bid <= 3 ? bStages(BB(bid)).filter(g => bStgDone(g, r[bid])).length : 0; r[bid][si] = Math.max(prev || 0, sc, 0.8); const bb = P.bbest || (P.bbest = {}), bk = bid + ':' + si, pb = bb[bk]; bb[bk] = Math.max(pb || 0, sc); bandParty(bid, stB); sm.bset = { best: bb[bk], rec: pb != null && sc > pb, pass: true, next: si + 1 < BB(bid).sets.length ? si + 1 : null, bid }; } });
+function startBandQuiz(bid, si, focus, lvl) {
+  startQuiz(arraySrc(bandSetQs(bid, si, focus, lvl)), { kind: 'band', area: 'band', title: BB(bid).name + ' · ' + bSetName(BB(bid), si) + (lvl === 2 ? ' · רמה 2' : ''), tag: 'band:' + bid + ':' + si, back: { name: bid > 3 ? 'blist' : 'band', bid }, again: () => startBandQuiz(bid, si, focus, lvl),
+    onFinish: sm => { const r = bandRec(); r[bid] = r[bid] || {}; const sc = sm.n ? sm.ok / sm.n : 0; const prev = r[bid][si]; const stB = bid <= 3 ? bStages(BB(bid)).filter(g => bStgDone(g, r[bid])).length : 0; r[bid][si] = Math.max(prev || 0, sc, 0.8); const bb = P.bbest || (P.bbest = {}), bk = bid + ':' + si, pb = bb[bk]; bb[bk] = Math.max(pb || 0, sc); bandParty(bid, stB); sm.bset = { best: bb[bk], rec: pb != null && sc > pb, pass: true, next: si + 1 < BB(bid).sets.length ? si + 1 : null, bid, si, lvl }; } });
 }
 function startBandReview(bid, mode) {
   const B = BANDS[bid - 1];
@@ -18403,7 +18425,7 @@ function arraySrc(qs) {
   let i = 0; const arr = qs.filter(Boolean);
   return {
     next() { return i < arr.length ? arr[i++] : null; },
-    onAnswer(q, ok) { if (!ok && q.variant && !q.isVar && q.t !== 'info') { try { const v = q.variant(); if (v) { v.isVar = true; arr.push(v); } } catch (e) { } } },
+    onAnswer(q, ok) { if (!ok && i < arr.length && q.variant && !q.isVar && q.t !== 'info') { try { const v = q.variant(); if (v) { v.isVar = true; arr.push(v); } } catch (e) { } } },
     prog() { const qs2 = arr.filter(q => q.t !== 'info'); return [arr.slice(0, i).filter(q => q.t !== 'info').length, qs2.length]; }
   };
 }
@@ -19336,7 +19358,8 @@ VIEWS.qdone = () => {
     ${s.techDone ? `<div class="newmast">${I.star}<div><b>סיימת את מדריך המילון!</b></div></div>` : ''}
     ${(s.reassessD || []).length ? `<p class="note">${s.reassessD.map(id => DLM[id].short).join(', ')} חזרה לתרגול אחרי כמה טעויות בחזרה.</p>` : ''}
     ${s.reassess.length ? `<p class="note">${s.reassess.map(id => en(uLabel(UM[id]))).join(', ')} חזר לתרגול אחרי כמה טעויות בחזרה.</p>` : ''}
-    ${s.bset ? `<div class="pathok best">${I.star}<b>${s.bset.rec ? 'שיא חדש! ' : 'השיא בסט: '}${Math.round(s.bset.best * 100)}%</b></div>${s.bset.pass && s.bset.next != null ? `<button class="btn" data-act="bset" data-b="${s.bset.bid}" data-i="${s.bset.next}">לסט הבא: ${esc(bSetName(BB(s.bset.bid), s.bset.next))}</button>` : !s.bset.pass ? '<p class="note">כדי להשלים את הסט צריך 80%.</p>' : ''}` : ''}
+    ${s.bset ? `<div class="pathok best">${I.star}<b>${s.bset.rec ? 'שיא חדש! ' : 'השיא בסט: '}${Math.round(s.bset.best * 100)}%</b></div><div class="btns center">${s.bset.next != null ? `<button class="btn" data-act="bset" data-b="${s.bset.bid}" data-i="${s.bset.next}">לסט הבא: ${esc(bSetName(BB(s.bset.bid), s.bset.next))}</button>` : ''}${s.bset.lvl !== 2 ? `<button class="btn ghost" data-act="blv2" data-b="${s.bset.bid}" data-i="${s.bset.si}">רמה 2 · עוד תרגול על הסט</button>` : ''}</div>` : ''}
+    ${s.bcheck ? (s.bcheck.pass ? `<div class="pathok best">${I.star}<b>מצוין! הסט סומן כבוצע.</b></div>${s.bcheck.next != null ? `<div class="btns center"><button class="btn" data-act="bset" data-b="${s.bcheck.bid}" data-i="${s.bcheck.next}">לסט הבא: ${esc(bSetName(BB(s.bcheck.bid), s.bcheck.next))}</button></div>` : ''}` : `<p class="note">יש כאן מילים שעוד לא מוכרות. כדאי ללמוד את הסט.</p><div class="btns center"><button class="btn" data-act="bset" data-b="${s.bcheck.bid}" data-i="${s.bcheck.si}">🍿 ללמוד את הסט</button></div>`) : ''}
     ${(s.dk || []).length ? `<div class="dkbox"><b>סימנת ${s.dk.length === 1 ? 'פריט אחד' : s.dk.length + ' פריטים'} כ"לא יודעת"</b><button class="btn soft" data-act="dkthis">חזרה על מה שלא ידעתי</button></div>` : ''}
     <div class="btns center">${s.path ? `<button class="btn" data-act="back">המשך במסלול</button>${(!s.path.pass || s.path.retry) && o.again ? `<button class="btn ghost" data-act="again">${s.path.retry ? 'לתרגל שוב' : 'נסי שוב'}</button>` : ''}` : `${s.gUnlock ? `<button class="btn" data-act="glnext">לשלב ${s.gUnlock}</button>` : ''}${o.again ? `<button class="btn ${s.gUnlock ? 'ghost' : ''}" data-act="again">סבב נוסף</button>` : ''}<button class="btn ${o.again || s.gUnlock ? 'ghost' : ''}" data-act="back">המשך</button>`}</div></section>`;
 };
@@ -19408,8 +19431,8 @@ VIEWS.bcards = () => {
   const BX = BB(V.bid), ws = BX.sets[V.si], deck = V.deck || (V.deck = ws.map(w => w.i)), w = BX.words[deck[V.i]];
   if (V.list) return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="${V.bid > 3 ? 'blist' : 'band'}" data-bid="${V.bid}" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(0)}<small>${BX.name} · ${esc(bSetName(BX, V.si))}</small></div></div>
   <section class="block"><div class="card bwl-card"><h2 class="h2">המילים בסט</h2><ul class="bwl" dir="ltr">${ws.map(x => `<li><span class="bwl-en en" dir="ltr">${esc(x.en)}</span>${spk(x.say || x.en, 'השמעת המילה', 'sm')}<span class="bwl-he" dir="rtl">${esc((x.hs || x.he).split(';')[0])}</span></li>`).join('')}</ul></div>
-  <div class="btns center"><button class="btn" data-act="bcstart">🍿 <span>ללמוד בכרטיסיות</span></button><button class="btn ghost" data-act="bnextset">${I.check}<span>מכירה את כולן · לסט הבא</span></button></div>
-  <p class="center"><button class="link small" data-act="bskip">ישר לתרגול</button></p></section>`;
+  <div class="btns center"><button class="btn" data-act="bcstart">🍿 <span>ללמוד בכרטיסיות</span></button><button class="btn ghost" data-act="bkall">${I.check}<span>מכירה את כולן · בדיקה מהירה</span></button></div>
+  <p class="center"><button class="link small" data-act="bskip">ישר לתרגול</button>${(bSetBest(V.bid, V.si) || 0) >= 0.8 ? ` · <button class="link small" data-act="blv2" data-b="${V.bid}" data-i="${V.si}">רמה 2 · תרגול מורחב</button>` : ''}</p></section>`;
   return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="${V.bid > 3 ? 'blist' : 'band'}" data-bid="${V.bid}" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(V.i / deck.length)}<small>${BX.name} · ${esc(bSetName(BX, V.si))} · מילה ${V.i + 1}/${deck.length}</small></div></div>
   <section class="block"><div class="bcard">
     <div class="bc-top"><div class="pf-wrap"><button class="popflip ${V.flip ? 'on' : ''}" data-act="bflip" aria-pressed="${V.flip ? 'true' : 'false'}" aria-label="הפכי את הפופקורן לפירוש"><span class="pf-in"><span class="popword pf-f"><span class="big en" dir="ltr" style="--L:${Math.max(6, w.en.length / 2.3, ...w.en.split(/[\s\/]+/).map(x => x.length + 0.5 * (x.match(/[mwMW]/g) || []).length))}">${esc(w.en)}</span><span class="pf-hint" aria-hidden="true">↻</span></span><span class="popword pf-b bc-mean"><span class="bc-emo" aria-hidden="true">${(!w.lb && BEMO[w.en.toLowerCase()]) || catUI(BX.sets[V.si].cat).ic}</span><span class="he-mean">${esc(w.hs || w.he)}</span>${w.hs ? `<span class="he-also">${esc(w.he.split(/;\s*/).filter(x => x.trim() && !w.hs.includes(x.trim())).join(' · '))}</span>` : ''}</span></span></button></div><div class="audrow center">${spk(w.say, 'השמעה', 'lg')}${spkSlow(w.say)}</div></div>
@@ -21962,6 +21985,8 @@ const ACT = {
   bskip: () => { save(); startBandQuiz(V.bid, V.si); },
   bpracall: () => startBandQuiz(V.bid, V.si),
   bcstart: () => { V.list = false; render(true); },
+  bkall: () => startBandCheck(V.bid, V.si),
+  blv2: el => startBandQuiz(+el.dataset.b, +el.dataset.i, null, 2),
   spracall: () => sightQuiz(V.g, uniq(V.deck)),
   snextset: () => { V.deck.forEach(ww => { const k = 's:' + ww, it = P.items[k] || (P.items[k] = { b: 0, d: 0, c: 0, w: 0 }); if (it.b < 3) { it.b = 3; it.d = now() + INT[3]; } }); if (PN && PN.tag === 'sight:' + V.g) { markNode(PN.key); PN = null; save(); go('home'); return; } save(); const nx = curSight(); if (nx >= 0) startSightGroup(nx); else go('sight'); },
   bnextset: () => {
