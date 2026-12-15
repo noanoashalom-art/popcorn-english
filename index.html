@@ -1370,6 +1370,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .pl-rng{flex:1;min-width:70px;accent-color:var(--plum,#6B4E9B)}.pl-cnt{font-size:.8em;color:var(--muted);min-width:2.6em;text-align:center}.pl-lbl{display:none}
 .plbox.on .pl-play{box-shadow:0 0 0 5px rgba(107,78,155,.2)}
 .bv-it.pick,.bv-def.pick{border:3px solid #D9485F!important;background:#FFF1F3!important;box-shadow:0 0 0 4px rgba(217,72,95,.18);opacity:1}
+.bwl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.bwl li{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}.bwl-en{font-weight:700;color:var(--plum,#6B4E9B);text-align:left}.bwl-he{text-align:right}.bwl li .spk{width:36px;height:36px}
 .bv-li,.bv-row{display:flex;gap:6px;align-items:center}.bv-li>.bv-it,.bv-row>.bv-def{flex:1;min-width:0}.bv-li .spk,.bv-row .spk{flex:none;width:36px;height:36px}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
@@ -12344,9 +12345,16 @@ const bSent = (w, mode) => {
   return `<span class="en" dir="ltr" lang="en">${parts.map(p => p[0] === '*' ? (mode === 'gap' ? '<span class="gap">_____</span>' : `<mark class="hl">${esc(p.slice(1, -1))}</mark>`) : esc(p)).join('')}</span>`;
 };
 const bWordsN = (w, x) => (w.mark || w.en).split(' ').length === (x.mark || x.en).split(' ').length;
+/* answer options only use words she has already met: this set, sets she practised, or words she has seen */
+const bMet = (x, setW) => !!((setW && setW.includes(x)) || (P && P.items && P.items[x.k]) || bSetBest(+x.k.split(':')[1], x.set) != null);
+let BTXT = null;
+function bTxtMet(t, b, setW) {
+  if (!BTXT) { BTXT = {}; BANDS.slice(0, 3).forEach(B => B.words.forEach(x => { const k = x.en.toLowerCase(); (BTXT[k] = BTXT[k] || []).push(x); })); }
+  const xs = BTXT[String(t).toLowerCase().trim()]; if (!xs) return true; return xs.some(x => x.b < b || bMet(x, setW));
+}
 function bDist(w, n, field, setW) {
   const B = BANDS[w.b - 1].words, ok = x => x !== w && x[field] && x[field] !== w[field] && !overlap(x.he, w.he) && x.en.toLowerCase() !== w.en.toLowerCase() && !(w.grp && x.grp === w.grp);
-  const near = (setW || []).filter(ok), far = shuf(B.filter(ok));
+  const far0 = shuf(B.filter(ok)), near = (setW || []).filter(ok), far = [...far0.filter(x => bMet(x, setW)), ...far0.filter(x => !bMet(x, setW))];
   const out = []; for (const x of [...shuf(near), ...far]) { if (out.length >= n) break; if (!out.some(o => o[field].toLowerCase() === x[field].toLowerCase())) out.push(x); }
   return out;
 }
@@ -16616,14 +16624,14 @@ function qBand(w, type, setW) {
   else if (type === 'reverse') q = mcq({ prompt: 'איך אומרים את זה באנגלית?', bigHe: w.he, opts: [w.en, ...bDist(w, 3, 'en', setW).map(x => x.en)].map(enOpt), correct: w.en, rec });
   else if (type === 'def') q = mcq({ prompt: 'איזו מילה מתאימה להגדרה?', sent: `<span class="en" dir="ltr" lang="en">${esc(w.def)}</span>`, opts: [w.en, ...bDist(w, 3, 'en', (setW || []).filter(x => x.def)).map(x => x.en)].map(enOpt), correct: w.en, rec });
   else if (type === 'listen') {
-    const all = BANDS[w.b - 1].words.filter(x => x !== w), p0 = all.filter(x => bWordsN(w, x)).map(x => x.en);
+    const all = BANDS[w.b - 1].words.filter(x => x !== w), p0 = all.filter(x => bWordsN(w, x) && bMet(x, setW)).map(x => x.en);
     let ds = similar(w.en, 3, p0, 8, true); if (ds.length < 3) ds = similar(w.en, 3, all.map(x => x.en), 8, true);
     q = mcq({ prompt: 'לחצי על הרמקול ובחרי את מה ששמעת', audio: w.say, autoplay: false, listen: true, opts: [w.en, ...ds].map(enOpt), correct: w.en, rec: [...rec, { s: 'listen' }] });
   } else if (type === 'cloze') {
     let ds;
     const easy = t => String(t).split(/\s+/).every(x => wLv(x.replace(/[^A-Za-z'’]/g, '')) <= w.b);
-    if (w.cd) ds = uniq([...w.cd.filter(easy), ...w.cd]).slice(0, 3); /* curated: never pad with random words that might also fit */
-    else { const other = BANDS[w.b - 1].words.filter(x => x.mark && x.set !== w.set && x.mark.toLowerCase() !== w.mark.toLowerCase() && bWordsN(w, x)); ds = uniq(shuf(other).map(x => x.mark)).slice(0, 3); if (ds.length < 3) { const near = BANDS[w.b - 1].words.filter(x => x.mark && x.set !== w.set && x.mark.toLowerCase() !== w.mark.toLowerCase() && Math.abs(x.mark.split(' ').length - w.mark.split(' ').length) <= 1); ds = uniq([...ds, ...shuf(near).map(x => x.mark)]).slice(0, 3); } }
+    if (w.cd) { const met = w.cd.filter(t => bTxtMet(t, w.b, setW)); ds = met.length >= 2 ? uniq([...met.filter(easy), ...met]).slice(0, 3) : uniq([...met, ...w.cd.filter(easy), ...w.cd]).slice(0, 3); } /* curated: never pad with random words that might also fit */
+    else { const other = BANDS[w.b - 1].words.filter(x => x.mark && x.set !== w.set && x.mark.toLowerCase() !== w.mark.toLowerCase() && bWordsN(w, x) && bMet(x, setW)); ds = uniq(shuf(other).map(x => x.mark)).slice(0, 3); if (ds.length < 3) { const near = BANDS[w.b - 1].words.filter(x => x.mark && x.set !== w.set && x.mark.toLowerCase() !== w.mark.toLowerCase() && Math.abs(x.mark.split(' ').length - w.mark.split(' ').length) <= 1); const nm = shuf(near); ds = uniq([...ds, ...nm.filter(x => bMet(x, setW)).map(x => x.mark), ...nm.map(x => x.mark)]).slice(0, 3); } }
     const PROPER = /^(January|February|March|April|May|June|July|August|September|October|November|December|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|English|Hebrew|French|Arabic|I|I'm|I'll|OK)$/, atStart = /^[A-Z]/.test(w.mark) && !PROPER.test(w.mark), fx = t => PROPER.test(t) ? t : atStart ? bCap(t) : bLow(t);
     q = mcq({ prompt: 'השלימי את המשפט', sent: bSent(w, 'gap'), opts: uniq([w.mark, ...ds].map(fx)).map(enOpt), correct: fx(w.mark), reveal: bSent(w), rec: [{ k: w.k, s: 'ctx' }] });
   } else { const hs = w.hs || w.he; q = mcq({ prompt: 'מה פירוש המילה המסומנת במשפט?', sent: bSent(w), audio: w.plain, autoplay: false, opts: [hs, ...bDist(w, 3, 'he', setW).map(x => (x.hs || x.he).split(';')[0].trim())].map(heOpt), correct: hs, rec: [{ k: w.k, s: 'ctx' }] }); }
@@ -16667,7 +16675,7 @@ function pronounQs(bid, si, curKeys, n) {
   pick.forEach(w => { try { const q = qBand(w, Math.random() < 0.5 ? 'ctxmean' : 'cloze', B.sets[w.set]); q.rv = true; q.rvFrom = 'כינויי גוף'; q.variant = null; out.push(q); } catch (e) { } });
   return out;
 }
-function startBandSet(bid, si) { if (bid <= 3) P.bandAt = bid; P.bandDay = today(); V = { name: 'bcards', bid, si, i: 0, flip: false, again: [] }; render(true); }
+function startBandSet(bid, si) { if (bid <= 3) P.bandAt = bid; P.bandDay = today(); V = { name: 'bcards', bid, si, i: 0, flip: false, again: [], list: true }; render(true); }
 function startBandQuiz(bid, si, focus) {
   startQuiz(arraySrc(bandSetQs(bid, si, focus)), { kind: 'band', area: 'band', title: BB(bid).name + ' · ' + bSetName(BB(bid), si), tag: 'band:' + bid + ':' + si, back: { name: bid > 3 ? 'blist' : 'band', bid }, again: () => startBandQuiz(bid, si, focus),
     onFinish: sm => { const r = bandRec(); r[bid] = r[bid] || {}; const sc = sm.n ? sm.ok / sm.n : 0; const prev = r[bid][si]; const stB = bid <= 3 ? bStages(BB(bid)).filter(g => bStgDone(g, r[bid])).length : 0; r[bid][si] = Math.max(prev || 0, sc, 0.8); const bb = P.bbest || (P.bbest = {}), bk = bid + ':' + si, pb = bb[bk]; bb[bk] = Math.max(pb || 0, sc); bandParty(bid, stB); sm.bset = { best: bb[bk], rec: pb != null && sc > pb, pass: true, next: si + 1 < BB(bid).sets.length ? si + 1 : null, bid }; } });
@@ -19398,6 +19406,10 @@ VIEWS.bcards = () => {
   <section class="block"><div class="card qcard allknown"><div class="ak-ic" aria-hidden="true">🍿</div><h2 class="h2">כל המילים בסט מוכרות לך!</h2><p class="muted">אין צורך לתרגל אותן עכשיו. הן יחזרו מדי פעם בחזרות.</p>
     <div class="btns center"><button class="btn" data-act="bnextset">${I.arrow ? '' : ''}<span>לסט הבא</span></button><button class="btn ghost" data-act="bpracall">בכל זאת לתרגל</button></div></div></section>`;
   const BX = BB(V.bid), ws = BX.sets[V.si], deck = V.deck || (V.deck = ws.map(w => w.i)), w = BX.words[deck[V.i]];
+  if (V.list) return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="${V.bid > 3 ? 'blist' : 'band'}" data-bid="${V.bid}" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(0)}<small>${BX.name} · ${esc(bSetName(BX, V.si))}</small></div></div>
+  <section class="block"><div class="card bwl-card"><h2 class="h2">המילים בסט</h2><ul class="bwl" dir="ltr">${ws.map(x => `<li><span class="bwl-en en" dir="ltr">${esc(x.en)}</span>${spk(x.say || x.en, 'השמעת המילה', 'sm')}<span class="bwl-he" dir="rtl">${esc((x.hs || x.he).split(';')[0])}</span></li>`).join('')}</ul></div>
+  <div class="btns center"><button class="btn" data-act="bcstart">🍿 <span>ללמוד בכרטיסיות</span></button><button class="btn ghost" data-act="bnextset">${I.check}<span>מכירה את כולן · לסט הבא</span></button></div>
+  <p class="center"><button class="link small" data-act="bskip">ישר לתרגול</button></p></section>`;
   return `<div class="qtop"><button class="icon-btn" data-act="go" data-v="${V.bid > 3 ? 'blist' : 'band'}" data-bid="${V.bid}" aria-label="יציאה">${I.close}</button><div class="qprog">${bar(V.i / deck.length)}<small>${BX.name} · ${esc(bSetName(BX, V.si))} · מילה ${V.i + 1}/${deck.length}</small></div></div>
   <section class="block"><div class="bcard">
     <div class="bc-top"><div class="pf-wrap"><button class="popflip ${V.flip ? 'on' : ''}" data-act="bflip" aria-pressed="${V.flip ? 'true' : 'false'}" aria-label="הפכי את הפופקורן לפירוש"><span class="pf-in"><span class="popword pf-f"><span class="big en" dir="ltr" style="--L:${Math.max(6, w.en.length / 2.3, ...w.en.split(/[\s\/]+/).map(x => x.length + 0.5 * (x.match(/[mwMW]/g) || []).length))}">${esc(w.en)}</span><span class="pf-hint" aria-hidden="true">↻</span></span><span class="popword pf-b bc-mean"><span class="bc-emo" aria-hidden="true">${(!w.lb && BEMO[w.en.toLowerCase()]) || catUI(BX.sets[V.si].cat).ic}</span><span class="he-mean">${esc(w.hs || w.he)}</span>${w.hs ? `<span class="he-also">${esc(w.he.split(/;\s*/).filter(x => x.trim() && !w.hs.includes(x.trim())).join(' · '))}</span>` : ''}</span></span></button></div><div class="audrow center">${spk(w.say, 'השמעה', 'lg')}${spkSlow(w.say)}</div></div>
@@ -21949,6 +21961,7 @@ const ACT = {
   bdk: () => { vocabTick(1); const w = BB(V.bid).words[V.deck[V.i]]; itemRec(w.k, false); dkAdd(w.k); if (!V.again.includes(w.i)) { V.again.push(w.i); V.deck.push(w.i); } bNext(); },
   bskip: () => { save(); startBandQuiz(V.bid, V.si); },
   bpracall: () => startBandQuiz(V.bid, V.si),
+  bcstart: () => { V.list = false; render(true); },
   spracall: () => sightQuiz(V.g, uniq(V.deck)),
   snextset: () => { V.deck.forEach(ww => { const k = 's:' + ww, it = P.items[k] || (P.items[k] = { b: 0, d: 0, c: 0, w: 0 }); if (it.b < 3) { it.b = 3; it.d = now() + INT[3]; } }); if (PN && PN.tag === 'sight:' + V.g) { markNode(PN.key); PN = null; save(); go('home'); return; } save(); const nx = curSight(); if (nx >= 0) startSightGroup(nx); else go('sight'); },
   bnextset: () => {
