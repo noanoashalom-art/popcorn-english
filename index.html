@@ -1369,6 +1369,7 @@ body[data-bg=rainbow]{background:radial-gradient(60vmax 50vmax at 0% 0%,color-mi
 .pl-b{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--lav-2);background:var(--surface,#fff);color:var(--plum,#6B4E9B);cursor:pointer;display:grid;place-items:center;flex:none;font-size:.9rem}.pl-b svg{width:20px;height:20px}.pl-slow.on{background:var(--plum,#6B4E9B);color:#fff}
 .pl-rng{flex:1;min-width:70px;accent-color:var(--plum,#6B4E9B)}.pl-cnt{font-size:.8em;color:var(--muted);min-width:2.6em;text-align:center}.pl-lbl{display:none}
 .plbox.on .pl-play{box-shadow:0 0 0 5px rgba(107,78,155,.2)}
+.bv-it.pick,.bv-def.pick{border:3px solid #D9485F!important;background:#FFF1F3!important;box-shadow:0 0 0 4px rgba(217,72,95,.18);opacity:1}
 .bv-li,.bv-row{display:flex;gap:6px;align-items:center}.bv-li>.bv-it,.bv-row>.bv-def{flex:1;min-width:0}.bv-li .spk,.bv-row .spk{flex:none;width:36px;height:36px}
 </style>
 <div id="app" dir="rtl" lang="he"></div>
@@ -7949,7 +7950,7 @@ const BLX = BLIST_RAW.map((L, li) => {
 });
 const BB = bid => bid > 3 ? BLX[bid - 4] : BANDS[bid - 1];
 const BW = k => { const p = k.split(':'); const B = BB(+p[1]); return B && B.words[+p[2]]; };
-const bandRec = () => { const r = P.bandc || (P.bandc = { 1: {}, 2: {}, 3: {} }); if (P.b1v !== 5) { b1Migrate(r, P.b1v === 4 ? BAND1_V4_CATS : P.b1v === 3 ? BAND1_V3_CATS : P.b1v === 2 ? BAND1_V2_CATS : BAND1_OLD_CATS); P.b1v = 5; } return r; };
+const bandRec = () => { const r = P.bandc || (P.bandc = { 1: {}, 2: {}, 3: {} }); if (!P.bfix1) { P.bfix1 = 1; Object.values(r).forEach(o => { if (o && typeof o === 'object') Object.keys(o).forEach(i => { if (o[i] != null && o[i] < 0.8) o[i] = 0.8; }); }); } if (P.b1v !== 5) { b1Migrate(r, P.b1v === 4 ? BAND1_V4_CATS : P.b1v === 3 ? BAND1_V3_CATS : P.b1v === 2 ? BAND1_V2_CATS : BAND1_OLD_CATS); P.b1v = 5; } return r; };
 /* Band 1 was re-organized into Pre-Band I / Core I / Core II (Dec 2026): carry old set scores over to the new sets by their words */
 function b1Migrate(r, OLD) {
   const old = r[1] || {}; if (!Object.keys(old).length) return;
@@ -16669,7 +16670,7 @@ function pronounQs(bid, si, curKeys, n) {
 function startBandSet(bid, si) { if (bid <= 3) P.bandAt = bid; P.bandDay = today(); V = { name: 'bcards', bid, si, i: 0, flip: false, again: [] }; render(true); }
 function startBandQuiz(bid, si, focus) {
   startQuiz(arraySrc(bandSetQs(bid, si, focus)), { kind: 'band', area: 'band', title: BB(bid).name + ' · ' + bSetName(BB(bid), si), tag: 'band:' + bid + ':' + si, back: { name: bid > 3 ? 'blist' : 'band', bid }, again: () => startBandQuiz(bid, si, focus),
-    onFinish: sm => { const r = bandRec(); r[bid] = r[bid] || {}; const sc = sm.n ? sm.ok / sm.n : 0; const prev = r[bid][si]; const stB = bid <= 3 ? bStages(BB(bid)).filter(g => bStgDone(g, r[bid])).length : 0; r[bid][si] = Math.max(prev || 0, sc); bandParty(bid, stB); sm.bset = { best: r[bid][si], rec: prev != null && sc > prev, pass: sc >= 0.8, next: si + 1 < BB(bid).sets.length ? si + 1 : null, bid }; } });
+    onFinish: sm => { const r = bandRec(); r[bid] = r[bid] || {}; const sc = sm.n ? sm.ok / sm.n : 0; const prev = r[bid][si]; const stB = bid <= 3 ? bStages(BB(bid)).filter(g => bStgDone(g, r[bid])).length : 0; r[bid][si] = Math.max(prev || 0, sc, 0.8); const bb = P.bbest || (P.bbest = {}), bk = bid + ':' + si, pb = bb[bk]; bb[bk] = Math.max(pb || 0, sc); bandParty(bid, stB); sm.bset = { best: bb[bk], rec: pb != null && sc > pb, pass: true, next: si + 1 < BB(bid).sets.length ? si + 1 : null, bid }; } });
 }
 function startBandReview(bid, mode) {
   const B = BANDS[bid - 1];
@@ -18402,7 +18403,7 @@ function startQuiz(src, o) { Q = { src, o, q: null, n: 0, ok: 0, times: [], newM
 function nextQ() {
   const pq = Q.q, q = pq && pq.after && pq.answered && pq.ok && !pq._afterDone ? (pq._afterDone = true, pq.after()) : Q.src.next();
   if (!q) return finishQuiz();
-  clearTimeout(AUTO); Q.q = q; q.answered = false; q._auto = false; q._hold = false; q.sel = (q.t === 'multi' || q.t === 'pick') ? [] : q.t === 'bvoc' ? q.defs.map(() => null) : null; if (q.t === 'bvoc') q.cur = 0; Q.t0 = now(); if (q.t !== 'info' && !q.rv) Q.n++;
+  clearTimeout(AUTO); Q.q = q; q.answered = false; q._auto = false; q._hold = false; q.sel = (q.t === 'multi' || q.t === 'pick') ? [] : q.t === 'bvoc' ? q.defs.map(() => null) : null; if (q.t === 'bvoc') { q.cur = null; q.wsel = null; } Q.t0 = now(); if (q.t !== 'info' && !q.rv) Q.n++;
   render(true);
   if (q.audio && q.autoplay !== false) setTimeout(() => { if (Q && Q.q === q) TTS.say(q.audio); }, 350);
   if (q.flash) setTimeout(() => { const el = document.getElementById('flashw'); if (el && Q && Q.q === q && !q.answered) el.classList.add('gone'); }, 1400);
@@ -19362,7 +19363,7 @@ VIEWS.band = () => {
   const kn = B.words.filter(bKnown).length, done = B.sets.filter((_, i) => (r[i] || 0) >= 0.8).length;
   const due = dueKeys().filter(k => k.startsWith('b:' + bid + ':')).length;
   return `<button class="back" data-act="go" data-v="sight">${I.arrow}<span>מילים</span></button>
-  <section class="block"><h1 class="h1">אוצר מילים לפי רשימות</h1><p class="muted">המילים מחולקות לשלבים. מסיימים שלב, והבא נפתח. סט הושלם מ־80%.</p></section>
+  <section class="block"><h1 class="h1">אוצר מילים לפי רשימות</h1><p class="muted">המילים מחולקות לשלבים. מסיימים שלב, והבא נפתח.</p></section>
   <section class="block"><div class="btabs" role="tablist">${BANDS.map(x => `<button role="tab" aria-selected="${x.id === bid}" class="${x.id === bid ? 'on' : ''}" data-act="btab" data-b="${x.id}"><b class="en">${x.name}</b><small>${x.he}${(() => { const n = x.words.filter(bKnown).length; return n ? ` · ${n} נלמדו` : ''; })()}</small></button>`).join('')}</div></section>
   <section class="block card bsum"><div class="bsum-n"><b>${bStages(B).filter(x => bStgDone(x, r)).length}</b><span>שלבים הושלמו</span></div><div class="bsum-n"><b>${kn}</b><span>מילים נלמדו</span></div>
     <div class="bsum-b">${cur >= 0 ? `<button class="btn" data-act="bset" data-b="${bid}" data-i="${cur}">${done || r[cur] != null ? 'להמשיך' : 'להתחיל'}: ${esc(bSetName(B, cur))}</button>` : '<span class="chip ok">כל הסטים הושלמו!</span>'}${due ? `<button class="btn soft" data-act="bdue" data-b="${bid}">חזרה · ${due}</button>` : ''}${Object.keys(r).length ? `<button class="btn ghost" data-act="bquick" data-b="${bid}">בוחן מהיר</button>` : ''}</div></section>
@@ -19923,7 +19924,7 @@ function nodeDesc(n) {
   if (n.t === 'rv') return 'חזרה קצרה על הצלילים והמילים מהשלבים הקודמים, כדי שלא יישכחו.';
   if (n.t === 'sg') return 'כרטיסיות ותרגול קצר: ' + SG[n.id].words.slice(0, 6).map(w => w.w).join(', ') + '…';
   if (n.t === 'bg') return bagNodeDesc(n.id);
-  if (n.t === 'bd') return 'כרטיסיות ותרגול של 10 מילים מרשימות משרד החינוך. 80% ומעלה, והסט בשליטה.';
+  if (n.t === 'bd') return 'כרטיסיות ותרגול של 10 מילים מרשימות משרד החינוך.';
   if (n.t === 'ac') return 'מילים וביטויים מתוך שאלות ומבחנים: ' + AC[n.id].items.slice(0, 4).map(a => a.en).join(', ') + '…';
   if (n.t === 'dc') return n.id === 'tech' ? 'איך מחפשים מילה במילון אלקטרוני, קוראים ערך ומוצאים הגייה.' : DLM[n.id].rule;
   if (n.t === 'rd') { const T = TEXTS.find(t => t.id === n.id); return `טקסט קצר ושאלות הבנה: ${T.title}`; }
@@ -19992,7 +19993,7 @@ function acadQuick(ci) {
 /* starting a step */
 function startNode(n, quick) {
   if (!n) return;
-  const thr = n.t === 'bg' ? 0.6 : n.t === 'boss' || n.t === 'wr' || n.t === 'bd' ? 0.8 : n.t === 'rd' ? 0.5 : quick ? 0.85 : n.t === 'dc' && n.id === 'tech' ? 0.83 : 0.6;
+  const thr = n.t === 'bg' ? 0.6 : n.t === 'bd' ? 0 : n.t === 'boss' || n.t === 'wr' ? 0.8 : n.t === 'rd' ? 0.5 : quick ? 0.85 : n.t === 'dc' && n.id === 'tech' ? 0.83 : 0.6;
   const hc = n.t === 'bd' ? hsCur() : null; if (n.t === 'bd' && !hc) { toast('כל הסטים בשליטה!'); return; }
   const tag = { bg: n.t === 'bg' ? bagTag(n.id) : '', bd: hc ? 'band:' + hc.join(':') : '', stage: 'stage:' + n.id, pl: (quick || P.units[n.id] && P.units[n.id].st === 'nt' ? 'ucheck:' : 'pl:') + n.id, sg: 'sight:' + n.id, ac: 'acad:' + n.id, dc: 'dict:' + n.id, rd: 'read:' + n.id, st: 'strat', ps: 'pas:' + n.id, mix: 'mix:' + n.key, rv: 'rv:' + n.key, boss: 'boss:' + n.k, wr: 'wr:' + n.id, wt: 'wt:' + n.id }[n.t];
   PN = { key: n.key, tag, thr, again: nodeState(n) !== 'todo' }; ensurePath(); P.path.at = n.key; save();
@@ -20047,7 +20048,7 @@ const ROW = 104, PW = 360, OFFS = [0, 56, 80, 56, 0, -56, -80, -56];
 const mspot = (x, i) => { const o = OFFS[i % 8], side = o > 0 || (o === 0 && i % 8 === 4) ? 1 : -1; return x + side * 66 - 29; };
 function levelMap(L, cur) {
   const pts = L.nodes.map((x, i) => [PW / 2 + OFFS[i % 8], i * ROW + 44]);
-  const ci = cur && cur.k === L.k ? cur.i : L.complete ? L.nodes.length - 1 : -1;
+  const ci = cur && cur.k === L.k ? Math.max(0, L.nodes.findIndex(x => x.n.key === cur.key)) : L.complete ? L.nodes.length - 1 : -1;
   const seg = (a, b) => { let d = `M${pts[a][0]} ${pts[a][1]}`; for (let i = a + 1; i <= b; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` C${x0} ${y0 + ROW / 2} ${x1} ${y1 - ROW / 2} ${x1} ${y1}`; } return d; };
   const last = pts.length - 1, H = pts.length * ROW + 26;
   let svg = `<svg class="pmap-line" viewBox="0 0 ${PW} ${H}" width="${PW}" height="${H}" aria-hidden="true">`;
@@ -20505,7 +20506,7 @@ function bagQ(T, it, i) {
 }
 function vocQ(vi) {
   const [items, defs] = BVOC[vi];
-  return { t: 'bvoc', prompt: 'התאימי לכל הגדרה את המספר של המילה המתאימה. 3 מילים מיותרות.', items, defs, sel: [null, null, null], cur: 0, ansText: defs.map(([n, d]) => `${n}. ${items[n - 1]}`).join(' · ') };
+  return { t: 'bvoc', prompt: 'התאימי לכל הגדרה את המספר של המילה המתאימה. 3 מילים מיותרות.', items, defs, sel: [null, null, null], cur: null, ansText: defs.map(([n, d]) => `${n}. ${items[n - 1]}`).join(' · ') };
 }
 function startBagText(id) {
   const T = BTXM[id];
@@ -20564,10 +20565,11 @@ VIEWS.bwrite = () => {
 function bvocView(q) {
   const done = q.answered;
   return `<div class="card qcard">${q.keys ? '' : '<span class="qhead"><span class="tpchip en">Part II · Lexical knowledge</span></span>'}<p class="prompt">${q.prompt}</p></div>
-  <div class="bv-wrap" dir="ltr"><div class="bv-sec bv-sec-w"><span class="bv-lbl" dir="rtl">מילים</span><ol class="bv-items en">${q.items.map((w, i) => `<li class="bv-li"><button class="bv-it ${q.sel.includes(i + 1) ? 'used' : ''}" data-act="bvpick" data-n="${i + 1}" ${done ? 'disabled' : ''}><b>${i + 1}</b> ${esc(w)}</button>${spk(w, 'השמעת המילה', 'sm')}</li>`).join('')}</ol></div>
-  <div class="bv-sec bv-sec-d"><span class="bv-lbl" dir="rtl">הגדרות · בחרי מספר מילה לכל הגדרה</span><div class="bv-defs">${q.defs.map(([n, d], j) => { const s = q.sel[j], c = done ? (s === n ? 'right' : 'wrong') : j === q.cur ? 'cur' : ''; return `<div class="bv-row"><button class="bv-def ${c}" data-act="bvdef" data-j="${j}" ${done ? 'disabled' : ''}><span class="bv-box">${s || ''}</span><span class="en">${esc(d)}</span>${done && s !== n ? `<small class="good">${n}</small>` : ''}</button>${spk(d, 'השמעת ההגדרה', 'sm')}</div>`; }).join('')}</div></div></div>
+  <div class="bv-wrap" dir="ltr"><div class="bv-sec bv-sec-w"><span class="bv-lbl" dir="rtl">מילים</span><ol class="bv-items en">${q.items.map((w, i) => `<li class="bv-li"><button class="bv-it ${q.wsel === i + 1 ? 'pick' : q.sel.includes(i + 1) ? 'used' : ''}" aria-pressed="${q.wsel === i + 1}" data-act="bvpick" data-n="${i + 1}" ${done ? 'disabled' : ''}><b>${i + 1}</b> ${esc(w)}</button>${spk(w, 'השמעת המילה', 'sm')}</li>`).join('')}</ol></div>
+  <div class="bv-sec bv-sec-d"><span class="bv-lbl" dir="rtl">הגדרות</span><div class="bv-defs">${q.defs.map(([n, d], j) => { const s = q.sel[j], c = done ? (s === n ? 'right' : 'wrong') : j === q.cur ? 'pick' : ''; return `<div class="bv-row"><button class="bv-def ${c}" data-act="bvdef" data-j="${j}" ${done ? 'disabled' : ''}><span class="bv-box">${s || ''}</span><span class="en">${esc(d)}</span>${done && s !== n ? `<small class="good">${n}</small>` : ''}</button>${spk(d, 'השמעת ההגדרה', 'sm')}</div>`; }).join('')}</div></div></div>
   ${done ? feedback(q) : `<div class="btns end"><button class="btn" data-act="bvcheck" ${q.sel.every(x => x) ? '' : 'disabled'}>בדיקה</button><button class="dk" data-act="fdk">אני לא יודעת</button></div>`}`;
 }
+function bvSet(q, j, n) { const o = q.sel.indexOf(n); if (o >= 0) q.sel[o] = null; q.sel[j] = n; q.cur = null; q.wsel = null; }
 /* ===================== BAGRUT-CENTRED HIGH-SCHOOL TRACK ===================== */
 /* real past papers: official Ministry of Education PDFs (opened in a new tab) + an answer sheet in the app */
 const MEYDA = 'https://meyda.education.gov.il/sheeloney_bagrut/pitronot_bagrut/';
@@ -21320,8 +21322,8 @@ const holdBar = q => q._hold ? `<div class="holdrow"><span class="muted small">�
 function scheduleAuto(extra) {
   const q = Q.q; q._auto = true; clearTimeout(AUTO);
   const fb = document.querySelector('.feedback'), len = fb ? fb.textContent.trim().length : 0;
-  let ms = Math.min(q.ok ? 3800 : 7500, q.ok ? 1150 + Math.max(0, len - 30) * 22 : 2400 + len * 30) + (extra || 0);
-  if (q.sentHe) ms = Math.max(ms, (q.ok ? 6000 : 8500) + (extra || 0)); /* full sentence + its translation: give time to read */
+  let ms = Math.min(q.ok ? 2800 : 5000, q.ok ? 1000 + Math.max(0, len - 30) * 18 : 2000 + len * 24) + (extra || 0);
+  if (q.sentHe) ms = Math.max(ms, (q.ok ? 3800 : 5500) + (extra || 0)); /* full sentence + its translation: give time to read */
   const bar = document.querySelector('.autobar span'); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; bar.style.animationDuration = ms + 'ms'; }
   if (q._hold) return;
   AUTO = setTimeout(function tick() { if (!Q || Q.q !== q || V.name !== 'quiz' || q._hold) return; if (SHEET || HELP || TOUR) { AUTO = setTimeout(tick, 1200); return; } nextQ(); }, ms);
@@ -21350,7 +21352,7 @@ function animateMascot() {
 
 /* help sheet + guided tour */
 const HELPTX = {
-  band: ['רשימות מילים', ['בכל סט 10 מילים מהרשימות של משרד החינוך.', 'קודם מכירות כל מילה: פירוש, הקראה ומשפט.', 'אחר כך תרגול: פירוש, השלמת משפט, שמיעה והתאמה.', 'סט הושלם מ־80%. נשמרת התוצאה הטובה ביותר.']],
+  band: ['רשימות מילים', ['בכל סט 10 מילים מהרשימות של משרד החינוך.', 'קודם מכירות כל מילה: פירוש, הקראה ומשפט.', 'אחר כך תרגול: פירוש, השלמת משפט, שמיעה והתאמה.', 'סט מסומן כבוצע בסיום התרגול. נשמרת התוצאה הטובה ביותר.']],
   bcards: ['הכרות עם המילים', ['מקשיבות למילה ולמשפט.', 'לא יודעת? המילה תחזור שוב ותיכנס לרשימת החזרה.']],
   profiles: ['איך מתחילים', ['כותבים שם או כינוי ולוחצים "יצירת פרופיל".', 'כל סטודנטית במכשיר בוחרת את השם שלה.']],
   diagintro: ['בוחן פתיחה', ['בודק מה כבר יודעות, כדי לדלג על זה.', 'אין ציון. לא בטוחה? "לא יודעת" עדיף על ניחוש.', 'אפשר לעצור ולהמשיך אחר כך.']],
@@ -22036,8 +22038,8 @@ const ACT = {
   bwmodel: () => { const el = document.getElementById('bwin'); if (el) { bagRec().wr[V.id] = { txt: el.value, n: wcount(el.value), t: now() }; save(); } V.model = !V.model; render(); },
   opcheck: () => { const q = Q && Q.q; if (!q || q.t !== 'open' || q.answered) return; const el = document.getElementById('opin'), v = (el && el.value || '').trim(); if (!v) { if (el) el.focus(); return; } q.typed = v; answerCustom(q.spell ? spellOk(q.target, v) : q.heType ? heOk(q.means, v) : openOk(q.acc, v)); },
   opfix: () => { const q = Q && Q.q; if (!q || q.ok) return; q.ok = true; Q.ok++; save(); render(); },
-  bvpick: el => { const q = Q.q; if (q.answered) return; const n = +el.dataset.n, j = q.sel.indexOf(n); if (j >= 0) q.sel[j] = null; else { q.sel[q.cur] = n; const nx = q.sel.findIndex(x => !x); q.cur = nx < 0 ? q.cur : nx; } render(); },
-  bvdef: el => { const q = Q.q; if (q.answered) return; q.cur = +el.dataset.j; render(); },
+  bvpick: el => { const q = Q.q; if (q.answered) return; const n = +el.dataset.n; if (q.cur != null) bvSet(q, q.cur, n); else q.wsel = q.wsel === n ? null : n; render(); },
+  bvdef: el => { const q = Q.q; if (q.answered) return; const j = +el.dataset.j; if (q.wsel != null) bvSet(q, j, q.wsel); else if (q.sel[j] && q.cur === j) { q.sel[j] = null; q.cur = null; } else q.cur = q.cur === j ? null : j; render(); },
   bvcheck: () => { const q = Q.q; if (!q.sel.every(x => x)) return; if (q.keys) q.defs.forEach(([n], j) => itemRec(q.keys[j], q.sel[j] === n)); answerCustom(q.defs.every(([n], j) => q.sel[j] === n)); },
   ppick: el => { const q = Q.q, i = +el.dataset.i; if (q.answered) return; if (q.sel.includes(i)) q.sel = q.sel.filter(x => x !== i); else { q.sel.push(i); if (q.sel.length > q.need) q.sel.shift(); } render(); },
   pcheck: () => { const q = Q.q; if (q.sel.length === q.need) answerCustom(q.sel.every(i => q.valid.includes(q.opts[i]))); },
