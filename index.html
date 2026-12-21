@@ -1024,10 +1024,12 @@ button.dk.chosen{background:var(--plum);color:var(--on-plum);border-style:solid;
 .asg-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.asg-tx b{font-size:1.05rem}.asg-tx small{color:var(--muted)}
 .asg-due{font-size:.85rem;color:#68489A}.asg-due.now{color:#C0567F}.asg-due.late{color:#AE3858}
 .asg-go{flex:none;display:inline-flex;align-items:center;gap:4px;background:#C0567F;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem}.asg-go svg{width:16px;height:16px;transform:scaleX(-1)}
+.asg-next .asg-stay{color:#fff;text-decoration:underline}
 .asg-ok{background:var(--good-bg);color:var(--good);border-radius:14px;padding:10px 14px;font-weight:600;text-align:center}
 .asg-pop{position:fixed;z-index:42;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,440px);max-height:86vh;overflow:auto;background:var(--surface);border-radius:24px;padding:22px 18px;box-shadow:0 20px 60px rgba(30,20,45,.35);display:flex;flex-direction:column;gap:10px;text-align:center}
 .asg-pop h2{margin:0;font-size:1.4rem;color:#68489A}.asg-pop .asgb2{border:1px solid var(--line);border-inline-start:6px solid var(--cc)}
 #nav button{position:relative}.nav-bdg{position:absolute;top:2px;inset-inline-end:18%;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#D9485F;color:#fff;font-size:.75rem;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px var(--surface)}
+.cjoin .cj-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cj-now{padding:4px 10px;border-radius:999px;background:var(--good-bg);color:var(--good)}#cjcode{width:8em;padding:9px 12px;border:2px solid var(--line);border-radius:12px;font:inherit;background:var(--surface);color:var(--ink);text-transform:uppercase;letter-spacing:.08em}
 .asg-tog{display:inline-flex;align-items:center;gap:4px;font-size:.85rem;padding:4px 10px;border-radius:999px;background:var(--sunk);cursor:pointer}.asg-tog input{width:16px;height:16px;accent-color:#C0567F}
 .asgl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.asgb{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);border-inline-start:6px solid var(--cc);background:var(--surface);font:inherit;color:inherit;text-align:start;cursor:pointer}.asgb small{grid-column:1;color:var(--muted)}.asgb svg{grid-row:1/span 2;grid-column:2;width:18px;height:18px;color:var(--muted)}
 .tstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tst{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}.tst b{font-size:1.4rem;color:var(--plum)}.tst span{font-weight:600}.tst small{color:var(--muted)}
@@ -2001,7 +2003,7 @@ function enterProfile(id) {
   P = DB.profiles[id]; if (!P) return; ensureDict(P); ensurePath(); if (!P.glv) P.glv = {}; if (!P.tour) P.tour = { home: 1, quiz: 1 };
   if (now() - (P.last || 0) > 30 * 60e3) P.session = (P.session || 1) + 1;
   const d = today(); if (!P.days.includes(d)) P.days.push(d); if (P.days.length > 60) P.days = P.days.slice(-60);
-  DB.cur = id; checkAch(); save(); setTimeout(() => asgFetch(true), 50);
+  DB.cur = id; MYCLS = undefined; ASG_CUR = null; checkAch(); save(); setTimeout(() => asgFetch(true), 50);
 }
 
 /* ===================== ADAPTIVE ENGINE ===================== */
@@ -18815,6 +18817,7 @@ function lessonPractice(id) {
   startQuiz(arraySrc(qs), { kind: null, title: 'תרגול בשיעור', after: () => { V = { name: 'lesson', u: id, step: 5, i: 0, tr: {} }; render(true); } });
 }
 function startReading(id) {
+  if (asgTextRef(id)) NOTR = true;
   const T = TEXTS.find(t => t.id === id);
   const qs = T.q.map((x, xi) => { const q = mcq({ dkk: 'r:' + id + ':' + xi, prompt: en(x.q, 'qen'), opts: x.o.map(enOpt), correct: x.o[0], help: `<p>${esc(x.qh)}</p><ol>${x.o.map((o, i) => `<li>${en(o)} · ${esc(x.oh[i])}</li>`).join('')}</ol>`, why: x.why, rec: [{ s: 'ctx' }] }); q.ctx = textBlock(T, false); return q; });
   startQuiz(arraySrc(qs), { kind: 'read', area: 'read', title: 'קריאה: ' + T.title, tag: 'read:' + id, back: { name: 'read' },
@@ -19038,7 +19041,7 @@ VIEWS.profiles = () => {
     <label class="lbl" for="cname">כינוי</label><input id="cname" maxlength="24" autocomplete="username" placeholder="לדוגמה: noa22">
     <label class="lbl" for="cpin">קוד אישי (4 ספרות)</label><input id="cpin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password" placeholder="••••" class="pin">
     <button class="btn big-btn" data-act="${(V.ctab || 'in') === 'in' ? 'clogin' : 'csignup'}">${(V.ctab || 'in') === 'in' ? 'כניסה' : 'יצירת חשבון'}</button>
-    ${(V.ctab || 'in') === 'up' ? '<label class="lbl" for="cclass">קוד כיתה (מהמורה)</label><input id="cclass" class="en" dir="ltr" maxlength="8" autocomplete="off" placeholder="ABCDE" style="text-transform:uppercase"><p class="muted small">זכרי את הכינוי והקוד. איתם נכנסים מכל מכשיר. אחרי ההרשמה המורה צריכה לאשר את החשבון.</p>' : ''}
+    ${(V.ctab || 'in') === 'up' ? '<label class="lbl" for="cclass">קוד כיתה (מהמורה)</label><input id="cclass" class="en" dir="ltr" maxlength="8" autocomplete="off" placeholder="ABCDE" style="text-transform:uppercase"><p class="muted small">זכרי את הכינוי והקוד. איתם נכנסים מכל מכשיר. עם קוד כיתה נכנסים מיד. בלי קוד, המורה צריכה לאשר את החשבון.</p>' : ''}
     ${V.pendMsg && (V.ctab || 'in') === 'in' ? `<p class="pendmsg" role="status">הבקשה של ${esc(V.pendMsg)} נשלחה למורה. אחרי האישור נכנסים כאן עם הכינוי והקוד.</p>` : ''}
   </section>
   <section class="block center"><button class="link small" data-act="go" data-v="teacher">כניסת צוות (מורים ומנהלת)</button></section>` : ''}
@@ -19197,12 +19200,18 @@ VIEWS.home = () => {
   </div>` : ''}</section>`;
 };
 const BGS = [['cream','קרם','var(--bg)'],['lav','לילך','linear-gradient(135deg,#D9CCF7,#F4D6EC)'],['mint','מנטה','linear-gradient(135deg,#C7EEDB,#DDF0F7)'],['peach','אפרסק','linear-gradient(135deg,#FFD8C4,#FFEFC2)'],['sky','שמיים','linear-gradient(135deg,#CFE3FB,#E2DAF8)'],['pink','ורוד','linear-gradient(135deg,#FAD2E1,#FDE6D8)'],['rainbow','קשת','conic-gradient(#F7C9DD,#FFE6A8,#CDEFD9,#C9E6FA,#D9CCF7,#F7C9DD)']];
+let MYCLS = undefined;
+function classJoinBox() {
+  if (MYCLS === undefined) { MYCLS = null; CLOUD.rpc('my_class', { p_token: P.cloud }).then(n => { MYCLS = n || ''; if (PROF) render(); }).catch(() => { MYCLS = ''; }); }
+  return `<div class="ps-g cjoin"><span>כיתה</span><div class="cj-in">${MYCLS ? `<b class="cj-now">${esc(MYCLS)}</b>` : ''}<input id="cjcode" dir="ltr" maxlength="12" autocomplete="off" placeholder="קוד כיתה" aria-label="קוד כיתה"><button class="btn sm" data-act="cjoin">${MYCLS ? 'החלפת כיתה' : 'הצטרפות'}</button></div></div>`;
+}
 function profSheet() {
   return `<div class="sheet-bg" data-act="sheet-close"></div><div class="sheet psheet" role="dialog" aria-label="הפרופיל שלי"><div class="ps-head"><span class="avatar lg" aria-hidden="true">${esc(P.name.trim()[0] || '?')}</span><div><h2 class="ns-t">${esc(P.name)}</h2><p class="muted">${I.star} ${P.stars || 0} כוכבים</p></div><button class="icon-btn ps-x" data-act="sheet-close" aria-label="סגירה">${I.close}</button></div>
   <div class="ps-g"><span>מסגרת</span><div class="seg g-keep" role="tablist">${[['col', 'מכללה'], ['hs', 'תיכון']].map(([k, l]) => `<button role="tab" aria-selected="${(P.track || 'col') === k}" class="${(P.track || 'col') === k ? 'on' : ''}" data-act="trset" data-t="${k}">${l}</button>`).join('')}</div></div>
   ${P.track === 'hs' ? `<div class="ps-g"><span>כיתה</span><div class="seg g-keep" role="tablist">${[['9', "ט'"], ['10', "י'"], ['11', 'י״א'], ['12', 'י״ב']].map(([k, l]) => `<button role="tab" aria-selected="${P.grade === k}" class="${P.grade === k ? 'on' : ''}" data-act="grset" data-g="${k}">${l}</button>`).join('')}</div></div>` : ''}
   ${P.track === 'hs' ? `<div class="ps-g"><span>רמה</span><div class="seg g-keep" role="tablist">${[3, 4, 5].map(n => `<button role="tab" aria-selected="${(P.yl || 3) === n}" class="${(P.yl || 3) === n ? 'on' : ''}" data-act="ylset" data-n="${n}">${n} יח״ל</button>`).join('')}</div></div>` : ''}
   <div class="ps-g"><span>פנייה אלייך</span><div class="seg g-keep" role="tablist">${[['f', gLbl()[0]], ['m', gLbl()[1]]].map(([k, l]) => `<button role="tab" aria-selected="${(P.gender || 'f') === k}" class="${(P.gender || 'f') === k ? 'on' : ''}" data-act="gset" data-g="${k}">${l}</button>`).join('')}</div></div>
+  ${CLOUD.on && P.cloud ? classJoinBox() : ''}
   <label class="ps-tog"><input type="checkbox" data-act="nophon" ${P.noPhon ? 'checked' : ''}><span>לדלג על תרגולי הקריאה (צלילים ודפוסים)</span></label>
   <label class="ps-tog"><input type="checkbox" data-act="nodict" ${P.noDict ? 'checked' : ''}><span>להסתיר את אסטרטגיות המילונית</span></label>
   <label class="ps-tog"><input type="checkbox" data-act="vgtog" ${P.vgHide ? '' : 'checked'}><span>להציג את יעד המילים של היום</span></label>
@@ -19412,11 +19421,19 @@ function multiView(q) {
       : `<div class="btns end"><button class="btn" data-act="dcheck">בדיקה</button></div>`}`;
 }
 
+function asgNextCard() {
+  if (!ASG_CUR || !ASGL) return '';
+  const cur = ASGL.find(a => a.id === ASG_CUR); if (!cur || !asgRec(cur)) return '';
+  const nx = asgOpenL().find(a => a.id !== ASG_CUR);
+  if (!nx) { ASG_CUR = null; return `<section class="block"><div class="asg-ok">✓ סיימת את כל המשימות מהמורה!</div></section>`; }
+  clearTimeout(ASG_NEXT_T); ASG_NEXT_T = setTimeout(() => { if (V.name === 'qdone' && ASG_CUR === cur.id) asgOpen(nx); }, 4000);
+  return `<section class="block asg-alert asg-next"><div class="asg-h"><span class="asg-pin" aria-hidden="true">📌</span><div><h2>המשימה הבאה</h2><p>עוד רגע עוברים אליה…</p></div></div><ul class="asgl2">${asgItem(nx)}</ul><p class="center"><button class="link small asg-stay" data-act="asgstay">להישאר כאן</button></p></section>`;
+}
 VIEWS.qdone = () => {
   const s = V.sum, o = V.o, p = pct(s.ok, s.n), rating = p >= 90 ? 3 : p >= 70 ? 2 : p >= 40 ? 1 : 0;
   const msg = p >= 90 ? 'עבודה מצוינת' : p >= 70 ? 'יפה מאוד, את בדרך הנכונה' : p >= 40 ? 'התקדמות טובה. נמשיך לחזק' : 'כל תרגול מקדם אותך. נמשיך בקצב שלך';
   const avg = o.speed && s.times.length ? (s.times.reduce((a, b) => a + b, 0) / s.times.length / 1000).toFixed(1) : null;
-  return `<section class="block card donecard">${OWL(p >= 70 ? 'cheer' : '')}<span class="eyebrow">${esc(o.title || '')}</span><div class="stars3">${[0, 1, 2].map(i => `<span class="st ${i < rating ? 'on' : ''}" style="--d:${(i * 0.18).toFixed(2)}s">${I.star}</span>`).join('')}</div>${s.perfect ? '<p class="bonus">סבב מושלם! +3 כוכבים בונוס</p>' : ''}<div class="score"><b>${s.ok}</b><span>/${s.n}</span></div><h1 class="h1">${msg}</h1>
+  return `${asgNextCard()}<section class="block card donecard">${OWL(p >= 70 ? 'cheer' : '')}<span class="eyebrow">${esc(o.title || '')}</span><div class="stars3">${[0, 1, 2].map(i => `<span class="st ${i < rating ? 'on' : ''}" style="--d:${(i * 0.18).toFixed(2)}s">${I.star}</span>`).join('')}</div>${s.perfect ? '<p class="bonus">סבב מושלם! +3 כוכבים בונוס</p>' : ''}<div class="score"><b>${s.ok}</b><span>/${s.n}</span></div><h1 class="h1">${msg}</h1>
     ${avg ? `<p>זמן ממוצע לתשובה נכונה: <b>${avg} שנ׳</b>${P.speed ? ` · השיא שלך: ${(P.speed / 1000).toFixed(1)} שנ׳` : ''}</p>` : ''}
     ${s.newMast.length ? `<div class="newmast">${I.star}<div><b>שליטה חדשה!</b><p>${s.newMast.map(id => en(uLabel(UM[id]))).join(', ')}</p></div></div>` : ''}
     ${s.path && s.path.retry ? `<div class="pathok best">${I.star}<b>${s.path.rec ? `שיא חדש! ${Math.round(s.path.best * 100)}%` : `השיא שלך נשמר: ${Math.round(s.path.best * 100)}%`}</b></div>` : s.path ? (s.path.pass ? `<div class="pathok">${PIC.route}<b>${s.path.jump ? 'דילגת על השלב!' : 'התקדמת במסלול!'}</b></div>` : `<p class="note">כדי להתקדם במסלול צריך ${Math.round(s.path.thr * 100)}% תשובות נכונות. נסי שוב, את קרובה.</p>`) : ''}
@@ -20381,6 +20398,7 @@ function startPasVocab(id) {
     onFinish: s => { const r = pasRec(id); r.vs = Math.max(r.vs || 0, s.n ? s.ok / s.n : 0); } });
 }
 function startPasComp(id) {
+  if (asgTextRef(id)) NOTR = true;
   const Pa = PASM[id];
   startQuiz(arraySrc(Pa.qs.map((x, i) => Object.assign(pasQ(Pa, x, 'c', i), { dkk: 'pc:' + id + ':' + i }))), { kind: 'read', area: 'read', title: 'Comprehension · ' + Pa.title, tag: 'pas:' + id, back: { name: 'passage', id }, again: () => startPasComp(id),
     onFinish: s => { const r = pasRec(id); r.cs = Math.max(r.cs || 0, s.n ? s.ok / s.n : 0); } });
@@ -20439,8 +20457,8 @@ VIEWS.passage = () => {
   return `<button class="back" data-act="go" data-v="read">${I.arrow}<span>הספרייה</span></button>
   <section class="block card pas-head"><span class="eyebrow">${Pa.exam ? 'תרגול לקראת המבחן · אותם סוגי שאלות' : "קטע אקדמי · טרום-בסיסי א'"}</span><h1 class="h1 en">${esc(Pa.title)}</h1><p class="muted">${esc(Pa.he)} · ${Pa.paras.length} פסקאות · ${Pa.vocab.length} מילים · ${Pa.qs.length} שאלות</p>
     <div class="tipline">${PIC.route}<span>טיפ: השאלות מציינות פסקה. קראי רק את הפסקה הזאת.</span><button class="link small" data-act="go" data-v="strat">לכל האסטרטגיות</button></div>${printBar(Pa.id)}</section>
-  <section class="block card vstart"><div><span class="eyebrow en">Vocabulary</span><h2 class="h2">תרגיל אוצר מילים</h2><p class="muted small">${Pa.vocab.length} מילים מתוך הקטע</p></div>
-    <div class="btns"><button class="btn" data-act="pasv" data-id="${Pa.id}">${vdone ? 'לתרגל שוב' : 'התחילי'}</button>${r.vs != null ? `<span class="chip ${r.vs >= 0.8 ? 'ok' : 'lr'}">${Math.round(r.vs * 100)}%</span>` : ''}</div></section>
+  ${NOTR ? '' : `<section class="block card vstart"><div><span class="eyebrow en">Vocabulary</span><h2 class="h2">תרגיל אוצר מילים</h2><p class="muted small">${Pa.vocab.length} מילים מתוך הקטע</p></div>
+    <div class="btns"><button class="btn" data-act="pasv" data-id="${Pa.id}">${vdone ? 'לתרגל שוב' : 'התחילי'}</button>${r.vs != null ? `<span class="chip ${r.vs >= 0.8 ? 'ok' : 'lr'}">${Math.round(r.vs * 100)}%</span>` : ''}</div></section>`}
   <section class="block"><div class="legend"><span><i class="lg sw"></i>מילה שכיחה</span><span><i class="lg ac"></i>מילה אקדמית</span>${NOTR ? '<span>📌 מטלה מהמורה: בלי תרגום</span>' : '<span>לחצי על מילה לתרגום</span>'}</div>${passageHtml(Pa, { audio: true })}</section>
   <section class="block card vstart"><div><span class="eyebrow en">Comprehension</span><h2 class="h2">שאלות הבנה</h2><p class="muted small">${Pa.qs.length} שאלות לפי פסקאות</p></div>
     <div class="btns"><button class="btn" data-act="pasc" data-id="${Pa.id}">${cdone ? 'לענות שוב' : 'התחילי'}</button>${r.cs != null ? `<span class="chip ${r.cs >= 0.6 ? 'ok' : 'lr'}">${Math.round(r.cs * 100)}%</span>` : ''}</div></section>
@@ -21779,8 +21797,9 @@ function asgPop() {
   if (!open.length) { ASGPOP = false; return ''; }
   return `<div class="sheet-bg" data-act="asgpop0"></div><div class="asg-pop" role="dialog" aria-modal="true" aria-label="משימה להגשה"><span class="asg-pin big" aria-hidden="true">📌</span><h2>${open.length === 1 ? 'יש לך משימה להגשה!' : `יש לך ${open.length} משימות להגשה!`}</h2><ul class="asgl2">${open.slice(0, 3).map(asgItem).join('')}</ul><button class="btn ghost" data-act="asgpop0">אחר כך</button></div>`;
 }
+let ASG_CUR = null, ASG_NEXT_T = null;
 function asgOpen(a) {
-  if (!a) return;
+  if (!a) return; ASG_CUR = a.id; clearTimeout(ASG_NEXT_T);
   const t = a.is_test, r = a.ref;
   if (t && asgRec(a)) toast('את המבחן הזה כבר עשית. אפשר לתרגל שוב, אבל הציון לא ישתנה.');
   else if (t) toast('מבחן: רק הניסיון הראשון נכנס לציון.');
@@ -21819,7 +21838,8 @@ function sheetView() {
 }
 function toast(m) { const t = document.getElementById('toast'); if (!t) return; t.textContent = gT(m); t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
 let NOTR = false;
-function go(v, extra = {}) { if (TTS.long) TTS.stop(); if (NOTR && !['text', 'passage', 'quiz', 'qdone', 'strat'].includes(v)) NOTR = false; V = { name: v, ...extra }; render(true); }
+const asgTextRef = id => !!(ASGL && ASGL.some(a => (a.kind === 'rd' || a.kind === 'ps') && a.ref === id));
+function go(v, extra = {}) { if (TTS.long) TTS.stop(); if (NOTR && !['text', 'passage', 'quiz', 'qdone', 'strat'].includes(v)) NOTR = false; if ((v === 'text' || v === 'passage') && asgTextRef(extra.id)) NOTR = true; V = { name: v, ...extra }; render(true); }
 
 const ACT = {
   say: el => TTS.say(el.dataset.t, el.dataset.s === '1', el.closest('[data-hl]') || el),
@@ -21939,6 +21959,10 @@ const ACT = {
   ttdel2: async el => { try { await CLOUD.rpc('a_teacher_del', { p_pass: TCH.key, p_id: el.dataset.id }); await tLoad(); TCH.del = null; toast('המורה נמחק'); } catch (e) { toast('המחיקה נכשלה'); } render(); },
   asgopen: el => { ASGPOP = false; asgOpen((ASGL || []).find(a => a.id === el.dataset.id)); },
   asgpop0: () => { ASGPOP = false; render(); },
+  asgstay: () => { clearTimeout(ASG_NEXT_T); ASG_CUR = null; render(); },
+  cjoin: async () => { const c = (document.getElementById('cjcode').value || '').trim(); if (!c) { toast('כתבי את קוד הכיתה'); return; }
+    try { const n = await CLOUD.rpc('join_class', { p_token: P.cloud, p_code: c }); MYCLS = n || ''; toast('הצטרפת לכיתה ' + (n || '') + ' 🎉'); ASGL = null; asgFetch(true); render(); }
+    catch (e) { toast(/bad_class/.test(e.message) ? 'קוד הכיתה לא נכון. בדקי עם המורה.' : /join_class|PGRST202|Could not find/.test(e.message) ? 'ההצטרפות עוד לא פעילה. המורה צריכה להפעיל אותה.' : 'ההצטרפות נכשלה'); } },
   dkall: () => startDk(),
   dkthis: () => startDk(V.sum && V.sum.dk),
   clogin: async () => {
