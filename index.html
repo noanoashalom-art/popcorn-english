@@ -1025,6 +1025,7 @@ button.dk.chosen{background:var(--plum);color:var(--on-plum);border-style:solid;
 .asg-due{font-size:.85rem;color:#68489A}.asg-due.now{color:#C0567F}.asg-due.late{color:#AE3858}
 .asg-go{flex:none;display:inline-flex;align-items:center;gap:4px;background:#C0567F;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem}.asg-go svg{width:16px;height:16px;transform:scaleX(-1)}
 .asg-next .asg-stay{color:#fff;text-decoration:underline}
+.asg-fin{display:flex;align-items:center;gap:12px;background:var(--good-bg);border:2px solid var(--good);border-radius:20px;padding:14px 16px}.asg-fin h2{margin:0;font-size:1.15rem;color:var(--good)}.asg-fin p{margin:2px 0 0;color:var(--ink)}.asg-fin-i{font-size:2rem}
 .asg-ok{background:var(--good-bg);color:var(--good);border-radius:14px;padding:10px 14px;font-weight:600;text-align:center}
 .asg-pop{position:fixed;z-index:42;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,440px);max-height:86vh;overflow:auto;background:var(--surface);border-radius:24px;padding:22px 18px;box-shadow:0 20px 60px rgba(30,20,45,.35);display:flex;flex-direction:column;gap:10px;text-align:center}
 .asg-pop h2{margin:0;font-size:1.4rem;color:#68489A}.asg-pop .asgb2{border:1px solid var(--line);border-inline-start:6px solid var(--cc)}
@@ -19427,7 +19428,7 @@ function asgNextCard() {
   if (!ASG_CUR || !ASGL) return '';
   const cur = ASGL.find(a => a.id === ASG_CUR); if (!cur || !asgRec(cur)) return '';
   const nx = asgOpenL().find(a => a.id !== ASG_CUR);
-  if (!nx) { ASG_CUR = null; return `<section class="block"><div class="asg-ok">✓ סיימת את כל המשימות מהמורה!</div></section>`; }
+  if (!nx) { ASG_CUR = null; return asgFinCard(); }
   clearTimeout(ASG_NEXT_T); ASG_NEXT_T = setTimeout(() => { if (V.name === 'qdone' && ASG_CUR === cur.id) asgOpen(nx); }, 4000);
   return `<section class="block asg-alert asg-next"><div class="asg-h"><span class="asg-pin" aria-hidden="true">📌</span><div><h2>המשימה הבאה</h2><p>עוד רגע עוברים אליה…</p></div></div><ul class="asgl2">${asgItem(nx)}</ul><p class="center"><button class="link small asg-stay" data-act="asgstay">להישאר כאן</button></p></section>`;
 }
@@ -21785,12 +21786,13 @@ function asgDue(a) {
   return n < 0 ? '<b class="asg-due late">באיחור · היה עד ' + tFmt(a.due) + '</b>' : n === 0 ? '<b class="asg-due now">להגשה היום!</b>' : n === 1 ? '<b class="asg-due now">להגשה מחר</b>' : `<b class="asg-due">להגשה עד ${['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'][d.getDay()]} ${tFmt(a.due)}</b>`;
 }
 const asgItem = a => `<li><button class="asgb2" data-act="asgopen" data-id="${a.id}" style="--cc:${esc(a.color || '#C0567F')}"><span class="asg-tx"><b>${a.is_test ? '<span class="tbadge">מבחן</span> ' : ''}${esc(a.title)}</b><small>${esc(ASG_KM[a.kind] ? ASG_KM[a.kind][1] : '')}</small>${asgDue(a)}</span><span class="asg-go">להתחיל ${I.arrow}</span></button></li>`;
+const asgFinCard = () => `<section class="block asg-fin" role="status"><span class="asg-fin-i" aria-hidden="true">🎉</span><div><h2>סיימת את המטלות שהמורה הקצתה לך!</h2><p>כל שאר התרגולים באפליקציה הם תרגול רשות, לא מטלות.</p></div></section>`;
 function asgCard() {
   if (!CLOUD.on || !P || !P.cloud) return '';
   asgFetch();
   if (!ASGL || !ASGL.length) return '<div id="asgcard"></div>';
   const open = asgOpenL(), done = ASGL.length - open.length;
-  if (!open.length) return `<div id="asgcard"><section class="block"><div class="asg-ok">✓ כל המשימות מהמורה הוגשו${done ? ` (${done})` : ''}</div></section></div>`;
+  if (!open.length) return `<div id="asgcard">${asgFinCard()}</div>`;
   return `<div id="asgcard"><section class="block asg-alert" role="alert"><div class="asg-h"><span class="asg-pin" aria-hidden="true">📌</span><div><h2>${open.length === 1 ? 'יש לך משימה להגשה!' : `יש לך ${open.length} משימות להגשה!`}</h2><p>מהמורה${open[0].class_name ? ' · ' + esc(open[0].class_name) : ''}</p></div></div><ul class="asgl2">${open.map(asgItem).join('')}</ul></section></div>`;
 }
 /* pop-up on entering the app while there are open assignments (once per visit) */
