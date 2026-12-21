@@ -18907,6 +18907,7 @@ function sentTokens(s, T) {
   return out + words(s.slice(pos));
 }
 function textBlock(T, withTr, tr = {}) {
+  if (NOTR) withTr = false;
   return `<article class="reading" dir="ltr" lang="en"><h3 class="r-title">${esc(T.title)}</h3><p class="r-body">${T.s.map(([s, he], i) =>
     `<span class="r-sent">${sentTokens(s, T)}${withTr ? ` <button class="tr-btn" data-act="tr" data-i="${i}" aria-label="תרגום משפט ${i + 1}" dir="rtl">${tr[i] ? 'הסתירי' : 'תרגום'}</button>` : ''}</span>${withTr && tr[i] ? `<span class="r-he" dir="rtl" lang="he">${esc(he)}</span>` : ''}`).join(' ')}</p></article>`;
 }
@@ -19329,7 +19330,7 @@ function qView(q, o) {
   if (q.answered && (q.listen || q.flash)) h += meanTop(q);
   if (q.strat && !q.answered) h += `<div class="clz-tools"><button class="btn sm soft" data-act="qstrat">🧭 איך עונים על השאלה הזאת?</button></div>${q.showStrat ? stratBox(q) : ''}`;
   if (q.speed && !q.answered) h += `<div class="timer" id="timer">0.0 שנ׳</div>`;
-  if (q.help || (q.kw && q.kw.length && !q.showKw)) h += `<div class="qtools">${qTopBtns(q)}</div>`;
+  if ((q.help && !NOTR) || (q.kw && q.kw.length && !q.showKw)) h += `<div class="qtools">${qTopBtns(q)}</div>`;
   h += `</div>`;
   if (q.t === 'aud') {
 h += `<div class="aopts">${q.opts.map((w, j) => { const st = q.answered ? (j === q.ans ? 'right' : j === q.sel ? 'wrong' : 'dim') : ''; return `<div class="aopt ${st}"><button class="aplay" data-act="aplay" data-i="${j}" aria-label="השמעת הקלטה ${j + 1}">${I.spk}</button>${q.answered ? en(w, 'aw') : `<button class="apick" data-act="opt" data-i="${j}" aria-label="בחירת הקלטה ${j + 1}">${I.check}</button>`}</div>`; }).join('')}</div>`;
@@ -19599,7 +19600,7 @@ const printBar = id => `<div class="printbar">${CLOUD.on ? `<button class="btn s
 VIEWS.text = () => {
   const T = TEXTS.find(t => t.id === V.id);
   return `<button class="back" data-act="go" data-v="read">${I.arrow}<span>הספרייה</span></button>
-  <section class="block"><div class="legend"><span><i class="lg sw"></i>מילה שכיחה</span><span><i class="lg ac"></i>מילה אקדמית</span></div>${plBox('t:' + T.id, T.s.map(x => x[0]).join(' '))}${textBlock(T, true, V.tr)}</section>
+  ${NOTR ? '<p class="note">📌 מטלה מהמורה: בלי תרגום. אפשר להקשיב לטקסט.</p>' : ''}<section class="block"><div class="legend"><span><i class="lg sw"></i>מילה שכיחה</span><span><i class="lg ac"></i>מילה אקדמית</span></div>${plBox('t:' + T.id, T.s.map(x => x[0]).join(' '))}${textBlock(T, true, V.tr)}</section>
   <section class="block card row-card"><div><b>${T.q.length} שאלות הבנה</b></div><button class="btn" data-act="rstart">לשאלות</button></section>
   <section class="block">${printBar(T.id)}</section>
   ${paperCard(T.id)}`;
@@ -20392,7 +20393,7 @@ function answerCustom(ok) {
   applyRec(q, ok); if (Q.o.area && V_AREAS.includes(Q.o.area) && !Q.o.diag) vocabTick(q.t === 'match' ? q.pairs.length : 1); if (q.onAns) q.onAns(ok); if (Q.src.onAnswer) Q.src.onAnswer(q, ok); save();
   render(); celebrate(ok, q);
 }
-const qTopBtns = q => `${q.help ? `<button class="link small" data-act="qhelp">${q.showHelp ? 'הסתירי תרגום' : 'תרגום השאלה'}</button>` : ''}${q.kw && q.kw.length && !q.showKw && !q.answered ? ' · <button class="link small" data-act="kw">רמז: הדגישי מילות מפתח</button>' : ''}${q.showHelp && q.help ? `<div class="help">${q.help}</div>` : ''}`;
+const qTopBtns = q => `${q.help && !NOTR ? `<button class="link small" data-act="qhelp">${q.showHelp ? 'הסתירי תרגום' : 'תרגום השאלה'}</button>` : ''}${q.kw && q.kw.length && !q.showKw && !q.answered ? ' · <button class="link small" data-act="kw">רמז: הדגישי מילות מפתח</button>' : ''}${q.showHelp && q.help ? `<div class="help">${q.help}</div>` : ''}`;
 function findView(q) {
   return `<div class="card qcard"><p class="prompt">${q.prompt}</p><div class="big-he">${esc(q.bigHe)}</div>
     ${q.answered ? '' : '<p class="muted small">לחצי על המילה בפסקה המודגשת.</p>'}${q.sel && !q.answered ? `<p>בחרת: ${en(q.sel)}</p>` : ''}</div>
@@ -20440,7 +20441,7 @@ VIEWS.passage = () => {
     <div class="tipline">${PIC.route}<span>טיפ: השאלות מציינות פסקה. קראי רק את הפסקה הזאת.</span><button class="link small" data-act="go" data-v="strat">לכל האסטרטגיות</button></div>${printBar(Pa.id)}</section>
   <section class="block card vstart"><div><span class="eyebrow en">Vocabulary</span><h2 class="h2">תרגיל אוצר מילים</h2><p class="muted small">${Pa.vocab.length} מילים מתוך הקטע</p></div>
     <div class="btns"><button class="btn" data-act="pasv" data-id="${Pa.id}">${vdone ? 'לתרגל שוב' : 'התחילי'}</button>${r.vs != null ? `<span class="chip ${r.vs >= 0.8 ? 'ok' : 'lr'}">${Math.round(r.vs * 100)}%</span>` : ''}</div></section>
-  <section class="block"><div class="legend"><span><i class="lg sw"></i>מילה שכיחה</span><span><i class="lg ac"></i>מילה אקדמית</span><span>לחצי על מילה לתרגום</span></div>${passageHtml(Pa, { audio: true })}</section>
+  <section class="block"><div class="legend"><span><i class="lg sw"></i>מילה שכיחה</span><span><i class="lg ac"></i>מילה אקדמית</span>${NOTR ? '<span>📌 מטלה מהמורה: בלי תרגום</span>' : '<span>לחצי על מילה לתרגום</span>'}</div>${passageHtml(Pa, { audio: true })}</section>
   <section class="block card vstart"><div><span class="eyebrow en">Comprehension</span><h2 class="h2">שאלות הבנה</h2><p class="muted small">${Pa.qs.length} שאלות לפי פסקאות</p></div>
     <div class="btns"><button class="btn" data-act="pasc" data-id="${Pa.id}">${cdone ? 'לענות שוב' : 'התחילי'}</button>${r.cs != null ? `<span class="chip ${r.cs >= 0.6 ? 'ok' : 'lr'}">${Math.round(r.cs * 100)}%</span>` : ''}</div></section>
   ${Pa.wr ? `<section class="block card vstart wrcard"><div><span class="eyebrow en">Writing task</span><h2 class="h2">משימת כתיבה</h2><p class="en small" dir="ltr">${esc(Pa.wr.text)}</p><p class="muted small">אפשר לתרגל משימה דומה, צעד אחר צעד, בחלק "כתיבה".</p></div>
@@ -21783,6 +21784,7 @@ function asgOpen(a) {
   const t = a.is_test, r = a.ref;
   if (t && asgRec(a)) toast('את המבחן הזה כבר עשית. אפשר לתרגל שוב, אבל הציון לא ישתנה.');
   else if (t) toast('מבחן: רק הניסיון הראשון נכנס לציון.');
+  NOTR = a.kind === 'rd' || a.kind === 'ps';
   if (a.kind === 'rd') { if (t) startReading(r); else go('text', { id: r, tr: {} }); }
   else if (a.kind === 'ps') { if (t) startPasComp(r); else go('passage', { id: r }); }
   else if (a.kind === 'band') { const [b, s] = r.split(':').map(Number); if (t) startBandQuiz(b, s); else startBandSet(b, s); }
@@ -21816,7 +21818,8 @@ function sheetView() {
     <p class="he-mean">${SHEET.he ? esc(SHEET.he) : '<span class="muted">אין תרגום שמור למילה הזאת. נסי לנחש מההקשר.</span>'}</p><button class="btn ghost" data-act="sheet-close">סגירה</button></div>`;
 }
 function toast(m) { const t = document.getElementById('toast'); if (!t) return; t.textContent = gT(m); t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
-function go(v, extra = {}) { if (TTS.long) TTS.stop(); V = { name: v, ...extra }; render(true); }
+let NOTR = false;
+function go(v, extra = {}) { if (TTS.long) TTS.stop(); if (NOTR && !['text', 'passage', 'quiz', 'qdone', 'strat'].includes(v)) NOTR = false; V = { name: v, ...extra }; render(true); }
 
 const ACT = {
   say: el => TTS.say(el.dataset.t, el.dataset.s === '1', el.closest('[data-hl]') || el),
@@ -22126,7 +22129,7 @@ const ACT = {
   voicetest: () => TTS.say('The main idea of the text is clear. Research shows that reading every day can improve your English.'),
   sayall: () => { if (TTS.long) { TTS.stop(); return; } const T = TEXTS.find(t => t.id === V.id); TTS.say(T.s.map(x => x[0]).join(' ')); },
   ttsstop: () => TTS.stop(),
-  tok: el => { SHEET = { w: el.dataset.w, he: el.dataset.he }; TTS.say(el.dataset.w); render(); },
+  tok: el => { if (NOTR) { TTS.say(el.dataset.w); toast('במטלה מהמורה אין תרגום. אפשר רק להקשיב 🔊'); return; } SHEET = { w: el.dataset.w, he: el.dataset.he }; TTS.say(el.dataset.w); render(); },
   'sheet-close': () => { SHEET = null; NS = null; GS = null; GSL = null; HELP = false; PROF = false; V.rn = V.delc = V.confirm = false; render(); },
   pnode: el => { const n = findNode(el.dataset.k); if (!n) return; const st = nodeState(n), cur = pathCurrent(); if (st === 'todo' && (!cur || cur.key !== n.key)) { toast(n.k === (cur && cur.k) ? 'קודם מסיימות את הצעד הנוכחי. ככה נפתח הצעד הבא.' : 'השלב הזה ייפתח אחרי שתעברי את השלב הקודם.'); return; } SFX.play('tap'); NS = n.key; render(); },
   pstart: () => { const n = findNode(NS); NS = null; startNode(n, false); },
