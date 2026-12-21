@@ -1013,6 +1013,22 @@ button.dk.chosen{background:var(--plum);color:var(--on-plum);border-style:solid;
 .tbadge{display:inline-block;font-size:.75rem;background:#FBE2EB;color:#B23F6A;border-radius:999px;padding:1px 8px}
 .gscroll{overflow-x:auto}.gtable{border-collapse:collapse;min-width:100%;font-size:.9rem}.gtable th,.gtable td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:center;white-space:nowrap}.gtable th:first-child,.gtable td:first-child{text-align:start;position:sticky;right:0;background:var(--surface)}
 .g-ok{color:#2C7A57}.g-mid{color:#93620F}.g-low{color:#B23F6A}
+.asg-alert{background:linear-gradient(135deg,#C0567F,#68489A);color:#fff;border-radius:22px;padding:18px 16px;box-shadow:0 10px 28px rgba(104,72,154,.28);animation:asgIn .5s ease}
+@keyframes asgIn{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+.asg-h{display:flex;align-items:center;gap:12px}.asg-h h2{margin:0;font-size:1.35rem;font-weight:700;color:#fff}.asg-h p{margin:0;opacity:.85;font-size:.9rem}
+.asg-pin{font-size:2rem;animation:asgPin 1.4s ease-in-out infinite}.asg-pin.big{font-size:3rem;display:block;text-align:center}
+@keyframes asgPin{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(10deg)}60%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.asg-pin,.asg-alert{animation:none}}
+.asgl2{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.asgb2{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#fff;color:var(--ink);border-inline-start:6px solid var(--cc);text-align:start;font:inherit}
+.asg-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.asg-tx b{font-size:1.05rem}.asg-tx small{color:var(--muted)}
+.asg-due{font-size:.85rem;color:#68489A}.asg-due.now{color:#C0567F}.asg-due.late{color:#AE3858}
+.asg-go{flex:none;display:inline-flex;align-items:center;gap:4px;background:#C0567F;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem}.asg-go svg{width:16px;height:16px;transform:scaleX(-1)}
+.asg-ok{background:var(--good-bg);color:var(--good);border-radius:14px;padding:10px 14px;font-weight:600;text-align:center}
+.asg-pop{position:fixed;z-index:42;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,440px);max-height:86vh;overflow:auto;background:var(--surface);border-radius:24px;padding:22px 18px;box-shadow:0 20px 60px rgba(30,20,45,.35);display:flex;flex-direction:column;gap:10px;text-align:center}
+.asg-pop h2{margin:0;font-size:1.4rem;color:#68489A}.asg-pop .asgb2{border:1px solid var(--line);border-inline-start:6px solid var(--cc)}
+#nav button{position:relative}.nav-bdg{position:absolute;top:2px;inset-inline-end:18%;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#D9485F;color:#fff;font-size:.75rem;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px var(--surface)}
+.asg-tog{display:inline-flex;align-items:center;gap:4px;font-size:.85rem;padding:4px 10px;border-radius:999px;background:var(--sunk);cursor:pointer}.asg-tog input{width:16px;height:16px;accent-color:#C0567F}
 .asgl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.asgb{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);border-inline-start:6px solid var(--cc);background:var(--surface);font:inherit;color:inherit;text-align:start;cursor:pointer}.asgb small{grid-column:1;color:var(--muted)}.asgb svg{grid-row:1/span 2;grid-column:2;width:18px;height:18px;color:var(--muted)}
 .tstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tst{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}.tst b{font-size:1.4rem;color:var(--plum)}.tst span{font-weight:600}.tst small{color:var(--muted)}
 .tdl{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column}.tdl li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}.tdl li:last-child{border-bottom:0}
@@ -1812,7 +1828,7 @@ const TTS = {
   curId() {
     if (this.sel && this.sel.startsWith('c:') && this.cl) return this.sel;
     if (this.sel && this.sel.startsWith('d:') && this.list.some(v => 'd:' + v.name === this.sel)) return this.sel;
-    return this.cl ? 'c:airy' : this.voice ? 'd:' + this.voice.name : '';
+    return this.cl ? 'c:buttery' : this.voice ? 'd:' + this.voice.name : '';
   },
   choose(id) { this.sel = id; if (id.startsWith('d:')) { const v = this.list.find(x => x.name === id.slice(2)); if (v) this.voice = v; } try { localStorage.setItem(KEY + '-voice2', id); } catch (e) { } },
   long: false,
@@ -1985,7 +2001,7 @@ function enterProfile(id) {
   P = DB.profiles[id]; if (!P) return; ensureDict(P); ensurePath(); if (!P.glv) P.glv = {}; if (!P.tour) P.tour = { home: 1, quiz: 1 };
   if (now() - (P.last || 0) > 30 * 60e3) P.session = (P.session || 1) + 1;
   const d = today(); if (!P.days.includes(d)) P.days.push(d); if (P.days.length > 60) P.days = P.days.slice(-60);
-  DB.cur = id; checkAch(); save();
+  DB.cur = id; checkAch(); save(); setTimeout(() => asgFetch(true), 50);
 }
 
 /* ===================== ADAPTIVE ENGINE ===================== */
@@ -6973,7 +6989,25 @@ Core II>מילות שייכות|mine;theirs;yours;itself`, `אנשים ויחס�
 זמן ותדירות|century;moment;calendar;holiday;festival;future;recent;previous;at present;forever;long ago;ever;ever since;so far;during;at first;at once;once again;finally;final;frequently;as soon as;all the time;in time;on time;at the same time;by the time;as long as;no longer;yet;not yet;since;used to;be used to;usual;as usual;regular;ordinary;normal;until;up to
 דעות והרגשות|opinion;in my opinion;point of view;agree;think;consider;suppose;imagine;wonder;realize;doubt;no doubt;certain;definitely;probably;absolutely;indeed;actually;prefer;would rather;rather;hate;feel like;look forward to;disappointed;exciting;awful;horrible;terrible;excellent;perfect;famous;popular;strange;odd;crazy;silly;stupid;mad;clever;intelligent;lucky;fun;dramatic;serious;comfortable;ugly;loud;silent;silence;noise;voice;dream;surprise;secret;treasure;trick;trouble
 פעלים חשובים|accept;admit;add;advise;advice;aim;become;belong to;bother;cancel;carry;cause;change;check;choose;choice;climb;collect;compare;complain;complete;connect;connection;continue;control;under control;cover;deal with;depend on;dig;disappear;discuss;discussion;divide;drop;encourage;expect;express;fix;follow;force;get rid of;give up;hide;hit;identify;include;increase;involved;issue;lead;lead to;let;limit;look after;look for;lose;mention;mind;never mind;notice;occur;predict;protect;prove;raise;receive;recognize;remind;rise;risk;safe;danger;in danger;dangerous;seem;shoot;stick;go on strike;suggest;suggestion;surprise;take care of;take into account;take part in;take place;tend to;throw;touch;treat;wave;warn;win;beat;race;prize;team;match;crowd;dance;tune;blow;ring;crime;sound;shape;circle;line;top;bottom;size;thick;card;case;load;key;item;dance
-מילות קישור וביטויים|according to;fortunately;although;however;therefore;in addition to;apart from;except;instead of;in spite of;due to;as a result of;because of;so that;in order to;unless;even;even if;as if;whether;either… or;neither… nor;both… and;not only;on the one hand;on the other hand;in general;general;in particular;particular;especially;mainly;main;basic;basis;based on;first of all;the following;and so on;as far as;by accident;by chance;on purpose;purpose;reason;result;effect;in any case;in common;common;no matter;no idea;on condition that;condition;chance;opportunity;alternative;advantage;difference;make a difference;make an effort;make sure;have to do with;else;exact;exactly;extremely;hardly;quite;altogether;on the whole;the whole;the rest;whatever;whose;mine;yours;ours;theirs;on my own;be likely to;could;may;might;must;should;ought to;would;any time;anywhere;among;along with;against;after all;go ahead;equal;similar to;specific;proper;necessary;available;aware;able;ability;active;activity;independent;useful;modern;original;sort;sort of;set;sort out;more or less;a little;a couple of;absent;communication;conversation;design;detail;detailed;thought;let`, `מחקר ומדע|biology;calculate;cell;chemistry;conduct;data;demonstrate;detect;diagram;discovery;evidence;experiment;explore;fact;figure;findings;geography;graph;hypothesis;index;indicate;innovation;invention;investigate;measure;method;model;observe;phenomenon;physics;psychology;research;sample;science;source;statistics;substance;survey;table;technique;theory
+מילות קישור וביטויים|according to;fortunately;although;however;therefore;in addition to;apart from;except;instead of;in spite of;due to;as a result of;because of;so that;in order to;unless;even;even if;as if;whether;either… or;neither… nor;both… and;not only;on the one hand;on the other hand;in general;general;in particular;particular;especially;mainly;main;basic;basis;based on;first of all;the following;and so on;as far as;by accident;by chance;on purpose;purpose;reason;result;effect;in any case;in common;common;no matter;no idea;on condition that;condition;chance;opportunity;alternative;advantage;difference;make a difference;make an effort;make sure;have to do with;else;exact;exactly;extremely;hardly;quite;altogether;on the whole;the whole;the rest;whatever;whose;mine;yours;ours;theirs;on my own;be likely to;could;may;might;must;should;ought to;would;any time;anywhere;among;along with;against;after all;go ahead;equal;similar to;specific;proper;necessary;available;aware;able;ability;active;activity;independent;useful;modern;original;sort;sort of;set;sort out;more or less;a little;a couple of;absent;communication;conversation;design;detail;detailed;thought;let`, `Core 2>מחקר ומדע|cell;experiment;graph;indicate;innovation;model;observe;phenomenon;substance;survey
+Core 2>חשיבה וניתוח|assume;classify;concept;conclusion;consideration;deny;dilemma;distinction;end;framework;function;implication;justify;motive;object;perspective;principle;tendency
+Core 2>חינוך ולימודים|assignment;cite;discipline;evaluate
+Core 2>כלכלה ועבודה|bill;chain;commerce;consume;cut;distribute;manufacture;negotiate;output;pay;sector;stock;value
+Core 2>ממשל, חוק ופוליטיקה|affair;agreement;autonomy;ban;campaign;civil;elect;govern;impose;leadership;mission;recognition;refugee;regulation;revolution;scheme
+Core 2>חברה ותרבות|bond;compose;ethnic;exhibit;faith;gender;host;manner;manners;minority;movement;poverty;row
+Core 2>גוף, בריאות ורגשות|attachment;mental;offend;recover;relief;surgery
+Core 2>טבע, מקום וסביבה|dispose;reception;settle;ship
+Core 2>שינוי, תהליך וזמן|daily;decline;era;evolve;impact;implementation;instant;origin;outcome;phase;prior;process;progress;prospect;transform
+Core 2>כמות, מידה והשוואה|balance;dimension;division;estimate;expand;length;proportion;substantial;sufficient;width
+Core 2>תקשורת, מדיה וטכנולוגיה|channel;edit;format;forum;inquire;journal;label;presentation;profile;promise;release;reveal;talk;version;virtual
+Core 2>פעלים חשובים|associate;attract;bear;cooperate;coordinate;enable;encounter;equip;exclude;expose;face;favor;handle;initiative;integrate;maintain;obtain;possess;recall;reject;stimulate;sustain
+Core 2>תארים ותיאורים|comprehensive;diverse;dynamic;evident;indirect;informal;intellectual;intense;invisible;joint;key;mutual;neutral;positive;precise;rapid;severe;valid;vital
+Core 2>מילות קישור ותארי פועל|elsewhere;furthermore;highly;increasingly;latter;moreover;overall;practically;readily;thus;whereas
+Core 2>אנשים ותפקידים|expert;resident;senior;witness
+Core 2>סכסוך, ביטחון ומוסר|defend;discriminate;exploit;failure;guard;irresponsible;just;resist;resolve
+Core 2>ביטויים שימושיים|a handful of;all in all;all the way;as a whole;as follows;as though;at first sight;at risk;be the case;by far;for some time;for the moment;from time to time;in public;in relation to;in return;in short;in the first place;in this respect;in view of;with regard to;it's a good thing;just as;no such thing;no wonder;nothing but;now and then;on behalf of;on the contrary;owing to;prior to;so as to;the thing is;to some extent
+Core 2>פעלים מורכבים (Phrasal verbs)|come across;come down with;come up with;get on with;get over;get through;go through;hand over;look down on;make a difference;make use of;pass away;pay off;run into;run over;slow down;stand for;stand out;stand up for;turn down;turn to;turn up`];
+const BAND3_OLD_CATS = `מחקר ומדע|biology;calculate;cell;chemistry;conduct;data;demonstrate;detect;diagram;discovery;evidence;experiment;explore;fact;figure;findings;geography;graph;hypothesis;index;indicate;innovation;invention;investigate;measure;method;model;observe;phenomenon;physics;psychology;research;sample;science;source;statistics;substance;survey;table;technique;theory
 חשיבה וניתוח|abstract;analogy;analyze;approach;aspect;assume;belief;bias;category;characteristic;circumstances;claim;clarify;classify;comparison;component;concept;conclusion;consideration;considered;context;contradict;contrast;core;criterion;criticize;debate;decision;define;deny;derive;detail;determine;difference;differentiate;dilemma;distinction;domain;element;emphasize;end;error;expectation;factor;feature;formulate;frame;framework;function;goal;guess;implication;importance;insight;interpret;judgment;justify;logic;mechanism;mode;motive;notion;object;objective;option;pattern;perceive;perspective;point;principle;rationale;reality;reflect;regard;scenario;solution;specify;strategy;structure;system;target;tendency;theme;truth;way
 חינוך ולימודים|application;assignment;attend;award;checklist;cite;college;comprehend;concentrate;conference;curriculum;degree;discipline;draft;educate;elementary;evaluate;focus;humanities;institute;instruction;knowledge;language;literature;novel;outline;passage;primary;review;revise;score;section;skill;specialize;summarize;task;teaching;term;university;workshop
 כלכלה ועבודה|afford;benefit;bill;budget;career;chain;charge;client;commerce;consume;customer;cut;debt;demand;department;distribute;earn;economic;employ;enterprise;exchange;expense;experience;export;factory;fee;financial;fire;firm;fuel;fund;gain;goods;grant;growth;hire;import;incentive;income;industry;insurance;interest;invest;labor;manufacture;market;motor;need;negotiate;net;organization;output;package;pay;planning;plant;produce;profession;profit;promote;property;provision;receipt;recruit;resource;salary;sector;stock;supply;terms;unemployed;union;use;value
@@ -6990,7 +7024,7 @@ Core II>מילות שייכות|mine;theirs;yours;itself`, `אנשים ויחס�
 אנשים ותפקידים|advocate;agent;anybody;author;chairman;chief;colleague;commander;driver;engineer;executive;expert;female;gentleman;guide;head;hero;homemaker;human being;idealist;journalist;madam;male;master;nurse;officer;pilot;principal;relative;resident;senior;servant;sir;soldier;visitor;volunteer;whom;winner;witness;writer;chief of staff
 סכסוך, ביטחון ומוסר|abuse;aggression;attack;barrier;battle;challenge;conflict;criminal;crisis;damage;defend;destroy;difficulty;discriminate;enemy;escape;ethical;exploit;failure;guard;gun;illegal;immoral;incident;integrity;intelligence;irresponsible;just;kill;loss;military;moral;murder;nuclear;occupy;offender;offense;peace;prison;protection;resist;resolve;safety;secure;steal;struggle;suit (law);suspect;threat;troops;victim;victory;violent;virtue;weapon;wicked
 ביטויים שימושיים|a degree of;a handful of;about to;aimed at;all in all;all sorts of;all the way;among other things;as a matter of fact;as a whole;as follows;as for;as though;at a time;at first sight;at risk;at the expense of;at times;attached to;be the case;be to blame;bear in mind;better off;bound to;by contrast;by far;by means of;by no means;by now;can tell;come on!;common sense;concerned with;consist of;contrary to;cope with;do so;in the course of;even so;except for;fail to;fond of;for good;for life;for long;for some time;for the moment;for the sake of;free from;from time to time;full-time;go for it!;good for you!;how come;what about;I suppose so;had better;if only;if so;if you like;I'm afraid;in a way;in advance;in case of;in detail;in favor of;in full;in itself;in need of;in part;in practice;in public;in relation to;in return;in short;in terms of;in that case;in the first place;in the form of;in the light of;in the long run;in the meantime;in this respect;in view of;with regard to;it would appear;it's a good thing;just about;just as;just in case;let alone;look out!;made up of;never heard of;next-door;no such thing;no wonder;nothing but;now and then;old fashioned;on and off;on average;on behalf of;on board;on the contrary;on the grounds of;or so;or something;other than;out of date;owing to;part-time;prior to;provided that;regardless of;related to;shake hands;shake your head;short of;in the short term;so as to;so-called;straight away;such as;supposed to;that sort of thing;that's it;the idea of;the main thing;the other day;the other way around;the thing is;these days;things like that;to date;to some extent;up and down;up to date;well-being;who cares?!;with respect to;with a view to;worth;would you like
-פעלים מורכבים (Phrasal verbs)|blow up;break down;break off;break out;break up;bring up;call for;care for;carry on;catch up;check out;clean up;close down;come across;come down with;come out;come over;come true;come up with;cut off;end up;figure out;get away with;get into;get it;get on your nerves;get on with;get out;get over;get through;get to;give back;give in;give out;go into;go off;go over;go through;grow up;hand out;hand over;hang on;hold back;hold on;hold up;keep on;keep up;line up;look down on;look out for;make a difference;make out;make up your mind;make up;make use of;move on;open up;pass away;pass on;pay attention;pay off;point out;put down;put forward;put off;put on;put together;put up;put up with;refer to;rely on;result in;run into;run out of;run over;set off;set out;settle down;show up;shut down;shut up;slow down;stand for;stand out;stand up for;stand up to;start out;sum up;take advantage of;take back;take for granted;take off;take on;take over;take turns;take up;think over;throw up;turn back;turn down;turn off;turn on;turn out;turn into;turn to;turn up;work out;write down`];
+פעלים מורכבים (Phrasal verbs)|blow up;break down;break off;break out;break up;bring up;call for;care for;carry on;catch up;check out;clean up;close down;come across;come down with;come out;come over;come true;come up with;cut off;end up;figure out;get away with;get into;get it;get on your nerves;get on with;get out;get over;get through;get to;give back;give in;give out;go into;go off;go over;go through;grow up;hand out;hand over;hang on;hold back;hold on;hold up;keep on;keep up;line up;look down on;look out for;make a difference;make out;make up your mind;make up;make use of;move on;open up;pass away;pass on;pay attention;pay off;point out;put down;put forward;put off;put on;put together;put up;put up with;refer to;rely on;result in;run into;run out of;run over;set off;set out;settle down;show up;shut down;shut up;slow down;stand for;stand out;stand up for;stand up to;start out;sum up;take advantage of;take back;take for granted;take off;take on;take over;take turns;take up;think over;throw up;turn back;turn down;turn off;turn on;turn out;turn into;turn to;turn up;work out;write down`;
 const BANDS = BAND_RAW.map((raw, bi) => {
   const words = raw.split('\n').map((l, i) => { const [enw, he, ex, cd] = l.split('|'); const marks = (ex.match(/\*[^*]+\*/g) || []).map(x => x.slice(1, -1)); return { b: bi + 1, i, en: enw, say: enw.replace(/\s*\(.*?\)/g, '').replace(/…/g, ' '), he, ex, plain: ex.replace(/\*/g, ''), mark: marks.length === 1 ? marks[0] : null, cd: cd ? cd.split(';') : null, k: 'b:' + (bi + 1) + ':' + i }; });
   const byEn = {}; words.forEach(w => { byEn[w.en.toLowerCase()] = w; });
@@ -7951,8 +7985,27 @@ const BLX = BLIST_RAW.map((L, li) => {
 });
 const BB = bid => bid > 3 ? BLX[bid - 4] : BANDS[bid - 1];
 const BW = k => { const p = k.split(':'); const B = BB(+p[1]); return B && B.words[+p[2]]; };
-const bandRec = () => { const r = P.bandc || (P.bandc = { 1: {}, 2: {}, 3: {} }); if (!P.bfix1) { P.bfix1 = 1; Object.values(r).forEach(o => { if (o && typeof o === 'object') Object.keys(o).forEach(i => { if (o[i] != null && o[i] < 0.8) o[i] = 0.8; }); }); } if (P.b1v !== 5) { b1Migrate(r, P.b1v === 4 ? BAND1_V4_CATS : P.b1v === 3 ? BAND1_V3_CATS : P.b1v === 2 ? BAND1_V2_CATS : BAND1_OLD_CATS); P.b1v = 5; } return r; };
+const bandRec = () => { const r = P.bandc || (P.bandc = { 1: {}, 2: {}, 3: {} }); if (P.b3v !== 3) { b3Migrate(r); P.b3v = 3; } if (!P.bfix1) { P.bfix1 = 1; Object.values(r).forEach(o => { if (o && typeof o === 'object') Object.keys(o).forEach(i => { if (o[i] != null && o[i] < 0.8) o[i] = 0.8; }); }); } if (P.b1v !== 5) { b1Migrate(r, P.b1v === 4 ? BAND1_V4_CATS : P.b1v === 3 ? BAND1_V3_CATS : P.b1v === 2 ? BAND1_V2_CATS : BAND1_OLD_CATS); P.b1v = 5; } return r; };
 /* Band 1 was re-organized into Pre-Band I / Core I / Core II (Dec 2026): carry old set scores over to the new sets by their words */
+function bSetsFrom(B, cats) {
+  const byEn = {}; B.words.forEach(w => { byEn[w.en.toLowerCase()] = w; }); const used = new Set(), sets = [];
+  cats.split('\n').forEach(line => { const ws = []; line.split('|')[1].split(';').forEach(x => { const w = byEn[x.trim().toLowerCase()]; if (w && !used.has(w.i)) { used.add(w.i); ws.push(w); } }); const ns = Math.max(1, Math.round(ws.length / 10)); for (let j = 0; j < ns; j++) { const part = ws.slice(Math.round(j * ws.length / ns), Math.round((j + 1) * ws.length / ns)); if (part.length) sets.push(part); } });
+  return sets;
+}
+/* Band 3 now holds only Band III Core 2 (Core 1 = the Bagrut lists A–D): carry set scores over */
+function b3Migrate(r) {
+  const old = r[3] || {}; if (!Object.keys(old).length) return;
+  const B = BANDS[2], osc = {}; bSetsFrom(B, BAND3_OLD_CATS).forEach((st, i) => { if (old[i] != null) st.forEach(w => { osc[w.i] = old[i]; }); });
+  const nr = {}; B.sets.forEach((st, i) => { const v = st.map(w => osc[w.i]); if (v.every(x => x != null)) nr[i] = Math.min(...v); }); r[3] = nr;
+}
+/* Band 3 bonus texts were written for the old stages: keep each text's word group, show it on the new stage that holds most of its words (only texts with 5+ Core 2 words) */
+let B3OLD = null, STX3 = null;
+function b3OldStage(ti) { if (!B3OLD) { const s = bSetsFrom(BANDS[2], BAND3_OLD_CATS), k = Math.max(1, Math.round(s.length / 5)); B3OLD = [...Array(k).keys()].map(j => s.slice(Math.round(j * s.length / k), Math.round((j + 1) * s.length / k)).flat()); } return B3OLD[ti] || []; }
+function stx3For(gi) {
+  if (!STX3) { STX3 = {}; const B = BANDS[2], SG = bStages(B), stOf = {}; SG.forEach(g => g.sets.forEach(i => B.sets[i].forEach(w => { stOf[w.i] = g.i; })));
+    (STEXT[3] || []).forEach((T, ti) => { const cnt = {}; let n = 0; (T.text.match(/\[\[([^\]|]+)/g) || []).forEach(m => { const w = B.words.find(x => x.en.toLowerCase() === m.slice(2).toLowerCase()); if (w && stOf[w.i] != null) { cnt[stOf[w.i]] = (cnt[stOf[w.i]] || 0) + 1; n++; } }); if (n < 5) return; const best = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0]; (STX3[best] = STX3[best] || []).push(ti); }); }
+  return STX3[gi] || [];
+}
 function b1Migrate(r, OLD) {
   const old = r[1] || {}; if (!Object.keys(old).length) return;
   const B = BANDS[0], byEn = {}; B.words.forEach(w => { byEn[w.en.toLowerCase()] = w; });
@@ -18618,7 +18671,7 @@ function diagSrc(st) {
         }
         if (st.part === 7) {
           /* adaptive: start at Band 2 (3 words). 3/3 → Band 3 and skip Band 1 · 2/3 → a little of Band 1 and Band 3 · 0–1 → Band 1 and skip Band 3 */
-          const pick = (b, n) => sample(BANDS[b - 1].words.filter(w => !/\s/.test(w.en) && w.he), n).map(w => [w.b, w.i]);
+          const pick = (b, n) => sample(BANDS[b - 1].words.filter(w => w.set != null && !/\s/.test(w.en) && w.he), n).map(w => [w.b, w.i]);
           if (!st.bplan) { const b0 = isHS() && P.yl === 3 ? 1 : 2; st.bplan = [b0]; st.bl = pick(b0, 3); st.bi = 0; st.res.band = { 1: [], 2: [], 3: [] }; }
           if (st.bi >= st.bl.length && st.bplan.length === 1 && st.bplan[0] === 1) {
             const c1 = (st.res.band[1] || []).filter(Boolean).length;
@@ -19121,11 +19174,11 @@ VIEWS.home = () => {
   const g = curSight(), c = curAcad();
   const skills = Object.keys(SK_NAMES).map(k => [k, skillPct(k)]);
   const st = streak();
-  return `<section class="block greet"><div class="greet-row"><div class="greet-txt"><h1 class="h1">היי ${esc(P.name)}</h1><p class="muted">${st > 1 ? `${I.flame}${st} ימים ברצף · ` : ''}${Math.round(pr.all * 100)}%</p></div><div class="starbank">${I.star}<b>${P.stars || 0}</b><small>כוכבים</small></div></div>${bar(pr.all, 'thick')}</section>
+  return `${asgCard()}<section class="block greet"><div class="greet-row"><div class="greet-txt"><h1 class="h1">היי ${esc(P.name)}</h1><p class="muted">${st > 1 ? `${I.flame}${st} ימים ברצף · ` : ''}${Math.round(pr.all * 100)}%</p></div><div class="starbank">${I.star}<b>${P.stars || 0}</b><small>כוכבים</small></div></div>${bar(pr.all, 'thick')}</section>
   ${genderCard()}${isHS() ? bagHome() : ''}${vocabCard()}
   ${vocabNudge()}
   <section class="block path-wrap"><div class="path-top"><h2 class="h2">${PIC.route}<span>המסלול שלי</span></h2><span class="ptb"><button class="btn sm ghost" data-act="nodictb" aria-pressed="${P.noDict ? 'true' : 'false'}">${P.noDict ? 'עם אסטרטגיות מילון' : 'ללא אסטרטגיות מילון'}</button><button class="btn sm ghost" data-act="nophonb" aria-pressed="${P.noPhon ? 'true' : 'false'}">${P.noPhon ? 'עם תרגולי קריאה' : 'ללא תרגולי קריאה'}</button>${dkKeys().length ? `<button class="btn sm soft" data-act="dkall">חזרה: לא ידעתי · ${dkKeys().length}</button>` : ''}${due ? `<button class="btn sm soft" data-act="mixed">חזרה יומית</button>` : ''}</span></div>${pathHtml()}</section>
-  ${asgCard()}<section class="block">${lbMini()}</section>
+  <section class="block">${lbMini()}</section>
   <section class="block card prog"><h2 class="h2">הישגים <small class="muted">${achList().filter(([k]) => P.ach[k]).length}/${achList().length}</small></h2>
     <div class="ach">${achList().sort((x, y) => (!!P.ach[y[0]]) - (!!P.ach[x[0]])).map(([k, l]) => `<div class="badge ${P.ach[k] ? 'on' : ''}">${I.star}<span>${l}</span></div>`).join('')}</div></section>
   <section class="block hbtns"><div class="btnrow">${[['prog', 'ההתקדמות שלי'], ['voice', 'קול ההקראה']].map(([k, l]) => `<button class="btn ghost ${PANEL === k ? 'on' : ''}" data-act="panel" data-k="${k}" aria-expanded="${PANEL === k}">${l}</button>`).join('')}</div>
@@ -19398,9 +19451,9 @@ function bStageView(B, bid, r, cur) {
     return `<div class="bcats">${cs.map(c => { const u = catUI(c.name); return `<section class="block bcat ${c.sets.length > 2 ? 'bc-wide' : ''}" style="--cc:${u.col}"><h2 class="bc-h"><span class="bc-ic">${u.ic}</span><span>${esc(c.name)}</span></h2><div class="sp sp-cat">${c.sets.map(i => { const ws = B.sets[i], sc = r[i], st = sc != null && sc >= 0.8 ? 'ok' : i === cur ? 'cur' : sc != null ? 'lr' : ''; return `<button class="sp-n ${st}" data-act="bset" data-b="${bid}" data-i="${i}" aria-label="${esc(c.name)} סט ${ws.n}"><span class="sp-c">${st === 'ok' ? '★' : ws.n}</span>${st === 'ok' ? glStars(sc) : st === 'cur' ? '<small class="sp-now">עכשיו</small>' : `<small class="en">${esc(ws[0].en)}</small>`}</button>`; }).join('')}</div></section>`; }).join('')}</div>`; };
   const stage = g => { const d = bStgDone(g, r), c = g.i === curSt, lk = curSt >= 0 && g.i > curSt, gd = g.sets.filter(i => (r[i] || 0) >= 0.8).length, show = c || (d && open[g.i]);
     const head = `<div class="stg-h"><span class="stg-c">${d ? '🏅' : lk ? '🔒' : g.n}</span><span class="stg-ht"><b>שלב ${g.n}</b>${(() => { const n = g.sets.reduce((a, i) => a + B.sets[i].filter(bKnown).length, 0); return n ? `<small>${n} מילים נלמדו</small>` : ''; })()}</span>${c ? '<span class="chip">עכשיו</span>' : d ? `<span class="stg-tg">${open[g.i] ? 'סגירה' : 'פתיחה'}</span>` : ''}</div>${c ? `<div class="stg-bar"><i style="width:${Math.round(100 * gd / g.sets.length)}%"></i></div>` : ''}`;
-    return `<section class="stg ${d ? 'ok' : c ? 'cur' : 'lk'}">${d ? `<button class="stg-hb" data-act="bstg" data-i="${g.i}" aria-expanded="${!!open[g.i]}">${head}</button>` : head}${d && (STEXT[bid] || [])[g.i] ? (() => { const sv = (P.stx || {})[stxKey(bid, g.i)]; return `<button class="st-bonus" data-act="stopen" data-b="${bid}" data-gi="${g.i}"><span aria-hidden="true">📖</span><span><b>טקסט בונוס</b><small>${sv != null ? 'נקרא · ' + Math.round(sv * 5) + '/5' : 'קריאה קצרה עם מילים מהשלב · +' + STX_PTS + ' ⭐'}</small></span>${sv != null ? '<span class="st-done">✓</span>' : '<span class="st-new">חדש</span>'}</button>`; })() : ''}${lk && g.i === curSt + 1 ? '<p class="muted small stg-lk">ייפתח כשתסיימי את השלב הקודם</p>' : ''}${show ? catCards(g) : ''}</section>`; };
+    return `<section class="stg ${d ? 'ok' : c ? 'cur' : 'lk'}">${d ? `<button class="stg-hb" data-act="bstg" data-i="${g.i}" aria-expanded="${!!open[g.i]}">${head}</button>` : head}${d ? (bid === 3 ? stx3For(g.i) : (STEXT[bid] || [])[g.i] ? [g.i] : []).map(ti => { const sv = (P.stx || {})[stxKey(bid, ti)]; return `<button class="st-bonus" data-act="stopen" data-b="${bid}" data-gi="${ti}"><span aria-hidden="true">📖</span><span><b>טקסט בונוס</b><small>${sv != null ? 'נקרא · ' + Math.round(sv * 5) + '/5' : 'קריאה קצרה עם מילים מהשלב · +' + STX_PTS + ' ⭐'}</small></span>${sv != null ? '<span class="st-done">✓</span>' : '<span class="st-new">חדש</span>'}</button>`; }).join('') : ''}${lk && g.i === curSt + 1 ? '<p class="muted small stg-lk">ייפתח כשתסיימי את השלב הקודם</p>' : ''}${show ? catCards(g) : ''}</section>`; };
   return party + [...new Set(SG.map(g => g.sec))].map(sec => { const gs = SG.filter(g => g.sec === sec), sd = gs.filter(g => bStgDone(g, r)).length;
-    return `${sec ? `<h2 class="h2 bsec"><b class="en" dir="ltr">${esc(sec)}</b> ${(() => { const n = gs.reduce((a, g) => a + g.sets.reduce((b, i) => b + B.sets[i].filter(bKnown).length, 0), 0); return n ? `<small class="muted">${n} מילים נלמדו</small>` : ''; })()}</h2>` : ''}<div class="stgs">${gs.map(stage).join('')}</div>`; }).join('');
+    return `${sec ? `<h2 class="h2 bsec"><b class="en" dir="ltr">${esc(sec)}</b>${bid === 3 && sec === 'Core 2' ? '<span class="chip nt">✗ לא בבגרות Module E השנה</span>' : ''} ${(() => { const n = gs.reduce((a, g) => a + g.sets.reduce((b, i) => b + B.sets[i].filter(bKnown).length, 0), 0); return n ? `<small class="muted">${n} מילים נלמדו</small>` : ''; })()}</h2>` : ''}<div class="stgs">${gs.map(stage).join('')}</div>`; }).join('');
 }
 
 VIEWS.band = () => {
@@ -19412,7 +19465,7 @@ VIEWS.band = () => {
   <section class="block"><div class="btabs" role="tablist">${BANDS.map(x => `<button role="tab" aria-selected="${x.id === bid}" class="${x.id === bid ? 'on' : ''}" data-act="btab" data-b="${x.id}"><b class="en">${x.name}</b><small>${x.he}${(() => { const n = x.words.filter(bKnown).length; return n ? ` · ${n} נלמדו` : ''; })()}</small></button>`).join('')}</div></section>
   <section class="block card bsum"><div class="bsum-n"><b>${bStages(B).filter(x => bStgDone(x, r)).length}</b><span>שלבים הושלמו</span></div><div class="bsum-n"><b>${kn}</b><span>מילים נלמדו</span></div>
     <div class="bsum-b">${cur >= 0 ? `<button class="btn" data-act="bset" data-b="${bid}" data-i="${cur}">${done || r[cur] != null ? 'להמשיך' : 'להתחיל'}: ${esc(bSetName(B, cur))}</button>` : '<span class="chip ok">כל הסטים הושלמו!</span>'}${due ? `<button class="btn soft" data-act="bdue" data-b="${bid}">חזרה · ${due}</button>` : ''}${Object.keys(r).length ? `<button class="btn ghost" data-act="bquick" data-b="${bid}">בוחן מהיר</button>` : ''}</div></section>
-  ${isHS() && BLX.length && BMOD[bagMod()].bands.includes(3) && bid === 3 ? `<section class="block"><h2 class="h2">📚 רשימות מילים למבחן</h2>${listRows()}</section>` : ''}
+  ${bid === 3 && BLX.length ? `<section class="block b3core"><h2 class="h2 bsec"><b class="en" dir="ltr">Core 1</b><span class="chip ok">✓ בבגרות Module E</span></h2><p class="muted small">רשימות A–D של משרד החינוך</p>${listRows()}</section>` : ''}
   ${bStageView(B, bid, r, cur)}`;
 };
 VIEWS.blist = () => {
@@ -19898,11 +19951,14 @@ function hsSeq() {
   let bs = P.yl === 5 ? [2, 3] : [1, 2];
   const res = P.diag && P.diag.res && P.diag.res.band;
   if (res && bs[0] === 1) { const a = res[1] || [], s1 = a.length ? a.filter(Boolean).length / a.length : null; if (res.skip1 || (s1 != null && s1 >= 0.67)) bs = [2, 3]; }
-  return bs.flatMap(b => BANDS[b - 1].sets.map((_, i) => [b, i]));
+  const mods = YL_MODS[P.yl] || [], seq = bs.filter(b => b < 3);
+  if (mods.includes('E')) seq.push(...BLX.map((_, j) => j + 4));
+  if (bs.includes(3) && mods.includes('G')) seq.push(3);
+  return seq.flatMap(b => BB(b).sets.map((_, i) => [b, i]));
 }
 const hsMast = () => hsSeq().filter(([b, i]) => (bSetBest(b, i) || 0) >= 0.8).length;
 const hsCur = () => hsSeq().find(([b, i]) => (bSetBest(b, i) || 0) < 0.8) || null;
-function hsWords(k) { const per = hsAcad() ? 3 : 4, sq = hsSeq().slice(0, (k + 1) * per), seen = sq.filter(([b, i]) => bSetBest(b, i) != null); return (seen.length ? seen : sq.slice(0, 1)).flatMap(([b, i]) => BANDS[b - 1].sets[i]); }
+function hsWords(k) { const per = hsAcad() ? 3 : 4, sq = hsSeq().slice(0, (k + 1) * per), seen = sq.filter(([b, i]) => bSetBest(b, i) != null); return (seen.length ? seen : sq.slice(0, 1)).flatMap(([b, i]) => BB(b).sets[i]); }
 function nodeDone(n) {
   if (P.path.done[n.key]) return true;
   if (n.t === 'bd') return hsMast() > n.id;
@@ -19944,7 +20000,7 @@ function pathInfo() {
 const pathCurrent = () => pathInfo().cur;
 const findNode = key => { const [k] = key.split(':'); return levelNodes(+k).find(n => n.key === key); };
 function nodeTitle(n) {
-  return n.t === 'bg' ? bagNodeTitle(n.id) : n.t === 'bd' ? (() => { const c = hsCur(), per = hsAcad() ? 3 : 4, first = !nodeDone(n) && [...Array(n.id).keys()].every(j => nodeDone({ t: 'bd', id: j, key: Math.floor(j / per) + ':bd:' + j })); return first && c ? BANDS[c[0] - 1].name + ' · ' + bSetName(BANDS[c[0] - 1], c[1]) : 'סט מילים ' + (n.id + 1); })() : n.t === 'st' ? 'אסטרטגיות קריאה' : n.t === 'ps' ? PASM[n.id].he : n.t === 'stage' ? 'בוחן צלילים' : n.t === 'pl' ? 'הצליל ' + uLabel(UM[n.id]) : n.t === 'sg' ? SG[n.id].name : n.t === 'ac' ? AC[n.id].name
+  return n.t === 'bg' ? bagNodeTitle(n.id) : n.t === 'bd' ? (() => { const c = hsCur(), per = hsAcad() ? 3 : 4, first = !nodeDone(n) && [...Array(n.id).keys()].every(j => nodeDone({ t: 'bd', id: j, key: Math.floor(j / per) + ':bd:' + j })); return first && c ? BB(c[0]).name + ' · ' + bSetName(BB(c[0]), c[1]) : 'סט מילים ' + (n.id + 1); })() : n.t === 'st' ? 'אסטרטגיות קריאה' : n.t === 'ps' ? PASM[n.id].he : n.t === 'stage' ? 'בוחן צלילים' : n.t === 'pl' ? 'הצליל ' + uLabel(UM[n.id]) : n.t === 'sg' ? SG[n.id].name : n.t === 'ac' ? AC[n.id].name
     : n.t === 'wr' ? 'כתיבה: ' + WRM[n.id].t : n.t === 'wt' ? 'משימת כתיבה: ' + WTM[n.id].he : n.t === 'dc' ? (n.id === 'tech' ? 'מדריך המילון' : DLM[n.id].short) : n.t === 'rd' ? TEXTS.find(t => t.id === n.id).he : n.t === 'mix' ? 'תרגול משולב' : n.t === 'rv' ? 'חזרה: צלילים ומילים' : 'בוחן סוף שלב';
 }
 const NKIND = { bg: 'בגרות', bd: 'אוצר מילים', st: 'אסטרטגיות קריאה', ps: 'קטע אקדמי', stage: 'בדיקת צלילים', pl: 'צלילים', sg: 'מילים קטנות וחשובות', ac: 'אוצר מילים אקדמי', dc: 'מילון', rd: 'קריאה', mix: 'שילוב מיומנויות', rv: 'חזרה', boss: 'בוחן', wr: 'כתיבה', wt: 'משימת כתיבה' };
@@ -20830,7 +20886,7 @@ STEXT[7] = [{"title": "A Rainy Holiday", "text": "[[Believe it or not]], our hol
 const STX_PTS = 30;
 const stxKey = (bid, gi) => bid + ':' + gi;
 function stxGrab() { if (!V.s) return; document.querySelectorAll('.st-in').forEach(i => { V.s.tr[i.dataset.k] = i.value; }); }
-function stxStageWords(bid, gi) { if (bid > 3) { const B = BB(bid); return B.sets.slice(gi * 5, gi * 5 + 5).flat(); } const B = BANDS[bid - 1], g = bStages(B)[gi]; return g ? g.sets.flatMap(i => B.sets[i]) : []; }
+function stxStageWords(bid, gi) { if (bid === 3) return b3OldStage(gi); if (bid > 3) { const B = BB(bid); return B.sets.slice(gi * 5, gi * 5 + 5).flat(); } const B = BANDS[bid - 1], g = bStages(B)[gi]; return g ? g.sets.flatMap(i => B.sets[i]) : []; }
 function stxTokens(T, mode, marked) {
   const parts = T.text.split(/(\[\[[^\]]+\]\])/);
   for (let i = 1; i < parts.length; i += 2) { const m = (parts[i + 1] || '').match(/^[.,!?;:"'’”)]+/); parts[i] = [parts[i], m ? m[0] : '']; if (m) parts[i + 1] = parts[i + 1].slice(m[0].length); }
@@ -20856,7 +20912,7 @@ VIEWS.stext = () => {
   const S = V.s || (V.s = { step: 'mark', marked: [], tr: {}, chk: false, ans: [] }), B = BB(bid), ws = stxStageWords(bid, gi);
   const wOf = k => ws.find(w => w.en.toLowerCase() === k) || B.words.find(w => w.en.toLowerCase() === k);
   const plain = T.text.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, a, b) => b || a);
-  const head = `<button class="back" data-act="go" data-v="${bid > 3 ? 'blist' : 'band'}" data-bid="${bid}">${I.arrow}<span>${B.name}</span></button><section class="block"><span class="eyebrow">טקסט בונוס · ${bid > 3 ? `סטים <bdi dir="ltr">${gi * 5 + 1}–${Math.min(B.sets.length, gi * 5 + 5)}</bdi>` : 'שלב ' + (gi + 1)} · +${STX_PTS} ⭐</span><h1 class="h1 en" dir="ltr">${esc(T.title)}</h1></section>`;
+  const head = `<button class="back" data-act="go" data-v="${bid > 3 ? 'blist' : 'band'}" data-bid="${bid}">${I.arrow}<span>${B.name}</span></button><section class="block"><span class="eyebrow">טקסט בונוס · ${bid > 3 ? `סטים <bdi dir="ltr">${gi * 5 + 1}–${Math.min(B.sets.length, gi * 5 + 5)}</bdi> · ` : bid === 3 ? '' : 'שלב ' + (gi + 1) + ' · '}+${STX_PTS} ⭐</span><h1 class="h1 en" dir="ltr">${esc(T.title)}</h1></section>`;
   let body = '';
   if (S.step === 'mark') {
     const n = S.marked.length;
@@ -21355,12 +21411,13 @@ function render(top) {
   let main;
   try { main = (P || V.name === 'profiles' || V.name === 'teacher' ? (VIEWS[V.name] || VIEWS.home)() : VIEWS.profiles()); }
   catch (e) { console.error(e); main = `<section class="block card"><p>משהו השתבש בתצוגה. חזרי לדף הבית.</p><p class="muted small" dir="ltr" style="font-size:.7em;opacity:.6">${esc(String(V && V.name) + ': ' + (e && e.message || e))}</p><button class="btn" data-act="go" data-v="home">לדף הבית</button></section>`; }
-  app.innerHTML = head + `<main class="wrap">${heSemi(main)}</main><footer class="credit"><span class="cr-logo">${POPLOGO}</span><span class="en" dir="ltr">Noa Shalom, English Instructor</span><b class="en" dir="ltr">Popcorn English</b></footer>` + (SHEET ? sheetView() : '') + (NS ? nodeSheet() : '') + (GS && P ? gameSheet() : '') + (HELP ? helpSheet() : '') + (PROF && P ? profSheet() : '');
+  app.innerHTML = head + `<main class="wrap">${heSemi(main)}</main><footer class="credit"><span class="cr-logo">${POPLOGO}</span><span class="en" dir="ltr">Noa Shalom, English Instructor</span><b class="en" dir="ltr">Popcorn English</b></footer>` + (SHEET ? sheetView() : '') + (NS ? nodeSheet() : '') + (GS && P ? gameSheet() : '') + (HELP ? helpSheet() : '') + (PROF && P ? profSheet() : '') + (ASGPOP && P ? asgPop() : '');
   const showNav = P && P.diag.done && !FOCUS.includes(V.name);
   if (P && P.bg) document.body.dataset.bg = P.bg; else delete document.body.dataset.bg;
   nav.hidden = !showNav; document.body.classList.toggle('has-nav', !!showNav);
   const NAVX = !showNav ? [] : isHS() ? (() => { const M = BMOD[bagMod()]; return [['home', 'מסלול', PIC.route], ['band', 'אוצר מילים', I.cards], ['bagrut', 'שאלוני בגרות', I.book], ...(M.wr ? [['write', 'כתיבה', PEN_IC]] : []), ...(M.dict && !P.noDict ? [['dict', 'מילון', DICT_ICON]] : []), ['games', 'משחקים', I.play]]; })() : NAV.filter(([v]) => !(v === 'dict' && P.noDict)).map(x => x[0] === 'acad' && !hsAcad() ? ['band', 'אוצר מילים', I.cap] : x);
   if (showNav) nav.innerHTML = NAVX.map(([v, l, ic]) => `<button data-act="go" data-v="${v}" class="${V.name === v || (v === 'phon' && V.name === 'unit') || (v === 'band' && V.name === 'bcards') || (v === 'bagrut' && ['bqt', 'bpaper'].includes(V.name)) || (v === 'write' && V.name === 'bwrite') || (v === 'band' && V.name === 'blist') || (v === 'read' && (V.name === 'text' || V.name === 'passage' || V.name === 'strat')) || (v === 'dict' && (V.name === 'dlesson' || V.name === 'dtech')) || (v === 'write' && (V.name === 'wrule' || V.name === 'wtask')) ? 'on' : ''}">${ic}<span>${l}</span></button>`).join('');
+  if (showNav && ASGL) { const nOpen = asgOpenL().length, hb = nav.querySelector('[data-v="home"]'); if (nOpen && hb) hb.insertAdjacentHTML('beforeend', `<span class="nav-bdg" aria-label="${nOpen} משימות להגשה">${nOpen}</span>`); }
   gApply(app); if (showNav) gApply(nav);
   if (PL.on && !document.querySelector(`.plbox[data-pid="${CSS.escape(PL.id)}"]`)) { plHalt(); PL.on = false; } plPaint();
   if (top) window.scrollTo(0, 0);
@@ -21619,7 +21676,7 @@ function tClassHtml() {
     <div class="trow"><label class="lbl" for="tadue">תאריך הגשה</label><input id="tadue" type="date" min="${today0}"></div>
     <label class="ps-tog"><input type="checkbox" id="tatest"><span>מבחן: רק הניסיון הראשון נכנס לציון</span></label>
     <button class="btn" data-act="taadd">הוספה לכיתה</button></div>
-    ${asg == null ? '<p class="muted">טוען…</p>' : asg.length ? `<ul class="tdl">${asg.map(a => `<li><span>${a.is_test ? '<b class="tbadge">מבחן</b> ' : ''}${esc(a.title)}<small class="muted"> · ${ASG_KM[a.kind] ? ASG_KM[a.kind][1] : ''}${a.due ? ' · עד ' + tFmt(a.due) : ''}</small></span><button class="btn sm ghost" data-act="tadel" data-id="${a.id}" aria-label="מחיקת המשימה">${TRASH_IC}</button></li>`).join('')}</ul>` : '<p class="muted">עוד אין משימות לכיתה הזו.</p>'}</section>`;
+    ${asg == null ? '<p class="muted">טוען…</p>' : asg.length ? `<ul class="tdl">${asg.map(a => `<li><span>${a.is_test ? '<b class="tbadge">מבחן</b> ' : ''}${esc(a.title)}<small class="muted"> · ${ASG_KM[a.kind] ? ASG_KM[a.kind][1] : ''}${a.due ? ' · עד ' + tFmt(a.due) : ''}</small></span><span class="t-conf"><label class="asg-tog" title="מבחן: רק הניסיון הראשון נכנס לציון"><input type="checkbox" data-tt="${a.id}" ${a.is_test ? 'checked' : ''}><span>מבחן</span></label><button class="btn sm ghost" data-act="tadel" data-id="${a.id}" aria-label="מחיקת המשימה">${TRASH_IC}</button></span></li>`).join('')}</ul>` : '<p class="muted">עוד אין משימות לכיתה הזו.</p>'}</section>`;
   if (asg && asg.length && TCH.grades.length) html += `<section class="block card"><h2 class="h2">ציונים</h2><div class="gscroll"><table class="gtable"><thead><tr><th>סטודנטית</th>${asg.map(a => `<th title="${esc(a.title)}">${a.is_test ? '★ ' : ''}${esc(a.title.length > 14 ? a.title.slice(0, 13) + '…' : a.title)}</th>`).join('')}<th>ממוצע</th></tr></thead><tbody>${TCH.grades.map(g => { const sc = asg.filter(a => a.kind !== 'wt' && g.asg && g.asg[a.id]).map(a => g.asg[a.id].s); return `<tr><td><button class="tlink" data-act="tcur" data-id="${g.id}"><b>${esc(g.name)}</b></button></td>${asg.map(a => `<td>${asgCell(g, a)}</td>`).join('')}<td><b>${sc.length ? Math.round(sc.reduce((x, y) => x + y, 0) / sc.length * 100) : '—'}</b></td></tr>`; }).join('')}</tbody></table></div><p class="muted small">ציון באחוזים. ★ = מבחן (הניסיון הראשון). ✓ = משימת כתיבה שהושלמה.</p><button class="btn sm" data-act="texport">${DL_IC}<span>ייצוא ציונים לקובץ</span></button></section>`;
   html += `<section class="block card"><h2 class="h2">סטודנטיות בכיתה (${studs.length})</h2><ul class="tlist">${studs.map(r => `<li><span class="avatar" aria-hidden="true">${esc((r.name || '?').trim()[0] || '?')}</span><button class="t-main tlink" data-act="tcur" data-id="${r.id}"><b>${esc(r.name)}</b><small>${r.approved ? `${I.star}${+r.stars || 0} · פעילה ${tFmt(r.updated_at)}` : '<span class="t-blocked">ממתינה או חסומה</span>'}</small></button></li>`).join('') || '<li class="muted">אין עדיין סטודנטיות.</li>'}</ul>
     ${isAdmin() && others.length ? stPick(others, 'הוספת סטודנטיות לכיתה') + '<button class="btn sm" data-act="taddst">הוספת המסומנות</button>' : ''}
@@ -21695,15 +21752,31 @@ VIEWS.teacher = () => {
 let ASGL = null, ASGAt = 0;
 async function asgFetch(force) {
   if (!CLOUD.on || !P || !P.cloud || (!force && now() - ASGAt < 60e3)) return; ASGAt = now();
-  try { ASGL = await CLOUD.rpc('my_assignments', { p_token: P.cloud }) || []; if (V.name === 'home') { const el = document.getElementById('asgcard'); if (el) el.outerHTML = asgCard(); else render(); } } catch (e) { ASGL = ASGL || []; }
+  try { ASGL = await CLOUD.rpc('my_assignments', { p_token: P.cloud }) || []; if (V.name === 'home') { const el = document.getElementById('asgcard'); if (el) el.outerHTML = asgCard(); else render(); } asgPopMaybe(); } catch (e) { ASGL = ASGL || []; }
 }
 const asgRec = a => P.asg && P.asg[a.id];
+const asgOpenL = () => (ASGL || []).filter(a => !asgRec(a)).sort((a, b) => String(a.due || '9999').localeCompare(String(b.due || '9999')));
+function asgDue(a) {
+  if (!a.due) return '';
+  const d0 = new Date(today() + 'T00:00:00'), d = new Date(a.due + 'T00:00:00'), n = Math.round((d - d0) / 864e5);
+  return n < 0 ? '<b class="asg-due late">באיחור · היה עד ' + tFmt(a.due) + '</b>' : n === 0 ? '<b class="asg-due now">להגשה היום!</b>' : n === 1 ? '<b class="asg-due now">להגשה מחר</b>' : `<b class="asg-due">להגשה עד ${['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'][d.getDay()]} ${tFmt(a.due)}</b>`;
+}
+const asgItem = a => `<li><button class="asgb2" data-act="asgopen" data-id="${a.id}" style="--cc:${esc(a.color || '#C0567F')}"><span class="asg-tx"><b>${a.is_test ? '<span class="tbadge">מבחן</span> ' : ''}${esc(a.title)}</b><small>${esc(ASG_KM[a.kind] ? ASG_KM[a.kind][1] : '')}</small>${asgDue(a)}</span><span class="asg-go">להתחיל ${I.arrow}</span></button></li>`;
 function asgCard() {
   if (!CLOUD.on || !P || !P.cloud) return '';
   asgFetch();
   if (!ASGL || !ASGL.length) return '<div id="asgcard"></div>';
-  const open = ASGL.filter(a => !asgRec(a)), done = ASGL.length - open.length;
-  return `<div id="asgcard"><section class="block card asgc"><h2 class="h2">משימות מהמורה</h2>${open.length ? `<ul class="asgl">${open.map(a => `<li><button class="asgb" data-act="asgopen" data-id="${a.id}" style="--cc:${esc(a.color || '#68489A')}"><span class="asg-t">${a.is_test ? '<b class="tbadge">מבחן</b> ' : ''}${esc(a.title)}</span><small>${esc(ASG_KM[a.kind] ? ASG_KM[a.kind][1] : '')}${a.due ? ' · עד ' + tFmt(a.due) : ''}</small>${I.arrow}</button></li>`).join('')}</ul>` : '<p class="muted">כל המשימות הושלמו. כל הכבוד!</p>'}${done ? `<p class="muted small">${done} משימות הושלמו</p>` : ''}</section></div>`;
+  const open = asgOpenL(), done = ASGL.length - open.length;
+  if (!open.length) return `<div id="asgcard"><section class="block"><div class="asg-ok">✓ כל המשימות מהמורה הוגשו${done ? ` (${done})` : ''}</div></section></div>`;
+  return `<div id="asgcard"><section class="block asg-alert" role="alert"><div class="asg-h"><span class="asg-pin" aria-hidden="true">📌</span><div><h2>${open.length === 1 ? 'יש לך משימה להגשה!' : `יש לך ${open.length} משימות להגשה!`}</h2><p>מהמורה${open[0].class_name ? ' · ' + esc(open[0].class_name) : ''}</p></div></div><ul class="asgl2">${open.map(asgItem).join('')}</ul></section></div>`;
+}
+/* pop-up on entering the app while there are open assignments (once per visit) */
+let ASGPOP = false, ASGPOP_SHOWN = false;
+function asgPopMaybe() { if (ASGPOP_SHOWN || !P || !asgOpenL().length || ['quiz', 'diagintro', 'profiles', 'teacher'].includes(V.name)) return; ASGPOP_SHOWN = true; ASGPOP = true; render(); }
+function asgPop() {
+  const open = asgOpenL();
+  if (!open.length) { ASGPOP = false; return ''; }
+  return `<div class="sheet-bg" data-act="asgpop0"></div><div class="asg-pop" role="dialog" aria-modal="true" aria-label="משימה להגשה"><span class="asg-pin big" aria-hidden="true">📌</span><h2>${open.length === 1 ? 'יש לך משימה להגשה!' : `יש לך ${open.length} משימות להגשה!`}</h2><ul class="asgl2">${open.slice(0, 3).map(asgItem).join('')}</ul><button class="btn ghost" data-act="asgpop0">אחר כך</button></div>`;
 }
 function asgOpen(a) {
   if (!a) return;
@@ -21841,6 +21914,9 @@ const ACT = {
     try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'ציונים - ' + c.name.replace(/[\\/:*?"<>|]/g, '') + ' - ' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('הקובץ ירד'); }
     catch (e) { toast('ההורדה לא הצליחה'); }
   },
+  tatest: async el => { const id = el.dataset.tt, on = el.checked, a = (TCH.asg || []).find(x => x.id === id);
+    try { await CLOUD.rpc('t_asg_set_test', { p_key: TCH.key, p_id: id, p_test: on }); if (a) a.is_test = on; toast(on ? 'המשימה הוגדרה כמבחן: מעכשיו רק הניסיון הראשון נכנס לציון' : 'המשימה הוגדרה כתרגול'); render(); }
+    catch (e) { el.checked = !on; toast(/does not exist|not find|PGRST202|404/i.test(e.message + e.status) ? 'צריך להריץ פעם אחת את הקובץ teacher-v4.sql ב־Supabase' : 'השינוי נכשל'); } },
   tadel: async el => { try { await CLOUD.rpc('t_asg_del', { p_key: TCH.key, p_id: el.dataset.id }); await tLoadClass(TCH.cview); } catch (e) { toast('המחיקה נכשלה'); } },
   tpickall: el => { const bx = [...el.closest('.spick').querySelectorAll('.spk')], on = bx.some(b => !b.checked); bx.forEach(b => b.checked = on); el.textContent = on ? 'ביטול הסימון' : 'סימון כולן'; },
   taddst: async () => { const ids = stPicked(); if (!ids.length) { toast('סמני סטודנטיות'); return; }
@@ -21858,7 +21934,8 @@ const ACT = {
     try { await CLOUD.rpc('a_teacher_pass', { p_pass: TCH.key, p_id: el.dataset.id, p_tpass: pw }); TCH.pw = null; toast('הסיסמה עודכנה'); } catch (e) { toast('העדכון נכשל'); } render(); },
   ttdel: el => { TCH.del = 't' + el.dataset.id; render(); },
   ttdel2: async el => { try { await CLOUD.rpc('a_teacher_del', { p_pass: TCH.key, p_id: el.dataset.id }); await tLoad(); TCH.del = null; toast('המורה נמחק'); } catch (e) { toast('המחיקה נכשלה'); } render(); },
-  asgopen: el => asgOpen((ASGL || []).find(a => a.id === el.dataset.id)),
+  asgopen: el => { ASGPOP = false; asgOpen((ASGL || []).find(a => a.id === el.dataset.id)); },
+  asgpop0: () => { ASGPOP = false; render(); },
   dkall: () => startDk(),
   dkthis: () => startDk(V.sum && V.sum.dk),
   clogin: async () => {
@@ -22090,7 +22167,7 @@ const ACT = {
   stqs: () => { V.s.step = 'qs'; render(); window.scrollTo({ top: 0 }); },
   stans: el => { const S = V.s, i = +el.dataset.i, j = +el.dataset.j, T = STEXT[V.bid][V.gi]; if (S.ans[i] != null) return; S.ans[i] = j; try { SFX.play(j === T.qs[i][2] ? 'ok' : 'bad'); } catch (e) { } render(); },
   stdone: () => { const S = V.s, T = STEXT[V.bid][V.gi], sc = T.qs.filter(([, , a], i) => S.ans[i] === a).length, key = stxKey(V.bid, V.gi); P.stx = P.stx || {};
-    const first = !P.stx[key]; if (first && sc >= 3) { S.pts = STX_PTS; P.stars = (P.stars || 0) + STX_PTS; } P.stx[key] = Math.max(P.stx[key] || 0, sc / T.qs.length); S.step = 'end'; save(); render(); window.scrollTo({ top: 0 }); if (sc >= 3) partyCard({ ic: '🏅', title: 'Good job!', sub: `קראת את הטקסט של ${V.bid > 3 ? 'הסטים' : 'שלב ' + (V.gi + 1)}${S.pts ? ` · +${S.pts} ⭐` : ''}` }); },
+    const first = !P.stx[key]; if (first && sc >= 3) { S.pts = STX_PTS; P.stars = (P.stars || 0) + STX_PTS; } P.stx[key] = Math.max(P.stx[key] || 0, sc / T.qs.length); S.step = 'end'; save(); render(); window.scrollTo({ top: 0 }); if (sc >= 3) partyCard({ ic: '🏅', title: 'Good job!', sub: `קראת את הטקסט${V.bid > 3 ? ' של הסטים' : V.bid === 3 ? '' : ' של שלב ' + (V.gi + 1)}${S.pts ? ` · +${S.pts} ⭐` : ''}` }); },
   stagain: () => { V.s = null; render(); window.scrollTo({ top: 0 }); },
   plplay: el => { const box = el.closest('.plbox'); plLoad(box); if (PL.on) { plHalt(); PL.on = false; plPaint(); } else { TTS.stop(); plRun(); } },
   plback: el => { const box = el.closest('.plbox'); plLoad(box); const was = PL.on; plHalt(); PL.i = Math.max(0, PL.i - 1); PL.on = false; plPaint(); if (was) plRun(); },
@@ -22201,6 +22278,7 @@ function boot() {
     if (e.target && e.target.id === 'dsearch') { const box = document.getElementById('dsug'); if (box) box.innerHTML = heSemi(dsug(e.target.value).map(k => `<button class="chipbtn en" data-act="dpickw" data-w="${k}">${k}</button>`).join('')); }
   });
   document.addEventListener('change', async e => {
+    if (e.target && e.target.dataset && e.target.dataset.tt) { ACT.tatest(e.target); return; }
     if (e.target && e.target.id === 'tmove') { const id = e.target.dataset.id, c = e.target.value || null; try { await CLOUD.rpc('t_set_class', { p_key: TCH.key, p_id: id, p_class: c }); const r = TCH.rows.find(x => x.id === id); if (r) r.class_id = c; TCH.classes = await CLOUD.rpc('t_classes', { p_key: TCH.key }) || []; toast('הכיתה עודכנה'); } catch (er) { toast('העדכון נכשל'); } render(); return; }
     if (e.target && e.target.id === 'tak') { TCH.ak = e.target.value; const keep = { due: (document.getElementById('tadue') || {}).value, test: (document.getElementById('tatest') || {}).checked }; render(); const d = document.getElementById('tadue'), t = document.getElementById('tatest'); if (d) d.value = keep.due || ''; if (t) t.checked = !!keep.test; return; }
     if (e.target && e.target.dataset && e.target.dataset.wcfile) { const S = wcState(e.target.dataset.wcfile); S.files = [...e.target.files].slice(0, 4); S.err = ''; render(); return; }
