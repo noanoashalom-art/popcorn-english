@@ -1,4 +1,4 @@
--- Popcorn English · class code = entry without waiting for the teacher; join a class any time; switch an assignment to a test
+-- Popcorn English · class code = entry without waiting; join a class any time; assignment → test; forgotten code (PIN) reset
 -- Run AFTER teacher-v3.sql. Paste the whole file in Supabase: SQL Editor → New query → Run. Safe to run again.
 
 -- sign-up with a correct class code: approved at once and logged in. Without a code: waits for the teacher, as before.
@@ -55,3 +55,43 @@ grant execute on function public.sign_up(text, text, text) to anon, authenticate
 grant execute on function public.join_class(uuid, text) to anon, authenticated;
 grant execute on function public.my_class(uuid) to anon, authenticated;
 grant execute on function public.t_asg_set_test(text, uuid, boolean) to anon, authenticated;
+
+-- ===== forgotten code (PIN): the student asks, the teacher sets a new one =====
+alter table public.students add column if not exists pin_req timestamptz;
+
+-- student: "I forgot my code" (says nothing about whether the nickname exists)
+create or replace function public.pin_help(p_name text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  update students set pin_req = now() where name_key = lower(btrim(p_name)) and (pin_req is null or pin_req < now() - interval '1 minute');
+  perform pg_sleep(0.3);
+end $$;
+
+-- teacher: set a new 4-digit code for a student in her class
+create or replace function public.t_set_pin(p_key text, p_id uuid, p_pin text) returns void
+language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if not k_student_ok(p_key, p_id) then raise exception 'no_access'; end if;
+  if p_pin !~ '^[0-9]{4}$' then raise exception 'bad_pin'; end if;
+  update students set pin_hash = crypt(p_pin, gen_salt('bf')), pin_req = null where id = p_id;
+end $$;
+
+-- the student list now also says who asked for a new code
+drop function if exists public.t_students(text);
+create function public.t_students(p_key text)
+returns table(id uuid, name text, stars int, level int, approved boolean, class_id uuid, created_at timestamptz, updated_at timestamptz, pin_req timestamptz)
+language plpgsql security definer set search_path = public as $$
+declare r record;
+begin
+  select * into r from k_role(p_key);
+  return query select s.id, s.name, s.stars, s.level, s.approved, s.class_id, s.created_at, s.updated_at, s.pin_req from students s
+    where r.role = 'admin' or s.class_id in (select c.id from classes c where c.teacher_id = r.tid)
+    order by s.approved, s.name_key;
+end $$;
+
+revoke all on function public.pin_help(text) from public;
+revoke all on function public.t_set_pin(text, uuid, text) from public;
+revoke all on function public.t_students(text) from public;
+grant execute on function public.pin_help(text) to anon, authenticated;
+grant execute on function public.t_set_pin(text, uuid, text) to anon, authenticated;
+grant execute on function public.t_students(text) to anon, authenticated;
