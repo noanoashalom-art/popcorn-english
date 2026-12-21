@@ -1035,6 +1035,8 @@ button.dk.chosen{background:var(--plum);color:var(--on-plum);border-style:solid;
 .dupg{border:1px solid var(--line);border-radius:14px;padding:4px 8px;margin:8px 0}.dupg .dup-k b{color:var(--good)}.dupg .dup-x{opacity:.95}
 .asg-tog input.tries,input.tries{width:3.6em;height:auto;accent-color:auto;padding:4px 6px;border:2px solid var(--line);border-radius:10px;font:inherit;text-align:center;background:var(--surface);color:var(--ink)}#tatries{width:8em;padding:9px 12px}
 .g-ex{font-size:.8rem;font-weight:600;color:#68489A;background:#EEE6F8;border-radius:999px;padding:1px 8px}.tex{margin-top:12px}.tex .h3{margin:0 0 4px;font-size:1rem}
+.tbadge.hw{background:#E3F1EA;color:#2E7D5B}.tbadge.quiz{background:#FDE8EE;color:#AE3858}.tbadge.me{background:#EEE6F8;color:#68489A;margin-inline-start:4px}.asg-badges{display:flex;flex-wrap:wrap;gap:4px}.tatype{display:inline-flex}.tatype label{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;cursor:pointer}.tatype input{accent-color:#68489A}
+body.notts .spk,body.notts .plbox,body.notts .pl-play,body.notts [data-act=say],body.notts [data-act=aplay]{display:none!important}.tbadge.opt{background:var(--sunk);color:var(--muted)}.asg-badges .tbadge{display:inline-flex;align-items:center;width:auto;height:auto;min-height:0;padding:2px 8px;border-radius:999px;font-size:.75rem;line-height:1.4;white-space:nowrap}.taopts{display:flex;flex-wrap:wrap;gap:6px 16px}
 .asg-tog{display:inline-flex;align-items:center;gap:4px;font-size:.85rem;padding:4px 10px;border-radius:999px;background:var(--sunk);cursor:pointer}.asg-tog input{width:16px;height:16px;accent-color:#C0567F}
 .asgl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.asgb{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);border-inline-start:6px solid var(--cc);background:var(--surface);font:inherit;color:inherit;text-align:start;cursor:pointer}.asgb small{grid-column:1;color:var(--muted)}.asgb svg{grid-row:1/span 2;grid-column:2;width:18px;height:18px;color:var(--muted)}
 .tstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tst{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}.tst b{font-size:1.4rem;color:var(--plum)}.tst span{font-weight:600}.tst small{color:var(--muted)}
@@ -1852,7 +1854,7 @@ const TTS = {
     this.showStop(false);
   },
   say(t, slowOne, el, retry) {
-    if (!t) return;
+    if (!t || (typeof NOTTS !== 'undefined' && NOTTS)) return;
     if (typeof PL !== 'undefined' && PL.on) { plHalt(); PL.on = false; plPaint(); }
     const isLong = String(t).trim().length > 60; if (isLong) this.showStop(true); else if (this.long) this.showStop(false);
     /* wait (briefly) to learn whether the Claude voices are available, so the first taps don't use a different voice */
@@ -18482,7 +18484,7 @@ const mixIn = (qs, extra) => { const a = [...qs]; extra.forEach(q => a.splice(1 
 /* ===================== QUIZ RUNNER ===================== */
 let Q = null;
 function arraySrc(qs) {
-  let i = 0; const arr = qs.filter(Boolean);
+  let i = 0; const arr = qs.filter(q => q && !(NOTTS && (q.audio || q.t === "listen")));
   return {
     next() { return i < arr.length ? arr[i++] : null; },
     onAnswer(q, ok) { if (!ok && !EXAM && i < arr.length && q.variant && !q.isVar && q.t !== 'info') { try { const v = q.variant(); if (v) { v.isVar = true; arr.push(v); } } catch (e) { } } },
@@ -20974,6 +20976,7 @@ function plSpeakOne(txt) {
 }
 function plHalt() { PL.tok++; try { if (TTS.cl && TTS.cl.stop) TTS.cl.stop(); } catch (e) { } try { if (TTS.ok) speechSynthesis.cancel(); } catch (e) { } }
 async function plRun() {
+  if (NOTTS) { PL.on = false; return; }
   const my = ++PL.tok; PL.on = true; plPaint();
   while (PL.on && my === PL.tok && PL.i < PL.s.length) { await plSpeakOne(PL.s[PL.i]); if (my !== PL.tok || !PL.on) return; if (PL.i < PL.s.length - 1) { PL.i++; plPaint(); } else { PL.i = PL.s.length; break; } }
   if (my === PL.tok) { PL.on = false; if (PL.i >= PL.s.length) PL.i = 0; plPaint(); }
@@ -21431,7 +21434,7 @@ const genderCard = () => { const t = trackCard(); if (t) return t; const [f, m] 
 /* Hebrew meanings are shown with commas, never semicolons */
 const heSemi = h => String(h).replace(/([\u05D0-\u05EA)\-'"׳״])\s*;\s*(?=[\u05D0-\u05EA(])/g, '$1, ');
 function render(top) {
-  const app = document.getElementById('app'), nav = document.getElementById('nav');
+  const app = document.getElementById('app'), nav = document.getElementById('nav'); document.body.classList.toggle('notts', !!NOTTS);
   const head = `<header class="top"><div class="brand">${V.name === 'diagintro' || V.name === 'profiles' || !P ? '' : `<span class="logo">${POPLOGO}</span>`}<span class="brand-t"><b class="en">Popcorn English</b><small>${isHS() ? 'קריאה באנגלית' : 'קריאה אקדמית'}</small></span></div><div class="top-r">${P ? `${V.name === 'quiz' ? `<span class="starchip" title="הכוכבים שלך">${I.star}<b>${P.stars || 0}</b></span>` : `<button class="starchip" data-act="go" data-v="lb" title="לוח המובילות">${I.star}<b>${P.stars || 0}</b></button>`}<button class="slowt ${SLOW ? 'on' : ''}" data-act="slow" aria-pressed="${SLOW}">${SLOW ? I.check : TURTLE}<span>שמיעה איטית</span></button><button class="who" data-act="prof" title="הפרופיל שלי" aria-label="הפרופיל שלי"><span class="avatar sm" aria-hidden="true">${esc(P.name.trim()[0] || '?')}</span><span class="who-n">${esc(P.name)}</span></button>` : ''}${cloudBadge()}<button class="helpbtn" data-act="help" aria-label="עזרה">?</button></div></header>`;
   let main;
   try { main = (P || V.name === 'profiles' || V.name === 'teacher' ? (VIEWS[V.name] || VIEWS.home)() : VIEWS.profiles()); }
@@ -21685,7 +21688,8 @@ async function tLoadClass(id) {
   catch (e) { TCH.asg = []; toast('לא הצלחתי לטעון את הכיתה'); }
   render();
 }
-const asgCell = (g, a) => { if (TCH.exs.has(a.id + ':' + g.id)) return '<span class="g-ex">פטורה</span>'; const r = g.asg && g.asg[a.id]; if (!r) return '<span class="muted">—</span>'; if (a.kind === 'wt') return '✓'; return `<b class="${r.s >= 0.8 ? 'g-ok' : r.s >= 0.6 ? 'g-mid' : 'g-low'}">${Math.round(r.s * 100)}</b>`; };
+const asgBadge = a => a.is_test ? '<b class="tbadge quiz">⏱ בוחן</b>' : '<b class="tbadge hw">📝 שיעורי בית</b>';
+const asgCell = (g, a) => { if (a.student_id && a.student_id !== g.id) return '<span class="muted">·</span>'; if (TCH.exs.has(a.id + ':' + g.id)) return '<span class="g-ex">פטורה</span>'; const r = g.asg && g.asg[a.id]; if (!r) return '<span class="muted">—</span>'; if (a.kind === 'wt') return '✓'; return `<b class="${r.s >= 0.8 ? 'g-ok' : r.s >= 0.6 ? 'g-mid' : 'g-low'}">${Math.round(r.s * 100)}</b>`; };
 function tClassHtml() {
   const c = tCls(TCH.cview); if (!c) { TCH.cview = null; return VIEWS.teacher(); }
   const back = `<button class="back" data-act="tcv0">${I.arrow}<span>כל הכיתות</span></button>`;
@@ -21701,11 +21705,14 @@ function tClassHtml() {
     <div class="asgform"><label class="lbl" for="tak">סוג</label><select id="tak" class="tsel">${ASG_KINDS.map(([k, l]) => `<option value="${k}" ${k === K[0] ? 'selected' : ''}>${l}</option>`).join('')}</select>
     <label class="lbl" for="taref">מה</label><select id="taref" class="tsel">${items.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select>
     <div class="trow"><label class="lbl" for="tadue">תאריך הגשה</label><input id="tadue" type="date" min="${today0}"></div>
-    <label class="ps-tog"><input type="checkbox" id="tatest"><span>מבחן: בלי תרגום, רמזים ושאלות חוזרות</span></label>
+    <div class="trow"><span class="lbl">סוג המטלה</span><div class="seg g-keep tatype"><label><input type="radio" name="tatype" id="tahw" checked><span>📝 שיעורי בית</span></label><label><input type="radio" name="tatype" id="tatest"><span>⏱ בוחן</span></label></div></div>
+    <p class="muted small">בוחן: בלי רמזים ושאלות חוזרות.</p>
+    <div class="trow taopts"><label class="ps-tog"><input type="checkbox" id="tatr"><span>עם תרגום</span></label><label class="ps-tog"><input type="checkbox" id="tatts" checked><span>עם הקראה 🔊</span></label></div>
+    <div class="trow"><label class="lbl" for="tastud">למי</label><select id="tastud" class="tsel"><option value="">כל הכיתה</option>${(TCH.grades || []).map(g => `<option value="${g.id}">רק ל־${esc(g.name)}</option>`).join('')}</select></div>
     <div class="trow"><label class="lbl" for="tatries">מספר הגשות</label><input id="tatries" class="tries" type="number" min="1" max="20" inputmode="numeric" placeholder="ללא הגבלה"></div>
     <button class="btn" data-act="taadd">הוספה לכיתה</button></div>
-    ${asg == null ? '<p class="muted">טוען…</p>' : asg.length ? `<ul class="tdl">${asg.map(a => `<li><span>${a.is_test ? '<b class="tbadge">מבחן</b> ' : ''}${esc(a.title)}<small class="muted"> · ${ASG_KM[a.kind] ? ASG_KM[a.kind][1] : ''}${a.due ? ' · עד ' + tFmt(a.due) : ''}</small></span><span class="t-conf"><label class="asg-tog tr-tog" title="מספר הגשות (ריק = ללא הגבלה)"><input type="number" class="tries" min="1" max="20" data-ttr="${a.id}" value="${a.max_tries || ''}" placeholder="∞" aria-label="מספר הגשות"><span>הגשות</span></label><label class="asg-tog" title="מבחן: בלי תרגום, רמזים ושאלות חוזרות"><input type="checkbox" data-tt="${a.id}" ${a.is_test ? 'checked' : ''}><span>מבחן</span></label>${TCH.adel === a.id ? `<button class="btn sm danger" data-act="tadel" data-id="${a.id}">למחוק לכל הכיתה</button><button class="btn sm ghost" data-act="tadel0">ביטול</button>` : `<button class="btn sm ghost" data-act="tadel1" data-id="${a.id}" aria-label="מחיקת המשימה">${TRASH_IC}</button>`}</span></li>`).join('')}</ul>` : '<p class="muted">עוד אין משימות לכיתה הזו.</p>'}</section>`;
-  if (asg && asg.length && TCH.grades.length) html += `<section class="block card"><h2 class="h2">ציונים</h2><div class="gscroll"><table class="gtable"><thead><tr><th>סטודנטית</th>${asg.map(a => `<th title="${esc(a.title)}">${a.is_test ? '★ ' : ''}${esc(a.title.length > 14 ? a.title.slice(0, 13) + '…' : a.title)}</th>`).join('')}<th>ממוצע</th></tr></thead><tbody>${TCH.grades.map(g => { const sc = asg.filter(a => a.kind !== 'wt' && g.asg && g.asg[a.id]).map(a => g.asg[a.id].s); return `<tr><td><button class="tlink" data-act="tcur" data-id="${g.id}"><b>${esc(g.name)}</b></button></td>${asg.map(a => `<td>${asgCell(g, a)}</td>`).join('')}<td><b>${sc.length ? Math.round(sc.reduce((x, y) => x + y, 0) / sc.length * 100) : '—'}</b></td></tr>`; }).join('')}</tbody></table></div><p class="muted small">ציון באחוזים: הציון הטוב ביותר מתוך ההגשות. ★ = מבחן. ✓ = משימת כתיבה שהושלמה. פטורה = לא צריכה להגיש.</p><button class="btn sm" data-act="texport">${DL_IC}<span>ייצוא ציונים לקובץ</span></button></section>`;
+    ${asg == null ? '<p class="muted">טוען…</p>' : asg.length ? `<ul class="tdl">${asg.map(a => `<li><span>${asgBadge(a)} ${esc(a.title)}<small class="muted"> · ${a.student_id ? '👤 רק ל־' + esc(((TCH.grades || []).find(g => g.id === a.student_id) || {}).name || 'סטודנטית אחת') + ' · ' : ''}${ASG_KM[a.kind] ? ASG_KM[a.kind][1] : ''}${a.due ? ' · עד ' + tFmt(a.due) : ''}</small></span><span class="t-conf"><label class="asg-tog tr-tog" title="מספר הגשות (ריק = ללא הגבלה)"><input type="number" class="tries" min="1" max="20" data-ttr="${a.id}" value="${a.max_tries || ''}" placeholder="∞" aria-label="מספר הגשות"><span>הגשות</span></label><label class="asg-tog" title="בוחן: בלי רמזים ושאלות חוזרות"><input type="checkbox" data-tt="${a.id}" ${a.is_test ? 'checked' : ''}><span>בוחן</span></label><label class="asg-tog" title="תרגום מותר"><input type="checkbox" data-tro="${a.id}" ${a.no_tr === false ? 'checked' : ''}><span>תרגום</span></label><label class="asg-tog" title="הקראה מותרת"><input type="checkbox" data-tto="${a.id}" ${a.no_tts ? '' : 'checked'}><span>הקראה</span></label>${TCH.adel === a.id ? `<button class="btn sm danger" data-act="tadel" data-id="${a.id}">למחוק לכל הכיתה</button><button class="btn sm ghost" data-act="tadel0">ביטול</button>` : `<button class="btn sm ghost" data-act="tadel1" data-id="${a.id}" aria-label="מחיקת המשימה">${TRASH_IC}</button>`}</span></li>`).join('')}</ul>` : '<p class="muted">עוד אין משימות לכיתה הזו.</p>'}</section>`;
+  if (asg && asg.length && TCH.grades.length) html += `<section class="block card"><h2 class="h2">ציונים</h2><div class="gscroll"><table class="gtable"><thead><tr><th>סטודנטית</th>${asg.map(a => `<th title="${esc(a.title)}">${a.is_test ? '★ ' : ''}${esc(a.title.length > 14 ? a.title.slice(0, 13) + '…' : a.title)}</th>`).join('')}<th>ממוצע</th></tr></thead><tbody>${TCH.grades.map(g => { const sc = asg.filter(a => a.kind !== 'wt' && g.asg && g.asg[a.id]).map(a => g.asg[a.id].s); return `<tr><td><button class="tlink" data-act="tcur" data-id="${g.id}"><b>${esc(g.name)}</b></button></td>${asg.map(a => `<td>${asgCell(g, a)}</td>`).join('')}<td><b>${sc.length ? Math.round(sc.reduce((x, y) => x + y, 0) / sc.length * 100) : '—'}</b></td></tr>`; }).join('')}</tbody></table></div><p class="muted small">ציון באחוזים: הציון הטוב ביותר מתוך ההגשות. ★ = בוחן. · = מטלה אישית של סטודנטית אחרת. ✓ = משימת כתיבה שהושלמה. פטורה = לא צריכה להגיש.</p><button class="btn sm" data-act="texport">${DL_IC}<span>ייצוא ציונים לקובץ</span></button></section>`;
   html += `<section class="block card"><h2 class="h2">סטודנטיות בכיתה (${studs.length})</h2><ul class="tlist">${studs.map(r => `<li><span class="avatar" aria-hidden="true">${esc((r.name || '?').trim()[0] || '?')}</span><button class="t-main tlink" data-act="tcur" data-id="${r.id}"><b>${esc(r.name)}</b><small>${r.approved ? `${I.star}${+r.stars || 0} · פעילה ${tFmt(r.updated_at)}` : '<span class="t-blocked">ממתינה או חסומה</span>'}</small></button></li>`).join('') || '<li class="muted">אין עדיין סטודנטיות.</li>'}</ul>
     ${isAdmin() && others.length ? stPick(others, 'הוספת סטודנטיות לכיתה') + '<button class="btn sm" data-act="taddst">הוספת המסומנות</button>' : ''}
     ${!isAdmin() ? '<p class="muted small">סטודנטיות מצטרפות עם קוד הכיתה, ואת מאשרת אותן בלשונית "ממתינות לאישור".</p>' : ''}</section>`;
@@ -21749,7 +21756,7 @@ function tStudentHtml() {
   }
   const canDel = isAdmin() || (!r.approved && r.updated_at === r.created_at);
   return head + out + `<section class="block card"><div class="btns">${r.approved ? `<button class="btn ghost" data-act="tappr" data-id="${r.id}" data-ok="0">חסימת גישה</button>` : `<button class="btn" data-act="tappr" data-id="${r.id}" data-ok="1">אישור גישה</button>`}${canDel ? `<button class="btn danger-solid" data-act="tdel" data-id="${r.id}">מחיקת החשבון</button>` : ''}</div>
-    ${TCH.sasg && TCH.sasg.length ? `<div class="tex"><h3 class="h3">מטלות הכיתה</h3><ul class="tdl">${TCH.sasg.map(a => { const ex = TCH.exs.has(a.id + ':' + r.id); return `<li><span>${a.is_test ? '<b class="tbadge">מבחן</b> ' : ''}${esc(a.title)}${ex ? ' <span class="g-ex">פטורה</span>' : ''}</span><label class="asg-tog"><input type="checkbox" data-tex="${a.id}" data-sid="${r.id}" ${ex ? 'checked' : ''}><span>פטורה</span></label></li>`; }).join('')}</ul><p class="muted small">מטלה שסומנה "פטורה" לא תופיע אצל הסטודנטית.</p></div>` : ''}
+    ${TCH.sasg && TCH.sasg.length ? `<div class="tex"><h3 class="h3">מטלות הכיתה</h3><ul class="tdl">${TCH.sasg.filter(a => !a.student_id || a.student_id === r.id).map(a => { const ex = TCH.exs.has(a.id + ':' + r.id); return `<li><span>${a.is_test ? '<b class="tbadge">מבחן</b> ' : ''}${esc(a.title)}${ex ? ' <span class="g-ex">פטורה</span>' : ''}</span><label class="asg-tog"><input type="checkbox" data-tex="${a.id}" data-sid="${r.id}" ${ex ? 'checked' : ''}><span>פטורה</span></label></li>`; }).join('')}</ul><p class="muted small">מטלה שסומנה "פטורה" לא תופיע אצל הסטודנטית.</p></div>` : ''}
     <div class="tpin${r.pin_req ? ' req' : ''}">${r.pin_req ? '<p><b>🔑 ביקשה קוד חדש</b> · ' + tFmt(r.pin_req) + '</p>' : ''}<label class="lbl" for="tpin">קוד אישי חדש (4 ספרות)</label><div class="cj-in"><input id="tpin" class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••"><button class="btn sm" data-act="tsetpin" data-id="${r.id}">קביעת קוד</button></div><p class="muted small">אחרי השמירה, אמרי לתלמידה את הקוד החדש.</p></div>
     ${TCH.classes.length ? `<label class="lbl" for="tmove">כיתה</label><select id="tmove" class="tsel" data-id="${r.id}">${isAdmin() ? '<option value="">בלי כיתה</option>' : ''}${TCH.classes.map(c => `<option value="${c.id}" ${c.id === r.class_id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>` : ''}
     ${TCH.del === r.id ? `<div class="confirm" role="alert"><p>למחוק את ${esc(r.name)} לצמיתות? כל ההתקדמות תימחק.</p><div class="btns"><button class="btn danger-solid" data-act="tdel2" data-id="${r.id}">כן, למחוק</button><button class="btn ghost" data-act="tdel0">ביטול</button></div></div>` : ''}</section>`;
@@ -21792,7 +21799,7 @@ function asgDue(a) {
   const d0 = new Date(today() + 'T00:00:00'), d = new Date(a.due + 'T00:00:00'), n = Math.round((d - d0) / 864e5);
   return n < 0 ? '<b class="asg-due late">באיחור · היה עד ' + tFmt(a.due) + '</b>' : n === 0 ? '<b class="asg-due now">להגשה היום!</b>' : n === 1 ? '<b class="asg-due now">להגשה מחר</b>' : `<b class="asg-due">להגשה עד ${['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'][d.getDay()]} ${tFmt(a.due)}</b>`;
 }
-const asgItem = a => `<li><button class="asgb2" data-act="asgopen" data-id="${a.id}" style="--cc:${esc(a.color || '#C0567F')}"><span class="asg-tx"><b>${a.is_test ? '<span class="tbadge">מבחן</span> ' : ''}${esc(a.title)}</b><small>${esc(ASG_KM[a.kind] ? ASG_KM[a.kind][1] : '')}${a.max_tries ? ` · ${a.max_tries === 1 ? 'הגשה אחת' : `${asgLeft(a)} מתוך ${a.max_tries} הגשות`}` : ''}</small>${asgDue(a)}</span><span class="asg-go">להתחיל ${I.arrow}</span></button></li>`;
+const asgItem = a => `<li><button class="asgb2" data-act="asgopen" data-id="${a.id}" style="--cc:${esc(a.color || '#C0567F')}"><span class="asg-tx"><span class="asg-badges">${asgBadge(a)}${a.personal ? '<span class="tbadge me">👤 אישית בשבילך</span>' : ''}${asgNoTr(a) ? '<span class="tbadge opt">בלי תרגום</span>' : ''}${a.no_tts ? '<span class="tbadge opt">בלי הקראה</span>' : ''}</span><b>${esc(a.title)}</b><small>${esc(ASG_KM[a.kind] ? ASG_KM[a.kind][1] : '')}${a.max_tries ? ` · ${a.max_tries === 1 ? 'הגשה אחת' : `${asgLeft(a)} מתוך ${a.max_tries} הגשות`}` : ''}</small>${asgDue(a)}</span><span class="asg-go">להתחיל ${I.arrow}</span></button></li>`;
 const asgFinCard = () => `<section class="block asg-fin" role="status"><span class="asg-fin-i" aria-hidden="true">🎉</span><div><h2>סיימת את המטלות שהמורה הקצתה לך!</h2><p>כל שאר התרגולים באפליקציה הם תרגול רשות, לא מטלות.</p></div></section>`;
 /* admin: accounts that look like the same person (same name, ignoring case, spaces, digits and marks) */
 const dupKey = n => String(n || '').toLowerCase().replace(/[ךםןףץ]/g, c => 'כמנפצ'['ךםןףץ'.indexOf(c)]).replace(/[^a-z\u05d0-\u05ea]/g, '');
@@ -21829,7 +21836,7 @@ function asgOpen(a) {
   if (!left) { toast(`ניצלת את כל ההגשות (${a.max_tries}). אפשר לתרגל שוב, אבל הציון לא ישתנה.`); }
   else if (a.max_tries) toast(`${t ? 'מבחן · ' : ''}${left === 1 ? 'זו ההגשה האחרונה שלך' : `נותרו לך ${left} הגשות`}`);
   else if (t) toast('מבחן: בלי תרגום ורמזים');
-  NOTR = t || a.kind === 'rd' || a.kind === 'ps'; EXAM = !!t;
+  NOTR = asgNoTr(a); EXAM = !!t; NOTTS = !!a.no_tts;
   if (a.kind === 'rd') { if (t) startReading(r); else go('text', { id: r, tr: {} }); }
   else if (a.kind === 'ps') { if (t) startPasComp(r); else go('passage', { id: r }); }
   else if (a.kind === 'band') { const [b, s] = r.split(':').map(Number); if (t) startBandQuiz(b, s); else startBandSet(b, s); }
@@ -21866,9 +21873,11 @@ function sheetView() {
     <p class="he-mean">${SHEET.he ? esc(SHEET.he) : '<span class="muted">אין תרגום שמור למילה הזאת. נסי לנחש מההקשר.</span>'}</p><button class="btn ghost" data-act="sheet-close">סגירה</button></div>`;
 }
 function toast(m) { const t = document.getElementById('toast'); if (!t) return; t.textContent = gT(m); t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
-let NOTR = false, EXAM = false;
-const asgTextRef = id => !!(ASGL && ASGL.some(a => (a.kind === 'rd' || a.kind === 'ps') && a.ref === id));
-function go(v, extra = {}) { if (TTS.long) TTS.stop(); if ((NOTR || EXAM) && !['text', 'passage', 'quiz', 'qdone', 'strat'].includes(v)) NOTR = EXAM = false; if ((v === 'text' || v === 'passage') && asgTextRef(extra.id)) NOTR = true; V = { name: v, ...extra }; render(true); }
+let NOTR = false, EXAM = false, NOTTS = false;
+const asgTextA = id => ASGL && (ASGL.find(a => a.id === ASG_CUR && a.ref === id) || ASGL.find(a => (a.kind === 'rd' || a.kind === 'ps') && a.ref === id));
+const asgNoTr = a => a.no_tr != null ? !!a.no_tr : (!!a.is_test || a.kind === 'rd' || a.kind === 'ps');
+const asgTextRef = id => { const a = asgTextA(id); if (a) NOTTS = !!a.no_tts; return !!(a && asgNoTr(a)); };
+function go(v, extra = {}) { if (TTS.long) TTS.stop(); if ((NOTR || EXAM || NOTTS) && !['text', 'passage', 'quiz', 'qdone', 'strat'].includes(v)) NOTR = EXAM = NOTTS = false; if ((v === 'text' || v === 'passage') && asgTextRef(extra.id)) NOTR = true; V = { name: v, ...extra }; render(true); }
 
 const ACT = {
   say: el => TTS.say(el.dataset.t, el.dataset.s === '1', el.closest('[data-hl]') || el),
@@ -21957,15 +21966,17 @@ const ACT = {
   },
   tcopy: el => { const t = el.dataset.t; try { navigator.clipboard.writeText(t).then(() => toast('הקוד הועתק: ' + t), () => toast('הקוד: ' + t)); } catch (e) { toast('הקוד: ' + t); } },
   taadd: async () => {
-    const k = document.getElementById('tak').value, ref = document.getElementById('taref').value, due = document.getElementById('tadue').value || null, test = document.getElementById('tatest').checked, tr = parseInt(document.getElementById('tatries').value, 10) || null;
+    const k = document.getElementById('tak').value, ref = document.getElementById('taref').value, due = document.getElementById('tadue').value || null, test = document.getElementById('tatest').checked, tr = parseInt(document.getElementById('tatries').value, 10) || null, st = (document.getElementById('tastud') || {}).value || null, noTr = !document.getElementById('tatr').checked, noTts = !document.getElementById('tatts').checked;
     const item = (ASG_KM[k][2]().find(x => x[0] === ref) || [ref, ref])[1];
-    try { await CLOUD.rpc('t_asg_add', { p_key: TCH.key, p_class: TCH.cview, p_kind: k, p_ref: ref, p_title: item, p_due: due, p_test: test, ...(tr ? { p_tries: tr } : {}) }); toast(test ? 'המבחן נוסף' : 'המשימה נוספה'); await tLoadClass(TCH.cview); }
-    catch (e) { toast('ההוספה נכשלה. נסי שוב.'); }
+    const base = { p_key: TCH.key, p_class: TCH.cview, p_kind: k, p_ref: ref, p_title: item, p_due: due, p_test: test, ...(tr ? { p_tries: tr } : {}) };
+    try { try { await CLOUD.rpc('t_asg_add', { ...base, ...(st ? { p_student: st } : {}), p_no_tr: noTr, p_no_tts: noTts }); }
+      catch (e0) { if (st || !/PGRST202|Could not find|function/.test(e0.message)) throw e0; await CLOUD.rpc('t_asg_add', base); toast('נוספה. כדי לבחור תרגום והקראה צריך להריץ את teacher-v8.sql'); } toast((test ? 'הבוחן נוסף' : 'שיעורי הבית נוספו') + (st ? ' לסטודנטית אחת' : ' לכיתה')); await tLoadClass(TCH.cview); }
+    catch (e) { toast(st && /p_student|PGRST202|Could not find|function/.test(e.message) ? 'למטלה אישית צריך להריץ פעם אחת את teacher-v8.sql ב־Supabase' : 'ההוספה נכשלה. נסי שוב.'); }
   },
   texport: () => {
     const c = tCls(TCH.cview), asg = Array.isArray(TCH.asg) ? TCH.asg : []; if (!c || !asg.length) return;
     const q = v => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    const head = ['שם', 'Email address', ...asg.map(a => (a.is_test ? 'מבחן: ' : '') + a.title), 'ממוצע'];
+    const head = ['שם', 'Email address', ...asg.map(a => (a.is_test ? 'בוחן: ' : 'שיעורי בית: ') + a.title), 'ממוצע'];
     const rows = TCH.grades.map(g => { const sc = asg.map(a => { const r = g.asg && g.asg[a.id]; return r ? (a.kind === 'wt' ? 100 : Math.round(r.s * 100)) : ''; }), nums = sc.filter((x, i) => x !== '' && asg[i].kind !== 'wt');
       return [g.name, '', ...sc, nums.length ? Math.round(nums.reduce((a, b) => a + b, 0) / nums.length) : '']; });
     const csv = '\ufeff' + [head, ...rows].map(r => r.map(q).join(',')).join('\r\n');
@@ -21973,7 +21984,7 @@ const ACT = {
     catch (e) { toast('ההורדה לא הצליחה'); }
   },
   tatest: async el => { const id = el.dataset.tt, on = el.checked, a = (TCH.asg || []).find(x => x.id === id);
-    try { await CLOUD.rpc('t_asg_set_test', { p_key: TCH.key, p_id: id, p_test: on }); if (a) a.is_test = on; toast(on ? 'המשימה הוגדרה כמבחן: בלי תרגום, רמזים ושאלות חוזרות' : 'המשימה הוגדרה כתרגול'); render(); }
+    try { await CLOUD.rpc('t_asg_set_test', { p_key: TCH.key, p_id: id, p_test: on }); if (a) a.is_test = on; toast(on ? 'המטלה הוגדרה כבוחן: בלי תרגום, רמזים ושאלות חוזרות' : 'המטלה הוגדרה כשיעורי בית'); render(); }
     catch (e) { el.checked = !on; toast(/does not exist|not find|PGRST202|404/i.test(e.message + e.status) ? 'צריך להריץ פעם אחת את הקובץ teacher-v4.sql ב־Supabase' : 'השינוי נכשל'); } },
   tsetpin: async el => { const pin = (document.getElementById('tpin').value || '').trim(); if (!/^\d{4}$/.test(pin)) { toast('הקוד צריך להיות 4 ספרות'); return; }
     try { await CLOUD.rpc('t_set_pin', { p_key: TCH.key, p_id: el.dataset.id, p_pin: pin }); const r = (TCH.rows || []).find(x => x.id === el.dataset.id); if (r) r.pin_req = null; toast('הקוד החדש נשמר: ' + pin); render(); }
@@ -22193,7 +22204,7 @@ const ACT = {
   voicetest: () => TTS.say('The main idea of the text is clear. Research shows that reading every day can improve your English.'),
   sayall: () => { if (TTS.long) { TTS.stop(); return; } const T = TEXTS.find(t => t.id === V.id); TTS.say(T.s.map(x => x[0]).join(' ')); },
   ttsstop: () => TTS.stop(),
-  tok: el => { if (NOTR) { TTS.say(el.dataset.w); toast('במטלה מהמורה אין תרגום. אפשר רק להקשיב 🔊'); return; } SHEET = { w: el.dataset.w, he: el.dataset.he }; TTS.say(el.dataset.w); render(); },
+  tok: el => { if (NOTR) { TTS.say(el.dataset.w); toast(NOTTS ? 'במטלה הזו אין תרגום' : 'במטלה מהמורה אין תרגום. אפשר רק להקשיב 🔊'); return; } SHEET = { w: el.dataset.w, he: el.dataset.he }; TTS.say(el.dataset.w); render(); },
   'sheet-close': () => { SHEET = null; NS = null; GS = null; GSL = null; HELP = false; PROF = false; V.rn = V.delc = V.confirm = false; render(); },
   pnode: el => { const n = findNode(el.dataset.k); if (!n) return; const st = nodeState(n), cur = pathCurrent(); if (st === 'todo' && (!cur || cur.key !== n.key)) { toast(n.k === (cur && cur.k) ? 'קודם מסיימות את הצעד הנוכחי. ככה נפתח הצעד הבא.' : 'השלב הזה ייפתח אחרי שתעברי את השלב הקודם.'); return; } SFX.play('tap'); NS = n.key; render(); },
   pstart: () => { const n = findNode(NS); NS = null; startNode(n, false); },
@@ -22346,6 +22357,9 @@ function boot() {
   });
   document.addEventListener('change', async e => {
     if (e.target && e.target.dataset && e.target.dataset.tt) { ACT.tatest(e.target); return; }
+    if (e.target && e.target.dataset && (e.target.dataset.tro || e.target.dataset.tto)) { const el = e.target, id = el.dataset.tro || el.dataset.tto, a = (TCH.asg || []).find(x => x.id === id), isTr = !!el.dataset.tro, on = el.checked;
+      try { await CLOUD.rpc('t_asg_set_opts', { p_key: TCH.key, p_id: id, p_no_tr: isTr ? !on : null, p_no_tts: isTr ? null : !on }); if (a) a[isTr ? 'no_tr' : 'no_tts'] = !on; toast(isTr ? (on ? 'מעכשיו: עם תרגום' : 'מעכשיו: בלי תרגום') : (on ? 'מעכשיו: עם הקראה' : 'מעכשיו: בלי הקראה')); }
+      catch (err) { el.checked = !on; toast(/t_asg_set_opts|PGRST202|Could not find/.test(err.message) ? 'צריך להריץ פעם אחת את הקובץ teacher-v8.sql ב־Supabase' : 'השינוי נכשל'); } return; }
     if (e.target && e.target.dataset && e.target.dataset.tex) { const el = e.target, aid = el.dataset.tex, sid = el.dataset.sid, on = el.checked;
       try { await CLOUD.rpc('t_exempt_set', { p_key: TCH.key, p_asg: aid, p_student: sid, p_on: on }); TCH.exs[on ? 'add' : 'delete'](aid + ':' + sid); toast(on ? 'הסטודנטית פטורה מהמטלה' : 'המטלה חזרה לסטודנטית'); render(); }
       catch (err) { el.checked = !on; toast(/t_exempt_set|PGRST202|Could not find/.test(err.message) ? 'צריך להריץ פעם אחת את הקובץ teacher-v7.sql ב־Supabase' : 'השינוי נכשל'); } return; }
